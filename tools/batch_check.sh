@@ -469,10 +469,12 @@ worker() {
   local receipt_refresh_at=0 degraded=0 probes_left=0
   if [[ -e "${BATCH_CENSUS:-/mnt/oma/census}/rejection-gaps.tsv" ]]; then
     degraded=1
-    # Four lookups per shard per wave bound the extra load on GitHub.
+    # Four lookups per shard per wave bound the extra load on GitHub. After them the shard goes on checking without a
+    # lookup (30 Nov: stopping there held each shard to 4 checks per wave while 502s left a gap in nearly every
+    # census); at worst it checks again a head check-proof already rejected, and the merger gives one verdict per head.
     if [[ -n "${GH_TOKEN:-}" && -n "${GITHUB_REPOSITORY:-}" ]]; then probes_left=4; fi
     : > "$BC/deferred.tsv"
-    log "batch: incomplete individual history; at most $probes_left exact-head lookups on this shard"
+    log "batch: incomplete individual history; exact-head lookups for the first $probes_left picks on this shard"
   fi
   if (( SHARDS == 64 && SHARD >= 40 && SHARD < 48 )); then
     receipt_refresh_at=$(( $(date -u +%s) + 900 ))
@@ -515,9 +517,6 @@ worker() {
       record "$BC/w0" "$P" "$M" "$H"; unset "LANE_ITEM[0]"
       log "#$P checked alone in $(( $(date -u +%s) - T0 )) s"; continue
     fi
-    if (( degraded && probes_left == 0 )); then
-      [ "$(busy)" = 0 ] && break; sleep 2; continue
-    fi
     local NOW limit=$LANES
     NOW=$(date -u +%s)
     occupied=$(busy)
@@ -547,7 +546,9 @@ worker() {
     fi
     PICKS=$(( PICKS + 1 ))
     read -r P H M <<< "$PICK"
-    if (( degraded )); then
+    if (( degraded && probes_left == 0 )); then
+      if (( degraded == 1 )); then degraded=2; log "batch: exact-head lookups used up; checking without them"; fi
+    elif (( degraded )); then
       probes_left=$(( probes_left - 1 ))
       if ! gap_head_eligible "$P" "$H"; then
         printf '%s\t%s\n' "$P" "$H" >> "$BC/deferred.tsv"

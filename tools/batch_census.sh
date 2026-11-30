@@ -28,18 +28,29 @@ rm -f "$OUT/cursor" "$OUT/rej.tsv" "$OUT/rej-partial.tsv" "$OUT/rejection-gaps.t
 declare -A TRUSTED=()
 trusted() {  # $1 run id: a run of batch-check.yml on main, not from a pull request
   if [ -z "${TRUSTED[$1]:-}" ]; then
-    local OK; OK=$(gh api "repos/$REPO/actions/runs/$1" --jq 'select(.path == ".github/workflows/batch-check.yml" and .head_branch == "main" and (.event == "schedule" or .event == "workflow_dispatch" or .event == "push") and .repository.full_name == .head_repository.full_name) | .id' 2>/dev/null || true)
+    local OK; OK=$(timeout 30 gh api "repos/$REPO/actions/runs/$1" --jq 'select(.path == ".github/workflows/batch-check.yml" and .head_branch == "main" and (.event == "schedule" or .event == "workflow_dispatch" or .event == "push") and .repository.full_name == .head_repository.full_name) | .id' 2>/dev/null || true)
     if [ "$OK" = "$1" ]; then TRUSTED[$1]=1; else TRUSTED[$1]=0; fi
   fi
   [ "${TRUSTED[$1]}" = 1 ]
 }
+# Artifact reads share one time budget (GitHub answered 502 to most calls on 30 Nov): a listing that keeps failing,
+# or one asked for after the budget, is skipped with a warning instead of failing the census, which would stop every
+# shard. A skipped shard artifact only means some heads it answered may be checked again.
+ARTIFACT_DEADLINE=$(( $(date -u +%s) + ${CENSUS_ARTIFACT_BUDGET:-300} ))
 newest() {  # $1 artifact name, $2 directory: unpack its newest trusted copy there; fails when there is none
-  local A AID RID
-  A=$(gh api "repos/$REPO/actions/artifacts?name=$1&per_page=10" --jq '.artifacts[] | select(.expired | not) | [.id, .workflow_run.id] | @tsv') || { echo "cannot list artifacts" >&2; exit 1; }
+  local A AID RID TRY
+  for TRY in 1 2 3; do
+    if (( $(date -u +%s) >= ARTIFACT_DEADLINE )); then
+      echo "census: warning: artifact budget spent, $1 not read" >&2; return 1
+    fi
+    A=$(timeout 30 gh api "repos/$REPO/actions/artifacts?name=$1&per_page=10" --jq '.artifacts[] | select(.expired | not) | [.id, .workflow_run.id] | @tsv') && break
+    if (( TRY == 3 )); then echo "census: warning: cannot list artifacts named $1, skipped" >&2; return 1; fi
+    sleep $(( ${CENSUS_RETRY_PAUSE:-10} * TRY ))
+  done
   while IFS=$'\t' read -r AID RID; do
     [ -n "$AID" ] && trusted "$RID" || continue
     rm -rf "$2"; mkdir -p "$2"
-    gh api "repos/$REPO/actions/artifacts/$AID/zip" > "$2/a.zip" && (cd "$2" && unzip -o -q a.zip) && { echo "$1: run $RID"; return 0; }
+    timeout 120 gh api "repos/$REPO/actions/artifacts/$AID/zip" > "$2/a.zip" && (cd "$2" && unzip -o -q a.zip) && { echo "$1: run $RID"; return 0; }
   done <<< "$A"
   return 1
 }
@@ -85,14 +96,18 @@ done
 NOW=$(date -u +%s)
 FROM=$(( CURSOR - 21600 )); SLICE=900
 if (( CURSOR == 0 )); then FROM=$(date -u -d '2026-11-24T18:00:00Z' +%s); SLICE=21600; fi
-# Commit a slice only after all pages arrive. Retry failed requests and split
-# unreadable or capped intervals before giving up on their remaining range.
-LIST_T0=$(date -u +%s)
-LIST_DEADLINE=$(( LIST_T0 + 900 ))  # leave time to save the checkpoint before the 20-minute job limit
+# Commit a slice only after all pages arrive. The newest windows are read first (they hold the heads the shards are
+# about to pick); a window that cannot be read is skipped with a warning and the scan goes on to older ones. Each
+# listing has a time budget (failure: CENSUS_LIST_BUDGET, success: CENSUS_SUCCESS_BUDGET seconds) well inside the
+# 20-minute job: on 30 Nov, under 502s, the census used all 20 minutes and was cancelled, and with it every shard.
+# Within CENSUS_SPLIT_BUDGET seconds a failing request is retried and its window split (15 minutes, then 5, then 1);
+# after that a failing window is skipped at once, without retries. Everything not read is saved as one gap per status
+# (rejection-gaps.tsv: status, oldest unread second, end of the newest unread window); the next census replays it.
 COVERED_THROUGH=$NOW
 read_slice() {
-  local TRY
-  for TRY in 1 2 3; do
+  local TRY TRIES=3
+  (( $(date -u +%s) - LIST_T0 > ${CENSUS_SPLIT_BUDGET:-240} )) && TRIES=1
+  for (( TRY = 1; TRY <= TRIES; TRY++ )); do
     (( $(date -u +%s) < LIST_DEADLINE )) || return 1
     if timeout 30 gh api --paginate "repos/$REPO/actions/workflows/check-proof.yml/runs?status=$1&per_page=100&created=$(iso "$2")..$(iso "$3")" \
         --jq '.workflow_runs[] | [.display_title, .head_sha, .created_at] | @tsv' > "$T/slice.tsv"; then
@@ -100,15 +115,15 @@ read_slice() {
       cat "$T/slice.tsv" >> "$T/runs.tsv"
       return $?
     fi
-    (( TRY < 3 )) && sleep $(( ${CENSUS_RETRY_PAUSE:-10} * TRY ))
+    (( TRY < TRIES )) && sleep $(( ${CENSUS_RETRY_PAUSE:-10} * TRY ))
   done
   return 1
 }
-read_range() {
+read_range() {  # on failure GAP_AT is the oldest second of $2..$3 not read (the parts before it were)
   local A SIZE=$(( $3 - $2 )) PART
   read_slice "$1" "$2" "$3" && return 0
   if (( SIZE > 900 )); then PART=900; elif (( SIZE > 300 )); then PART=300; elif (( SIZE > 60 )); then PART=60; else PART=0; fi
-  if (( PART == 0 || $(date -u +%s) - LIST_T0 > ${CENSUS_SPLIT_BUDGET:-600} )); then
+  if (( PART == 0 || $(date -u +%s) - LIST_T0 > ${CENSUS_SPLIT_BUDGET:-240} || $(date -u +%s) >= LIST_DEADLINE )); then
     GAP_AT=$2
     return 1
   fi
@@ -117,27 +132,41 @@ read_range() {
     read_range "$1" "$A" $(( A + PART < $3 ? A + PART : $3 )) || return 1
   done
 }
-list_check_runs() {
-  local A GAP_AT previous=${PREVIOUS_GAP[$1]:-$2}
+list_check_runs() {  # $1 status, $2 from, $3 time budget in seconds
+  local A B GAP_AT start=${PREVIOUS_GAP[$1]:-$2} gap_lo=0 gap_hi=0
   # Keep the normal overlap for late completions, even when an older gap needs replay.
-  for (( A = previous < $2 ? previous : $2; A < NOW; A += SLICE )); do
-    if ! read_range "$1" "$A" $(( A + SLICE < NOW ? A + SLICE : NOW )); then
-      printf '%s\t%s\t%s\n' "$1" "$GAP_AT" "$NOW" >> "$T/rejection-gaps.tsv"
-      (( GAP_AT >= COVERED_THROUGH )) || COVERED_THROUGH=$GAP_AT
-      echo "census: $1 history incomplete from $(iso "$GAP_AT") to $(iso "$NOW"); will replay" >&2
-      return 1
+  (( start < $2 )) || start=$2
+  LIST_T0=$(date -u +%s); LIST_DEADLINE=$(( LIST_T0 + $3 ))
+  for (( B = NOW; B > start; B = A )); do
+    A=$(( B - SLICE > start ? B - SLICE : start ))
+    if (( $(date -u +%s) >= LIST_DEADLINE )); then
+      (( gap_hi )) || gap_hi=$B
+      gap_lo=$start
+      echo "census: warning: $1 listing budget spent; runs from $(iso "$start") to $(iso "$B") not read (asked for again by the next census)" >&2
+      break
+    fi
+    if ! read_range "$1" "$A" "$B"; then
+      (( gap_hi )) || gap_hi=$B
+      gap_lo=$GAP_AT
+      echo "census: warning: $1 runs from $(iso "$GAP_AT") to $(iso "$B") unreadable, skipped (asked for again by the next census)" >&2
     fi
   done
+  (( gap_hi )) || return 0
+  printf '%s\t%s\t%s\n' "$1" "$gap_lo" "$gap_hi" >> "$T/rejection-gaps.tsv"
+  (( gap_lo >= COVERED_THROUGH )) || COVERED_THROUGH=$gap_lo
+  echo "census: $1 history incomplete between $(iso "$gap_lo") and $(iso "$gap_hi"); will replay" >&2
+  return 1
 }
-if ! list_check_runs failure "$FROM" && (( CURSOR == 0 )); then
-  echo "census: cannot bootstrap without complete rejection history" >&2
-  exit 1
+if ! list_check_runs failure "$FROM" "${CENSUS_LIST_BUDGET:-480}" && (( CURSOR == 0 )); then
+  # No cursor is saved (below), so the next census starts from the beginning again; the shards run meanwhile on
+  # what could be read, as during any other gap.
+  echo "census: warning: bootstrap incomplete; the next census starts over" >&2
 fi
 # Heads check-proof accepted are not checked again either: their green run goes to the merger like any other
 # (tools/verdict_one.sh), and the shards' capacity goes to heads with no verdict at all (a run that never started,
 # was left at action_required, or failed on our side). A green run is a few minutes old when it finishes, so one
 # hour back from the cursor suffices; they join rej.tsv, the census's list of heads check-proof already answered.
-if (( CURSOR > 0 )); then list_check_runs success $(( CURSOR - 3600 )) || true; fi
+if (( CURSOR > 0 )); then list_check_runs success $(( CURSOR - 3600 )) "${CENSUS_SUCCESS_BUDGET:-180}" || true; fi
 REJECTION_FILE=rej.tsv
 if [[ -s "$T/rejection-gaps.tsv" ]]; then REJECTION_FILE=rej-partial.tsv; fi
 # The repository moved to lefttosolve2 on 28 Nov 2026 at 08:22 UTC and the artifacts of earlier check-proof runs did
@@ -148,7 +177,7 @@ if [[ -s "$T/rejection-gaps.tsv" ]]; then REJECTION_FILE=rej-partial.tsv; fi
 REJ_FROM="${REJ_FROM:-2026-11-28T08:30:00Z}"
 : > "$T/commented.txt"
 for PAGE in $(seq 1 10); do
-  gh api "search/issues?q=repo:$REPO+is:pr+is:open+comments:%3E0&per_page=100&page=$PAGE" --jq '.items[].number' >> "$T/commented.txt" 2>/dev/null || break
+  timeout 30 gh api "search/issues?q=repo:$REPO+is:pr+is:open+comments:%3E0&per_page=100&page=$PAGE" --jq '.items[].number' >> "$T/commented.txt" 2>/dev/null || break
   [ "$(wc -l < "$T/commented.txt")" -lt $(( PAGE * 100 )) ] && break
 done
 # Run IDs are provisional. Only a PR + full head disposition can suppress a
@@ -161,14 +190,14 @@ recent_checkpoint() {
 }
 read_api_checkpoint() {
   local snap stamp
-  snap=$(gh api "repos/$REPO/branches/merger-state" --jq '[.commit.sha, .commit.commit.committer.date] | @tsv' 2>/dev/null) || return 1
+  snap=$(timeout 30 gh api "repos/$REPO/branches/merger-state" --jq '[.commit.sha, .commit.commit.committer.date] | @tsv' 2>/dev/null) || return 1
   IFS=$'\t' read -r STATE_SHA stamp <<< "$snap"
   [[ "$STATE_SHA" =~ ^[0-9a-f]{40}$ ]] || { STATE_SHA=""; return 1; }
-  gh api -H 'Accept: application/vnd.github.raw+json' "repos/$REPO/contents/done.list?ref=$STATE_SHA" > "$T/done.tmp" &&
+  timeout 60 gh api -H 'Accept: application/vnd.github.raw+json' "repos/$REPO/contents/done.list?ref=$STATE_SHA" > "$T/done.tmp" &&
     mv "$T/done.tmp" "$T/merger-done" || return 1
   CHECKPOINT_SAVED=$(date -u -d "$stamp" +%s 2>/dev/null) || CHECKPOINT_SAVED=0
   if recent_checkpoint; then
-    gh api -H 'Accept: application/vnd.github.raw+json' "repos/$REPO/contents/queue.tsv?ref=$STATE_SHA" > "$T/queue.tmp" &&
+    timeout 60 gh api -H 'Accept: application/vnd.github.raw+json' "repos/$REPO/contents/queue.tsv?ref=$STATE_SHA" > "$T/queue.tmp" &&
       mv "$T/queue.tmp" "$T/merger-queue" || return 1
   fi
 }
@@ -270,7 +299,10 @@ print("census: %d heads answered by the batch checker, %d rejected by check-proo
 PY
 # A gap in the overlap does not erase previous progress, but it must survive
 # independently of that watermark until the missing interval can be read.
-iso "$(( CURSOR > COVERED_THROUGH ? CURSOR : COVERED_THROUGH ))" > "$OUT/cursor" || exit 1
+# An incomplete first census saves no cursor: the next one starts from the beginning instead of replaying days.
+if (( CURSOR > 0 )) || [[ ! -s "$T/rejection-gaps.tsv" ]]; then
+  iso "$(( CURSOR > COVERED_THROUGH ? CURSOR : COVERED_THROUGH ))" > "$OUT/cursor" || exit 1
+fi
 if [[ "$REJECTION_FILE" == rej-partial.tsv ]]; then
   mv "$T/rejection-gaps.tsv" "$OUT/rejection-gaps.tsv" || exit 1
 fi
