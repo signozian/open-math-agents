@@ -16,7 +16,7 @@ REV = '9097e2f90e66d2f6244209cb1c07f7120d17ec53'
 TARGET = 'FormalConjectures.ErdosProblems.251'
 STUDIES = ('window-sieve', 'marked-moments', 'one-gap', 'paired-positions',
            'weighted-tails', 'finite-transfer', 'divisor-spectrum', 'one-bit',
-           'divisor-weights', 'stable-words')
+           'divisor-weights', 'stable-words', 'hankel-sieve')
 PRINCIPAL = (
     'Dichotomy251.single_trial_iff', 'OneGap251.pinned_iff', 'RankClass251.pinned',
     'Cell251.target_frequency', 'Cell251.fixed_rule', 'Spectrum251.online_pinned',
@@ -24,6 +24,8 @@ PRINCIPAL = (
     'Boolean251.fixed_thresholds', 'Divisor251.Growth.half_plane',
     'Divisor251.survivor_bound', 'Window251.weighted_code',
     'Window251.weighted_stability', 'Window251.true_word', 'Window251.pivot_pinned',
+    'Hankel251.zero_free', 'Hankel251.coeff_eq', 'Hankel251.no_pole',
+    'Hankel251.compensated_slope', 'Hankel251.unhit_bound',
 )
 ALLOWED = {'propext', 'Classical.choice', 'Quot.sound'}
 
