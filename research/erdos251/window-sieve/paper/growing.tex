@@ -1,0 +1,109 @@
+\sect{A growing bit reached unconditionally}\label{sec:growing}
+This section uses only results on single primes in progressions and the finite weight calculations above. In particular it uses neither AP nor MS. Put
+\[
+ b=\left\lfloor\frac{\log_2\log X}{10000}\right\rfloor,\quad k=b+1,\quad Q=2^k,
+ \qquad R_e=W(e-k,k)\bmod Q\quad(e\ge k).
+\]
+The width in this section is independent of the width used in the submitted reduction.
+
+\begin{theorem}\label{th:bit}
+For all sufficiently large $X$, at least $X\exp(-O(G^{0.49}))$ distinct prime ranks $e$ with $X<p_e\le2X$ have
+\[
+ R_e=2^b,\qquad R_{e+1}=0,\qquad
+ Q\mid g_{e+i}\quad (0\le i\le b).
+\]
+The primes from $p_{e-k}$ through $p_{e+b+1}$ can all be taken within an interval of length $G^{0.47}$.
+\end{theorem}
+
+This gives both lifts of the residue zero modulo $2^b$ at a specified bit growing with $X$. Multiplication by any odd integer preserves the two values modulo $Q$. The proportion furnished here can still tend to zero. The top bit in Section~\ref{sec:tests} grows much faster. Neither a fixed depth nor this smaller moving depth supplies the required test there.
+
+\para{Distribution input.}
+We use the exceptional-factor version of Bombieri--Vinogradov in the proof of Maynard's Theorem 3.2, equations (6.15)--(6.16) and the conclusion immediately after them \cite{maynard}. At each endpoint $x=X,2X$, omit moduli divisible by the designated exceptional prime, if any. This omits at most two primes overall, each tending to infinity when present. Over the other moduli through $X^{1/3}$ the summed maximum error for $\pi(x;q,a)$ about $\pi(x)/\varphi(q)$ is $\ll X\exp(-c_5\sqrt G)$ for an absolute $c_5>0$. We use the same omitted factors at both endpoints. For a shifted prime $v+u$, $0\le u\le G^{0.47}$, moving the endpoints back to $X,2X$ costs only $O(X^{1/3}(1+u))$ in this sum. The prime number theorem with its classical remainder permits replacing the main term by the logarithmic integral divided by $\varphi(q)$.
+
+\para{Parameters.}
+Use $K=\lfloor G^{0.45}\rfloor$, $z=G^{0.49}$, $\eta=0.08$, $c=1.02$, and the identical profiles and individual cutoffs of Section~\ref{sec:momstatement}. Omit the exceptional primes from $W,V$ and from all divisor assignments and tests.
+
+\sect{Placing different residue classes in order}\label{sec:colored}
+Divide $[0,G^{0.47}]$ into 30 successive intervals of approximately equal length. In interval $j$, $0\le j<30$, retain only positions $u\equiv 2j\bmod Q$. Each progression has $G^{0.47-1/10000+o(1)}$ terms. With empty core, choose one odd residue $v_0\bmod W$ and $K$ candidates from these progressions, in groups of sizes $K/30+O(1)$. Force every other site in $[0,G^{0.47}]$ to be composite. This is possible by the argument of Section~\ref{sec:holes}, since the progressions have step a power of two and $0.47-1/10000>0.45$. Omitting up to two odd primes preserves the small-prime estimate with the corresponding Euler factors deleted. There are still enough primes in $[z/2,z]$ to force the holes.
+
+Write $\E_0$ for the unconditional product model on the large-prime residues, $\E_i$ for the model excluding the label $i$ at each prime, and $\E_{ij}$ for the model excluding two distinct labels. Subscripts in these expectations denote candidate sites, not the 30 groups. Let $\Pr_w$ sample integers $v\in(X,2X]$ in the chosen progression proportionally to $F(v)^2$, and $B_i$ denote primality of candidate $i$. Use $\lambda_0=M_1^2/(M_2 VG)\sim\eta\log K/(cK)$.
+
+The transfer for the empty core is elementary counting. For one prime it follows from Section~\ref{sec:growing}, since $2\eta<1/3$ and the coefficient bound and progression cost are at most $\exp(O(KL^3+z))=\exp(o(\sqrt G))$. Thus
+\[
+ \Pr_w(B_i)\sim \frac{\E_i F^2}{VG\,\E_0 F^2}\sim\lambda_0.
+\]
+Here we used only the finite product-model calculations of Sections~\ref{sec:manylocal}--\ref{sec:aggregate}, with zero, one or two removed labels. In particular
+\begin{equation}\label{eq:condnorm}
+ \frac{\E_{ij}F^2}{\E_0 F^2}\sim (M_1^2/M_2)^2.
+\end{equation}
+At large primes the singular factors for up to two marked labels multiply to $1+O(1/z)$, so removing them from \eqref{eq:gramlarge} preserves this equivalence. There are no accidental coincidences. Omitted primes larger than $z$ change the one-coordinate harmonic estimates by $o(1)$ in relative terms by the factor-deletion bound. Throughout this proof, \eqref{eq:condnorm} is a formula about independent uniform residues. A two-prime asymptotic for the actual translations is not being used.
+
+\sect{An upper bound for a pair under the same weight}\label{sec:pairweight}
+We claim, with $\sigma_0=0.08$, that uniformly for distinct candidates
+\begin{equation}\label{eq:upperpair}
+                  \Pr_w(B_i\cap B_j)\le(1+o(1))\lambda_0^2/\sigma_0 .
+\end{equation}
+Here is a way of applying a second sieve without assuming independence of the divisor weight and the sieve detecting the second prime.
+
+At each large prime $\ell$ let $J_\ell$ indicate label $j$. Under $\E_i$ these indicators are independent with probabilities $1/(\ell-1)$. Form $F^*$ from $F$ by replacing every local factor, on label $j$ only, by its mean conditional on avoiding both $i$ and $j$ at that prime. This uses all the other residues with equal weights. On $B_i\cap B_j$ we have $F^*=F$. Given all the indicators $J_\ell$, the value $F^*$ under $\E_i$ is the conditional expectation of an $\E_{ij}$ copy of $F$ with the non-$j$ coordinates kept and the $j$ coordinates averaged out. This holds term by term because a monomial has at most one factor at a prime. Conditional Jensen therefore gives
+\[
+          \E_i[(F^*)^2\mid(J_\ell)_\ell]\le\E_{ij}F^2.
+\]
+In this expression the left side averages over the retained non-$j$ coordinates as well.
+
+Let $\mathcal D_0$ consist of squarefree $r\le X^{\sigma_0}$ with at most $L^2$ prime factors, all greater than $z$ and all nonexceptional. Put
+\[
+ J_0'=\sum_{r\in\mathcal D_0}\prod_{\ell\mid r}\frac1{\ell-2},\qquad
+ D_j(v)=\frac1{J_0'}\sum_{r\in\mathcal D_0}
+           \prod_{\ell\mid r}\frac{1-(\ell-1)J_\ell}{\ell-2}.
+\]
+This is one on $B_j$. Each local factor is centered under $\E_i$ with second moment $1/(\ell-2)$. Orthogonality gives $\E_i D_j^2=1/J_0'$. Further, $J_0'\sim\sigma_0 GV$ by the rough harmonic sum of Section~\ref{sec:onedim}. The individual correction from $1/\ell$ multiplies the product by $1+O(L^2/z)$, and the factor-count cutoff costs $\exp(-\Omega(L^2))$ by the same exponential moment estimate as before.
+
+Consequently
+\[
+               \E_i[(F^*)^2D_j^2]\le \E_{ij}F^2/J_0'.
+\]
+
+\sect{From a pair upper bound to two large groups}\label{sec:paley}
+Use the pointwise majorization $\1_{B_i\cap B_j}F^2\le\1_{B_i}(F^*)^2D_j^2$. The new square transfers with just the prime at $i$ because its modulus is at most
+\[
+               W X^{2\eta+2\sigma_0}= X^{0.32+o(1)} < X^{1/3}.
+\]
+Indeed changing one value of a factor $Y_{\ell a}/\sqrt{\ell}$ preserves the expansion as a constant $O(1/\ell)$ and $K$ label coefficients $O(1)$. The prime factors in $D_j$ have the same kind of expansion with a single label. The combined factor-count bound is $2(K+1)L^2$ and the sum of absolute coefficients at a fixed modulus is $\exp(O(KL^3))$ by Section~\ref{sec:transfer}. Applying the one-prime distribution estimate, dividing by the original mass, and using \eqref{eq:condnorm} proves
+\[
+ \Pr_w(B_i\cap B_j)
+ \le (1+o(1))\frac{\E_{ij}F^2}{VG\,J_0'\E_0 F^2}
+                   +O(\exp(-c_6\sqrt G))
+ \le (1+o(1))\lambda_0^2/\sigma_0 ,
+\]
+as required. All large-prime tests here are below $X$, so a true prime cannot be lost to a divisor equal to itself.
+
+Let $Z$ count the prime hits in one of the 30 groups. Uniformly in the group,
+\[
+ \mu=\E_w Z\sim \frac{0.08\cdot0.45}{30\cdot1.02}L,\qquad
+ \E_w Z^2\le\mu+(1+o(1))\mu^2/0.08.
+\]
+Cauchy--Schwarz gives
+\[
+       \Pr_w(Z\ge\mu/4)\ge (3/4)^2\,0.08-o(1).
+\]
+Since $(2b+3)/\mu\to 0.245258\ldots<1/4$, every such group has at least $2b+3$ prime hits eventually. The expected number of groups with at least this many hits exceeds $1.3$ for all large $X$. There is therefore probability bounded away from zero of at least two such groups, since the total is at most 30 and at most one on the complementary event.
+
+By \eqref{eq:F}, the mass in the progression is $(1+o(1))X\E_0 F^2/W\ge (1-o(1))X/W$. The pointwise weight bound from Section~\ref{sec:multiplicity} is $\exp(O(KL^3))$. We obtain at least $X\exp(-O(G^{0.49}))$ translations with two such groups.
+
+\sect{Moving an observed residue to the top bit}\label{sec:top}
+List the actual primes in one successful translated interval. They are consecutive primes of the full sequence because of the forced holes. Define the integer state $P_e=W(0,e)$, so $P_{e+1}=2P_e+g_e$. After $k$ steps the earlier state has disappeared modulo $Q=2^k$, and $P_e\equiv R_e\bmod Q$.
+
+At the last prime of the earlier large group the state is zero modulo $Q$, because at least $k$ consecutive preceding gaps are zero modulo $Q$. Continue up to the first prime of the later large group. The successive gap residues can be represented by the nonnegative increases in the ordered colors $0,2,\ldots,58$. Their sum is at most 58, and the last increase is strictly positive. If these increases are $c_0,\ldots,c_n$, the state at entry is congruent to
+\[
+                        w=\sum_{i=0}^n2^{n-i}c_i .
+\]
+The integer $w-1$ is a sum of at most 57 powers of two, counting repetitions, because $c_n>0$. Its binary expansion therefore has at most 57 ones. If $2^k$ divided $w$, the last $k$ binary digits of $w-1$ would all be ones. Hence the entry state is nonzero modulo $Q$ as soon as $k\ge58$.
+
+Along the later group the state now doubles modulo $Q$. Before its first return to zero it must equal $Q/2$ at some rank $e$ within the first $b+1$ primes of that group. At least $b+1$ further gaps there are zero modulo $Q$. The preceding $k$ primes and those following are all in the constructed interval. Each fixed prime $p_e$ accounts for at most $1+G^{0.47}$ translations. Discarding primes in $(2X,2X+G^{0.47}]$ costs at most $O(G^{0.47})$ ranks. This proves Theorem~\ref{th:bit}.\hfill$\square$
+
+\para{Finite verification.}
+The Lean file \texttt{GrowingBit.lean} checks the reset, the nonzero transition and the final two residues for arbitrary input lengths and charges. Its charge bound is proved by successive divisions by two. The construction of the prime runs and the analytic sieve estimates are paper arguments.
+
+\para{Why the bit can be absorbed.}
+At a rank given by the theorem the next gap is itself a positive multiple of $Q$. This gives $T_e\ge Q/2$ without any rationality assumption. An argument requiring a small exit on these very witnesses would therefore fail. The new statement concerns the growth of the modulus with $X$ and the exact joint pair of residues, including the prescribed following run.

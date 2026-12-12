@@ -1,0 +1,146 @@
+\sect{A prediction made before testing the integer}\label{sec:predict}
+An advantage bounded away from zero is necessary under rationality. The comparison below is between primes and all integers in the same interval. A score of one is the largest possible. No calibration to known prime labels is needed.
+
+At prime $p_e$ with $e\ge k$, record the $k$ gaps ending there, and for fixed $d\ge1$ put
+\[
+ Q=2^k,\qquad U_e=\frac{Q-(dW(e-k,k)\bmod Q)}{d}.
+\]
+This uses units of physical distance. Pick a scale $a>0$. Define
+\[
+ f(t)=\begin{cases}
+ 1 & t\le2/3,\\
+ 3(2-t)/4 & 2/3<t\le2,\\
+ 0 & t>2,
+ \end{cases}\qquad
+ F(t)=\begin{cases}
+ 0&t\le0,\\
+ t&0<t\le2/3,\\
+ 4/3-3(2-t)^2/8&2/3<t\le2,\\
+ 4/3&t>2.
+ \end{cases}
+\]
+For each positive integer $h$ before seeing whether $p_e+h$ is prime give it score
+\begin{equation}\label{eq:ballot}
+ B_e(h)=a\left[F\left(\frac{2U_e-h}a\right)
+                -F\left(\frac{2U_e-h-1}a\right)\right].
+\end{equation}
+Use this formula until the next prime inclusive, then start a fresh prediction. The argument decreases by $1/a$ at each step. The cumulative function $F$ is increasing in the weak sense, is 1-Lipschitz, and has derivative $f$ on the positive half-line. Thus $0\le B_e(h)\le1$.
+
+\begin{claimbox}
+\textbf{Prime advantage.} Set $N=2^j$, $k$ and $d=d_j$ as in Section~\ref{sec:boundary}, $s_0=N+k$, $a=\lceil j\log 2+\log j\rceil$. If $S$ is rational, then on $(p_{s_0},p_{s_0+N}]$ the lower limit of the mean score of the primes minus the mean score of all the integers is at least $1/3$.
+\end{claimbox}
+
+The entire rule in this statement uses only $j$ and already observed positions. It is enough to bound this difference strictly below $1/3$ along an unbounded sequence of bands by a fixed margin. That assertion is open. The next sections give a finite inequality and a different, two-sided test in which the choice of width uses later information.
+
+\sect{The exact finite prediction inequality}\label{sec:finiteprediction}
+For $s_0\ge k$, $l\ge1$ and $c\ge0$, let $P=p_{s_0+l+c}$ and put
+\[
+ C=P-p_{s_0}+\frac{100(P+8)^2}{2^c},\qquad
+ E=\sum_{e=s_0}^{s_0+l-1}\left(B_e(g_e)-\frac1a\sum_{h=1}^{g_e} B_e(h)\right).
+\]
+\begin{theorem}\label{th:prediction}
+If $dS$ is integral and $14a\le Q/d$, then
+\begin{equation}\label{eq:deltabound}
+          E\ \ge\ \frac{2l-C/a}{3}-\frac la-\frac73 .
+\end{equation}
+\end{theorem}
+The full finite inequality is \texttt{Predictor251.finite\_lower}. In its hypothesis $dT_0\in\mathbb Z$ is equivalent to $dS\in\mathbb Z$, since $T_0=S-2$.
+
+\para{Proof.}
+Put $t_e=T_e/a$ and $P_0(t)=f(t)+F(t)$. A piecewise quadratic inequality valid for $t\ge0$ is
+\begin{equation}\label{eq:gain}
+         P_0(t)-F(2t)\ge (2-t)/3 .
+\end{equation}
+For $t\le1/3$ the difference of the two sides is $(1-2t)/3$. On $[1/3,2/3]$ it is $1/2-5t/3+3t^2/2$, and on $[2/3,1]$ it is $5/6-23t/12+9t^2/8$. Both quadratics have positive minimum. On $[1,2]$ it is $(2-t)(5/12-3(2-t)/8)$. Beyond 2 the assertion is immediate.
+
+When $T_e<14a$, integrality gives $U_e=T_e$ by congruence and $0<T_e<Q/d$. The last argument before division by $a$ is $2T_e-g_e=T_{e+1}\ge1$ since $g_{e+1}\ge2$. The final score is at least $f(t_{e+1})$ by monotonicity on the positive half-line. The full sum of the scores divided by $a$ telescopes to
+\[
+ F((2U_e-1)/a)-F((2U_e-g_e-1)/a)\le F(2t_e)-F(t_{e+1})+1/a.
+\]
+By \eqref{eq:gain} the contribution of this gap to $E$ is at least
+\begin{equation}\label{eq:predictone}
+       (2-t_e)/3-1/a+P_0(t_{e+1})-P_0(t_e).
+\end{equation}
+
+\sect{Why large gaps do not break this bound}\label{sec:largepredict}
+If $t_e\ge14$, the right side of \eqref{eq:predictone} is at most $-4+7/3<-4/3$ since $0\le P_0\le 7/3$. Regardless of the residue or the size of the actual gap, the sum of all scores in it divided by $a$ is at most $4/3$ by the same telescoping identity. This proves \eqref{eq:predictone} in the remaining case.
+
+Sum \eqref{eq:predictone}. We have $\sum_{e=s_0}^{s_0+l-1}T_e\le C$, since $p_e+T_e$ increases by $T_e$ at each step, and
+\[
+ T_{s_0+l}\le (P-p_{s_0+l})/2+100(P+8)^2/2^c.
+\]
+The potential changes by at most $7/3$. This proves \eqref{eq:deltabound}.\hfill$\square$
+
+\para{Taking the limit.}
+With the choices in Section~\ref{sec:predict}, take $l=N$ and $c=4j+32$. Every fixed denominator divides $d_j$ eventually, $Q/(d_j a)\to\infty$, and the prime number theorem gives $C\sim p_{s_0+N}-p_{s_0}\sim Na$. Since the scores are bounded by one, changing the normalization of the second sum from $Na$ to the exact number of integers changes the result by $o(1)$. The claimed lower limit follows. Only this asymptotic specialization uses the prime number theorem.
+
+\para{Finite comparisons.}
+The table gives the two means, the adjusted statistic $E/N$ and the required lower bound on $E/N$ in \eqref{eq:deltabound}, rounded to six places. The latter is necessary if $d_j S$ is integral. Here $d_j=2$ throughout.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$j$&primes&all integers&$E/N$&required\\
+\midrule
+8&0.031047&0.027819&0.003337&0.113932\\
+12&0.023996&0.024585&$-0.000646$&0.234338\\
+16&0.017414&0.017956&$-0.000608$&0.260129\\
+20&0.021872&0.022325&$-0.000479$&0.274095\\
+24&0.025685&0.026131&$-0.000040$&0.283964\\
+27&0.029500&0.029924&0.000681&0.302168\\
+\bottomrule
+\end{tabular}
+\end{center}
+The exact comparisons fell below the bound on all 20 bands. The direct calculation sums individual ballots through $j=20$. The streaming calculation telescopes each gap and stores integer sums in units $1/(24a^2)$, exact for $d=2$. These measurements exclude only the tested denominator.
+
+\sect{An exact test with a certified width}\label{sec:exacttest}
+We now use the same score with a different scale and varying width. The scale of each trial is fixed by its indices. Certifying the width uses future observations, so the resulting selected score has a different interpretation from the prediction in Section~\ref{sec:predict}.
+
+At rank $n\ge1$ put $m_n=d_{\lfloor\log_2 n\rfloor}$, using $d_0=1$, and take $m_0=1$. The positive integers $m_n$ are nondecreasing and eventually absorb every fixed denominator. For width $k$ and extra length $c$ put $e=n+k$,
+\[
+      a_{n,k}=\frac{2^k}{16m_nm_{n+1}},\qquad
+      C(e,c)=\frac{W(e,c)+100(e+c+8)^2}{2^c}.
+\]
+A pair $k,c$ is \emph{valid at $n$} if $4C(e,c)\le a_{n,k}$. This is a finite integer comparison. At least one pair always exists by exponential domination, even with $c=0$. The polynomial bound on $T$ gives
+\[
+       T_e\le C(e,c)\le T_e+100(e+c+8)^2/2^c .
+\]
+Use \eqref{eq:ballot} with $d=m_n$ and $a=a_{n,k}$.
+
+\begin{claimbox}
+\textbf{Exact dichotomy.} If $S$ is rational, for all sufficiently large $n$, every valid pair gives score 1 throughout $1\le h\le g_{n+k}$. If $S$ is irrational, for arbitrarily large $n$, every valid pair gives score 0 throughout that interval.
+
+In particular, for \emph{any} choice of one valid pair per rank, the next prime receives score zero infinitely often if and only if $S$ is irrational.
+\end{claimbox}
+See \texttt{Dichotomy251.pinned\_iff} and \texttt{Dichotomy251.single\_trial\_iff}. The choice of a valid width cannot reverse either conclusion.
+
+\para{Proof of the rational direction.}
+Eventually $m_n S$ is integral. Validity implies $T_e\le a/4<Q/d$, so $U_e=T_e$. For $h\le g_e$ the value $2U_e-h$ lies between $T_{e+1}\ge1$ and $a/2$. In this entire range $F$ on the two arguments in \eqref{eq:ballot} is linear with slope one. Every score is one.
+
+\sect{How consecutive approximations fit together}\label{sec:alignment}
+Suppose some integer in a valid trial receives a nonzero score. In particular $2U_e-h<2a+1$, since $F$ is constant above 2. Also $h\le g_e<2T_e\le a/2$ and $a\ge 4T_e>2$. Thus $0<U_e<2a$. With $x=T_0$ the identity from Section~\ref{sec:visits} in units of physical length reads
+\[
+        T_e-U_e=\frac{2^k}{m_n}\bigl(2^n m_n x-z_n\bigr)
+           \quad (z_n\in\mathbb Z).
+\]
+Consequently $m_{n+1}|2^n m_n x-z_n|\le 1/8$.
+
+If some such trial existed at every $n$ beyond a cutoff, then
+\[
+         |2m_{n+1} z_n-m_n z_{n+1}|\le 2/8+1/8<1 .
+\]
+Here $m_n\le m_{n+2}$ was used in the second error. The integer must vanish. Hence $z_n/(2^n m_n)$ is constant on the tail, and its limit is $x$. This gives a rational value of $S=x+2$ and proves the converse.\hfill$\square$
+
+\para{Average width.}
+For $N=2^j\le n<2N$ take $c=2j+16$ and choose the least valid $k$. For large $j$ there is always a valid $k\le 3j$ by the polynomial bound. For $k\le3j$ the additive error in $C(n+k,c)$ is below one. Set $D=d_{j+1}$. If the least valid width exceeds $k$, then
+\[
+           T_{n+k}+1>2^k/(64D^2).
+\]
+The budget bound of Section~\ref{sec:tests} also applies to every such $k$. Summing over $n$ and using $B\ll Nj$ shows that the fraction of these ranks is at most $\min(1,O(D^2j2^{-k}))$. Sum over $k$ to bound the mean selected width by
+\[
+            \log_2 j+2\log_2 D+O(1)
+            \le \log_2 j+\log_2(1+\log_2(j+1))+O(1).
+\]
+This bound concerns the word used by the predictor. The $c$ additional gaps to certify a width are separate.
+
+\para{Finite data.}
+At $j=20$ the mean selected width was $12.440137$, with maximum 15. Among $1{,}048{,}576$ starting ranks there were $1{,}016{,}231$ zero scores at the corresponding next prime. Each rank used its least valid width. This counts selected zeros, without certifying silence for every other width. Proving infinitely many selected zeros remains open.
