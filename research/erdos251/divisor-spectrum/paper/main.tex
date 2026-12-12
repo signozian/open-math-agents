@@ -1,0 +1,615 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath,microtype,booktabs,xcolor,enumitem,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{14273B}
+\definecolor{accent}{HTML}{006862}
+\definecolor{graytext}{HTML}{516478}
+\definecolor{pale}{HTML}{EFF7F5}
+\hypersetup{linkcolor=accent,urlcolor=accent,citecolor=accent,pdftitle={Small divisors and the prime binary series},pdfauthor={signozian}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{graytext}ERD\H OS 251 \quad / \quad NUMBER THEORY}
+\fancyhead[R]{\small\sffamily\color{graytext}RESEARCH NOTE \quad 12 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{graytext}signozian \quad\textbar\quad Small divisors and the prime binary series}
+\fancyfoot[R]{\small\sffamily\color{graytext}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\Large}{\thesection}{.65em}{}
+\titleformat{\subsection}{\color{accent}\sffamily\bfseries\large}{\thesubsection}{.7em}{}
+\titlespacing{\section}{0pt}{11pt}{6pt}
+\titlespacing{\subsection}{0pt}{9pt}{5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 1pt}
+\setlist{nosep,leftmargin=1.6em}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\SSS}{\mathfrak S}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\A}{\mathcal A}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\sect}[1]{\clearpage\section{#1}}
+\newtcolorbox{claimbox}{colback=pale,colframe=accent,boxrule=0pt,leftrule=2pt,arc=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,before skip=6pt,after skip=6pt}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\para}[1]{\par\textbf{#1}\quad}
+\linespread{1.18}\raggedbottom
+\emergencystretch=1.4em
+\newcommand{\II}{\mathcal I}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\fr}[1]{\left\{#1\right\}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\eul}{\mathrm e}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\bits}{\operatorname{bits}}
+\renewcommand*{\HyperDestNameFilter}[1]{spectrum.#1}
+\newcommand{\Tgt}{\mathcal T}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Ff}{\mathcal F}
+\newcommand{\Zz}{\mathcal Z}
+\newcommand{\Ii}{\mathcal I}
+\newcommand{\Mass}{\mathsf M}
+\newcommand{\law}{\mathcal L}
+\newcommand{\xbar}{\overline x}
+\newcommand{\Kk}{\mathcal K}
+\newcommand{\mass}{\mathcal J}
+\newcommand{\Arg}{\mathcal R}
+\newcommand{\signal}{\mathcal B}
+\newcommand{\epoch}{\mathcal I}
+\newcommand{\sqf}{\mathsf{sf}}
+\newcommand{\deadline}{\mathsf D}
+\newcommand{\RealPart}{\operatorname{Re}}
+\newcommand{\ee}[1]{\mathrm e(#1)}
+\newcommand{\vph}{\varphi}
+\begin{document}
+{\color{ink}\sffamily\bfseries\fontsize{23}{26}\selectfont
+Small divisors and the prime binary series\par}
+\vspace{2pt}
+{\sffamily\color{graytext}signozian \enspace / \enspace Research on Erd\H os Problem 251\par}
+\medskip
+Let $p_0=2,p_1=3,\dots$ be the primes. We study
+\[
+             S=\sum_{i\ge0}\frac{p_i}{2^{i+1}}.
+\]
+We give a single arithmetic test for a necessary consequence of rationality. Its two inputs at an integer $n$ are the primes strictly below $n$ and divisibility by small integers at $n$ itself.
+
+\begin{claimbox}
+\textbf{The test.} Set $N=2^j$. On $p_N<n\le p_{2N}$ the score $b_j(n)$ reads $(1+o(1))\log_2\log N$ preceding prime gaps. Its companion $V_j(n)$ is a centered linear combination of divisibility indicators at moduli at most $N^{o(1)}$. Both values are rational. Let
+\[
+               A_j=\frac1N\sum_{p_N<n\le p_{2N}} b_j(n)V_j(n).
+\]
+If $S$ is rational, then for every $c>0$ we have $A_j>j^{-c}$ for every sufficiently large $j$. Thus \emph{any} upper bound $A_j\ll j^{-c}$ on arbitrarily late bands, for a single fixed $c>0$, would prove irrationality.
+\end{claimbox}
+
+Section~\ref{sec:rule} specifies all the parameters. The finite comparison and the implication to the exact Lean statement are checked in Lean 4.33.1. The proof of this first criterion uses elementary arithmetic. In particular it uses neither the construction of clusters in \cite{finite} nor asymptotic distribution estimates for the primes.
+
+\para{An additional consequence.}
+If $S$ is rational, a prescribed part of the Fourier spectrum of the past score must have energy exceeding every negative power of $j$ eventually. For every fixed $0<\epsilon<1$ we can restrict to subpower denominators with a prime factor exceeding $\exp(j^{1-\epsilon})$. Section~\ref{sec:spectral} gives the statement. This argument and a shorter-cutoff refinement using \cite{finite} are paper proofs. The required upper estimates remain open.
+
+\sect{The score before testing an integer}\label{sec:rule}
+Let $\ell(x)=\lfloor\log_2 x\rfloor$ for $x\ge1$. Use $j$ sufficiently large and write
+\[
+ N=2^j,\qquad u=\ell(j),\qquad v=\lfloor\sqrt u\rfloor,\qquad
+ a=\floor{\frac{j}{8v}},\qquad m=960v.
+\]
+Let $d$ be the largest factorial whose square is at most $u+1$. Every fixed positive integer eventually divides $d$. Define
+\begin{equation}\label{eq:k}
+         k_0=u+\ell(u+1)+4,\qquad k=k_0+2m+5,\qquad Q=2^k.
+\end{equation}
+The score uses the parameters $a,k,d$. Sections~\ref{sec:finite} and \ref{sec:dense} also allow other choices of $a,m$.
+
+For $p_N<n\le p_{2N}$ take $e=\pi(n-1)-1$. Thus $p_e<n\le p_{e+1}$. Write $g_i=p_{i+1}-p_i$ and put
+\[
+ W_e=\sum_{i=1}^k 2^{i-1}g_{e-i},\qquad
+ U_e=\frac{Q-(dW_e\bmod Q)}d,\qquad \deadline_e=\floor{2U_e}.
+\]
+We use the least nonnegative remainder, so $0<U_e\le Q/d$. With $h=n-p_e$ and $z=a/(a+1)$ define
+\begin{equation}\label{eq:pulse}
+ b_j(n)=
+ \begin{cases}
+     z^{\deadline_e-h},&h\le\deadline_e,\\
+     0,&h>\deadline_e .
+ \end{cases}
+\end{equation}
+In particular the value at a prime is assigned before that prime enters the history. The leftmost gap used is $g_{e-k}$ and the last one is $g_{e-1}$. All these indices exist for large $j$.
+
+\para{The size of the input.}
+We have $k=u+O(\sqrt u+\log u)$. At a new prime the integer word is updated by doubling and adding the new gap, reducing modulo $Q$. The integer deadline is obtained by dividing $2(Q-(dW_e\bmod Q))$ by $d$ and rounding down. No real tail is an input. An exact identity for the score uses just the value at the end of one gap and the total inside that gap.
+
+\sect{What happens at the end of a gap}\label{sec:deadline}
+Set $\rho=1-z=1/(a+1)$. For every gap, regardless of rationality,
+\begin{equation}\label{eq:identity}
+ b_j(p_{e+1})-\rho\sum_{h=1}^{g_e} b_j(p_e+h)
+                 =z^{\deadline_e}-\1_{\{g_e>\deadline_e\}} .
+\end{equation}
+Indeed, with $D=\deadline_e$, the summand after multiplication by $\rho$ is $z^{(D-h)_+}-z^{(D-h+1)_+}$. The sum telescopes. When the prime arrives after the deadline the endpoint score is zero and the lost term is exactly one.
+
+To analyze the true sequence introduce
+\[
+          T_e=\sum_{i\ge0}\frac{g_{e+i}}{2^{i+1}},
+ \qquad T_{e+1}=2T_e-g_e,\qquad T_e=2^kT_{e-k}-W_e.
+\]
+Since $p_e+T_e=\sum_{i\ge0}p_{e+i}/2^{i+1}$, integrality of $dS$ implies integrality of every $dT_e$. In this case $dU_e$ is the least positive representative of $dT_e$ modulo $Q$. Hence $U_e\le T_e$, with equality whenever $T_e<Q/d$.
+
+\begin{lemma}\label{lem:gap}
+If $dS$ is integral and $e\ge k$, then
+\[
+     z^{\deadline_e}-\1_{\{g_e>\deadline_e\}}
+             \ge \exp(-2T_e/a)-\frac{dT_e}Q .
+\]
+\end{lemma}
+\begin{proof}
+We have $\deadline_e\le2T_e$ and $\log(1+1/a)\le1/a$. Also, $T_e<Q/d$ implies $2U_e=2T_e=g_e+T_{e+1}>g_e$. The integral gap is then at most $\floor{2U_e}$. Thus a miss costs at most $dT_e/Q$.
+\end{proof}
+
+Equation~\eqref{eq:identity} is a rational version of the score comparison in \cite{one}. Its exact correction will also be useful in the numerical checks.
+
+\sect{An explicit sum over small divisors}\label{sec:ram}
+Set $D=2^{8a}$. The M\"obius function is $\mu$, Euler's totient is $\vph$, and the Ramanujan sum is
+\[
+      c_t(n)=\sum_{\substack{x\mid t\\x\mid n}} x\,\mu(t/x).
+\]
+Use the three quantities
+\[
+ R_D(n)=\sum_{t\le D}\frac{\mu(t)}t\,c_t(n),\qquad
+ \mass_D=\sum_{t\le D}\frac{\mu(t)^2}t,\qquad
+ M_D=\sum_{t\le D}\frac{\mu(t)^2\vph(t)}{t^2}.
+\]
+All indices in divisor sums are positive. The centered divisor test is
+\begin{equation}\label{eq:V}
+                     V_j(n)=\frac{R_D(n)^2-M_D}{\mass_D^2}.
+\end{equation}
+
+\begin{lemma}\label{lem:diag}
+The test $V_j$ is a linear combination of terms $l\1_{l\mid n}-1$ with $l\le D^2$. Its average over a period $D!$ is zero. Moreover
+\[
+               V_j(n)+\rho\ge0\quad\text{for every }n,\qquad
+               V_j(p)+\rho\ge1\quad\text{for primes }p>D.
+\]
+\end{lemma}
+
+These sign bounds allow us to compare the divisor test with the prime average using only the indicated small divisors of $n$. For the prescribed schedule $D^2\le N^{2/v}$. Thus the largest allowed modulus is eventually below every fixed positive power of $N$.
+
+\para{Exact pair formula.}
+For positive integers $t,s$ one has
+\begin{align*}
+ c_t(n)c_s(n)-\1_{\{t=s\}}\vph(s)
+   =\sum_{x\mid t}\sum_{y\mid s}\mu(t/x)\mu(s/y)(x,y)
+        \big([x,y]\1_{[x,y]\mid n}-1\big).
+\end{align*}
+Here $(x,y)$ is the gcd and $[x,y]$ the lcm. This is the formula implemented in \texttt{Ramanujan.lean}. We verify it below.
+
+\sect{Centering and normalization}\label{sec:normal}
+\begin{proof}[Proof of Lemma~\ref{lem:diag}]
+The product of $x\1_{x\mid n}$ and $y\1_{y\mid n}$ is $(x,y)[x,y]\1_{[x,y]\mid n}$. For the constant in the pair formula use
+\[
+       (x,y)=\sum_{\substack{l\mid y\\l\mid x}}\vph(l).
+\]
+M\"obius inversion in $y$ gives
+\[
+          \sum_{y\mid s}\mu(s/y)(x,y)=\vph(s)\1_{s\mid x}.
+\]
+Inverting in $x$ gives $\vph(s)\1_{s=t}$. This proves the formula. Its moduli all divide $D!$ and are at most $D^2$. Each centered multiple indicator has sum zero on $1,\ldots,D!$. After multiplying by the two coefficients and summing, the center of the square is exactly $M_D$.
+
+To bound $\mass_D$, write each positive integer as a square times a squarefree number. We have
+\[
+     \sum_{n\le D}\frac1n
+       \le \left(\sum_{b\le D}b^{-2}\right)\mass_D\le 2\mass_D .
+\]
+On each interval $(2^{i-1},2^i]$ the harmonic sum is at least $1/2$. Consequently $\mass_{2^l}\ge l/4$. The elementary harmonic inequalities are available in the verified work on Problem 396 \cite{square}. For $l=8a$ we have
+\[
+           M_D\le\mass_D,\qquad \mass_D\ge2a\ge a+1.
+\]
+Finally $c_t(p)=\mu(t)$ for $p>D$ and $t\le D$, so $R_D(p)=\mass_D$. Substitution in \eqref{eq:V} proves both sign bounds.
+\end{proof}
+
+\para{A single weighted discrepancy.}
+Every summand in the expanded form tests divisibility by $l$ against its exact ordinary density $1/l$. The open estimate concerns the signed combination. An absolute bound for each progression separately would be sufficient if the accumulated error were small enough. No such separate requirement is imposed.
+
+\sect{The finite comparison}\label{sec:finite}
+For any positive integer $a$ with $8a\le j$ and $k\le N$, use the score and test above. Put
+\[
+        A(j,a,k)=\frac1N\sum_{p_N<n\le p_{2N}}b_j(n)V_j(n).
+\]
+The dependence of $b_j$ on $a,k,d$ and of $V_j$ on $a$ is understood. Since every prime in the interval exceeds $D$, Lemma~\ref{lem:diag} and \eqref{eq:identity} give
+\begin{equation}\label{eq:finite}
+ NA(j,a,k)\ge
+       \sum_{e=N}^{2N-1}\big(z^{\deadline_e}-\1_{\{g_e>\deadline_e\}}\big).
+\end{equation}
+We use two previously verified bounds \cite{window} for $j\ge8$,
+\begin{equation}\label{eq:band}
+  \sum_{N\le e<2N}T_e\le p_{4N}-p_N+1\le30Nj,
+             \qquad 2^{k_0}>2jd^2 .
+\end{equation}
+The first follows by telescoping the heights and bounding the discarded end by a polynomial prime bound discounted over at least $N$ ranks. Both bounds are part of the Lean dependency chain.
+
+\begin{theorem}\label{th:integer}
+Suppose $j\ge16$, $1\le a$, $8a\le j$, $60j\le am$, $m\le60j$ and $k=k_0+2m+5$. If $dS$ is integral, then
+\[
+                       A(j,a,k)>\frac{1}{2\cdot4^m}.
+\]
+\end{theorem}
+\begin{proof}
+The hypotheses give $k\le2^j$ since $k_0\le 2j+5$ and $122j+10\le2^j$ here. Lemma~\ref{lem:gap}, \eqref{eq:finite}, convexity and \eqref{eq:band} imply
+\[
+      A(j,a,k)\ge \exp(-60j/a)-30jd/2^k
+              > \exp(-m)-\frac{15}{32\cdot4^m}.
+\]
+The right side exceeds $1/(2\cdot4^m)$ since $\exp(1)<4$.
+\end{proof}
+
+A small value on a single band excludes integrality for that particular multiplier. To treat an arbitrary rational denominator one needs arbitrarily late bands.
+\sect{One schedule with subpower moduli}\label{sec:sub}
+Return to $v=\floor{\sqrt u}$, $a=\floor{j/(8v)}$, $m=960v$ and \eqref{eq:k}. Put $A_j=A(j,a,k)$.
+
+\begin{theorem}\label{th:sub}
+If $S$ is rational, then for every positive integer $r$ and every sufficiently large $j$,
+\begin{equation}\label{eq:fixed}
+                         A_j>2^{-\lfloor u/r\rfloor}.
+\end{equation}
+For each fixed $r$, the moduli $l$ in the expanded test eventually satisfy $l^r\le N$, and the extra width satisfies $r(k-k_0)\le u$.
+\end{theorem}
+\begin{proof}
+Rationality ensures that $dS$ is integral for all large $j$. When $v\ge16$ we have $8v\le j$ and $16v\le j$ since $v^2\le u\le j$. Rounding down reduces $j/(8v)$ by at most a factor of two. This gives
+\[
+           1\le a,\quad 8a\le j,\quad 60j\le am,\quad m\le60j .
+\]
+If $v\ge1921r$, then $(2m+1)r=(1920v+1)r\le v^2\le u$. Apply Theorem~\ref{th:integer}. For $v\ge2r$ one has $16ar\le8av\le j$. For $v\ge1925r$ one has $r(2m+5)\le v^2\le u$. These give the remaining claims.
+\end{proof}
+
+Since $2^u\le j<2^{u+1}$, the right side of \eqref{eq:fixed} is at least $j^{-1/r}$. Given an upper bound $A_j\ll j^{-c}$ along an unbounded sequence, choose $r>1/c$. This contradicts \eqref{eq:fixed} for large $j$ in that sequence.
+
+\begin{claimbox}
+The Lean statement \texttt{Spectrum251.online\_pinned} uses a sum indexed by $y=n-1$, with the previous prime found from $\pi(y)$. The only remaining hypothesis in that theorem is a one-sided upper estimate on the displayed statistic. Neither a prime-tuple asymptotic nor a separate hypothesis about a terminal tail appears in it.
+\end{claimbox}
+
+\sect{Using the lower density of small heights}\label{sec:dense}
+The preceding result requires no lower-density theorem. We can reduce the divisor cutoff further by using the following input.
+\begin{equation}\label{eq:abundant}
+ \text{For every integer }r\ge1,\qquad
+           \#\{N\le e<2N:32rT_e\le j\}\gg_r N.
+\end{equation}
+The paper proof of \cite[Theorem 4]{finite} gives \eqref{eq:abundant}. Indeed set $X=p_N$ there. Then $\log X\sim j\log 2$ by the prime number theorem. Choose a fixed positive interval for $T_e/\log X$ with upper endpoint below $1/(64r)$. This yields $\gg_r N$ primes in $(p_N,2p_N]$. At most $o(N)$ ranks lie outside the required band, by $\pi(2p_N)\sim 2N$. This is the only use of that distribution theorem here.
+
+\begin{theorem}\label{th:small}
+Assume \eqref{eq:abundant} and rationality of $S$. Fix $r\ge1$. Uniformly for $j,m$ sufficiently large and $1\le a$, $8a\le j$, $j\le r a m$, $m\le60j$, use $k=k_0+2m+5$. Then
+\[
+                            A(j,a,k)>2^{-m}.
+\]
+\end{theorem}
+\begin{proof}
+For at least $c_r N$ ranks one has $2T_e/a\le m/16$ by \eqref{eq:abundant}. Lemma~\ref{lem:gap} gives
+\[
+        A(j,a,k)>c_r\exp(-m/16)-\frac1{2\cdot4^m}.
+\]
+For $c_rm\ge8$, the first term is at least $2\cdot2^{-m}$ because $\exp(m(\log2-1/16))\ge m/4$. The result follows.
+\end{proof}
+
+\para{Example of the improved cutoff.}
+Fix a positive integer $r$ and set $a=\lfloor j/(ru)\rfloor$ and $m=\lfloor u/r\rfloor$. Eventually $j\le4r^2am$. The same lower bound follows with parameter $4r^2$ in Theorem~\ref{th:small}. Here $D^2\le N^{16/(ru)}$ and $k/u\to1+2/r$. The finite proof and its dependence on \eqref{eq:abundant} are explicit in \texttt{Density.lean} and \texttt{LogLevel.lean}.
+
+\sect{Where a Fourier signal must occur}\label{sec:spectral}
+We again use the original schedule of Section~\ref{sec:rule}. Put $\Delta=p_{2N}-p_N$ and write $\E_I$ for the uniform mean on $I=(p_N,p_{2N}]\cap\mathbb Z$. The estimates of \cite{one,window} give
+\[
+            Nj/18\le\Delta\le30Nj.
+\]
+Write $\ee{x}=\exp(2\pi\mathrm i x)$ and $\|x\|$ for distance to the nearest integer. The coefficient of the past score at a real frequency is
+\[
+             \widehat b_j(\alpha)=\E_I b_j(n)\ee{\alpha n}.
+\]
+For fixed $0<\epsilon<1$ let $\mathcal F_j(\epsilon)$ be the set of reduced fractions $\alpha=t/q\in(0,1)$ satisfying
+\begin{align}
+  &q\le D^2,\quad q\text{ squarefree},\quad
+            P^+(q)>\exp(j^{1-\epsilon}),\label{eq:band1}\\
+  &j^{-1-\epsilon}\le\|\alpha\|\le j^{-1+\epsilon}.\label{eq:band2}
+\end{align}
+Here $P^+(q)$ is the largest prime divisor. Define
+\[
+               E_j(\epsilon)=\sum_{\alpha\in\mathcal F_j(\epsilon)}
+                                     |\widehat b_j(\alpha)|^2.
+\]
+
+\begin{theorem}\label{th:spectrum}
+Unconditionally $E_j(\epsilon)\ll 1/\sqrt{\log j}$. If $S$ is rational, then for every $c>0$ one has $E_j(\epsilon)>j^{-c}$ for every sufficiently large $j$.
+\end{theorem}
+
+It would therefore suffice to prove a saving of any power of $j$ in this energy on an unbounded sequence. This test involves only the arithmetic of numbers preceding the observation at $n$. The count of frequencies is $N^{o(1)}$. The upper and lower bounds as stated are compatible.
+
+\para{Proof outline.}
+A smooth version of the divisor square has a controlled Ramanujan expansion. We average it over a short interval, leaving enough of its value at primes to detect the past score under rationality. The mean square of its Fourier coefficients outside \eqref{eq:band1}--\eqref{eq:band2} has a power saving. Cauchy--Schwarz then localizes the forced correlation.
+
+\sect{The smooth square}\label{sec:smooth}
+Put $L=\log D=8a\log2$. Take a fixed smooth real function $f$ of compact support on $\RR$, equal to one on $[0,3/4]$, between zero and one on the positive half-line and vanishing on $[1,\infty)$. Set
+\[
+ Y_p(n)=\frac1p-\1_{\{p\mid n\}},\qquad
+ Y_q(n)=\prod_{p\mid q}Y_p(n)=\frac{\mu(q)}q c_q(n)
+\]
+for squarefree $q$, including $Y_1=1$. The last identity follows by expanding the product. Define
+\[
+ A(n)=\sum_{\substack{q\le D\\q\ \mathrm{squarefree}}}
+                   f\left(\frac{\log q}L\right)Y_q(n),\qquad
+ J=\sum_{q\le D}\frac{\mu(q)^2}q f\left(\frac{\log q}L\right),
+ \qquad W(n)=\frac{L}{J^2}A(n)^2 .
+\]
+This square is nonnegative, with $W(p)=L$ at every prime $p>D$. From the harmonic estimate in Section~\ref{sec:normal}, $J\ge\mass_{2^{6a}}\ge3a/2$.
+
+For a prime $p$ write $v_p=(p-1)/p^2$. Direct multiplication gives
+\[
+                 Y_p^2=v_p-(1-2/p)Y_p.
+\]
+It follows that there are real $C_q$ with
+\[
+             W(n)=\sum_{\substack{q\le D^2\\q\ \mathrm{squarefree}}}C_qY_q(n).
+\]
+Each index divides the lcm of a pair of integers at most $D$, and all its prime factors are at most $D$. Distinct squarefree products are orthogonal over the primorial through $D$ by the Chinese remainder theorem. The constant term is
+\begin{equation}\label{eq:center}
+ C_1=\frac L{J^2}\sum_{q\le D}\frac{\mu(q)^2\vph(q)}{q^2}
+                   f\left(\frac{\log q}L\right)^2
+            \le\frac L J\le\frac{2L}{3a}.
+\end{equation}
+The exact center here is the one for the smooth square. It is independent of the empirical distribution of $b_j$.
+
+\sect{A bound by largest prime factor}\label{sec:coefficient}
+\begin{lemma}\label{lem:coef}
+Uniformly for $2\le Z\le D$,
+\[
+           |C_1|^2+
+             \sum_{\substack{1<q\le D^2\\q\ \mathrm{squarefree}\\P^+(q)\le Z}}
+                       \frac{|C_q|^2}q\ll_f\log(2Z).
+\]
+\end{lemma}
+\begin{proof}
+Use Fourier inversion $f(x)=\int_{\RR}\Phi(t)\exp(\mathrm i tx)\,dt$, where $\Phi$ decays faster than any power. Set $z_p(t)=\exp(\mathrm i t\log p/L)$. We have
+\[
+ A(n)=\int_{\RR}\Phi(t)\prod_{p\le D}(1+z_p(t)Y_p(n))\,dt,
+\]
+because the expansion gives zero after integration on every squarefree product exceeding $D$. In the square, with Fourier variables $t,s$, the constant and linear coefficients at $p$ are
+\[
+ A_p=1+v_p z_p(t+s),\qquad
+ B_p=z_p(t)+z_p(s)-(1-2/p)z_p(t+s).
+\]
+Write $R=1+|t|+|s|$. We have
+\[
+ |A_p|\le1+1/p,\qquad |B_p|\le1+2/p+
+                           4\min(1,R\log p/L)^2 .
+\]
+For the latter bound use $1-(1-z_p(t))(1-z_p(s))$ for the first three terms without the $2/p$ correction.
+
+In the coefficient of $Y_q$ take $B_p$ for $p\mid q$ and $A_p$ elsewhere. Apply the integral triangle inequality in the weighted Euclidean norm with weights $1/q$. Extending the norm to all squarefree products of primes at most $Z$ gives an upper bound
+\begin{equation}\label{eq:norm}
+ \frac L{J^2}\iint |\Phi(t)\Phi(s)|
+         \prod_{p\le D}(1+1/p)
+         \prod_{p\le Z}\big(1+|B_p|^2/p\big)^{1/2}\,dt\,ds .
+\end{equation}
+This bounds the square root of the claimed quantity. The first product is $O(L)$ by Mertens' estimates \cite{mertens}. We finish the estimate on the next page.
+\renewcommand{\qedsymbol}{}\end{proof}
+\sect{Finishing the coefficient bound}\label{sec:coeffend}
+\begin{proof}[Conclusion of the proof of Lemma~\ref{lem:coef}]
+The factor outside the second product in \eqref{eq:norm}, apart from the transforms, is $O(1)$ since $J\gg L$. As $|B_p|$ is bounded absolutely,
+\[
+   \sum_{p\le Z}\frac{|B_p|^2}p
+      \le \sum_{p\le Z}\frac1p+
+            O\left(1+\sum_{p\le D}\frac{\min(1,R\log p/L)^2}p\right).
+\]
+The remaining sum is $O(\log(2R))$. For $p\le \exp(L/R)$ use
+\[
+  \frac{R^2}{L^2}\sum_{p\le \exp(L/R)}\frac{(\log p)^2}p
+            \ll 1 ,
+\]
+by $\sum_{p\le x}(\log p)/p\ll\log x$ for $x\ge2$. The sum is empty if the cutoff is below two. For larger primes use $\sum_{p\le x}1/p=\log\log x+O(1)$ at both endpoints above two. If the smaller endpoint is below two, $\log L=O(\log(2R))$ already.
+
+The second product in \eqref{eq:norm} is therefore at most
+\[
+                            C\sqrt{\log(2Z)}(2R)^C
+\]
+for an absolute $C$. Its integral against the two transforms in absolute value is $O_f(\sqrt{\log(2Z)})$. Squaring proves the lemma.
+\end{proof}
+
+\para{Passing to additive frequencies.}
+For each $q$ we have
+\[
+ c_q(n)=\sum_{\substack{1\le t\le q\\(t,q)=1}}\ee{tn/q}.
+\]
+This follows by expanding the coprimality condition as a sum of M\"obius coefficients and summing each geometric progression. Thus $C_qY_q$ has additive coefficients $C_q\mu(q)/q$ at all the reduced fractions of denominator $q$. The restriction by largest prime factor in Lemma~\ref{lem:coef} will let us discard smooth denominators of any size in the specified range.
+
+\sect{A short average and the discarded frequencies}\label{sec:discard}
+Take $H=\lfloor a/20\rfloor$ with $a$ large. Put
+\[
+ W^*(n)=\frac1H\sum_{h=0}^{H-1}W(n+h),\qquad
+ K_H(\alpha)=\frac1H\sum_{h=0}^{H-1}\ee{h\alpha}.
+\]
+Write $\mathcal A$ for the reduced fractions in $(0,1)$ of squarefree denominator $q\le D^2$ with $P^+(q)\le D$. Then
+\[
+ W^*(n)-C_1=\sum_{\alpha=t/q\in\mathcal A}\beta_\alpha\,\ee{\alpha n},
+                  \qquad \beta_\alpha=\frac{\mu(q)C_q}q K_H(\alpha).
+\]
+We have $|K_H(\alpha)|\le\min(1,1/(2H\|\alpha\|))$. Consequently
+\begin{align*}
+ \sum_{1\le t<q}|K_H(t/q)|^2&\ll q/H,\\
+ \sum_{0<\|t/q\|<U}|K_H(t/q)|^2&\ll qU,\\
+ \sum_{\|t/q\|>V}|K_H(t/q)|^2&\ll q/(H^2V).
+\end{align*}
+All three sums take $1\le t<q$, without coprimality. Use the geometric bound on each side of zero and $\sum_{n>x}n^{-2}\ll1/\max(1,x)$. The first inequality splits at $\|t/q\|=1/H$.
+
+Apply Lemma~\ref{lem:coef} first with $Z=D$ and then with $Z=\exp(j^{1-\epsilon})$, which is eventually below $D$. This gives
+\begin{align}
+  \sum_{\alpha\in\mathcal A}|\beta_\alpha|^2 &\ll L/H\ll1,\label{eq:total}\\
+  \sum_{\alpha\in\mathcal A\setminus\mathcal F_j(\epsilon)}
+                   |\beta_\alpha|^2
+     &\ll\frac{j^{1-\epsilon}}H+L j^{-1-\epsilon}
+                     +\frac{L j^{1-\epsilon}}{H^2}
+       \ll j^{-\epsilon+o(1)} .\label{eq:discard}
+\end{align}
+Here $H,L=j^{1+o(1)}$ with $L/H$ bounded. These estimates concern the explicit divisor square and use no property of the score.
+
+\sect{Separated frequencies on the prime band}\label{sec:gram}
+The following elementary estimate covers the entire frequency set. For any coefficients $z_\alpha$ indexed by $\mathcal A\cup\{0\}$ we have
+\begin{equation}\label{eq:gram}
+ \E_I\left|\sum_\alpha z_\alpha\ee{\alpha n}\right|^2
+                  \le(1+o(1))\sum_\alpha |z_\alpha|^2 .
+\end{equation}
+Indeed, two distinct frequencies have circle distance at least $D^{-4}$. The normalized inner product of their exponential functions has modulus $O(D^4/\Delta)$ by geometric summation. There are $O(D^4)$ frequencies, so the off-diagonal terms cost $O(D^8/\Delta)$ times the sum of squares. This tends to zero since $D=N^{o(1)}$.
+
+By duality, for any complex function $b$ on $I$,
+\begin{equation}\label{eq:dual}
+       \sum_{\alpha\in\mathcal A}|\widehat b(\alpha)|^2
+                             \le(1+o(1))\E_I|b|^2 .
+\end{equation}
+For a direct proof insert $z_\alpha=\overline{\widehat b(\alpha)}$ into \eqref{eq:gram}, using zero at frequency zero. Pair the resulting exponential sum against $b$ and apply Cauchy--Schwarz.
+
+\para{Two applications.}
+First, \eqref{eq:total} and \eqref{eq:gram} give $\E_I|W^*-C_1|^2\ll1$. Second, on each prime gap the score lies between zero and one and has sum at most $a+1$. Thus
+\[
+       \E_I |b_j|^2\le\frac{N(a+1)}\Delta\ll\frac a j.
+\]
+For the upper bound we may include all reduced fractions of denominator at most $D^2$ in \eqref{eq:gram} and \eqref{eq:dual}. They have the same bounds on their number and separation. This gives
+\[
+                        E_j(\epsilon)\ll a/j\ll1/\sqrt{\log j}.
+\]
+For the lower bound we will only use $\mathcal F_j(\epsilon)\cap\mathcal A$.
+
+\sect{Comparison with the true heights}\label{sec:truth}
+On every gap $p_e<n\le p_{e+1}$, define the auxiliary score
+\[
+  b^\circ(n)=z^{\lfloor p_{e+1}-n+T_{e+1}\rfloor}
+            =z^{\lfloor2T_e\rfloor-(n-p_e)} .
+\]
+This score can use future primes. We employ it only inside the proof. Its deadline is always met because $T_{e+1}>0$. By \eqref{eq:identity} we have exactly
+\begin{equation}\label{eq:true}
+ \sum_{p\in I,\ p\ \mathrm{prime}}b^\circ(p)
+         =\rho\sum_{n\in I} b^\circ(n)+N R,\qquad
+ R=\frac1N\sum_{N\le e<2N} z^{\lfloor2T_e\rfloor}.
+\end{equation}
+Convexity and \eqref{eq:band} show that $R\ge\exp(-60j/a)$.
+
+\para{Moving backwards.}
+At consecutive integers the real exponent before taking the floor decreases by one until reaching a prime. In crossing from a prime $p_l$ to $p_l+1$ it changes from $T_l$ to $2T_l-1$, which is at least $T_l-1$. Thus whenever $n,n+h\in I$ and $h\ge0$,
+\[
+                     b^\circ(n)\ge z^h b^\circ(n+h).
+\]
+Using $W(p)=L$ at primes and discarding at most $H$ initial positions in each translated sum gives
+\[
+    \E_I b^\circ W^*
+     \ge \frac{L z^H}{\Delta}
+              \left(\sum_{p\in I,\ p\ \mathrm{prime}}b^\circ(p)-H\right).
+\]
+Since $z^H\ge\exp(-1/20)$, for large $a$ we have $Lz^H\rho\ge 2L/(3a)\ge C_1$. From \eqref{eq:true},
+\begin{equation}\label{eq:dominant}
+       \E_I b^\circ(W^*-C_1)
+                \ge \frac{Lz^H}{\Delta}(NR-H)\gg \frac a j R .
+\end{equation}
+Here $H=o(NR)$, since $60j/a=O(\sqrt{\log j})$ for the schedule in Section~\ref{sec:rule}.
+
+\sect{Recovering the past score}\label{sec:recover}
+Suppose $S$ is rational and take $j$ sufficiently large that $dS$ is integral. On all gaps with $T_e<Q/d$ we have $\deadline_e=\floor{2T_e}$, so $b_j=b^\circ$ there. There are fewer than $N/(2\cdot4^m)$ exceptional gaps by \eqref{eq:band}. Each of the two scores has total at most $a+1$ on any gap, irrespective of how long that gap is. Consequently
+\[
+     \E_I|b_j-b^\circ|^2\ll\frac a j\,4^{-m}.
+\]
+By \eqref{eq:gram} and Cauchy--Schwarz the error on changing the score in \eqref{eq:dominant} is $O(\sqrt{a/j}\,2^{-m})$. This is $o((a/j)R)$, since
+\[
+        60j/a=(480+o(1))v,\qquad m\log 2=960v\log 2,
+                    \qquad 960\log 2>480.
+\]
+We have proved the lower bound
+\begin{equation}\label{eq:corr}
+ \sum_{\alpha\in\mathcal A}\beta_\alpha\widehat b_j(\alpha)
+   = \E_I b_j(W^*-C_1)
+   \gg (a/j)\exp(-60j/a)=j^{-o(1)} .
+\end{equation}
+
+The discarded frequencies contribute at most $O(j^{-\epsilon/2+o(1)})$ in absolute value by \eqref{eq:discard} and \eqref{eq:dual}. Apply Cauchy--Schwarz to what remains, using \eqref{eq:total}. This gives $E_j(\epsilon)\gg (a/j)^2\exp(-120j/a)=j^{-o(1)}$, as claimed in Theorem~\ref{th:spectrum}.\hfill$\square$
+
+\para{The shorter cutoff.}
+The same proof works with the refinement $a=\lfloor j/(ru)\rfloor$, $m=\lfloor u/r\rfloor$ for any fixed $r\ge1$ assuming \eqref{eq:abundant}. For every fixed $\delta>0$ the lower density gives $R\gg_\delta \exp(-2\delta j/a)$ by keeping the ranks with $T_e\le\delta j$. Thus $R\ge j^{-o(1)}$, which absorbs the score error because $2^{-m}=O(j^{-1/r})$. The resulting energy upper bound is $O(1/\log j)$ and the same lower conclusion holds.
+
+\sect{How many coefficients are needed?}\label{sec:many}
+Here is a further consequence of \eqref{eq:corr}. Fix $0<\epsilon<1$. Under rationality and for every sufficiently large $j$, there exists a dyadic $Q_1$ with
+\[
+           \tfrac12\exp(j^{1-\epsilon})\le Q_1\le D^2
+\]
+such that at least $Q_1^{2-o(1)}$ reduced fractions $t/q$ in $\mathcal F_j(\epsilon)$ with $Q_1\le q<2Q_1$ satisfy
+\begin{equation}\label{eq:individual}
+                         |\widehat b_j(t/q)|\ge\frac{j^{-2\epsilon}}q .
+\end{equation}
+In particular the lower bound cannot be supplied by a bounded number of exceptional frequencies.
+
+\begin{proof}
+The terms failing \eqref{eq:individual} in the restricted sum contribute, in absolute value, at most
+\[
+ \sum_{q\le D^2}\frac{|C_q|}q\, (2qj^{-1+\epsilon})
+                        \frac{j^{-2\epsilon}}q
+       \ll j^{-1-\epsilon} L \ll j^{-\epsilon}.
+\]
+Here one can set $C_q=0$ outside its support. We used Cauchy--Schwarz, Lemma~\ref{lem:coef} and the harmonic bound to get $\sum |C_q|/q\ll L$. Among $O(L)$ dyadic denominator ranges one therefore contributes at least $j^{-1-o(1)}$ in absolute value.
+
+Also $|C_q|\ll 5^{\omega(q)}=q^{o(1)}$ uniformly as $q\to\infty$, where $\omega(q)$ counts the prime factors. Indeed $|B_p|\le3$ in the proof of Lemma~\ref{lem:coef}, the other local factors have product $O(L)$, $L/J^2\ll1/L$, and the absolute integral of the transforms is bounded. The last estimate follows from $q\ge\omega(q)!$.
+
+If the chosen range has $M$ qualifying fractions, its contribution is at most $M^{1/2} Q_1^{-1+o(1)}$ by \eqref{eq:dual}. As $\log j=o(\log Q_1)$, comparison yields $M\ge Q_1^{2-o(1)}$.
+\end{proof}
+
+This consequence uses the rationality hypothesis throughout. No assertion about a particular coefficient seen in finite data can replace the quantifier over arbitrarily late bands.
+\sect{Exact finite tests}\label{sec:numeric}
+The scripts use integer and rational arithmetic. The first calculation uses $a=1$, $D=256$ and the short width $k=k_0$ on $8\le j\le17$. The multiplier is $d=2$ throughout this range. Let $M$ and $P$ denote the mean score on the integers and on primes in $I$, respectively. The signed column is $A(j,1,k_0)$ from Section~\ref{sec:finite}. Entries here are rounded to six decimal places. The table in the source files gives floors after multiplication by $10^{12}$.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$j$ & ranks & missed deadlines & $M$ & $P$ & signed\\
+\midrule
+8 & 256 & 4 & .003842 & .000284 & $-.002397$\\
+9 & 512 & 10 & .005734 & .006880 & .001684\\
+10 & 1,024 & 14 & .003280 & .002457 & $-.000729$\\
+12 & 4,096 & 64 & .003292 & .003076 & .000703\\
+14 & 16,384 & 309 & .003764 & .005320 & .001828\\
+16 & 65,536 & 704 & .001815 & .002264 & .001035\\
+17 & 131,072 & 1,587 & .001936 & .002499 & .001114\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\para{A second calculation at the longer width.}
+For $j=16,17$ take $a=1$, $m=60j$ and $k=k_0+2m+5$. These are admissible parameters in Theorem~\ref{th:integer}. The least value of $\deadline_e-g_e$ in the two bands has binary length 1,920 and 2,039 respectively. It is unnecessary to exponentiate these huge integers. In either case this minimum $s$ gives
+\[
+ |A(j,1,k)|\le 30j\cdot 2D^4\,2^{-s}<2^{-2m-1}.
+\]
+Indeed the divisor expression for $c_t$ gives $|R_D|\le D^2$, $M_D\le D$ and $\mass_D\ge1$. The conclusion of the finite comparison is that $2S$ is not integral, a weak exclusion for a single multiplier. These observations give no unbounded sequence of bands.
+
+The tests also check 20,000 instances of \eqref{eq:identity}, the exact mean over periods through cutoff 14, the pairwise diagonal formula and the product expansion in Section~\ref{sec:smooth} for a finite profile. None of the numerical data are needed for the proofs.
+
+\sect{Formal scope and references}\label{sec:audit}
+The Lean files are built against \href{https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53}{formal-conjectures at the pinned revision}. The statement there is the irrationality of $2S$. The accompanying script checks the following results and prints their axiom lists.
+\begin{itemize}[itemsep=4pt]
+\item \texttt{SquareMass}, \texttt{Ramanujan}, \texttt{SquareTest} and \texttt{Centering} prove the harmonic estimates, pair formula, sign bounds, period and exact zero mean of the centered test. The squarefree harmonic lemmas retain their LTS source links.
+\item \texttt{ClockPulse}, \texttt{Progressions} and \texttt{PowerLevel} prove the gap identity, finite lower bound and implication from a cofinal violation of Theorem~\ref{th:integer}.
+\item \texttt{Subpower} and \texttt{Online} verify the schedule and Theorem~\ref{th:sub}, including the sum over integer observations and the consequent implication to the pinned original problem.
+\item \texttt{Density} and \texttt{LogLevel} use \texttt{Spectrum251.Abundant} for the stronger estimate. The proof of this input, \eqref{eq:abundant}, is on paper.
+\end{itemize}
+
+Sections~\ref{sec:spectral}--\ref{sec:many} are analytic arguments. No Lean proof of Theorem~\ref{th:spectrum} is claimed. The upper bound that would contradict rationality has not been established for either the signed sum or its Fourier counterpart. This research note has not received independent peer review.
+
+\begin{thebibliography}{9}
+\bibitem{window} signozian, \emph{Prime gaps and the binary series of Erd\H os 251}. \href{https://github.com/signozian/open-math-agents/commit/c897e30954886e17282c06917873f99a7a2fed77}{Research notes and Lean sources}, 2026. See \texttt{Remote}, \texttt{Response}, \texttt{Boundary} and \texttt{Predictor}.
+\bibitem{one} signozian, \emph{Forecasting a single prime gap}. \href{https://github.com/signozian/open-math-agents/commit/7a5247fa474fbe1abe40f70d1c604096a3cabe92}{Manuscript and Lean files}, 2026. See Sections 11--13 and \texttt{BandLength}, \texttt{Intensity} and \texttt{Advantage}.
+\bibitem{finite} signozian, \emph{Predicting clusters of primes}. \href{https://github.com/signozian/open-math-agents/commit/b910d031b3b5dee9e118a4b9590d88b9afac0ecf}{Manuscript and Lean files}, 2026. The normalized tail theorem is used only for the shorter cutoff.
+\bibitem{square} Left to Solve, Problem 396. \href{https://github.com/lefttosolve2/open-math-agents/blob/c09ffbc500fa8680d3ab452df2485ec9079f6324/proofs/Erdos396.erdos_396.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.lean#L46-L124}{Verified squarefree harmonic estimates}, via the LTS wiki.
+\bibitem{mertens} T. Tao, \emph{Mertens' theorems}, \href{https://terrytao.wordpress.com/2013/12/11/mertens-theorems/}{expository note}, 2013.
+\end{thebibliography}
+\end{document}
