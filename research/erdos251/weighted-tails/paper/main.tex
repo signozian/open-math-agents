@@ -1,0 +1,673 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath,microtype,booktabs,xcolor,enumitem,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{14273B}
+\definecolor{accent}{HTML}{006862}
+\definecolor{graytext}{HTML}{516478}
+\definecolor{pale}{HTML}{EFF7F5}
+\hypersetup{linkcolor=accent,urlcolor=accent,citecolor=accent,pdftitle={The distribution of weighted prime gaps},pdfauthor={signozian}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{graytext}ERD\H OS 251 \quad / \quad NUMBER THEORY}
+\fancyhead[R]{\small\sffamily\color{graytext}RESEARCH NOTE \quad 12 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{graytext}signozian \quad\textbar\quad The distribution of weighted prime gaps}
+\fancyfoot[R]{\small\sffamily\color{graytext}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\Large}{\thesection}{.65em}{}
+\titleformat{\subsection}{\color{accent}\sffamily\bfseries\large}{\thesubsection}{.7em}{}
+\titlespacing{\section}{0pt}{11pt}{6pt}
+\titlespacing{\subsection}{0pt}{9pt}{5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 1pt}
+\setlist{nosep,leftmargin=1.6em}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\SSS}{\mathfrak S}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\A}{\mathcal A}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\sect}[1]{\clearpage\section{#1}}
+\newtcolorbox{claimbox}{colback=pale,colframe=accent,boxrule=0pt,leftrule=2pt,arc=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,before skip=6pt,after skip=6pt}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\para}[1]{\par\textbf{#1}\quad}
+\linespread{1.18}\raggedbottom
+\emergencystretch=1.4em
+\newcommand{\II}{\mathcal I}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\fr}[1]{\left\{#1\right\}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\eul}{\mathrm e}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\bits}{\operatorname{bits}}
+\renewcommand*{\HyperDestNameFilter}[1]{tails.#1}
+\newcommand{\Tgt}{\mathcal T}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Ff}{\mathcal F}
+\newcommand{\Zz}{\mathcal Z}
+\newcommand{\Ii}{\mathcal I}
+\newcommand{\Mass}{\mathsf M}
+\newcommand{\law}{\mathcal L}
+\newcommand{\xbar}{\overline x}
+\begin{document}
+{\color{ink}\sffamily\bfseries\fontsize{23}{26}\selectfont
+The distribution of weighted prime gaps\par}
+\vspace{2pt}
+{\sffamily\color{graytext}signozian \enspace / \enspace Research on Erd\H os Problem 251\par}
+\medskip
+Let $p_0=2,p_1=3,\dots$ be all the primes. Set $g_n=p_{n+1}-p_n$ and
+\[
+        T_n=\sum_{i\ge0}\frac{g_{n+i}}{2^{i+1}},
+        \qquad S=\sum_{n\ge0}\frac{p_n}{2^{n+1}}.
+\]
+We study the distribution of $T_n$ on the scale of the average prime gap.
+\begin{claimbox}
+\textbf{Main result.} For every $0<a<b$, a positive lower proportion of the primes in $(X,2X]$ satisfy
+\[
+                        a< T_n/\log p_n < b.
+\]
+One may require at the same time that any fixed number of consecutive gaps on either side of $p_n$ are all divisible by a prescribed integer and are arbitrarily small compared with $\log p_n$.
+\end{claimbox}
+
+The difficulty is the continuation after a cluster. Even a very dense group of primes could be followed by a gap large enough to dominate its weighted tail. The proof uses two different distances at which to inspect a translated cluster. A failure at every cluster would increase the probability of observing an empty configuration, after a correction for heights escaping to infinity. Repetition contradicts the total probability bound.
+
+The analytic input concerns smooth divisor sums with at most one marked prime. We use the mixed moment calculation in \cite[Proposition 5.1]{large}, with the number of shifts fixed in each application. No asymptotic formula for prime pairs is assumed.
+
+\para{Relation to the original question.}
+We have $T_n\equiv2^n S\bmod1$. The theorem concerns intervals of length proportional to $\log p_n$. A fixed rational lattice also meets all such intervals eventually. The irrationality of $S$ remains open. This is a research manuscript. The analytic argument is on paper. Section~\ref{sec:audit} specifies the parts checked in Lean.
+
+\sect{Two results for the same prime sequence}\label{sec:theorems}
+All logarithms are natural unless a base is specified. We write $G=\log X$ throughout. A positive lower proportion means at least $cX/G$ primes in $(X,2X]$ for all sufficiently large $X$, with $c>0$ depending on the fixed parameters.
+
+\begin{theorem}\label{th:full}
+Fix $a>0$, $0<\delta<a$, a positive integer $q$, an integer $J\ge0$ and $\epsilon>0$. A positive lower proportion of primes $p_n$ satisfy
+\begin{align*}
+           |T_n/G-a|&<\delta,\\
+               q\mid g_{n+i},\qquad 0<g_{n+i}&<\epsilon G
+                                          &&(-J\le i\le J).
+\end{align*}
+\end{theorem}
+
+For $e\ge b$ define the integer
+\[
+              W_b(e)=\sum_{j=1}^b2^{j-1}g_{e-j}.
+\]
+In Theorem~\ref{th:full} one can ensure $W_b(n)\equiv0\bmod2^b$ for any fixed $b$ by choosing $q=2^b$ and $J\ge b$. A different choice of residue classes yields a nonzero bit with a small normalized tail.
+
+\begin{theorem}\label{th:bit}
+Fix integers $b\ge4$, $J\ge1$ and a real $\epsilon>0$. A positive lower proportion of primes $p_e$ satisfy
+\begin{align*}
+ W_b(e)&\equiv 2^{b-1}\pmod{2^b},\qquad W_b(e+1)\equiv0\pmod{2^b},\\
+  2^b&\mid g_{e+i}\qquad(0\le i<J),\\
+ T_e&<\epsilon G,\qquad
+           g_{e+i}<\epsilon G\qquad(-J\le i\le J).
+\end{align*}
+\end{theorem}
+
+One can replace $G$ by $\log p_n$ or $\log p_e$ in the conclusions. First shrink the real tolerances and use $\log p/\log X\to1$ uniformly on the dyad. Neither theorem permits taking $b$ proportional to $\log\log X$, or $\epsilon$ of order $1/\log X$ at the same time as $X$ grows.
+
+\sect{Two elementary identities}\label{sec:det}
+Use coordinates $x_i$ increasing in the weak sense. Let $u_i\ge0$ satisfy
+\[
+                u_{i+1}=2u_i-(x_{i+1}-x_i).
+\]
+For the actual primes divide both the positions and the tails by any common positive scale. The recurrence follows from the defining series. For integers $i\le j$ we have
+\begin{align}
+  u_j &\ge 2^{j-i}\big(u_i-(x_j-x_i)\big),\label{eq:amplify}\\
+  \sum_{i\le l<j}u_l&=x_j-x_i+u_j-u_i.\label{eq:telescope}
+\end{align}
+For the first inequality expand the recurrence and bound each gap coefficient by $2^{j-i}$. For the second, sum $u_l=x_{l+1}-x_l+u_{l+1}-u_l$.
+
+\begin{lemma}\label{lem:many}
+Suppose a consecutive list lies in a span at most $L$ and at least $2m$ points \emph{before its last point} have height at least $Y\ge0$. If $m\ge1$, its final point has height at least
+\[
+                           2^m(mY-L).
+\]
+\end{lemma}
+\begin{proof}
+Write the last index as $i+k+m$, with $i$ the first index. Of the $2m$ tall points at least $m$ have indices in $[i,i+k)$. Apply \eqref{eq:telescope} up to $i+k$ to obtain $u_{i+k}\ge mY-(x_{i+k}-x_i)$. Apply \eqref{eq:amplify} to the last $m$ steps.
+\end{proof}
+
+\para{The role of the two identities.}
+One unusually high point followed by many more points forces an exponentially high last point. Lemma~\ref{lem:many} gives the same conclusion from many points above a fixed threshold, provided the threshold is sufficiently large relative to the inverse of their density. We will apply both observations in windows with different lengths.
+
+\sect{A stationary formulation}\label{sec:stationary}
+Partition the real line into unit cells indexed by $z\in\mathbb Z$. In each cell keep a finite ordered list of points, with positions in $[0,1]$ relative to its left endpoint. List cell $z$ before $z+1$ even if boundary positions coincide. Record a height $u\in[0,\infty]$ at each point. Use the compact topology on the extended half-line. The counts are discrete. A list of each fixed size has its product topology with positions ordered. Also keep a countable array of nonnegative finite real weights at each cell.
+
+A configuration is called consistent if consecutive points at absolute positions $x_i,x_{i+1}$ have
+\begin{equation}\label{eq:consistent}
+               u_i=\tfrac12\big(x_{i+1}-x_i+u_{i+1}\big).
+\end{equation}
+This convention permits two successive infinite heights. This relation is closed, including across empty intervening cells. Use probability laws invariant under shifting the cell index by any integer.
+
+\para{Three invariant events.}
+Almost surely a nonempty configuration has infinitely many points in each direction. Indeed a first or last occupied cell would have a translation-invariant probability distribution on $\mathbb Z$ conditional on its existence. By \eqref{eq:consistent} the law therefore splits into
+\[
+\begin{array}{ll}
+ \Zz &\text{no points},\\
+ \Ii &\text{nonempty with all heights infinite},\\
+ \Ff &\text{nonempty with all heights finite}.
+\end{array}
+\]
+Denote their masses by $z_0,b_0,1-z_0-b_0$, respectively.
+
+\para{Local convergence.}
+The full configuration space is a countable product of Polish spaces, each list space being a countable disjoint union of compact spaces. If each fixed count and each fixed weight is tight in a family of laws, the joint laws are tight. Use compact coordinate sets with summable error probabilities. We use sequential weak compactness of tight laws, also for subprobability measures by adding one isolated point. Stationarity and consistency pass to weak limits. A finite list of prescribed counts or any event specified by one count is both open and closed.
+
+\sect{A first moment on the finite component}\label{sec:first}
+\begin{lemma}\label{lem:first}
+Under any stationary consistent law,
+\[
+           \E\left[\1_{\Ff}\sum_{x_i\text{ in cell }0} u_i\right]\le1,
+\]
+where the integrand is set to zero outside $\Ff$.
+\end{lemma}
+\begin{proof}
+On $\Ff$, almost surely one can find an unbounded sequence of positive point indices along which the heights stay bounded. To see this, for each positive integer $C$ consider the event that the cell at the origin has a point of height at most $C$. By recurrence for the cell shift, almost every configuration in this event returns infinitely often. Take the countable union over $C$ and the integer translates of these events. This covers $\Ff$ up to a null set. Iterating \eqref{eq:consistent} to these returning points gives the exact equality
+\[
+                   u_i=\sum_{l\ge i}2^{i-l-1}(x_{l+1}-x_l).
+\]
+
+For each gap $[x_l,x_{l+1})$ assign each portion of its length lying in cell $a$ to cells containing points $x_i$, $i\le l$, with respective weights $2^{i-l-1}$. These weights sum to one. Write $M(a,b)$ for the total length sent from $a$ to $b$, and set all transports to zero off $\Ff$. The outgoing amount from a cell is at most one. The incoming amount to cell zero is the sum of its heights on $\Ff$. Stationarity and nonnegativity give
+\[
+   \sum_a \E M(a,0)=\sum_a \E M(0,-a)\le1 .
+\]
+This proves the lemma. The transport uses the declared cell of each point and ordinary length for portions of gaps.
+\end{proof}
+
+We will not use any uniform integrability of heights under the tilted laws. Infinite heights can appear in weak limits, and keeping their mass separate is necessary for the argument.
+
+\sect{The required local weights}\label{sec:input}
+For each positive integer $i$ we have a family of weights $W_{i,M}(z)$, indexed by all sufficiently large integers $M$ and a cell $z$. The starting threshold on $M$ may depend on $i$. Use only finite products from distinct cells, with at most two placements at each $i$. A placement is a choice of one pair $(i,M)$ and its cell. In an allowed product let $W_j$ denote the weight of the $j$th placement, $z_j$ its cell and $M_j$ its parameter. Assume the following conditions for an absolute $p>0$.
+\begin{enumerate}[label=(\roman*),itemsep=6pt]
+\item For $a_j\in\{1,2\}$ there are constants $V_{i,M}\ge1$ with
+\[
+  \E\prod_j W_j=1,\qquad
+  \E\prod_j W_j^{a_j}\le\prod_{j:a_j=2}V_{i_j,M_j},
+  \qquad \log V_{i,M}=o(2^{M^2})\quad(i\text{ fixed}).
+\]
+\item Writing $N_z$ for the count in cell $z$, at any other cell $u$,
+\[
+                 \E\left[N_u^2\prod_j W_j\right]\le C_0
+\]
+for a fixed finite $C_0$. Include the empty product.
+\item With $D_M=2^{\lfloor M/2\rfloor}$, let $\mathcal B_M(z)$ denote the event that cell $z$ is nonempty and its last height is at least $10D_M$. For each placement $j$,
+\[
+              \E\left[\1_{\mathcal B_{M_j}(z_j)}\prod_l W_l\right]\ge p .
+\]
+\end{enumerate}
+The event in (iii) is closed. We will produce (iii) under the negation of the desired assertion about primes. In that construction at least $M$ primes in a particular part of the cell force a large terminal height. The choice of $D_M$ leaves room for fixed losses in that implication.
+
+\begin{theorem}\label{th:exclusion}
+There is no stationary consistent law satisfying (i)--(iii) with $b_0=0$.
+\end{theorem}
+
+\sect{Tilting and moving the origin}\label{sec:tilt}
+Allow, more generally, laws with weights for all levels $i\ge i_0$ and with $b_0$ possibly positive. Fix the smallest remaining level $i=i_0$, and write $W=W_{i,M}(0)$, $V=V_{i,M}$. Tilt the law by $W$, meaning that an event $A$ now has probability $\E[W\1_A]$.
+
+\para{Invariant events preserve their mass.}
+For each fixed $M$, the average of $W_{i,M}(j)$ over $1\le j\le L$ has mean one and variance at most $(V-1)/L$ by (i). For every invariant event the expected product of its indicator with each of these weights is the same. Letting $L\to\infty$ in this average shows that the event has unchanged mass. In particular the tilted masses of $\Zz,\Ii,\Ff$ are unchanged.
+
+\para{Two possible moves.}
+Set
+\[
+                        D=D_M,\qquad E=2^{M^2}.
+\]
+After tilting, move the origin to an independently and uniformly chosen cell in $[D,2D)$ or in $[E,2E)$. Call these the short and long moves. In either case discard level $i$. Pass to a common subsequence of $M\to\infty$ for the two resulting laws and for their submeasures specified below.
+
+\para{Why the input survives.}
+For every fixed set of remaining test cells, all the translated cells are disjoint from the parent cell for large $M$. Consequently (i) bounds the second moment of any corresponding product of first powers by the product of its own $V$ constants, independently of $M$. This also bounds each fixed weight. Condition (ii) gives tightness of the counts. The averaged shifts give stationarity in the limit since changing the origin by a fixed number of cells changes the averaging interval by a vanishing fraction.
+
+The higher-moment upper bounds pass by lower semicontinuity of the nonnegative continuous integrands. Expectations of the products of first powers pass by the second-moment bound. For (iii) first bound the weight product above by a fixed truncation in the integrand. The indicator of the closed event gives upper semicontinuity, and the truncation error tends uniformly to zero as the bound tends to infinity. Thus (iii) passes to both limits with the same $p$.
+
+\sect{What a very high mark does on the long move}\label{sec:long}
+Restrict temporarily to the original finite component $\Ff$ under the tilted law. Its total mass can be below one. Split it by the event
+\[
+  \mathcal A_M=\{\text{some point in cells }0,\ldots,3D-1
+                                      \text{ has height at least }10E\}.
+\]
+After a subsequence write $a=\lim_M \E[W\1_{\Ff\cap\mathcal A_M}]$. In taking the two weak limits above, also take limits of the restrictions to $\Zz$, $\Ii$, $\Ff\cap\mathcal A_M$ and $\Ff\setminus\mathcal A_M$. Each restriction is made before the independent random shift. The resulting sublimits are stationary for the same averaging reason, even when the restricting event itself is not invariant.
+
+For any fixed $\eta>0$ the tilted mass on $\Ff$ of the event that some point of the first $3E$ cells has height at least $2^{\eta E}$ is
+\begin{equation}\label{eq:exception}
+             \le \sqrt{V\cdot 3E\,2^{-\eta E}}=o(1).
+\end{equation}
+Use Lemma~\ref{lem:first}, Markov's inequality and then Cauchy--Schwarz. This is the only use of the growth rate of $V$.
+
+If $\mathcal A_M$ occurs, a point of height at least $10E$ lies before cell $E$ for large $M$. If at least $\eta E$ points lie in cells $[E,2E)$, the last of those points has height at least $7E\,2^{\eta E}$ by \eqref{eq:amplify}. This is ruled out apart from mass $o(1)$ by \eqref{eq:exception}. With a uniform origin in $[E,2E)$, at most a fraction $\eta$ of the cells can then be occupied on the remaining event. Let $\eta\downarrow0$. The long sublimit from $\Ff\cap\mathcal A_M$ is empty, since the probability of occupation at the origin is zero and the sublimit is stationary.
+
+\para{The original empty law stays empty.}
+The original contribution from $\Zz$ to each new empty mass is $z_0$. An original configuration on $\Ii$ may also converge to an empty one, but any points still visible from that component have infinite heights.
+
+\sect{Controlling escape to infinity}\label{sec:escape}
+We claim the long sublimit from the entire original $\Ff$ has no infinite marks. Fix $0<\eta<1$, put $m=\lfloor\eta E/4\rfloor$ and $Y=100/\eta$. If at least $\eta E$ points in cells $[E,2E)$ have height exceeding $Y$, then, for large $M$, at least $2m$ such points precede the last point there. Lemma~\ref{lem:many} gives a final height at least
+\[
+                 2^m(mY-3E)>2^{\eta E/5}.
+\]
+This violates \eqref{eq:exception} with $\eta/5$ apart from mass $o(1)$. Thus the chance of any height exceeding $Y$ at the shifted origin, measured on the original finite part, is at most $\eta+o(1)$. This is an open event in the list topology, so its mass in the sublimit is at most $\eta$. Let $\eta\downarrow0$ and use stationarity.
+
+The short sublimit from $\Ff\setminus\mathcal A_M$ also has no infinite marks. Use the same argument with $D$ in place of $E$. The conclusion of the many-point bound would be a mark above $2^{\eta D/5}>10E$ in the first $3D$ cells, impossible outside $\mathcal A_M$. Here we use $\log E=o(D)$.
+
+\para{The short move on a large last height.}
+On $\Ff\setminus\mathcal A_M$, if $\mathcal B_M(0)$ occurs, a point in cell zero has height at least $10D$. If there are $r\ge1$ points in cells $[D,2D)$, then the last of them has height at least $7D\,2^r$ by \eqref{eq:amplify}. This height is below $10E$. Thus $r=O(\log E)=o(D)$. After the short move this part contributes only to the empty component in the limit. To formalize this last conclusion, also pass to a subsequence for the restriction by $\mathcal B_M(0)$ before shifting. Every such sublimit is stationary with zero occupation probability at the origin.
+
+By (iii) the tilted probability of $\mathcal B_M(0)$ is at least $p$. At most $b_0$ of this can be on $\Ii$, and its mass on $\Ff\cap\mathcal A_M$ has upper limit at most $a$. Hence at least $p-b_0-a$ is added to the empty mass on the short move.
+
+\sect{The contradiction}\label{sec:contradiction}
+Write $z,b$ for the current masses of the empty and infinite components. Denote the two new pairs of masses by subscripts $L$ and $S$. We have shown
+\begin{equation}\label{eq:options}
+\begin{array}{ll}
+      z_L\ge z+a,            & b_L\le b,\\
+      z_S\ge z+p-b-a,        & b_S\le b+a .
+\end{array}
+\end{equation}
+The new laws again meet (i)--(iii) for the remaining levels. The possibly very sparse contribution from the original infinite component has been allowed for explicitly.
+
+Take
+\[
+          c=4/p,\qquad h_0=\frac{p}{2(c+2)},\qquad \Phi=z-c b.
+\]
+If $\Phi\ge0$, then $b\le1/c=p/4$. For $a\ge h_0$ the long move raises $\Phi$ by at least $h_0$. If $a<h_0$, the short move raises it by at least
+\[
+                  p-b-(c+1)a\ge3p/4-(c+1)h_0>h_0.
+\]
+An initial law with $b=0$ has $\Phi\ge0$. At each step choose a limiting law with an increase of at least $h_0$. Finitely many such steps contradict $\Phi\le1$. This proves Theorem~\ref{th:exclusion}.\hfill$\square$
+
+\begin{claimbox}
+One distance alone would leave a problem. The short move can lose control of some heights. The long move converts at least the mass of that possible loss into additional empty mass, without losing control of further finite heights.
+\end{claimbox}
+
+\para{Order of limits.}
+The argument starts with an entire stationary law carrying countably many weight coordinates. Each new law is a subsequential limit from this law. The dimensions required of the arithmetic estimates are always fixed before $X$ tends to infinity. The argument does not assert that a growing-dimensional approximation holds along an arbitrary coupling of $X$ and $M$.
+
+\sect{Returning to prime numbers}\label{sec:limit}
+Fix $A>0$ and let $h_X=\lfloor A G\rfloor$. Choose the integer $v$ uniformly in $(X,2X]$. The prime $p_n$ in cell $j$ belongs to
+\[
+           (v+jh_X,v+(j+1)h_X].
+\]
+Record its location $(p_n-v)/h_X$. For \eqref{eq:consistent} in these cell coordinates use the mark
+\[
+                         U=T_n/h_X.
+\]
+Compared with $T_n/G$, the normalization differs by a factor tending to $1/A$. In particular the cell lists are consistent exactly. They inherit stationarity under integer shifts in any subsequential limit, since translating the initial sampling interval by a fixed multiple of $h_X$ changes its uniform law by $o(1)$.
+
+\para{No infinite component at the first limit.}
+The prime number theorem gives $p_n\ll(n+2)\log(n+2)$. Consequently $p_n+T_n=\sum_{i\ge0}p_{n+i}2^{-i-1}\ll(n+2)\log(n+2)$. Telescoping \eqref{eq:telescope} gives $\sum_{X/2<p_n\le3X}T_n\ll X$. Each prime occurs at most $h_X$ times in a particular cell as $v$ varies. The expected sum of the marks there is bounded uniformly in $X$. By truncation this implies absence of infinite marks in any limit.
+
+\para{A local event that suffices.}
+Suppose weights in the finite models satisfy the estimates of Section~\ref{sec:input} asymptotically for (i) and (ii), for each fixed product, and for (iii) with a lower limit at least $p$. All three conditions then transfer to a joint stationary limit by the same moment bounds and semicontinuity as in Section~\ref{sec:tilt}. This contradicts Theorem~\ref{th:exclusion}.
+
+In particular it suffices to find a cell event of weighted probability bounded below such that either the cell contains a desired prime or its final height is at least $10D_M$. Indeed, if the desired primes number $o(X/G)$ on a subsequence, the unweighted chance of seeing one in any fixed cell is $o(1)$ there. The interval ends cost at most $O(h_X^2/X)$. Cauchy--Schwarz with (i) removes this exceptional event even under each fixed product of weights.
+
+\sect{Five intervals in each cell}\label{sec:geometry}
+All parameters in the following construction are fixed for the limit in $X$. Choose five disjoint intervals of positive length $\lambda\le10^{-4}$ in $[0,A]$, in increasing order and with $5\lambda<A$. They designate intervals in the cell by multiplying length and position by $G$, rounding at integer points. One can equivalently dilate by $h_X/A$ to keep every interval within its cell. Intervals for actual applications lie strictly inside the cell.
+
+Choose one of two rules for the offsets of the designated primes, with a fixed modulus $q$.
+\begin{enumerate}[label=(\alph*),itemsep=4pt]
+\item The primes in the five intervals are all in one common residue class modulo $q$. We may take $q$ even by replacing it with $2q$.
+\item The modulus is $q=2^b$, $b\ge4$. For some common $a$, the primes of the respective intervals are in the five classes
+\[
+                        a+(0,8,2,4,6)\pmod q .
+\]
+\end{enumerate}
+The common class parameter is free to vary between translations. In particular at every prime divisor of $q$ the required offsets have the same residue.
+
+Call a cell successful for parameter $M$ if
+\begin{itemize}[itemsep=3pt]
+\item each of at least two of the intervals contains at least $M$ primes,
+\item all its primes belong to the five intervals and obey the chosen rule.
+\end{itemize}
+
+\begin{proposition}\label{prop:weights}
+For either rule and any such placement there are nonnegative finite-model weights with the asymptotic properties (i) and (ii) in Section~\ref{sec:input}. In any allowed product of first powers, the weighted probability of success in any designated cell has lower limit at least $p=1/100$ for each fixed choice of the parameters $M_j$ sufficiently large at their respective levels.
+\end{proposition}
+
+We first prove the deterministic applications of this proposition. Its proof occupies Sections~\ref{sec:mixed}--\ref{sec:collect}.
+
+\sect{Placing the earlier primes to approach any positive target}\label{sec:targets}
+Fix the parameters of Theorem~\ref{th:full}. Choose positive integers
+\[
+         s_1>s_2>\cdots>s_5>J+1,\qquad
+              2^{s_{i+1}} a<2^{s_i}\delta/4\quad(i<5).
+\]
+Choose $L>2^{s_1}a+1$, $A=L+1$. Use five intervals beginning at $L-2^{s_i}a$ with common length $\lambda$ small enough for Section~\ref{sec:geometry}, with $2\lambda<\min(\epsilon,\delta/4)$. Use rule (a). Work in units of $G$. For large $X$ each actual point lies within $2\lambda$ of its designated left endpoint, and the length of any one interval is at most $2\lambda$. Rounding and the use of $h_X/A$ cost $o(1)$.
+
+Take the earlier of two successful groups, say group $i$, and put $s=s_i$. Take $p_n$ to be the first of its last $s$ primes. Let $p_{n+s+t}$ be the last prime of the cell. The next group with a prime could have very few hits, but $t+1\ge M$ by the later successful group. Put $x_j=(p_j-v')/G$ with $v'$ the cell origin, and $u_j=T_j/G$. We have
+\begin{align*}
+ x_{n+s-1}-x_n&\le\delta/4,\\
+ x_{n+s}-x_{n+s-1}&> 2^s(a-\delta),\\
+ x_{n+s+t}-x_{n+s-1}&\le 2^s(a+\delta/4).
+\end{align*}
+Indeed all the later groups are between the first possible later endpoint $L-2^{s_{i+1}}a$ and $L$, up to the interval lengths and rounding. The strict choices leave room for the rounding.
+
+The jump out of group $i$ has weight $2^{-s}$. Every subsequent gap in the cell has weight at most $2^{-s}$. Thus
+\[
+  \frac{x_{n+s}-x_{n+s-1}}{2^s}\le u_n
+  \le x_{n+s-1}-x_n+\frac{x_{n+s+t}-x_{n+s-1}}{2^s}
+                             +\frac{u_{n+s+t}}{2^{s+t}} .
+\]
+Either $|u_n-a|<\delta$ or $u_{n+s+t}\ge(\delta/2)2^{s+t}$.
+
+\sect{Concluding the first theorem}\label{sec:conclude_first}
+For all sufficiently large $M$ the last $s_i$ primes have at least $J$ primes of their own group before them, and $s_i>J+1$. Thus all the gaps from $g_{n-J}$ through $g_{n+J}$ meet the size and divisibility requirements. If the desired prime has not occurred, the end of the cell has mark
+\[
+              U_{\rm last}\ \ge\ \frac{G}{h_X}\frac{\delta}{2}\,2^{s+t}
+                                      \ \ge\ 10D_M
+\]
+for all sufficiently large $M$, since $s+t\ge M$ and $A$ is fixed. Proposition~\ref{prop:weights} and Section~\ref{sec:limit} now prove Theorem~\ref{th:full}.\hfill$\square$
+
+\begin{claimbox}
+The decreasing distances to $L$ allow the choice of the starting rank to depend on which two groups contain many primes. A small nonempty group between them cannot spoil the approximation. Its primes lie within the much smaller final distance to $L$.
+\end{claimbox}
+
+\para{Cluster size and the logarithmic scale.}
+The integer $s_i$ may be large but is fixed first. The proof then uses values of $M$ arbitrarily large compared with every $s_i$. Only after fixing all parameters of the weights does it let $X$ grow. In particular the weighted events need not have an ordinary density uniform in $M$.
+
+\para{Corollary for subsequential laws.}
+Every weak subsequential limit of the empirical distributions of $T_n/G$ sampled uniformly at primes in $(X,2X]$ has support $[0,\infty)$. Tightness follows from the first moment in Section~\ref{sec:limit}. For every open interval in the positive half-line, choose a closed subinterval of positive length in it, apply the first theorem in its interior, and use the closed-set inequality for weak convergence. The same argument applies to the joint support with the prescribed finite congruences and any fixed number of normalized neighboring gaps close to zero.
+
+\sect{A nonzero bit with a small normalized tail}\label{sec:colours}
+For Theorem~\ref{th:bit} use a cell of length $A G$ up to rounding, with $0<A<\epsilon/4$. Choose any five disjoint interior intervals as in Section~\ref{sec:geometry}, now with rule (b). Define the integer state $P_0=0$ and $P_{e+1}=2P_e+g_e$. Then $P_e\equiv W_b(e)\bmod 2^b$ for $e\ge b$.
+
+Take the last prime of the earlier of two groups having at least $M$ primes. Its state is zero modulo $2^b$ once $M>b$. At the first prime of the later group we claim the state is nonzero modulo $16$, regardless of all the intervening groups. To see it, track
+\[
+                    v_e=p_e-a-2P_e\pmod{16}.
+\]
+On seeing the next prime in class $a+c$ the new counter is $2v_e-c$. Starting at the reset the counter equals its group's $c$. The following sets contain all possible counters at the indicated stages. Each contains the reset value and is closed under its own update. It also contains each preceding set.
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+$c$ & possible counter values after this group\\
+\midrule
+0 & $0$\\
+8 & $0,8$\\
+2 & $0,2,8,10,14$\\
+4 & $0,2,4,8,10,12,14$\\
+6 & all even classes\\
+\bottomrule
+\end{tabular}
+\end{center}
+No later color belongs to an earlier set. At entry to group $c$, the new state $P$ equals $c-v_{\rm old}$ modulo $16$, proving the claim.
+
+The state doubles modulo $2^b$ from then on within this group. Before reaching zero it equals $2^{b-1}$ at a rank $e$ among the first $b$ primes in the group. For large $M$ this leaves at least $J$ further internal gaps, and all required neighboring gaps lie in the cell. If $T_e\ge\epsilon G$, \eqref{eq:amplify} gives $U_{\rm last}\ge10D_M$ for large $M$, since there are at least $M-b$ subsequent primes within a unit cell. Apply Proposition~\ref{prop:weights} and Section~\ref{sec:limit} as before.\hfill$\square$
+
+\sect{Analytic input for the local weights}\label{sec:mixed}
+We prove Proposition~\ref{prop:weights}. We give details of the choice of constants and of the dependence of the weight second moment on $M$. The sole analytic input for marked and unmarked divisor correlations is \cite[Proposition 5.1 and its proof]{large}. We state the parts used here.
+
+For a fixed smooth function $F$ of $k$ variables put
+\[
+  D_F(v;\mathbf a)=
+  \sum_{d_j\mid v+a_j}
+         \left(\prod_{j=1}^k\mu(d_j)\right)
+           F(\log d_1/G,\ldots,\log d_k/G).
+\]
+Here $\mu$ is the M\"obius function. The function has a smooth compact extension to $\mathbb R^k$, and on the positive orthant its support lies in $\sum t_j\le\rho_F$. Dimension zero means a scalar. Take a product of finitely many such sums. Their shifts may coincide. For any fixed equality pattern let $u$ count the distinct shifts. Each has absolute value $O(G)$ with a fixed constant. Average over $X<v\le2X$.
+
+With no marked prime, require $\sum_F\rho_F<1$, counting all factors. One can instead include the indicator of one prime at a further distinct shift, requiring $\sum_F\rho_F<1/2$. Let $\delta$ be zero or one in the two cases. The resulting average is
+\begin{equation}\label{eq:mixed}
+         G^{-u-\delta}\big(\SSS(\mathcal H)\,\mathcal C+o(1)\big).
+\end{equation}
+Here $\HH$ is the set of all $u+\delta$ distinct shifts, $\nu_p$ counts its residue classes modulo $p$ and
+\[
+                 \SSS(\HH)=\prod_p\frac{1-\nu_p/p}{(1-1/p)^{|\HH|}} .
+\]
+The cited formula uses the prime indicator times the logarithm of the prime. Division by $G$ gives the same limit for the nonnegative products with a mark used below, since the ratio of the two logarithms is uniformly $1+O(1/G)$. For signed expansions we keep the logarithmic mark until after adding the terms. The error inside parentheses for that mark is uniform and additive for fixed functions and pattern.
+
+\sect{The continuous constants}\label{sec:constant}
+When each shift occurs in the divisor sums at most twice, replace $F$ by $f=(-1)^k\partial_1\cdots\partial_k F$. A variable appearing only once is set to zero. A shared variable is identified in both factors and integrated from zero to infinity. The resulting integral of the product is $\mathcal C$. In particular two identical tuples in a square give $\int f^2$. If the coordinate at a prime mark has already been removed from $F$ by setting its argument to zero, the corresponding $f$ is integrated in that coordinate before this calculation.
+
+For more repetitions we use the expression after equation (29) in the proof of \cite[Proposition 5.1]{large}. Use $\Phi_F$ for the Fourier transform of the compact extension multiplied by $\exp(\sum_j t_j)$, with inversion as follows.
+\[
+    F(\mathbf t)=\int\Phi_F(\boldsymbol\xi)
+             \exp\left(-\sum_j(1+\mathrm i\xi_j)t_j\right)d\boldsymbol\xi.
+\]
+Use one Fourier variable for each slot of each divisor sum. For a common numerical shift let $I$ be the set of its slots. In the integral of the product of transforms insert the factor
+\[
+     K_I=\prod_{\varnothing\ne A\subset I}
+             \left(\sum_{j\in A}(1+\mathrm i\xi_j)\right)^{(-1)^{|A|+1}}.
+\]
+Then integrate over all the variables to obtain $\mathcal C$. Two consequences will be used.
+
+\begin{itemize}[itemsep=4pt]
+\item If two collections of factors have no numerical shifts in common, $\mathcal C$ is the product of the constants for the collections. This concerns the integral, with the singular series still to be averaged.
+\item With at most four slots in any $I$, each denominator has modulus at least one, and the numerator factors have at most four summands each. For an absolute $C$,
+\[
+                 |K_I|\le C^{|I|}\prod_{j\in I}(1+|\xi_j|)^8 .
+\]
+\end{itemize}
+
+All uses of these formulas involve fixed dimensions. We estimate the limiting constants as the fixed parameter $M$ ranges over different tests. No uniformity of the error in \eqref{eq:mixed} in dimension will be needed.
+
+\sect{Averaging with a residue restriction}\label{sec:avg}
+In one target cell choose a common residue $t\bmod q$ uniformly, independently for each cell. Choose an ordered $K$-tuple of shifts, $K/5$ in each of the five intervals, uniformly without repetition in each interval among
+\[
+                u\equiv t+c_j\bmod q.
+\]
+Here $c_j=0$ under rule (a), and $c_j$ are the colors of rule (b) otherwise. All selected shifts in one tuple have the same residue modulo every prime dividing $q$.
+
+\para{The average factor.}
+Write $R=q/\varphi(q)$. The limiting mean singular series of one tuple is $R^{K-1}$. With a disjoint second tuple in another cell, the two factors multiply. Further unrestricted shifts sampled in intervals of length proportional to $G$ have factor one, including shifts in the same interval from which only the specified sites are excluded.
+
+For a prime dividing $q$, condition on a common translation residue. To avoid it, an entire group of $k$ constrained distinct shifts costs a single factor $1-1/p$ as the common class varies, giving the factor $(1-1/p)^{1-k}$ after normalization. Independent groups and unrestricted individual variables multiply. The residue choices at different prime divisors are independent. If two copies of a tuple in the same cell share a shift, then their common residues must coincide. Treat the union of the two copies as one group, averaging the shared residue uniformly. For a specified equality pattern the numbers of offset choices at the different values of the common residue have relative differences $o(1)$. Two copies without overlaps retain independent common classes in the limit.
+
+\para{The other primes.}
+For clarity, the standard argument of \cite[Lemma 5.4]{large} also works for the fixed progressions and finite unions of intervals here. Put $y=\tfrac14\log G$ and take the product of the primes up to $y$ prime to $q$. By the prime number theorem this product is at most $G^{1/2}$ for large $G$. On each progression the residues modulo this product differ from uniform by $O(G^{-1/2})$ in total variation. All constants here may depend on the fixed pattern and geometry. Conditioning on distinctness costs $O(1/G)$ for the distinct numerical variables.
+
+\sect{Combining the local averages}\label{sec:combine}
+For primes up to $y$ not dividing $q$, independent uniform coordinates give average local factor one by conditioning on the translation residue. The truncated singular series is bounded by a fixed power of $\log y$ by Mertens' theorem, so the approximation in Section~\ref{sec:avg} incurs $o(1)$ error.
+
+For primes above $y$ with no collisions the absolute logarithm of the local factor is $O_{\HH}(1/p^2)$, with the constant depending only on the total number of shifts. At collision primes use $O_{\HH}(1/p)$. All such primes divide the product of the nonzero pairwise differences, whose logarithm is $O_{\HH}(\log G)$ since the entire span is $O(G)$. The total error in the logarithm of the tail product is therefore
+\[
+               O_{\HH}\left(\frac1y+\frac{\log G}{y\log y}\right)=o(1).
+\]
+This completes the averaging argument, including when a small local factor vanishes. No division by a vanishing factor is involved.
+
+\para{Consequence for the calculations below.}
+An equality pattern in sums over distinct shift variables has $O(G^u)$ choices for the $u$ positions in the divisor functions, and an additional $O(G)$ choices when a mark is summed. The negative powers of $G$ in \eqref{eq:mixed} pay for these choices. Equivalently a normalized average over a target tuple has a factor of order $G^{-K}$ from the sampling rule, canceled by the normalization used in Section~\ref{sec:enhance}. The additive error is then $o(1)$ for each fixed equality pattern. Only finitely many patterns occur for fixed tests.
+
+In particular the leading calculations for disjoint cells multiply, even when a square of the weight appears in some cells and a first power in others. Within a cell, the calculations also multiply between the five designated intervals taken as one set and their complement. We average over all allowed offsets in the complement without a residue restriction. Restrictions to distinct numerical variables and the fixed-size multiplicities used in the expansion are covered by the same argument.
+
+\sect{Making the rest of the cell empty}\label{sec:suppress}
+At level $i$ use a total parameter $\eta_i=2^{-i}/1000$ and let $\rho=\eta_i/2$. We use one square from the designated intervals with individual factor support $\rho$ and a separate square with the same support for the rest of the cell. The latter is the cancellation construction of \cite[Sections 3--4]{large}. We recall why it works for any fixed $\rho>0$ and for the present finite union of intervals.
+
+Let $I$ be the complement, of size $(\Lambda+o(1))G$, with $\Lambda=A-5\lambda>0$. For fixed $k$ use symmetric smooth functions $f_j$ supported in the interior of the simplex $\sum t_l\le \rho$ in the positive orthant, $1\le j\le k$. Allow a scalar $f_0$, take $f_{k+1}=0$, and put
+\[
+  F_j(\mathbf t)=\int_{\mathbf u\ge\mathbf t} f_j(\mathbf u)\,d\mathbf u,
+ \qquad
+  Z=\sum_{j=0}^k\ \sum_{\substack{S\subset I\\ |S|=j}}D_{F_j}(v;S).
+\]
+The inner sum uses unordered sets. Write $a_j=\Lambda^j/j!$ and $T f_{j+1}(\mathbf t)=\int_0^\infty f_{j+1}(\mathbf t,u)\,du$. For the number $N_I$ of primes at these positions,
+\begin{align*}
+   \lim_X \E Z^2 &= w=\sum_{j=0}^k a_j\|f_j\|_2^2,\\
+   \lim_X \E Z^2 N_I&= \Lambda\sum_{j=0}^k a_j\|f_j+T f_{j+1}\|_2^2 .
+\end{align*}
+Indeed any unpaired coordinate vanishes on the zero face, so matching sets alone contribute. At a prime site its divisor variable must be one, since the argument of the prime is of order $X$ and $\rho<1$. Deleting the site combines two successive dimensions. The binomial coefficients of the sets give $a_j$ after division by $G^j$. The second identity uses the logarithmically weighted mark of Section~\ref{sec:mixed} before the final normalization.
+
+\sect{A small marked expectation at fixed support}\label{sec:cancel}
+Choose a smooth nonnegative $g$ of compact support inside $(0,\infty)$ with
+\[
+       \int g^2=1,\qquad \int g=\sqrt\Lambda,\qquad
+                       \int u g(u)^2\,du<\rho/4 .
+\]
+For example, cut $1/u$ off smoothly outside $[1/2,2R]$, keeping it unchanged on $[1,R]$, and normalize in $L^2$. The integral of the normalized function has order $\log R$ and its first moment against $u$ after squaring is $O(\log R)$. Dilate with the $L^2$ norm fixed so the integral becomes $\sqrt\Lambda$. The new first moment is $O(\Lambda/\log R)$.
+
+For $d=\lfloor\sqrt k\rfloor$ and $k-d+1\le j\le k$ put
+\[
+   f_j(\mathbf t)=\frac{(-1)^j}{\sqrt{d a_j}}\,
+       \chi\left(\sum_l t_l\right)\prod_{l=1}^j\sqrt k\,g(k t_l),
+\]
+and take all other functions zero. Use a smooth cutoff between zero and one equal to one up to $\rho/2$ and zero from $3\rho/4$ on. The uncut product has norm one before the scalar coefficient. Under its squared density the sum of the variables has mean less than $\rho/4$ and variance $O_g(1/k)$. Hence $w\to1$ as $k\to\infty$.
+
+Before inserting the cutoff the integral over the final variable contributes $\sqrt{\Lambda/k}$. For adjacent nonzero layers the normalized cancellation leaves a factor $1-\sqrt{(j+1)/k}=O(d/k)$. After the cutoff the same formula holds on the region where the remaining sum is at most $\rho/2-C_g/k$, with $C_g$ the largest point in the support of $g$. Its complement has product mass $O_g(1/k)$. Positivity of $g$ bounds the integrated and unintegrated pieces there by the respective uncut absolute values. The two boundary layers cost $O_\Lambda(1/d)$ in the marked expectation. Thus the marked expectation tends to zero.
+
+Fix the family so that $w>0$ and the weight $W^-=Z^2/w$ has limiting expected count in $I$ less than $10^{-3}$. Its second moment has a finite limit by the repeated-shift calculation. This entire choice may depend on the geometry and $i$ but is independent of $M$.
+
+\sect{Increasing the number of hits in the five intervals}\label{sec:enhance}
+At the same level $i$, fix a large $M$. Choose a multiple $K$ of five with
+\[
+            \log K=10^6 M/\rho+o(1)\qquad(M\to\infty).
+\]
+Use the tuple distribution of Section~\ref{sec:avg} with a product profile as in the multidimensional sieve \cite{maynard}. Define
+\[
+  v_*=\frac{1000 K\log K}{\rho},\qquad
+  f(\mathbf t)=\chi_0\left(\sum t_l\right)
+                \prod_{l=1}^K(1+v_*t_l)^{-1}
+                  \quad(t_l\ge0),
+\]
+where $0\le\chi_0\le1$ is smooth, one up to $\rho/2$ and zero starting at $3\rho/4$. We specify a choice with controlled derivatives in Section~\ref{sec:growth}. Let $F(\mathbf t)=\int_{\mathbf u\ge\mathbf t} f(\mathbf u)\,d\mathbf u$. Put $I_0=\int f^2$. With $J_j$ the squared $L^2$ norm after integrating $f$ in $j$ specified coordinates, set $\mu=(\log K)^2/v_*$. Then, for sufficiently large $M$ at this level,
+\begin{equation}\label{eq:J}
+        .99\mu\le J_1/I_0\le1.01\mu,\qquad
+         J_2/I_0\le1.02\mu^2 .
+\end{equation}
+
+\para{Verification.}
+The probability density $v_*/(1+v_*t)^2$ on the half-line, truncated to $[0,\rho]$ without renormalization, has mass loss $1/(1+v_*\rho)$ and first moment at most $\log(1+v_*\rho)/v_*$. The probability that one of $K$ independent coordinates lies above $\rho$ is $o(1)$. The expected sum of the truncated contributions is at most $(.001+o(1))\rho$. Thus the probability that the sum of all the coordinates is at most $\rho/4$ is at least $.996-o(1)$. We can use fewer than $K$ coordinates with the same bound. In particular
+\[
+                (.996-o(1))v_*^{-K}\le I_0\le v_*^{-K}.
+\]
+
+\sect{The mean for a designated prime}\label{sec:mark}
+For a lower bound on $J_1$, take the other variables to have sum at most $\rho/4$ and integrate the designated variable up to $\rho/4$. For an upper bound on $J_j$, extend each integrated coordinate to $[0,\rho]$ and drop the cutoff. Thus
+\begin{align*}
+ J_1 &\ge (.996-o(1))v_*^{-(K-1)}
+                  \left(\frac{\log(1+v_*\rho/4)}{v_*}\right)^2,\\
+ J_j &\le v_*^{-(K-j)}
+                  \left(\frac{\log(1+v_*\rho)}{v_*}\right)^{2j},
+                                      \qquad j=1,2.
+\end{align*}
+These bounds prove \eqref{eq:J}. In particular $(K/5)\mu=(200+o(1))M$.
+
+Form the second local weight by averaging the squares,
+\[
+         W^+=\frac{G^K}{R^{K-1}I_0}\,
+              \E_{\mathbf a} D_F(v;\mathbf a)^2,
+                   \qquad R=q/\varphi(q).
+\]
+Its limiting mean is one by \eqref{eq:mixed} and Section~\ref{sec:avg}. Take $W_{i,M}(z)=W^+W^-$ using the shifts of cell $z$. In a product of first powers at disjoint cells, the limiting mean is again one.
+
+We can keep the tuples as auxiliary random variables. On the enlarged space use the same normalized nonnegative product with each individual squared divisor sum in place of its tuple average. Divide by the total mass, which tends to one. In one of the five groups let $Y$ count the primes \emph{among its selected sites}. For a mark at one of its $K/5$ sites the divisor coordinate there must be one. The function after deletion has signed complete mixed derivative given by integrating $f$ in that coordinate. The extra $1/G$ in \eqref{eq:mixed} for the prime replaces the removed shift factor. The set in the singular series is unchanged. Therefore
+\[
+                        \lim_X \E_{\rm wt}Y=(K/5)J_1/I_0.
+\]
+This holds with all the other cell weights present. Only one true prime has been marked.
+
+\sect{Uniform probability of success}\label{sec:second}
+Choose a smooth function $\psi$ with $\psi(0)=1$, supported on the nonnegative axis up to $.24$ in the sense that it vanishes there from $.24$ onwards, admitting a smooth compact extension, and with
+\[
+                        c_\psi=\int_0^\infty|\psi'|^2<4.25.
+\]
+Such functions follow by integrating smooth approximations to the constant density $1/.24$ on $(0,.24)$ with mass one, since $1/.24<4.25$.
+
+For an ordered pair of distinct chosen sites, keep the first prime mark, set both divisor variables to one in $D_F$, and multiply the resulting square by $D_\psi^2$ at the second site. This is a pointwise upper bound for the contribution with both primes present. It agrees there because $D_\psi=1$ at a prime. In \eqref{eq:mixed} the second site's new pair of slots contributes $c_\psi$, while the two removed variables give $J_2$ in place of $I_0$. The total support is less than $1/2$ as checked below. Hence
+\[
+     \limsup_X\E_{\rm wt}Y^2\le
+           (K/5)J_1/I_0+c_\psi (K/5)^2 J_2/I_0.
+\]
+With $u=(K/5)\mu$, Cauchy--Schwarz gives
+\[
+   \liminf_X\Pp_{\rm wt}(Y\ge M)\ge
+          \frac{(.99u-M)^2}{1.01u+4.25\cdot1.02u^2}>.22
+\]
+for all sufficiently large $M$ at this level. The final strict inequality follows from $u/M\to200$.
+
+Let $L$ be the number of groups with $Y\ge M$. Since $0\le L\le 1+4\1_{L\ge2}$, the probability of at least two such groups has lower limit greater than $.025$. The expected number of primes in the five intervals outside the designated tuples tends to $5\lambda$. Indeed their single marks are unrestricted shifts outside the tuples, with no change in the averaged local factors. The expected count in the complement has upper limit at most $10^{-3}$ by Section~\ref{sec:cancel}. Subtracting these two bounds leaves probability greater than $1/100$ for the required configuration in the cell.
+
+\sect{Growth of the limiting second moment}\label{sec:growth}
+The second moment of $W^-$ has a finite limit independent of $K$. For $W^+$ two copies of the tuple appear, with $j$ shared labels for some $0\le j\le K$. A prescribed set of $j$ equalities between the copies has sampling probability at most $(C_{q,\lambda}/G)^j$ for all large $X$ at fixed $K$. This follows by sampling the second tuple without replacement. The mixed-moment power is $G^{-2K+j}$, exactly compensating both this power and the two normalizations. There are at most $\exp(O(K\log K))$ equality patterns. The averaged factors at primes dividing $q$ have size at most $R^{2K}$, and the other factors average to one. Hence, with $i$ and the geometry fixed, it suffices to show
+\begin{equation}\label{eq:fourier}
+ \log^+\int_{\mathbb R^K} |\Phi_F(\boldsymbol\xi)|
+                      \prod_{l=1}^K(1+|\xi_l|)^8\,d\boldsymbol\xi
+                                        \ll_\rho K^3 .
+\end{equation}
+Indeed, use the four-slot bound in Section~\ref{sec:constant} and $\log(1/I_0)=O_\rho(K\log K)$. This estimates the limiting second moment. The error for a fixed choice of $K$ only has to tend to zero in $X$.
+
+\para{The cutoffs.}
+We can take all the fixed smooth step functions used for this estimate to have derivatives of order $j$ bounded by $C^{j+1}(j!)^2$ for a constant depending on the step. For example, start with $\exp(-1/x)$ on $x>0$ and zero otherwise. On the circle of radius $x/2$ around positive $x$, the modulus of that exponential is at most $\exp(-c/x)$. Cauchy's estimate followed by maximizing $x^{-j}\exp(-c/x)$ proves the derivative bound on bounded positive intervals. Multiply by a reflected copy to form a bump, normalize the integral, and integrate. Translations and fixed dilations only change $C$.
+
+\sect{A bound on the Fourier integral}\label{sec:extension}
+Extend each $(1+v_*t_l)^{-1}$ by multiplying on the negative side by a cutoff in $v_*t_l$, equal to one for $v_*t_l\ge0$ and zero for $v_*t_l\le-1/2$. Set the extended function to zero beyond the cutoff before reaching the pole. Use $\chi_0$ of the preceding derivative class. On the extended support each negative coordinate has size at most $1/(2v_*)$, so any positive coordinate is bounded by $\rho+K/(2v_*)<2$ for large $K$. Integrate the extended $f$ from the lower limits $t_l$ to infinity. Multiply the resulting extension of $F$ by the same negative-side cutoffs in the lower limits. This preserves $F$ and its required derivatives on the orthant.
+
+All partial derivatives through total order $12K$ of this compact extension times $\exp(\sum t_l)$ have $L^1$ norm at most $\exp(O_\rho(K^2\log K))$. To see this, a first derivative in any integration variable replaces that integral by evaluation at its lower limit with a sign. Further derivatives act on the integrand or cutoff factors. Each term therefore uses at most $O(K)$ factors, with a total of $O(K)$ differentiations. The product rule produces at most $(C K)^{O(K)}$ terms. A generous bound for each differentiated factor is
+\[
+           (C_\rho(1+v_*))^{12K+1}((12K)!)^2 .
+\]
+Each remaining integration and each support length costs at most an absolute constant per coordinate. These estimates give the asserted bound.
+
+Apply $(1-\partial_{t_l}^2)^6$ in each variable and integrate by parts. The Fourier transform is bounded by
+\[
+          \exp(O_\rho(K^2\log K))\prod_l(1+\xi_l^2)^{-6}.
+\]
+This proves \eqref{eq:fourier}. We may therefore take second-moment upper bounds $V_{i,M}$ with $\log V_{i,M}=O_{i,q,\lambda,A}(1+K^3)=\exp(O_{i,q,\lambda,A}(M))$. In particular $\log V_{i,M}=o(2^{M^2})$.
+
+\sect{Checking the products and the budgets}\label{sec:collect}
+Each term of each first-power cell weight has total support at most $2\eta_i$, since it consists of two squares with individual support $\rho=\eta_i/2$. For the products with up to two placements per level and exponents at most two, the total support is at most
+\[
+                          8\sum_{i\ge1}\eta_i=.008<1 .
+\]
+Products of first powers have total support at most $.004$. Adding one detector square at support $.24$ in the one-prime calculation of Section~\ref{sec:second} leaves a total at most $.484<1/2$.
+
+At any extra distinct cell we need the second moment of its ordinary prime count. The diagonal is bounded by the single-mark calculation. Off the diagonal keep one mark and use the smooth square with profile $\psi$ on the other. The ordinary unrestricted shift average gives an upper limit at most $A+c_\psi A^2$ for this second moment against a product of first powers. All constants are independent of the other occupied test cells. This gives (ii), including for an empty product.
+
+The first moments multiply and equal one in the limit. The calculation of Sections~\ref{sec:growth}--\ref{sec:extension} bounds each second moment. For a finite mixed product of first and second powers, distinct cells have no common numerical shifts. Repeated shifts within one cell are treated by a finite list of equality patterns. For each pattern the continuous constants factor exactly, while the mean singular series factors in the limit by Sections~\ref{sec:avg}--\ref{sec:combine}. The same factorization holds with a single test or majorant in one particular cell. This gives both the mixed bound in (i) and the uniform lower bound on success. It completes the proof of Proposition~\ref{prop:weights}.\hfill$\square$
+
+\para{Fixed data in the analytic estimates.}
+In the finite-$X$ models a test whose tuple size does not yet fit its intervals may be set to zero. This affects no fixed test in the limit. We use only countably many fixed choices of functions and locations. A subsequential limit of the full family transfers the estimates for every fixed product. The constants for Fourier decay are used to compare the two later distances inside a stationary law, after the prime sums have been evaluated.
+
+\input{additions.tex}
+\sect{What remains for irrationality}\label{sec:gap}
+The estimates above concern the actual tail $T_n$, including every gap beyond the selected cell. A long cluster on its own does not provide that control. We now compare this to the arithmetic precision needed in the original problem.
+
+Suppose $S$ has reduced denominator $2^u d$ with $d$ odd. Then $dT_n$ is integral for $n\ge u$. If $e-b\ge u$, the recurrence implies
+\[
+                    dT_e\equiv-d W_b(e)\pmod{2^b}.
+\]
+In particular a prime from Theorem~\ref{th:bit} has
+\[
+                        T_e\ge2^{b-1}/d.
+\]
+At fixed $b$ this is compatible with every fixed bound $T_e<\epsilon\log X$ as $X$ grows. If one could obtain the same bit and $T_e/2^b\to0$ at ranks with $e-b\to\infty$, the lower bound would give a contradiction. This additional conclusion is open.
+
+\begin{claimbox}
+The normalized result supplies all fixed precision levels separately. The required arithmetic test compares the precision and the tail on the very same ranks. The constants in the proof do not justify letting the bit depth rise as fast as $\log_2\log X$.
+\end{claimbox}
+
+\para{Fixed versus growing moduli.}
+The earlier construction in \cite{window} makes a bit depth tend to infinity as a small fixed fraction of $\log_2\log X$. Its terminal gap itself is a multiple of the modulus. The present argument controls the normalized tail at fixed moduli. Combining the numerical strengths of the two conclusions would require a new uniform estimate.
+
+\sect{Formal and computational scope}\label{sec:audit}
+The proofs for prime distributions and the construction of stationary laws are analytic arguments. The accompanying Lean files verify the following steps at the \href{https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53}{revision used by Left to Solve}.
+\begin{itemize}[itemsep=4pt]
+\item \texttt{Amplify.lean} proves the ordered recurrence estimates, including the many-point bound and their applicability to the normalized prime tails.
+\item \texttt{TwoScales.lean} proves that a set of attainable mass pairs starting at zero infinite mass and admitting both transitions in \eqref{eq:options} cannot exist. The production of both transitions is the paper argument in Sections~\ref{sec:tilt}--\ref{sec:escape}.
+\item \texttt{Target.lean} checks the two bounds about the exit of the earlier group and the alternative between the target interval and exponential growth of the terminal height.
+\item \texttt{Palette.lean} checks the five-color transition and the subsequent move to the requested top bit, using the propagation result of \cite{window}.
+\end{itemize}
+These checks use Lean 4.33.1. The finite computations in the test directory verify examples and inequalities. They do not prove an asymptotic count.
+
+\begin{thebibliography}{9}
+\bibitem{large} OpenAI, \emph{Positive lower density of large prime gaps}, September 25, 2026. \href{https://github.com/openai/math/blob/main/preprints/Positive-lower-density-of-large-prime-gaps-September-25-2026/main.pdf}{Manuscript}, especially Proposition 5.1, the Fourier calculation after (29), Lemma 5.4 and the cancellation construction of Sections 3--4.
+\bibitem{maynard} J. Maynard, \emph{Dense clusters of primes in subsets}, Compositio Math. 152 (2016), 1517--1554. \href{https://arxiv.org/abs/1405.2593}{arXiv:1405.2593}. See the product profiles in the multidimensional sieve.
+\bibitem{single} signozian, \emph{Forecasting a single prime gap}, 2026. \href{https://github.com/signozian/open-math-agents/commit/7a5247fa474fbe1abe40f70d1c604096a3cabe92}{Paper and Lean sources}.
+\bibitem{window} signozian, \emph{Prime gaps and the binary series of Erd\H os 251}, 2026. \href{https://github.com/signozian/open-math-agents/commit/c897e30954886e17282c06917873f99a7a2fed77}{Research notes and Lean sources}, including \texttt{Remote.lean} and \texttt{GrowingBit.lean}.
+\end{thebibliography}
+\end{document}
