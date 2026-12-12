@@ -1,0 +1,623 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath,microtype,booktabs,xcolor,enumitem,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{14273B}
+\definecolor{accent}{HTML}{006862}
+\definecolor{graytext}{HTML}{516478}
+\definecolor{pale}{HTML}{EFF7F5}
+\hypersetup{linkcolor=accent,urlcolor=accent,citecolor=accent,pdftitle={A two-bit test for the prime binary series},pdfauthor={signozian}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{graytext}ERD\H OS 251 \quad / \quad NUMBER THEORY}
+\fancyhead[R]{\small\sffamily\color{graytext}RESEARCH NOTE \quad 12 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{graytext}signozian \quad\textbar\quad A two-bit test for the prime binary series}
+\fancyfoot[R]{\small\sffamily\color{graytext}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\Large}{\thesection}{.65em}{}
+\titleformat{\subsection}{\color{accent}\sffamily\bfseries\large}{\thesubsection}{.7em}{}
+\titlespacing{\section}{0pt}{11pt}{6pt}
+\titlespacing{\subsection}{0pt}{9pt}{5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 1pt}
+\setlist{nosep,leftmargin=1.6em}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\SSS}{\mathfrak S}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\A}{\mathcal A}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\sect}[1]{\clearpage\section{#1}}
+\newtcolorbox{claimbox}{colback=pale,colframe=accent,boxrule=0pt,leftrule=2pt,arc=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,before skip=6pt,after skip=6pt}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\para}[1]{\par\textbf{#1}\quad}
+\linespread{1.18}\raggedbottom
+\emergencystretch=1.4em
+\newcommand{\II}{\mathcal I}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\fr}[1]{\left\{#1\right\}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\eul}{\mathrm e}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\bits}{\operatorname{bits}}
+\renewcommand*{\HyperDestNameFilter}[1]{boolean.#1}
+\newcommand{\Tgt}{\mathcal T}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Ff}{\mathcal F}
+\newcommand{\Zz}{\mathcal Z}
+\newcommand{\Ii}{\mathcal I}
+\newcommand{\Mass}{\mathsf M}
+\newcommand{\law}{\mathcal L}
+\newcommand{\xbar}{\overline x}
+\newcommand{\HHh}{\mathsf H}
+\newcommand{\De}{\mathsf D}
+\newcommand{\cutoff}{\mathsf z}
+\newcommand{\raw}{\mathsf Z}
+\newcommand{\bit}{\mathsf B}
+\newcommand{\cardI}{\Delta}
+\newcommand{\sift}{\mathcal R}
+\newcommand{\mean}{\mathbb E}
+\newcommand{\yes}{\mathsf Y}
+\newcommand{\rate}{\mathsf p}
+\newcommand{\gain}{\mathsf D}
+\newcommand{\cnt}{\mathsf A}
+\newcommand{\signalc}{\mathsf C}
+\newcommand{\eph}[1]{\mathrm{e}(#1)}
+\begin{document}
+{\color{ink}\sffamily\bfseries\fontsize{23}{26}\selectfont
+A two-bit test for the prime binary series\par}
+\vspace{2pt}
+{\sffamily\color{graytext}signozian \enspace / \enspace Research on Erd\H os Problem 251\par}
+\medskip
+Let $p_0=2,p_1=3,\dots$ be the primes. We study $S=\sum_{i\ge0}p_i/2^{i+1}$. Given an integer $n$ we take the last $k$ primes strictly below $n$, form a weighted sum modulo $2^k$ and ask whether its two highest bits are both zero. We compare how often this happens in two samples.
+\begin{claimbox}
+\textbf{The comparison.} Put $N=2^j$. The first sample contains all integers in $(p_N,p_{2N}]$. For the second, remove multiples of small primes until at most $1.09N$ integers remain. All primes in the interval survive.
+
+If $S$ is rational, then on every sufficiently late band the fraction of yes answers in the second sample must exceed that in the first by \textbf{more than six percentage points}. The test reads
+\[
+                        k=(1+o(1))\log_2\log N
+\]
+earlier primes. A second version inspects three leading bits, allows up to $1.41N$ survivors and gives a margin of 2.5 percentage points.
+\end{claimbox}
+
+It would suffice to find arbitrarily late bands where either difference is at most its stated margin. This is open. The proof of the implication to the exact statement of Problem 251 is checked in Lean 4.33.1. It uses no hypothesis on the distribution of prime tuples or the weighted tails.
+
+\para{What changed.}
+The previous criterion \cite{small} used a signed divisor sum and sought a saving by a power of the logarithm. Here the inputs are two proportions and the thresholds are absolute constants. A bounded periodic function controls the effect of a gap even when that gap crosses many full periods. Section~\ref{sec:preset} gives a version whose parameters are known before the first observation. Section~\ref{sec:counts} separates the finite observations from the limiting assertion.
+
+\sect{Two samples, one integer remainder}\label{sec:rule}
+Let $\ell(x)=\lfloor\log_2 x\rfloor$ for $x\ge1$. We use zero-based ranks and set
+\[
+ N=2^j,\quad I=(p_N,p_{2N}]\cap\mathbb Z,\quad
+ \Delta=|I|,\quad u=\ell(j),\quad k=u+\ell(u+1)+4,\quad Q=2^k .
+\]
+Let $d$ be the largest factorial whose square is at most $u+1$. Every fixed positive integer eventually divides $d$. Our first calibration is
+\begin{equation}\label{eq:t}
+          b=d\floor{\frac{50QN}{219\Delta d}}.
+\end{equation}
+Only sufficiently large $j$ are needed. In particular $b>0$ there. The measured length $\Delta$ is used in this calibration.
+
+For $n\in I$ let $e=\pi(n-1)-1$, so $p_e<n\le p_{e+1}$. For a history of $l$ primes form
+\begin{equation}\label{eq:code}
+ C_l(n)=n+\sum_{i=0}^{l-1}2^i p_{e-i},\qquad
+ Z_l(n)=(-bC_l(n))\bmod 2^l .
+\end{equation}
+Use the remainder in $[0,2^l)$. Define the bits
+\[
+ B_2(n)=\1_{\{Z_k(n)<2^{k-2}\}},\qquad
+ B_3(n)=\1_{\{Z_{k+1}(n)<2^{k-2}\}} .
+\]
+The two tests thus have the same numerical threshold. They have different moduli. Neither sum includes the prime at $n$ if $n$ happens to be prime.
+
+Let $\sift_z=\{n\in I:P^-(n)>z\}$, where $P^-$ denotes least prime factor. For $r=109,141$ choose the smallest nonnegative integer $z\le p_N$ such that $100|\sift_z|\le rN$. Write $S_r$ for the resulting sample. For a finite nonempty set $D$ write $\rate_D(B)=|D|^{-1}\sum_{n\in D}B(n)$.
+
+\begin{theorem}\label{th:main}
+If $S$ is rational, then on all sufficiently late bands
+\[
+ \rate_{S_{109}}(B_2)-\rate_I(B_2)>.06,\qquad
+ \rate_{S_{141}}(B_3)-\rate_I(B_3)>.025 .
+\]
+\end{theorem}
+
+\sect{Elementary bounds for a band}\label{sec:room}
+Put $g_e=p_{e+1}-p_e$ and $T_e=\sum_{i\ge0}g_{e+i}/2^{i+1}$. The basic identities are
+\[
+ \begin{split}
+ p_e+T_e&=\sum_{i\ge0}p_{e+i}/2^{i+1},\\
+ T_{e+1}&=2T_e-g_e,\qquad
+ T_e=2^lT_{e-l}-W_l(e),\\
+ W_l(e)&=\sum_{i=1}^{l}2^{i-1}g_{e-i}\qquad(e\ge l).
+ \end{split}
+\]
+The elementary estimates of \cite{window,one} give, for $j\ge8$,
+\begin{equation}\label{eq:room}
+  Nj/18\le\Delta\le p_{2N}\le32Nj,\qquad
+             Q>2jd^2,\qquad 2k\le N.
+\end{equation}
+In particular for $j\ge32$, $p_{2N}\le p_N^2$. Every composite in $I$ has a prime factor at most $p_N$. At $z=p_N$ exactly $N$ integers survive, so each stopping rule in Section~\ref{sec:rule} is well defined.
+
+\begin{lemma}\label{lem:cap}
+Set $c_0=4j+24$ and $l_0=N-c_0-1$. For $j\ge32$,
+\[
+  10000(c_0+2)\le N,\qquad
+  \sum_{i=0}^{l_0-1}T_{N+i+1}\le\Delta+1 .
+\]
+Consequently for any $P>0$ the sum of $\min(T_{e+1},P)$ over $N\le e<2N$ is at most $\Delta+1+(c_0+1)P$.
+\end{lemma}
+\begin{proof}
+The first inequality follows by induction from $j=32$. By \cite{window}, a sum of $l$ successive heights from rank $s$ is bounded by
+\[
+          p_{s+l+c}-p_s+100(p_{s+l+c}+8)^2\,2^{-c}
+\]
+for every integer $c\ge0$. Use $s=N+1$, $l=l_0$ and $c=c_0$. The endpoint is $2N$. The bound $p_{2N}+8\le280N^2$ gives a final error below one. The omitted $c_0+1$ ranks cost at most $P$ each in the truncated sum.
+\end{proof}
+
+\sect{The parameters of the circle}\label{sec:circle}
+Take $M=4$ and $l=k$, or $M=8$ and $l=k+1$. Use the common length $H=Q/(4b)$ and put
+\[
+ P=MH=\frac{2^l}b,\qquad
+           \gamma=\frac2{M-1},\qquad q=\frac{1+\gamma}2 .
+\]
+The physical period is $P$. The constant $q$ is $5/6$ in the two-bit case and $9/14$ in the three-bit case.
+\begin{lemma}\label{lem:tuned}
+For all sufficiently large $j$ the calibration in \eqref{eq:t} satisfies
+\[
+            H\ge10000,\qquad
+            1.095\Delta\le HN\le1.10\Delta .
+\]
+In either case $qH|S_r|\le\Delta$ with the corresponding $r$.
+\end{lemma}
+\begin{proof}
+For $d\ge150000$ the quantity in the floor in \eqref{eq:t} is at least 219 by \eqref{eq:room}. The lower bound on $H$ follows by rounding down. The extra cost of that rounding is a factor at most $220/219$. Hence $HN/\Delta$ lies between $219/200$ and $220/200$. Also $\Delta/N\ge j/18$, so $j\ge180000$ ensures the required lower bound on $H$. For the last assertion compute
+\[
+           (5/6)\cdot1.10\cdot1.09<1,\qquad
+           (9/14)\cdot1.10\cdot1.41<1 .
+\]
+\end{proof}
+
+\para{The real quantity detected by the remainder.}
+For $n=p_e+h$, $1\le h\le g_e$, write
+\[
+                  F(n)=2T_e-h=p_{e+1}-n+T_{e+1}.
+\]
+Suppose $S$ is rational. On every sufficiently late band, $bS$ and thus every $bT_i$ are integral. The identity
+\[
+  2W_l(e)+h+2^lp_{e-l}=C_l(n)
+\]
+then gives $bF(n)\equiv-bC_l(n)\bmod 2^l$. Consequently the bit being tested is exactly $\1_{\{F(n)\bmod P<H\}}$. The congruence is valid without an upper bound on the real height.
+
+\sect{Counting all the crossings of the arc}\label{sec:primitive}
+Use the least nonnegative real remainder $r(x)=x-P\lfloor x/P\rfloor$. Define
+\[
+       B(x)=\1_{\{r(x)<H\}},\qquad c=\frac{H+1}P,\qquad
+       A(x)=\min(r(x),H+1)-c\,r(x).
+\]
+Here $B$ is a periodic indicator on real heights. On the prime band it is evaluated at $F(n)$. We have $0\le A(x)\le H+1$, $0\le c\le\gamma\le1$.
+
+\begin{lemma}\label{lem:daily}
+For every real $x$,
+\[
+                    B(x)\le c+A(x+1)-A(x).
+\]
+\end{lemma}
+\begin{proof}
+If $r(x)+1<P$, the right side is the increase of $\min(r,H+1)$ during this step. It is nonnegative and equals one whenever $r(x)<H$. If $r(x)+1\ge P$, then $B(x)=0$ and $A(x)\le c$ since $r(x)\ge P-1$. The result follows from $A(x+1)\ge0$.
+\end{proof}
+
+In the gap ending at $p_{e+1}$ the real arguments $F(n)$, in reverse order, run through $T_{e+1},T_{e+1}+1,\dots,T_{e+1}+g_e-1$. Thus
+\begin{equation}\label{eq:gap}
+       \sum_{p_e<n\le p_{e+1}}B(F(n))
+            \le cg_e+A(2T_e)-A(T_{e+1}).
+\end{equation}
+This holds even if the gap crosses many periods.
+
+\begin{claimbox}
+The extra unit in $H+1$ makes the discrete inequality valid at every endpoint of the arc. After summation the bounded differences of $A$ account for a change of state. The coefficient $c$ of the length will cancel against a term in the next inequality.
+\end{claimbox}
+
+\sect{The change of state at a prime}\label{sec:jump}
+\begin{lemma}\label{lem:arc}
+For every $x\ge0$,
+\begin{equation}\label{eq:arc}
+ A(2x)-A(x)\le qH B(x)-\gamma H+(\gamma-c)\min(x,P)+2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $0\le x<P/2$ add $cx$ to the left side to get
+\[
+                     \min(2x,H+1)-\min(x,H+1).
+\]
+When $x<H$, this is at most $\min(x,H-x)+1$. The two lines $x$ and $H-x$ meet at $H/2$. Since $0\le\gamma\le1$, we have
+\[
+             \min(x,H-x)\le(1-\gamma)H/2+\gamma x .
+\]
+Use $q-\gamma=(1-\gamma)/2$. For $H\le x<P/2$ the difference of the two minima is at most one, while $\gamma(x-H)\ge0$. Both cases give \eqref{eq:arc}.
+
+If $P/2\le x<P$, then $x\ge H+1$. The expression $A(2x)-A(x)+cx$ is now
+\[
+                          \min(2x-P,H+1).
+\]
+Since $\gamma(P-H)=2H$, we have
+\[
+                   \min(2x-P,H)\le\gamma(x-H).
+\]
+Indeed the two lines on the left cross at $(P+H)/2$, where the right side equals $H$. Below this crossing the rising line has slope two and above it the minimum is constant. The extra unit in $H+1$ fits in the error term.
+
+Finally, for $x\ge P$, the left side of \eqref{eq:arc} is at most $H+1$. Even if $B(x)=0$ the right side is
+\[
+                \gamma(P-H)-cP+2=H+1 .
+\]
+\end{proof}
+
+The proof does not discard ranks at which the height is large. It uses a truncated height in the cost and still counts the positive values of the bit at the end of the gap.
+\sect{The numerical margins}\label{sec:aggregate}
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Let $Y$ count the yes answers at the $N$ prime endpoints in $I$. Let $L$ count the yes answers in all of $I$. In \eqref{eq:gap} insert $A(2T_{e+1})$ and subtract it again. Sum over $N\le e<2N$ and use \eqref{eq:arc} at $x=T_{e+1}$. Since $F(p_{e+1})=T_{e+1}$, the sum of the corresponding $B(x)$ is $Y$. The differences of $A(2T_e)$ telescope. We obtain
+\[
+  L\le c\Delta+H+1+qH Y-\gamma HN+
+            (\gamma-c)\sum_{N\le e<2N}\min(T_{e+1},P)+2N.
+\]
+Use Lemma~\ref{lem:cap}, $0\le\gamma-c\le1$ and collect the two multiples of $\Delta$. This gives
+\[
+ L\le qH Y-\gamma(HN-\Delta)
+                      +(c_0+1)P+H+2+2N.
+\]
+With $P\le8H$, $H\ge10000$ and $N\ge10000(c_0+2)$, the last four terms together are at most $HN/800$.
+
+Let $D\subseteq I$ contain every prime endpoint and satisfy $qH|D|\le\Delta$. Then $qH Y\le\Delta\rate_D(B)$, writing $B$ here for the corresponding bit at the integer observation. Thus
+\begin{equation}\label{eq:adv}
+       \rate_D(B)-\rate_I(B)\ge
+                      \gamma\left(\frac{HN}{\Delta}-1\right)
+                                    -\frac{HN}{800\Delta}.
+\end{equation}
+Use Lemma~\ref{lem:tuned}. At $M=4$ the right side is at least
+\[
+                  (2/3)\cdot .095-1.10/800>.06.
+\]
+At $M=8$ it is at least $(2/7)\cdot.095-1.10/800>.025$.
+\end{proof}
+
+The proof works for every sample meeting the two stated requirements. The adaptive sieves are one explicit pair of such samples. The strength of \eqref{eq:adv} does not depend on which extra composite integers survive.
+
+\sect{A rule fixed in advance}\label{sec:preset}
+Here is another choice, with no measured band length in the rule. Use the same $k,Q,d$ and replace \eqref{eq:t} by
+\[
+      b=d\max\left(1,\floor{\frac{25Q}{76jd}}\right).
+\]
+Use least-prime-factor cutoffs $z_2=2^{\lfloor12j/25\rfloor}$ and $z_3=2^{\lfloor2j/5\rfloor}$ for the two-bit and three-bit tests. Both use the same history formula \eqref{eq:code}. As before, evaluate before admitting $n$ into the history.
+
+\begin{theorem}\label{th:preset}
+If $S$ is rational then, for these choices and all sufficiently large $j$,
+\[
+    \rate_{\sift_{z_2}}(B_2)-\rate_I(B_2)>.06,\qquad
+    \rate_{\sift_{z_3}}(B_3)-\rate_I(B_3)>.025.
+\]
+\end{theorem}
+\begin{proof}
+The quantity inside the floor tends to infinity by $Q>2jd^2$ and $d\to\infty$. Hence $H=Q/(4b)\sim 19j/25$. By the prime number theorem $p_N\sim Nj\log 2$, $p_{2N}\sim2Nj\log 2$, so
+\[
+             \frac{HN}{\Delta}\longrightarrow
+                \frac{19}{25\log2}=1.0964\ldots
+\]
+lies strictly within the range of Lemma~\ref{lem:tuned}. Section~\ref{sec:semiprimes} shows that the two sample sizes divided by $N$ tend respectively to
+\[
+        1+\log(13/12)<1.09,\qquad
+        1+\log(3/2)<1.41 .
+\]
+Therefore the proof using \eqref{eq:adv} applies.
+\end{proof}
+
+\para{Scope of the formal result.}
+The declaration \texttt{Boolean251.top\_pinned} takes the finite inequalities on $H$, the band length and the relevant sample size as part of the test. The verification that these extra inequalities hold eventually uses the prime number theorem on paper. In contrast, the adaptive statement \texttt{Boolean251.direct\_pinned} does not require the prime number theorem.
+
+\sect{Counting primes and semiprimes after sieving}\label{sec:semiprimes}
+Write $X=p_N$, $Y=p_{2N}$ and $z=2^{\lfloor\alpha j\rfloor}$ for fixed $1/3<\alpha<1/2$. Then $\log z/\log X\to\alpha$ and $Y/X\to2$. Since $z^3>Y$ eventually, a surviving composite is a product $p q$ of two primes with $z<p\le q$. We claim
+\begin{equation}\label{eq:roughcount}
+ \frac{|\sift_z|}{N}\longrightarrow
+                    1+\log\left(\frac{1-\alpha}{\alpha}\right).
+\end{equation}
+
+For $z<p\le\sqrt X$, the larger prime $q$ is automatically greater than $p$ when $X<pq\le Y$. The contribution from $\sqrt X<p\le\sqrt Y$ to the composite count is $O(\pi(\sqrt Y)^2)=o(N)$. This includes the possible squares. The main contribution is
+\[
+               \sum_{z<p\le\sqrt X}\big(\pi(Y/p)-\pi(X/p)\big).
+\]
+The two arguments tend to infinity uniformly and their ratio tends to two. Also $\log(Y/p)=\log(X/p)+O(1)$. Thus by the prime number theorem this sum is asymptotic to
+\[
+      \frac{\Delta}{\log X}
+                \sum_{z<p\le\sqrt X}
+                     \frac{1}{p(1-\log p/\log X)}.
+\]
+We have $\Delta/\log X\sim N$. By partial summation, or by partitioning the compact interval of exponents and using Mertens' estimate for the reciprocal sum of primes \cite{mertens}, the sum tends to
+\[
+        \int_\alpha^{1/2}\frac{ds}{s(1-s)}
+                       =\log\left(\frac{1-\alpha}{\alpha}\right).
+\]
+Adding the $N$ primes proves \eqref{eq:roughcount}. No estimate for pairs of shifted primes is used here. Both factors in the composite count are summed over their full allowed ranges.
+
+\sect{A consequence at the critical history length}\label{sec:harmonic}
+The following formulation has an extra width independent of $j$. For an integer $B\ge1$ put $l=u+B$. Write $\mathrm e(x)=\exp(2\pi\mathrm i x)$ and let
+\[
+   D_{j,B}(m)=
+     \mean_{n\in S_{109}}\eph{m C_l(n)/2^l}
+                 -\mean_{n\in I}\eph{m C_l(n)/2^l},
+\]
+with uniform sample means. Here $C_l$ is the same sum of positions as in \eqref{eq:code}. No multiplier appears inside its definition.
+\begin{theorem}\label{th:harmonic}
+There are absolute constants $\delta>0$ and $K<\infty$ with the following property. If $S$ is rational, then for every sufficiently large fixed $B$ and all sufficiently large $j$ depending on $B$,
+\[
+                  \max_{1\le m\le K2^B}|D_{j,B}(m)|\ge\delta .
+\]
+\end{theorem}
+\begin{proof}
+Fix $d_0\ge1$ with $d_0S$ integral. Repeat the two-bit argument with $Q=2^{u+B}$ and $b=d_0\floor{50 QN/(219\Delta d_0)}$. The quantity inside the floor is at least $50\cdot2^{B-1}/(219\cdot32d_0)$ by \eqref{eq:room}, so it exceeds 219 for all sufficiently large $B$. The same bounds on $H$ follow. Also $b\le 5\cdot2^B$ by $\Delta\ge Nj/18$. We only need $l\le N$, which holds for each such fixed $B$ and large $j$. The general finite argument gives a discrepancy greater than $.06$ for
+\[
+                 \xi(n)=\{-b C_l(n)/Q\}\in[0,1/4).
+\]
+We use braces for the fractional part.
+
+On each prime gap these points move around the circle in steps of $1/P$ in absolute value, with $P=Q/b=4H$. Any half-open arc of length $\eta$ contains at most $(\eta P+1)(2+g_e/P)$ observations from that gap. Unroll the progression on the line and count the translates of the arc that it can meet. This bounds the ordinary proportion by
+\[
+                (\eta P+1)(2N/\Delta+1/P)\le10\eta+o(1)
+\]
+for each fixed $\eta>0$. We use $PN/\Delta\le4.4$.
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\sect{A fixed finite set of harmonics}\label{sec:fejer}
+\begin{proof}[Conclusion of the proof of Theorem~\ref{th:harmonic}]
+Let $\eta=1/4000$ and choose a continuous periodic function $f$ that equals one on $[0,1/4]$, drops linearly to zero on the two exterior intervals of length $\eta$ and is zero on the rest of the circle. Passing from the indicator to $f$ can only increase the first sample mean. The increase in the ordinary mean is at most $20\eta+o(1)$ by the preceding estimate, including the boundary at $1/4$. Thus the difference for $f$ is greater than $.05$ eventually.
+
+Approximate this single function uniformly to within $.005$ by a trigonometric polynomial $\sum_{|h|\le M}c_h\mathrm e(hx)$, for instance by a Fej\'er mean. Its constant term cancels, leaving
+\[
+           .04\le \left|\sum_{0<|h|\le M}c_h D_{j,B}(-hb)\right| .
+\]
+The quantities for opposite indices are complex conjugates. Take $K=5M$ and $\delta=.04/\sum_{0<|h|\le M}|c_h|$. Both constants are absolute. No frequency bound increasing with $j$ is required when $B$ is fixed.
+\end{proof}
+
+\begin{claimbox}
+The remaining estimate can therefore also be stated as a question about two distributions on a circle. For each fixed $B$ and each fixed number of harmonics, can the differences of all those harmonics be made arbitrarily small on the same arbitrarily late bands? An affirmative answer would prove irrationality.
+\end{claimbox}
+
+The harmonic formulation is a paper consequence. In particular it asks about the distribution of a moving function of the \emph{previous} prime positions on the integers selected by the sieve. Equidistribution of single primes in arithmetic progressions does not establish this joint assertion. The number of previous positions still grows, even with fixed $B$.
+\sect{A second bit based on a deadline}\label{sec:deadline}
+We give another comparison that tolerates a larger sample. Use $k,Q,d$ from Section~\ref{sec:rule}, with $d$ itself as multiplier. At rank $e$ define
+\[
+     U_e=\frac{Q-(dW_k(e)\bmod Q)}d,\qquad
+     D_e=\floor{2U_e}.
+\]
+Thus $0<U_e\le Q/d$. For an integer half-width $a$ and $p_e<n\le p_{e+1}$, the new bit is
+\begin{equation}\label{eq:alarm}
+          L_a(n)=\1_{\{0\le D_e-(n-p_e)<2a\}}.
+\end{equation}
+The bit is assigned before updating the state at a prime. It asks whether the integer falls in the final $2a$ places up to and including the deadline. The bit is zero after a missed deadline.
+
+For a sample $D\subseteq I$ containing all prime endpoints and satisfying $|D|\le3N/2$ write $d_a=\rate_D(L_a)-\rate_I(L_a)$. In particular use the first cutoff with that many or fewer survivors.
+\begin{theorem}\label{th:bit}
+Suppose $S$ is rational and put $a=\lfloor\Delta/(12N)\rfloor$. For all sufficiently large $j$ and every such $D$ we have
+\[
+                         d_{7a}>.02,\qquad
+                     (d_{6a}+d_{9a})/2>.08.
+\]
+\end{theorem}
+The three full widths are $14a$, $12a$ and $18a$. We will prove the assertion for every positive integer $a$ with
+\begin{equation}\label{eq:scale}
+              10000\le a,\qquad 12aN\le\Delta\le12.1aN.
+\end{equation}
+The displayed choice in the theorem works for $j\ge2160000$ by \eqref{eq:room} and rounding. Alternatively $a=\floor{23j/400}$ works when $j\ge180000$ and $.692jN\le\Delta\le.694jN$. The latter two comparisons hold eventually by the prime number theorem. The same applies to $D=\sift_{z_3}$ by \eqref{eq:roughcount}.
+
+A related test in \texttt{OneBit.lean} uses half-width $\floor{7\Delta/(12N)}+1$ and a margin of one percentage point. We give its shorter proof below before deriving the sharper bounds.
+
+\sect{Occupancy of the final part of a gap}\label{sec:tent}
+Define
+\[
+        R_a(x)=(2a-\floor{x})_+,\qquad
+        J_a(x)=R_a(x)-R_a(2x),\qquad
+        I_a(x)=\1_{\{x<2a\}}\quad(x\ge0).
+\]
+Here $y_+=\max(y,0)$. For the ideal deadline $\floor{2T_e}$, the bit at $p_{e+1}$ is $I_a(T_{e+1})$, since $\floor{2T_e}=g_e+\floor{T_{e+1}}$. The number of yes answers in the entire gap is exactly
+\begin{align*}
+        R_a(T_{e+1})-R_a(2T_e)
+          &= J_a(T_{e+1})+R_a(2T_{e+1})-R_a(2T_e).
+\end{align*}
+This follows by counting the integers in the intersection of the gap and the last $2a$ places before its ideal deadline. We always have $0\le J_a(x)\le aI_a(x)$. Indeed for $\lfloor x\rfloor<a$ the difference is at most $\floor x+1\le a$. For $\floor x\ge a$ use $R_a(x)\le a$ and $R_a(x)=0$ for $x\ge2a$.
+
+When $dS$ is integral the two deadlines agree for $T_e<Q/d$ by the recurrence. The number of possible exceptions is at most
+\[
+      W=\sum_{N\le e<2N}\frac{dT_e}{Q}\le15N/d
+\]
+by \eqref{eq:room} and the bound $\sum_{N\le e<2N}T_e\le30Nj$ in \cite{window}. This tends to zero as a proportion of $N$. The observed deadline contributes at most $2a$ ordinary locations per gap, even in an exception.
+
+Let $F_a$ denote the number of yes answers in $I$ and $Y_a$ their number in $D$. Write $\sum'$ for summation at $x=T_{e+1}$ over $N\le e<2N$. Telescoping gives
+\begin{equation}\label{eq:two}
+             Y_a\ge\sum' I_a(x)-W,\qquad
+             F_a\le\sum' J_a(x)+2a(W+1).
+\end{equation}
+The error is uniform in the sample $D$. We only used that all prime endpoints are present in that sample.
+
+\sect{First comparison with the triangular bound}\label{sec:first}
+Take $10000\le d/15$, $j\ge32$ and
+\[
+             \Delta\le1.74aN,\qquad aN\le.585\Delta,\qquad a>0.
+\]
+These two scale inequalities hold for $a=\lfloor7\Delta/(12N)\rfloor+1$ when $j\ge18000$. They also hold for $a=\lfloor2j/5\rfloor$ at the same $j$ if $.692jN\le\Delta\le.694jN$. By Lemma~\ref{lem:cap}, $P_a=\sum'I_a(x)$ satisfies
+\[
+                  P_a\ge l_0-\frac{\Delta+1}{2a}\ge.129N .
+\]
+In fact among the first $l_0$ ranks there can be at most $(\Delta+1)/(2a)$ heights of size at least $2a$. Inserting $J_a\le aI_a$ into \eqref{eq:two} gives
+\begin{align*}
+ \frac{2Y_a}{3N}-\frac{F_a}{\Delta}
+     &\ge\frac{2(P_a-W)}{3N}-\frac{a(P_a+2W+2)}{\Delta}\\
+     &\ge (2/3-.585)\cdot .129
+                  -\frac{2/3+4\cdot .585}{10000}>.01.
+\end{align*}
+If $|D|\le3N/2$ the same conclusion holds for $d_a$. The normalized first expression works even without the size restriction.
+
+\para{Two better pointwise estimates.}
+To obtain Theorem~\ref{th:bit}, we retain more of the dependence on height. The following two inequalities hold at all real $x\ge0$.
+\begin{align}
+ 8a I_{7a}(x)-J_{7a}(x)
+           &\ge R_{7a}(x)/7-1,\label{eq:one}\\
+ 8a\big(I_{6a}(x)+I_{9a}(x)\big)
+      -J_{6a}(x)-J_{9a}(x)
+           &\ge R_{9a}(x)/3-2.\label{eq:both}
+\end{align}
+These estimates replace counting by a lower bound with a linear dependence on $x$. This gives enough room to use a large fixed margin. We verify both with elementary inequalities next.
+
+\sect{The two thresholds together}\label{sec:pointwise}
+Write $y=\lfloor x\rfloor$. Set $K_t(y)=\min(y,(2t-y)_+)$ for $y\ge0$. Since $\floor{2x}\le2y+1$,
+\[
+                    J_t(x)\le K_t(y)+1 .
+\]
+For \eqref{eq:one} it suffices to check
+\[
+       8a\1_{\{y<14a\}}-K_{7a}(y)\ge(14a-y)_+/7.
+\]
+On $0\le y<14a$ the critical point is $y=7a$, where both sides equal $a$. The left side decreases with slope $-1$ up to that point and increases with slope one afterwards. From $14a$ on both sides vanish.
+
+For \eqref{eq:both}, consider
+\[
+       8a\big(\1_{\{y<12a\}}+\1_{\{y<18a\}}\big)-
+                   K_{6a}(y)-K_{9a}(y).
+\]
+On the successive half-open intervals the expression is as follows.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+range of $y$ & expression\\
+\midrule
+$[0,6a)$ & $16a-2y$\\
+$[6a,9a)$ & $4a$\\
+$[9a,12a)$ & $2y-14a$\\
+$[12a,18a)$ & $y-10a$\\
+$[18a,\infty)$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every entry is at least $(18a-y)_+/3$. Equality holds at $6a$ and at $12a$. This proves \eqref{eq:both}. The Lean proof checks the integer inequalities using the bound on $\floor{2x}$.
+
+\para{A lower bound for the right sides.}
+For every $t\ge0$ the sum satisfies
+\begin{equation}\label{eq:slack}
+                     \sum'R_t(x)\ge 2t l_0-(\Delta+1)
+\end{equation}
+by keeping just the first $l_0$ terms, bounding $R_t(x)\ge 2t-x$ and using Lemma~\ref{lem:cap}. Only the retained heights need a bound on their total.
+
+\sect{Completing the deadline argument}\label{sec:finish}
+\begin{proof}[Proof of Theorem~\ref{th:bit}]
+Use \eqref{eq:scale}. Put $G_t=8aY_t-F_t$. Since $8a|D|\le 12aN\le\Delta$, we have $G_t\le\Delta d_t$.
+
+For the single width, use \eqref{eq:two} and \eqref{eq:one} to obtain
+\[
+ G_{7a}\ge\frac17\sum'R_{7a}(x)-N-22aW-14a .
+\]
+For the pair of widths, use \eqref{eq:two} and \eqref{eq:both} to give
+\[
+ G_{6a}+G_{9a}\ge\frac13\sum'R_{9a}(x)-2N-46aW-30a.
+\]
+At sufficiently late $j$ we have $W/N\le1/10000$, $l_0/N\ge9999/10000$ and $1/N\le1/10000$. From \eqref{eq:slack} it follows that
+\begin{align*}
+ \frac{G_{7a}}{aN}
+   &\ge\frac{14\cdot .9999-12.1-.0001}{7}-.0037
+                                      > .02\cdot12.1 ,\\
+ \frac{G_{6a}+G_{9a}}{aN}
+   &\ge\frac{18\cdot .9999-12.1-.0001}{3}-.0078
+                                      > .16\cdot12.1 .
+\end{align*}
+Divide by $\Delta/(aN)\le12.1$ and average the two proportions in the second case. This proves both inequalities.
+\end{proof}
+
+\para{Why the two tests are different.}
+The leading-bit test counts returns to an arc at every crossing of a period. The deadline test stops after the first deadline. Its proof can afford to discard exceptional ranks because their total cost is proportional to the width of the final interval. Formula~\eqref{eq:arc} instead keeps all the returns.
+
+The finite thresholds leave an open problem about actual primes. For example, a bound of eight percentage points or less for the average of the two differences on an unbounded sequence would contradict Theorem~\ref{th:bit} and prove irrationality.
+\sect{Finite comparisons}\label{sec:counts}
+The scripts evaluate both types of forecast on 21 consecutive bands, $8\le j\le28$. The numerical examples use the first cutoff meeting the requested size rule even at $j<32$, where the Lean definition returns a dummy cutoff. This difference concerns only the initial range excluded by the theorem. The tables record the actual sizes and cutoffs.
+
+The following entries are differences in \emph{percentage points}, calculated as 100 times the survivor proportion minus 100 times the ordinary proportion. Both columns use \eqref{eq:t} and the adaptive cutoffs.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$j$ & two leading bits & three leading bits\\
+\midrule
+14 & $-.032536$ & $.227999$\\
+18 & $-.005859$ & $.032808$\\
+22 & $-.004666$ & $.004364$\\
+25 & $-.012724$ & $-.000995$\\
+26 & $-.001830$ & $.001179$\\
+27 & $.003448$ & $-.003600$\\
+28 & $.000980$ & $.000203$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At $j=28$ the band is $(5750079077,11891268407]$. For the two-bit test there are $1,535,397,482$ yes answers among $6,141,189,330$ integers, and $73,155,260$ among $292,590,488$ survivors. The least-factor cutoff is $55,399$. Thus the two rates are approximately $25.001631\%$ and $25.002610\%$.
+
+\begin{claimbox}
+The six-point lower bound would apply eventually under rationality. The displayed bands are much too early for the theorem. In particular $d=2$ on all of them and $H$ is far below the cutoff used in the proof. The data neither contradict the finite theorem nor establish the required unbounded sequence.
+\end{claimbox}
+
+The independent direct sieve compares all 36 leading-bit rows in the first nine bands against \eqref{eq:code}. The main pass instead updates an integer by doubling and adding each new gap. It observes a prime endpoint before inserting that prime into the state.
+
+\sect{Testing the real-height comparison}\label{sec:true}
+The other table compares \eqref{eq:alarm} with the ideal version using $\floor{2T_e}$ in place of $D_e$. This ideal version requires information about future prime positions. It is included to check the effect of replacing real heights by predicted ones.
+
+We enclose $T_{e+1}$ from the first 112 gaps starting there. Put $r=e+1+112$ and compute their exact integer fold $W_{112}(r)$. The recurrence gives
+\[
+          2^{112}T_{e+1}=W_{112}(r)+T_r .
+\]
+From the polynomial estimate in \cite{window} we may use the upper bound $17(r+2)^2+34(r+2)+51$ on the omitted $T_r$. The integers on division by $2^{112}$ and rounding down at both ends must agree. The program stops on ambiguity. They agree throughout this run. An independent 160-gap calculation verifies the first nine bands.
+
+For $j=28$, the scale $a=\lfloor\Delta/(12N)\rfloor$ equals one and the first cutoff with at most $1.5N$ survivors is $5,563$. The following comparisons again use percentage points.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+full widths & observed deadline & ideal deadline\\
+\midrule
+14 & $-.009449$ & $11.751584$\\
+12 and 18, averaged & $-.003049$ & $13.533855$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $\Delta/(aN)$ exceeds 12.1. The finite hypotheses of the comparison at these widths are not met. The ideal counts illustrate the part of the proof supplied by the height recurrence alone. Rationality would require that replacing the ideal scores by their past predictions have a negligible effect on the comparison at sufficiently late bands.
+
+\para{Reproduction.}
+The numerical scripts require Python 3.10 or later with assertions enabled, and a C++20 compiler supporting unsigned 128-bit integers. Run \texttt{tests/check-all.sh}. The files \texttt{prefix.csv} and \texttt{samples.csv} contain integer counts. Each entry ending in \texttt{1e12} in \texttt{differences.csv} is the floor of a difference in proportions times $10^{12}$.
+
+\sect{Formal scope}\label{sec:lean}
+The checker uses Lean 4.33.1 with the \href{https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53}{revision used by Left to Solve}. The pinned declaration asks for irrationality of $2S$. In the Lean files the sampled variable is $y=n-1$. The last prime index is found from $\pi(y)$, and the sieve and the bit are evaluated for $y+1$.
+
+\begin{itemize}[itemsep=4pt]
+\item \texttt{Periodic}, \texttt{ArcBound}, \texttt{Prefix}, \texttt{ArcTotal} and \texttt{ArcEstimate} establish the real inequalities, the identification with an integer remainder, and the resulting finite advantage.
+\item \texttt{Leading}, \texttt{Tuning}, \texttt{EarlierPositions} and \texttt{TopBits} give the schedule, the conversion to previous prime positions, and \texttt{Boolean251.direct\_pinned}. That theorem assumes only that the difference in one of the two adaptive tests is at most its specified threshold on arbitrarily late bands.
+\item \texttt{Duration}, \texttt{Tally}, \texttt{Band}, \texttt{Sampling}, \texttt{BiasEstimate}, \texttt{Rough} and \texttt{OneBit} cover the elementary height estimates, the samples and the first deadline comparison.
+\item \texttt{Tent}, \texttt{Aggregates}, \texttt{Margins} and \texttt{TwoBits} give the sharper bounds and the implications from the two alternative deadline tests.
+\end{itemize}
+
+The asymptotic sieve sizes and the fixed-harmonic result are paper arguments. The analytic portions have not received independent peer review. There is no proof here of the upper bound on the discrepancies needed for irrationality.
+
+\begin{thebibliography}{9}
+\bibitem{window} signozian, \emph{Prime gaps and the binary series of Erd\H os 251}. \href{https://github.com/signozian/open-math-agents/commit/c897e30954886e17282c06917873f99a7a2fed77}{Research notes and Lean sources}, 2026. See \texttt{Remote}, \texttt{Response}, \texttt{Boundary} and \texttt{Predictor}.
+\bibitem{one} signozian, \emph{Forecasting a single prime gap}. \href{https://github.com/signozian/open-math-agents/commit/7a5247fa474fbe1abe40f70d1c604096a3cabe92}{Manuscript and Lean files}, 2026. See the elementary estimate in \texttt{BandLength}.
+\bibitem{small} signozian, \emph{Small divisors and the prime binary series}. \href{https://github.com/signozian/open-math-agents/blob/c2f910e7b688ce08d0464a6846a0d80ef706c5c7/research/erdos251/divisor-spectrum/paper/small-divisors.pdf}{Manuscript and sources}, 2026.
+\bibitem{mertens} T. Tao, \emph{Mertens' theorems}, \href{https://terrytao.wordpress.com/2013/12/11/mertens-theorems/}{expository note}, 2013.
+\end{thebibliography}
+\end{document}
