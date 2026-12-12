@@ -1,0 +1,590 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath,microtype,booktabs,xcolor,enumitem,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{14273B}
+\definecolor{accent}{HTML}{006862}
+\definecolor{graytext}{HTML}{516478}
+\definecolor{pale}{HTML}{EFF7F5}
+\hypersetup{linkcolor=accent,urlcolor=accent,citecolor=accent,pdftitle={A sharp bound for the first sieve moment},pdfauthor={signozian}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{graytext}ERD\H OS 251 \quad / \quad NUMBER THEORY}
+\fancyhead[R]{\small\sffamily\color{graytext}RESEARCH NOTE \quad 12 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{graytext}signozian \quad\textbar\quad A sharp bound for the first sieve moment}
+\fancyfoot[R]{\small\sffamily\color{graytext}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\Large}{\thesection}{.65em}{}
+\titleformat{\subsection}{\color{accent}\sffamily\bfseries\large}{\thesubsection}{.7em}{}
+\titlespacing{\section}{0pt}{11pt}{6pt}
+\titlespacing{\subsection}{0pt}{9pt}{5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 1pt}
+\setlist{nosep,leftmargin=1.6em}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\SSS}{\mathfrak S}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\A}{\mathcal A}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\sect}[1]{\clearpage\section{#1}}
+\newtcolorbox{claimbox}{colback=pale,colframe=accent,boxrule=0pt,leftrule=2pt,arc=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,before skip=6pt,after skip=6pt}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\para}[1]{\par\textbf{#1}\quad}
+\linespread{1.18}\raggedbottom
+\emergencystretch=1.4em
+\newcommand{\II}{\mathcal I}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\fr}[1]{\left\{#1\right\}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\eul}{\mathrm e}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\bits}{\operatorname{bits}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\defi}{\operatorname{def}}
+\newcommand{\gam}{\gamma_{\mathrm E}}
+\newcommand{\ps}{\mathcal P}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\spec}{\mathcal S}
+\newcommand{\low}{\mathcal L}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\Ew}{\mathbb E_w}
+\begin{document}
+{\color{ink}\sffamily\bfseries\fontsize{23}{26}\selectfont
+A sharp bound for the first\\sieve moment\par}
+\vspace{2pt}
+{\sffamily\color{graytext}signozian \enspace / \enspace Research on Erd\H os Problem 251\par}
+\medskip
+Let $Y=X^\theta$ with $\theta>0$ fixed. Consider a weight of mean one on a complete residue space, in the real linear span of residue-class indicators with moduli at most $Y$. How large can the usual first-moment main term for simultaneous prime values become if the weight is nonnegative everywhere?
+
+\begin{claimbox}
+With $K\to\infty$ candidate shifts, $K=o(\log X)$, in the model of Section~\ref{sec:theorem}, the sharp leading upper bound is
+\[
+                        (\theta/2+o(1))\log K .
+\]
+It holds for arbitrary nonnegative weights in the span. Squares attain the leading constant. The upper bound even permits a negative part of mean $o((\log K)/K)$.
+\end{claimbox}
+
+The earlier first-divisor argument \cite{previous} gave the coefficient $e^\gam\theta$. To reach $\theta/2$ we record which of several successive prime ranges contain a divisor. A finite Hankel matrix supplies a complex test for each outcome. A correction at a lower frequency accounts for fluctuations of the quadratic term in its derivative.
+
+\para{The binary problem.}
+At level $1/2$ the new coefficient is $1/4$. For the short-cluster approach to the prime binary series, the desired number of hits has coefficient $1/\log 2=1.44269\ldots$ in units of $\log\log X$. The estimate restricts this particular first-moment argument. Individual clusters may be much larger, and the irrationality question remains open.
+
+\para{Status.}
+This is a research proof on paper. Six Lean modules verify finite parts, including the absence of poles and the derivative identities. Section~\ref{sec:checks} describes the boundary of the formal verification. The paper has not received independent peer review.
+
+\sect{The precise optimization problem}\label{sec:theorem}
+Put $G=\log X$, $Y=X^\theta$ and $D_0=\operatorname{lcm}\{d\in\NN:1\le d\le Y\}$. Take $v$ uniformly modulo $D_0$. Write $\W_Y$ for the real linear span of functions of $v\bmod d$ for $d\le Y$. No coefficient bound is imposed. Let $u_i$ be a finite list of distinct integer shifts, possibly depending on $X$. Set
+\[
+ E_i=\{p\nmid v+u_i\text{ for all primes }p\le Y\},\quad
+ R=\sum_i\1_{E_i},\quad M_i(w)=\E[w\mid E_i].
+\]
+For every specification of the residues of $v$ at $p\le G^{20}$, assume that at most $K$ shifts survive these tests. Assume also that the shifts are distinct modulo every prime in $(G^{20},Y]$. Both conditions hold for any $K$ distinct shifts in $[1,G^2]$. They also allow more initial shifts if enough are removed by the small primes.
+
+\begin{theorem}\label{th:main}
+Let $K\to\infty$ and $K=o(G)$. If $w\in\W_Y$ with $\E w=1$ and $\E\max(-w,0)=o((\log K)/K)$, then
+\begin{align}
+  \E[wR]&\le\big(e^{-\gam}/2+o(1)\big)\log K,\label{eq:R}\\
+  \frac1G\sum_i M_i(w)&\le\big(\theta/2+o(1)\big)\log K.\label{eq:M}
+\end{align}
+For every fixed $0<\alpha<1$ and $K=\floor{G^\alpha}$ the leading constant in \eqref{eq:M} is best possible, even for nonnegative weights and $K$ shifts in $[1,G^2]$.
+\end{theorem}
+
+Indeed the Chinese remainder theorem gives
+\[
+ \E[wR]=V(Y)\sum_i M_i(w),\qquad V(y)=\prod_{p\le y}(1-1/p).
+\]
+Mertens' product theorem \cite{mertens} gives $GV(Y)\sim e^{-\gam}/\theta$. Thus it suffices to prove \eqref{eq:R} and the matching lower estimate. We first construct the analytic test in a finite independent model, then treat the competing residue classes exactly.
+
+\sect{A finite interpolation formula}\label{sec:interpolate}
+Let $b_1,\ldots,b_D$ be real and set $b_j=0$ for $j>D$. Consider a real symmetric Hankel matrix $H$ and a vector $B$ defined by
+\[
+          H_{ij}=b_{i+j-1},\qquad B_i=\sum_{j\ge i}b_j,
+                     \qquad 1\le i,j\le D.
+\]
+Write $\rho=\|H\|_{2\to2}$ and assume $\rho<1$. Set $\Phi=(I+H)^{-1}B$, $\Phi_{D+1}=0$, and put
+\[
+         P(z)=1+(z-1)\sum_{j=1}^D\Phi_j z^{j-1}
+                           =\sum_{j=0}^D p_j z^j .
+\]
+Thus $P(1)=1$, $p_0=1-\Phi_1$ and $p_j=\Phi_j-\Phi_{j+1}$ for $j\ge1$. Subtract consecutive equations for $\Phi$ and use zero for the row at $D+1$. The result is
+\begin{equation}\label{eq:coef}
+                 p_j=\sum_{\ell=0}^{D-1}b_{j+\ell}p_\ell
+                         \qquad(1\le j\le D).
+\end{equation}
+
+\begin{lemma}\label{lem:disk}
+$P$ has no zero on the closed unit disk.
+\end{lemma}
+\para{Proof.}
+If $p_0=0$, \eqref{eq:coef} sends $(p_0,\dots,p_{D-1})$ to $(p_1,\dots,p_D)$ by $H$. This cannot decrease the norm strictly. A zero input would also force every coefficient to vanish.
+
+For a nonzero root $z$ with $|z|\le1$, put $a=1/z$. Factor $P(w)=(1-aw)Q(w)$ and write $u_j$ for the coefficients of $Q$, with $u_D=0$. Define $v_j=\sum_{\ell=0}^{D-1}b_{j+1+\ell}\overline{u_\ell}$ for $0\le j\le D$. In particular $v_D=0$, and $\|v\|_2<\|u\|_2$. Taking complex conjugates of the coefficients $p_\ell$ on the right of \eqref{eq:coef} changes nothing, so
+\begin{equation}\label{eq:step}
+               a u_j+v_j=u_{j+1}+\overline a v_{j+1}
+                                      \qquad(0\le j<D).
+\end{equation}
+
+\sect{The energy identity and the quotient}\label{sec:wave}
+For any complex $u,v$,
+\[
+   |a u+v|^2-|u+\overline a v|^2=(|a|^2-1)(|u|^2-|v|^2).
+\]
+By \eqref{eq:step} the sum of the left sides is $-|u_0+\overline a v_0|^2$. If $|a|>1$ the sum of the right sides is positive, a contradiction. If $|a|=1$, \eqref{eq:step} says $a u_j+v_j=\overline a(a u_{j+1}+v_{j+1})$. Backward substitution gives $v_j=-a u_j$ for every $j$, contradicting strict contraction. This proves Lemma~\ref{lem:disk}.\hfill$\square$
+
+Fix a mesh $\Delta>0$ and use the analytic test
+\[
+                   F(s)=\frac{P(\exp(\Delta s))}{P(\exp(-\Delta s))}.
+\]
+It is holomorphic on the closed right half-plane in the sense of local continuation. It has modulus one on the imaginary axis and $F(0)=1$. Its positive exponential frequencies have exactly the prescribed coefficients, namely
+\begin{equation}\label{eq:positive}
+                 F(s)=\sum_{j=1}^D b_j e^{j\Delta s}+F_-(s),
+             \qquad \sup_{\re s\ge0}|F_-(s)|<\infty.
+\end{equation}
+Indeed, by \eqref{eq:coef}, $P(z)-P(1/z)\sum_{j=1}^D b_jz^j$ contains only nonpositive powers. The reciprocal of $P(1/z)$ is bounded for $|z|\ge1$.
+
+Summing the equations for $\Phi$ gives $\sum\Phi_j=\sum j b_j-\ip{B}{\Phi}$, since the column sums of $H$ are $B_j$. Consequently
+\begin{align}
+ \tfrac12 F'(0)
+  &=\Delta P'(1)=\Delta\sum_{j=1}^D j b_j
+                -\Delta\ip{B}{(I+H)^{-1}B}\notag\\
+  &\ge\Delta\sum_{j=1}^D j b_j-\frac{\Delta\|B\|_2^2}{1-\rho}.
+                    \label{eq:slope}
+\end{align}
+We will use the identity $\Delta\|B\|_2^2=\sum_{i,j}\min(i\Delta,j\Delta)b_i b_j$, which follows by expanding the squares and counting common indices.
+\sect{One column of independent tests}\label{sec:bands}
+Take a fixed $0<q<1$. For each $N$ let $x_1,\dots,x_N$ be independent variables in $\{0,1\}$ with $\Pp(x_j=1)=q_j$, where $\max_j|q_j-q|\to0$ as $N\to\infty$. The convention is that $x_j=1$ means no divisor in band $j$. Write
+\[
+ a_j=\prod_{l>j}q_l,\quad a=a_0,\quad t_j=a_{j-1}=q_j a_j,\quad
+ A=\prod_{j=1}^N x_j,\quad Z_j=a_j\prod_{l\le j}x_l.
+\]
+We have $Z_0=a$, $Z_N=A$. Give a requirement $x_j=0$ the cost $t_j$. In particular the costs increase geometrically up to constants, since $t_i/t_j=\prod_{i\le l<j}q_l$ for $i<j$.
+
+Fix an integer $m\ge1$. With $\xi_1,\ldots,\xi_m$ independent Bernoulli variables of parameter $1-q$, put
+\[
+      \kappa=\frac{1-q}{q}\,
+             \E\left[\frac1{1+\sum_{l=1}^m q^l\xi_l}\right].
+\]
+Fix $c>\kappa$ and $\epsilon>0$. Write $u_j=(\epsilon N+cj)^{-1}$.
+
+\begin{lemma}\label{lem:test}
+For all sufficiently large $N$ there are functions $F_x$ holomorphic on the closed right half-plane with the following properties.
+\begin{enumerate}[itemsep=3pt]
+\item $F_x(0)=1$ and $|F_x(\mathrm i y)|=1$ for every real $y$.
+\item For every set $S\subseteq\{1,\ldots,N\}$,
+\[
+ \left|\E[F_x(s)\mid x_j=0\ (j\in S)]\right|
+   \le C_N\exp\left(\re s\sum_{j\in S}t_j\right)\quad(\re s\ge0).
+\]
+\item Uniformly for $x$, $F_x'(0)\ge 2u_N A-O(a/N)$. On a fixed disk around zero, $|F_x(s)-1|\ll |s|/N$. The functions are real on the real axis near zero.
+\end{enumerate}
+\end{lemma}
+The implicit constants may depend on $q,m,c,\epsilon$. No bound uniform in $N$ is needed for $C_N$ in part 2.
+
+\sect{Distributing the linear term}\label{sec:linear}
+We construct a vector of positive-frequency coefficients depending on $x$ for use in \eqref{eq:positive}. All frequencies lie on the mesh $\Delta=a/N$. Write $[y]_\Delta=\Delta\floor{y/\Delta}$ for rounding down. At a shared frequency always add the contributions. Take $D$ large enough to hold them, with $D\Delta=O_q(1)$ as justified below.
+
+Put $h_j=\max(1,j-m)$, $I_j=\prod_{l<h_j}x_l$, $J_j=\{h_j,\ldots,j-1\}$. For $U\subseteq J_j$ put
+\begin{align*}
+ A_{j,U}&=a_j I_j(x_j-q_j)\prod_{l\in U}(x_l-q_l)
+                                  \prod_{l\in J_j\setminus U}q_l,\\
+ s_{j,U}&=\left[t_j+\sum_{l\in U} t_l\right]_\Delta .
+\end{align*}
+The sum of $A_{j,U}$ over $U$ is $Z_j-Z_{j-1}$. A term has conditional mean zero unless the set of forced bands contains every index of $U\cup\{j\}$. Indeed each centered factor uses its own independent variable. In particular its mean vanishes when the cost of the forced bands is below $s_{j,U}$.
+
+The first choice $b^0$ of coefficients adds the following amount at frequency $s_{j,U}$,
+\[
+                         b^0_{j,U}=\frac{u_j A_{j,U}}{s_{j,U}}.
+\]
+Subscripts $j,U$ indicate contributions before collecting. A single integer subscript $k$ on $b^0_k$ will denote the collected coefficient at $k\Delta$. Each $s_{j,U}$ is comparable with $t_j$ and the total absolute coefficient mass for band $j$ is $O(u_j I_j)$. The first moment is
+\begin{align}
+  \sum_{k=1}^D k\Delta\,b^0_k
+      &=\sum_{j=1}^N u_j(Z_j-Z_{j-1})\notag\\
+      &=u_N A-u_1a+\sum_{l=1}^{N-1}(u_l-u_{l+1})Z_l .
+                                                 \label{eq:first}
+\end{align}
+All terms of the last sum are nonnegative. They will pay for the expected quadratic term in \eqref{eq:slope}.
+
+\sect{The quadratic term by band}\label{sec:quad}
+Let $B^0$ be the vector of tails of $b^0$ as in Section~\ref{sec:interpolate}. Write $Q=\Delta\|B^0\|_2^2=\sum_{j=1}^N Q_j$, using the following convention. In the double sum with kernel $\min(s_{i,U},s_{j,V})$ assign each ordered pair to the larger band index. Thus $Q_j$ includes the interaction of band $j$ with itself, and twice its interaction with all preceding bands. An individual $Q_j$ can have either sign.
+
+Since the $u_i$ are comparable and $\sum_{i\le j} t_i=O_q(t_j)$, the absolute-mass bound of Section~\ref{sec:linear} gives
+\begin{equation}\label{eq:Qbound}
+            |Q_j|\ll t_j u_j^2 I_j,\qquad
+            0\le Q\ll R_*:=\sum_j t_j u_j^2 I_j .
+\end{equation}
+Let $\overline Q_j=\E[Q_j\mid x_l,\ l<h_j]$. All terms involving earlier bands vanish under this conditional mean by centering at $x_j$. Distinct subsets $U,V$ at the same band are orthogonal because a variable in their symmetric difference occurs in a single centered factor. The diagonal yields
+\begin{equation}\label{eq:diagonal}
+          \overline Q_j=u_j^2 \sum_{U\subseteq J_j}
+           \frac{\E[A_{j,U}^2\mid x_l,\ l<h_j]}{s_{j,U}} .
+\end{equation}
+
+To evaluate it, let a random subset $U$ of $J_j$ include the indices independently with probabilities $1-q_l$. Its mass at a fixed subset is
+$\pi_j(U)=\prod_{l\in U}(1-q_l)\prod_{l\in J_j\setminus U} q_l$. Expanding the conditional square gives
+\[
+ \E[A_{j,U}^2\mid x_l,\ l<h_j]
+   =a_j^2 I_j q_j(1-q_j)\left(\prod_{l\in J_j} q_l\right)\pi_j(U).
+\]
+Since $Z_{h_j-1}=t_{h_j}I_j$, the result is
+\begin{equation}\label{eq:conditional}
+ \overline Q_j=u_j^2 Z_{h_j-1}
+      \frac{1-q_j}{q_j}\E_{U}\left[\frac{t_j}{s_{j,U}}\right].
+\end{equation}
+
+\sect{Correcting the fluctuations}\label{sec:corr}
+For $j\ge m+1$ the multiplier of $u_j^2 Z_{h_j-1}$ in \eqref{eq:conditional} is $\kappa+o(1)$ uniformly. This uses $t_{j-l}/t_j\to q^l$ uniformly for $l\le m$ and $\Delta/t_j\le1/N$. For all $j$ the multiplier is bounded. In particular
+\[
+       \sum_{j\le m+1}|\overline Q_j|=O(a/N^2),\qquad
+                         |\overline Q_j|\ll t_j u_j^2 I_j .
+\]
+
+At frequency $f_j=[t_{h_j}]_\Delta$ add a single coefficient
+\[
+                           b^1_j=\frac{Q_j-\overline Q_j}{f_j}
+\]
+to the preceding list. A conditioning of cost less than $f_j$ cannot involve any band at or above $h_j$. Hence this coefficient still has conditional mean zero at every such conditioning. Its size is $O(u_j^2 I_j)$, since $f_j$ is comparable to $t_j$ with constants depending on $q,m$. Denote the new collected vector by $b$ and its tails by $B$. Then
+\begin{align}
+ \sum_k k\Delta b_k
+    &=\sum_k k\Delta b^0_k+Q-\sum_j\overline Q_j,\label{eq:corrected}\\
+              \Delta\|B\|_2^2&=Q+O(R_*/N).\label{eq:change}
+\end{align}
+To see the second assertion, expand the quadratic form once more with the minimum kernel. Each new pair uses at least one added coefficient. For a fixed larger band $j$ we bound its absolute sum by
+\[
+ C I_j\sum_{i\le j}t_i\left(u_i^2u_j+u_i u_j^2+u_i^2u_j^2\right)
+                      \ll I_j t_j u_j^2/N .
+\]
+This covers both orders of the pair and coincidences of frequencies. Summing proves \eqref{eq:change}.
+
+\begin{claimbox}
+The correction is centered given the earlier bands. This preserves the frequency restriction and replaces the variable expense $Q$ by $\sum_j\overline Q_j$ in the derivative, up to a smaller error. A bound on the unconditioned mean of $Q$ alone would not give the needed pointwise inequality.
+\end{claimbox}
+\sect{The Hankel matrix is small}\label{sec:norm}
+All frequencies from band $j$ lie in $[c_1 t_j,C_1t_j]$ for fixed positive $c_1,C_1$. This gives the asserted choice of $D$ with $D\Delta=O_q(1)$, since each frequency is at most $\sum_j t_j=O_q(1)$. The absolute mass in each band is $O(1/N)$. We claim that uniformly in the bit vector $x$,
+\begin{equation}\label{eq:norm}
+                   \rho=\|H\|_{2\to2}=O(N^{-1/2}).
+\end{equation}
+Decompose $H$ into its band contributions before collecting. In each band take the part with row index $i$ at least the column index $l$. The maximum absolute row sum and maximum absolute column sum are both $O(1/N)$, so each such matrix has norm $O(1/N)$ by the Schur test. A nonzero row satisfies
+\[
+           c_1t_j\le (i+l-1)\Delta\le C_1t_j,\qquad
+                    c_1t_j/2\le i\Delta\le C_1t_j .
+\]
+Each row is thus used by only $O(1)$ bands, by geometric spacing. For any vector, Cauchy--Schwarz at each output coordinate bounds the squared norm of the sum by $O(1)$ times the sum of the squared norms. The result is $O(1/N)$ times the squared input norm. Apply the same proof to the transpose of the remaining half. This proves \eqref{eq:norm}.
+
+For sufficiently large $N$ we may now apply the interpolation formula to $b(x)$. The resulting $F_x$ has the first property of Lemma~\ref{lem:test}. The second follows from \eqref{eq:positive}. For each frequency larger than the total cost of the prescribed bands, the contributions from both Sections~\ref{sec:linear} and \ref{sec:corr} have conditional mean zero. The nonpositive part stays bounded for each fixed $N$ since the state space is finite.
+
+\para{Uniformity.}
+The strict norm bound is needed only for sufficiently large $N$. The scale estimates establish it in that range. Small examples can have norm above one.
+
+\sect{A pointwise derivative bound}\label{sec:derivative}
+By \eqref{eq:slope}, \eqref{eq:first}, \eqref{eq:corrected}, \eqref{eq:change} and \eqref{eq:norm},
+\[
+ \tfrac12 F_x'(0)\ge u_N A-u_1a+
+   \sum_{l=1}^{N-1}(u_l-u_{l+1})Z_l-\sum_{j=1}^N\overline Q_j-o(R_*).
+\]
+Here and below the last error is bounded in absolute value by $\epsilon_N R_*$ with $\epsilon_N\to0$, uniformly in $x$.
+
+For $j\ge m+2$ assign the cost at $j$ to $l=h_j-1=j-m-1$. These indices are distinct and in $[1,N-1]$. Since $c>\kappa$,
+\[
+ (u_l-u_{l+1})Z_l=c u_l u_{l+1} Z_l\ge c u_j^2 Z_l,\qquad
+ \overline Q_j=(\kappa+o(1))u_j^2 Z_l .
+\]
+Also $t_j I_j\ll t_{h_j}I_j=Z_l$. The strict margin absorbs the error from these summands of $R_*$. The initial $m+1$ summands of both $R_*$ and $\sum \overline Q_j$ cost $O(a/N^2)$ in total. This proves
+\begin{equation}\label{eq:slopefinal}
+                     F_x'(0)\ge2u_N A-O(a/N).
+\end{equation}
+
+\para{A disk around zero.}
+We have $R_*=O(1/N^2)$ and $\Delta\|\Phi\|_2^2=O(1/N^2)$ by \eqref{eq:norm} and \eqref{eq:change}. Cauchy--Schwarz gives $\Delta\sum_j|\Phi_j|=O(1/N)$ since $D\Delta$ is bounded. Hence for complex $|s|\le1$,
+\[
+   |P(e^{\Delta s})-1|
+       \le \Delta |s|e^{D\Delta}\sum_j |\Phi_j|\ll |s|/N .
+\]
+This holds with $-s$ also, so $F_x(s)=1+O(|s|/N)$ on that disk for large $N$. The coefficients are real. This finishes Lemma~\ref{lem:test}.\hfill$\square$
+
+\sect{Grouping the actual sieve primes}\label{sec:group}
+Return to Theorem~\ref{th:main} and put
+\[
+ z=\exp\left(\max\left(20\log G,\frac{\log Y}{K\log K}\right)\right),
+ \quad \ps=\{p:z<p\le Y\},\quad a=\prod_{p\in\ps}(1-1/p).
+\]
+The case of interest has $z<Y$. By Mertens' estimate,
+\[
+ a\sim\max\left(\frac{20\log G}{\theta G},\frac1{K\log K}\right),\quad
+           \log(1/a)\sim\log K,\qquad Ka=o(\log K).
+\]
+For the middle relation, if the first term dominates, $K\log K\gg G/\log G$ and hence $\log K\sim\log G$. The other case is immediate.
+
+Take $N$ nearest to $\log(1/a)/\log(1/q)$. Partition $\ps$ into successive bands so that the product $q_j$ of $1-1/p$ within band $j$ satisfies $q_j=q+o(1)$ uniformly. For example, take cumulative products closest to $a^{j/N}$, including the two endpoints. The largest jump in the logarithms is $O(1/z)$, so the cuts are distinct for large $X$. With $t_j$ defined as in Section~\ref{sec:bands}, for each $p$ in band $j$ we have
+\begin{equation}\label{eq:charge}
+           t_j\le\prod_{p<l\le Y,\ l\ {\rm prime}}(1-1/l)
+                            \le(1+o(1))\frac{\log p}{\log Y}.
+\end{equation}
+The first inequality uses the product over this entire band and all later bands. The second is uniform since $p>z$.
+
+In each column take independent bits $Y_p$ of mean $1/p$ and use $x_j=1$ precisely when all bits in band $j$ are zero. Prescribing one or more successes $Y_p=1$ in a band makes its $x_j$ zero and leaves all other bands unchanged. Thus Lemma~\ref{lem:test} applies conditional on any list of successes, with growth exponent at most $(1+o(1))\sum_p\log p/\log Y$ over the prescribed list.
+
+\sect{Competing residues and the signed measure}\label{sec:kernel}
+Average $w$ over lifts from the prime residues to the prime powers. For each specification at $p\le z$ keep the $k\le K$ surviving shifts. For $p\in\ps$ define $L_p=i$ if $p\mid v+u_i$ for an active index $i$, and zero otherwise. The positive labels are mutually exclusive. Average out unused residue information while retaining the small-prime specification. These averages preserve $\E[wR]$ after recombination and do not increase $\E|w|$. On each specification, the weight remains a sum of functions of sets of labels whose underlying primes have product at most $Y$, by coordinatewise averaging.
+
+We recall the affine signed measures of \cite{previous}. At one prime, under the independent law $\nu_p$ of $k$ bits $Y_{pi}$ of mean $b=1/p$, define
+\[
+ \frac{dM_{p,j}}{d\nu_p}=\frac{Y_{pj}}b\ (1\le j\le k),\qquad
+ \frac{dM_{p,0}}{d\nu_p}=\frac{1-\sum_iY_{pi}}{1-kb}.
+\]
+Each has mass one and the mixture with the law of $L_p$ is exactly $\nu_p$. The total absolute mass is one for $j>0$, and at most $1+(kb)^2/(1-kb)$ for $j=0$ by $|1-l|\le1-l+l(l-1)$ for nonnegative integers $l$. Hence $M_L=\bigotimes_p M_{p,L_p}$ has absolute mass $\le1+O(K^2/G^{20})$ uniformly.
+
+Weight the original specifications and labels by $w$, then integrate against $M_L$. Let $\mu$ be the resulting signed measure, with the small-prime specification retained, and $R'$ the number of columns with no success. It has mass one and
+\begin{equation}\label{eq:tv}
+    \|\mu\|_1\le\big(1+o((\log K)/K)\big)\big(1+O(K^2/G^{20})\big).
+\end{equation}
+Here $\|\cdot\|_1$ denotes total absolute mass.
+
+A column whose label occurred has zero mass on an empty column of bits. For a label $i$ that never occurred, that mass is
+\[
+  \prod_{p:L_p>0}(1-b_p)
+      \prod_{p:L_p=0}\left(1+\frac{(k-1)b_p^2}{1-kb_p}\right),
+                          \qquad b_p=1/p .
+\]
+This follows by integrating the indicator of $Y_{pi}=0$ in each row.
+\sect{The product test}\label{sec:product}
+If at most $G^2$ of the $L_p$ are positive, the last display in Section~\ref{sec:kernel} is $1+O(G^{-18})$. The other rows are negligible even after weighting. In fact, for the number $N_+$ of positive labels under the original categorical law, conditional on any small-prime specification,
+\[
+                 \E 2^{N_+}=\prod_{p\in\ps}(1+k/p)\le\exp(O(K\log G)).
+\]
+Each additive Fourier coefficient of $w$ has absolute value at most $\E |w|=1+o(1)$ and there are at most $\sum_{d\le Y}d$ frequencies, since each summand is periodic with period at most $Y$. Thus $\|w\|_\infty\le\exp(O_\theta(G))$, also after averaging. The bad rows have weighted absolute mass $\le\exp(-\Omega(G^2))$. Using $k\le K$ gives
+\begin{equation}\label{eq:match}
+                           \int R'\,d\mu=\E[w R]+o(1).
+\end{equation}
+
+Write $x_i$ for the band vector of column $i$, and put
+\[
+                        J(s)=\int\prod_{i=1}^k F_{x_i}(s)\,d\mu .
+\]
+Then $J(0)=1$ and $|J(\mathrm i y)|\le\|\mu\|_1$. We claim that $|J(s)|\le C_X\exp(b_X\re s)$ on $\re s\ge0$, with $b_X=1+o(1)$.
+
+Fix a small-prime specification and one summand in Section~\ref{sec:kernel} using a set of primes $D_1$ with $\prod_{p\in D_1}p\le Y$. Expand it in indicators prescribing the corresponding labels. At all other primes the mixture is exactly independent. At a prescribed prime, the density is affine in the bits. Expanding it requires at most one success per prime. In each resulting term the columns are independent conditioned on their specified successes. By Lemma~\ref{lem:test} and \eqref{eq:charge} their total growth exponent is at most
+\[
+                       (1+o(1))\sum_{p\in D_1}\frac{\log p}{\log Y}\le1+o(1).
+\]
+The bound persists on summing finitely many terms with unrestricted constants.
+
+\sect{Passing to the first moment}\label{sec:first}
+Apply the maximum modulus principle to $e^{-b_Xs}J(s)/(1+\delta s)$ on right half-disks. The absolute bound on the semicircle tends to zero as the radius grows for each $\delta>0$. Letting $\delta$ decrease to zero gives
+\[
+                |J(s)|\le\|\mu\|_1 e^{b_X\re s}\qquad(\re s\ge0).
+\]
+We give the small positive argument explicitly since $\mu$ can be signed.
+
+Take $s_*=N/K\to0$. On $|s|\le1$ Lemma~\ref{lem:test} gives $F_x(s)=1+O(|s|/N)$. By Cauchy's estimate, uniformly in $x$,
+\[
+ F_x(s_*)\ge1+2s_*u_N A-\eta,\qquad
+ \eta=O\left(\frac{a s_*+s_*^2}{N}\right),\quad\eta\ge0 .
+\]
+This quadratic error gives $K\eta=O(s_*)$. To obtain the needed smaller error, use $F_x(s)F_x(-s)=1$. This gives $F_x''(0)=F_x'(0)^2\ge0$, since the derivative is real. Bounding the remaining Taylor series by Cauchy's estimate gives the improved choice
+\[
+         \eta=O\left(\frac{a s_*+s_*^3}{N}\right),\qquad K\eta=o(s_*).
+\]
+For the last estimate use $Ka=o(N)$ and $s_*\to0$. Multiplying the lower bounds, or using $1+p-\eta\ge(1+p)(1-\eta)$ for $p\ge0$, yields
+\[
+   (1-K\eta)(1+2s_*u_N R')\le\prod_i F_{x_i}(s_*)\le C_0
+\]
+for a fixed $C_0$, the upper bound following from $(1+O(s_*/N))^K=O(1)$.
+
+Use the lower bound on the positive part of $\mu$ and the upper bound on the negative part. Since $\|\mu\|_1=1+o(s_*)$ by \eqref{eq:tv}, we obtain
+\[
+  (1-K\eta)\left(1+2s_*u_N\int R'\,d\mu\right)
+     \le \|\mu\|_1 e^{b_X s_*} + C_0(\|\mu\|_1-1)/2
+     =1+(1+o(1))s_* .
+\]
+This proves $2u_N\E[wR]\le1+o(1)$ by \eqref{eq:match}.
+
+\sect{Computing the constant}\label{sec:constant}
+Let $X\to\infty$ with all auxiliary parameters fixed. Since $u_N=1/((c+\epsilon)N)$ and $N\sim\log K/\log(1/q)$, letting $\epsilon\downarrow0$ and $c\downarrow\kappa$ gives
+\[
+           \limsup_{X\to\infty}\frac{\E[wR]}{\log K}
+               \le\frac{\kappa}{2\log(1/q)} .
+\]
+For fixed $q$ let $m\to\infty$. The expectation in the definition of $\kappa$ tends to
+\[
+       \int_0^\infty e^{-u}\prod_{l=1}^\infty
+                      \big(1-(1-q)(1-e^{-u q^l})\big)\,du .
+\]
+This follows by integrating the exponential representation of the reciprocal, then dominated convergence.
+
+As $q\uparrow1$, for fixed $u$ the product tends to $D(u)=\exp(-I(u))$ where
+\[
+             I(u)=\int_0^1\frac{1-e^{-ut}}t\,dt
+                 =\int_0^u\frac{1-e^{-v}}v\,dv .
+\]
+Indeed $\log(1/q)\sum_{l\ge1}(1-e^{-u q^l})$ is a Riemann sum in $-\log t$, with an exponentially bounded tail. The sum of the quadratic errors in the logarithms is $O_u(1-q)$. Use $(1-q)/(q\log(1/q))\to1$ and dominated convergence again. Then
+\[
+     \lim_{q\uparrow1}\lim_{m\to\infty}\frac{\kappa}{\log(1/q)}
+          =\int_0^\infty e^{-u}D(u)\,du
+          =\lim_{u\to\infty} uD(u)=e^{-\gam}.
+\]
+The second equality uses $(uD(u))'=e^{-u}D(u)$. For the last, $I(u)-\log u$ has a limit since its derivative is $-e^{-u}/u$. At positive integers $n$, replace $e^{-v}$ by $(1-v/n)^n$ in $I(n)$. Substitution and geometric summation give the harmonic number $\sum_{j=1}^n1/j$. The change tends to zero by dominated convergence, with integrable bound one on $(0,1)$ and $e^{-v}/v$ for $v\ge1$, extending the difference by zero beyond $n$. Thus the limit is $\gam$, proving \eqref{eq:R} and \eqref{eq:M}.
+
+\sect{Matching the upper bound with a square}\label{sec:lower}
+Here is a construction in the complete residue model. It uses no theorem on the distribution of true primes in simultaneous translates. It also explains why the factor $1/2$ occurs even with unrestricted signs in the expansion of a nonnegative function.
+
+Fix $0<\alpha<1$, $K=\floor{G^\alpha}$ and $\alpha<\nu<\rho<1$. Choose $z=G^\rho$ afresh and write $W=\prod_{p\le z}p$, $V=V(z)$. Some class $v_0\bmod W$ has at least $K$ surviving shifts in $[1,G^\nu]$ by averaging, since $G^\nu V\gg K$. Use any $K$ of them. They are distinct modulo every prime above $z$.
+
+Choose $0<\eta<\theta/2$, $c>1$. Give each $p\in(z,X^\eta]$ the categorical labels of Section~\ref{sec:kernel} with these shifts. Use the centered real columns
+\[
+ X_{pi}=\begin{cases}
+  1/\sqrt{p(p-K)},&\text{label zero},\\
+  1/(\sqrt p(\sqrt p+\sqrt{p-K}))-\1_{\{i=j\}},&\text{label }j>0 .
+ \end{cases}
+\]
+They have inner products $\delta_{ij}/p$ under uniform residues. Put $\lambda=cK\log K/\eta$, $f(t)=(1+\lambda t)^{-1}$ and $t_d=\log d/G$. Take squarefree pairwise coprime integers $d_1,\dots,d_K$ supported on the indicated primes with $\prod d_i\le X^\eta$, including the all-one assignment. Put
+\[
+  F=\sum_{\mathbf d}\prod_i\left(f(t_{d_i})\prod_{p\mid d_i}X_{pi}\right),
+   \quad Z=\E F^2=\sum_{\mathbf d}\prod_i f(t_{d_i})^2/d_i,\quad
+   w=\frac{W}{Z}\1_{v\equiv v_0\bmod W} F^2 .
+\]
+Orthogonality gives the formula for $Z$. The weight has mean one, is nonnegative, and lies in $\W_Y$ since every period in its expansion is at most $W X^{2\eta}\le Y$ for large $X$. It is itself the square of a real function.
+\sect{The one-label computation}\label{sec:lowercalc}
+We include the calculation to make explicit its independence from any prime-distribution level. It is the one-label case of the product calculation in \cite[Sections 10--12]{words}. Let $\E_i$ condition the large-prime labels on the absence of $i$. For $l=1,2$ let $M_l=\sum_{d\le X^\eta} f(t_d)^l/d$ over the individual squarefree integers with the stated prime restriction. We claim
+\begin{equation}\label{eq:ratio}
+           \E_i F^2/Z\sim M_1^2/M_2,\qquad
+           M_1\sim VG\frac{\log\lambda}{\lambda},\qquad M_2\sim VG/\lambda .
+\end{equation}
+
+\para{The individual sums.}
+For $G^\delta\le u\le\eta G$, with $0<\delta<1-\alpha$, the harmonic sum over the allowed $d\le e^u$ is $(1+o(1))Vu$ uniformly. To see it, first count integers coprime to $W$ by adjacent Bonferroni truncations near degree $(\log G)^2$. The total rounding cost is $\exp(O((\log G)^3))$ and the remaining product error is smaller than any inverse power of $\log G$. Partial summation from $\exp(G^{\delta/2})$ costs $O(1+G^{\delta/2})$ below this threshold. Dropping multiples of squares of primes above $z$ costs $O((1+u)/z)$.
+
+Partial summation against $f,f^2,tf^2,t^2f^2$ now gives the last two estimates in \eqref{eq:ratio}. For the law with probabilities $f(t_d)^2/(dM_2)$ one obtains
+\[
+        \mu_*:=\E t_d\sim\frac{\log\lambda}{\lambda},\qquad
+                                   \E t_d^2=O(1/\lambda).
+\]
+Indeed use the crude harmonic bound below $G^\delta$ in the log variable, and $t|f'(t)|\le f(t)$ for the integration error above. The same asymptotics for $M_l$ hold on restricting the upper exponent to any smaller fixed positive value.
+
+\sect{Disjointness and the marked square}\label{sec:disjoint}
+Temporarily consider the assignments on all coordinates other than $i$, with the individual restrictions and pairwise coprimality alone. Give them weights $\prod_{j\ne i} f(t_{d_j})^2/d_j$. Their normalizer is at least one. With $J_0=\floor{K(\log G)^2}$ the probability of more than $J_0$ factors is at most
+\[
+   2^{-J_0}\prod_{z<p\le X^\eta}(1+2K/p)=\exp(-\Omega(J_0)).
+\]
+Conditional on the other coordinates, a single coordinate has its individual law with the used primes deleted. Outside the exceptional set, the relative loss in its mass is at most $J_0/z=o(1)$ by dropping each forbidden factor and using the decreasing profile. In the first moment of $t_d$ the relative loss is at most
+\[
+                      \frac{J_0}{z}\left(1+\frac{\log z}{G\mu_*}\right)=o(1).
+\]
+This follows by writing $t_{pd}=t_d+\log p/G$ and using the decrease of $\log p/p$. The exceptional set can be defined using only the other coordinates. Its contribution absorbs any fixed power of $G$. Conditioning on all but one coordinate gives the mixed second moment $(1+o(1))\mu_*^2$ at any two distinct coordinates. Diagonal second moments sum to $O(K/\lambda)=o(1)$. Thus the total log size converges in mean square to $\eta/c<\eta$.
+
+\para{At a single prime.}
+The reference matrix for the conditional expectations of products from $1,X_{p1},\dots,X_{pK}$ has entries one in the constant position, $1/p$ on the unmarked diagonals and $1/p$ between the constant and label $i$ in both orders. The remaining entries are zero. To compute the error, subtract the outer product at label $i$ divided by $p$ from the unconditional matrix and divide by $1-1/p$. The coordinate values there are $-\1_{\{j=i\}}+O(1/p)$. Hence each entry on a diagonal or touching the constant or label $i$ has error $O(1/p^2)$, and each other entry has error $O(1/p^3)$. The total absolute error summed over entries and primes is $O(K/z+K^2/z^2)=o(1)$.
+
+\sect{Attaining the constant}\label{sec:attain}
+In the product expansion fix all error entries and delete their primes on both sides. For fixed deleted data this map is injective, preserves the upper restrictions and increases the profile factors. The remaining reference entries are nonnegative. Thus the sum of absolute errors relative to the reference sum is at most $\prod_p(1+E_p)-1=o(1)$ where $E_p$ is the absolute error sum at $p$.
+
+On the reference side, every unmarked coordinate agrees across the square. For the marked coordinate there are two slots, each with weights $f(t_d)/d$, with their primes required to be disjoint from one another and the rest. Inserting them into the unmarked sum multiplies it by $(1+o(1))M_1^2$. The upper bound drops the exclusions. For the lower bound first take a typical unmarked assignment with at most $J_0$ factors and a fixed positive margin below $\eta$. Restrict each inserted slot to a small fixed upper exponent and at most $J_0$ factors. The first-power sums retain relative mass $1-o(1)$ by Section~\ref{sec:lowercalc} and the same exponential factor-count estimate. Deleting primes used by earlier slots costs a relative $O(J_0/z)=o(1)$.
+
+For the unconditioned sum $Z$ insert instead a single second-power slot, giving a factor $(1+o(1))M_2$. This proves \eqref{eq:ratio}. Conditioning on $E_i$ at the small primes multiplies the weight mean by $1/V$, since $v_0$ survives. Hence
+\[
+       \frac1G\sum_{i=1}^{K}M_i(w)
+       \sim \frac{K}{GV}\frac{M_1^2}{M_2}
+       \sim \frac{K(\log\lambda)^2}{\lambda}
+       \sim \frac{\eta}{c}\log K .
+\]
+Letting $\eta\uparrow\theta/2$ and $c\downarrow1$ proves sharpness in Theorem~\ref{th:main}.\hfill$\square$
+
+\begin{claimbox}
+The matching lower bound concerns the complete residue model. The same numerical gain for actual primes requires a distribution estimate for the weighted prime sum. Sharpness of the main term alone asserts nothing about that distribution at a given level.
+\end{claimbox}
+
+\sect{Consequences for the prime binary series}\label{sec:binary}
+For the primes $p_0=2,p_1=3,\dots$ put $g_n=p_{n+1}-p_n$ and
+\[
+ S=\sum_{i\ge0}p_i2^{-i-1},\qquad
+ T_n=\sum_{l\ge0}g_{n+l}2^{-l-1},\qquad
+ W(n,k)=\sum_{j=0}^{k-1}2^{k-1-j}g_{n+j}.
+\]
+The exact decomposition
+\[
+          2^k T_n=W(n,k)+T_{n+k}
+\]
+and the integrality of $2^nS-T_n$ give a way to test rationality of $S$. An $O(G)$ terminal bound alone makes the error in using $W(n,k)/2^k$ vanish when $k-\log_2 G\to+\infty$. This explains the target of about $\log_2 G$ primes in a short cluster in \cite{words}.
+
+For any shifts in an interval of length $o(G\log G)$ one can take $K=o(G)$ by the elementary upper sieve in \cite[Section 2]{previous}. Thus even a level-one evaluation of the main term in \eqref{eq:M} gives at most $(1/2+o(1))\log G$. A first-moment proof that requires this average to reach $(1-o(1))\log_2 G$ cannot work in the stated class.
+
+\para{An actual weighted-average bound.}
+For fixed $\theta<1/2$, under all the assumptions of \cite[Corollary 1]{previous} one can replace the right-hand side of its bound by $(\theta/2+o(1))\log K$. Indeed the proof there estimates the actual weighted average by $\sum_i M_i(w)/G+o(1)$. Its extra hypotheses include nonnegativity on the sampled integers, a bound on the residue coefficients and omission of a possible exceptional factor. Theorem~\ref{th:main} replaces only the estimate on the complete residue space.
+
+\para{What remains open.}
+This result gives no upper bound for the largest number of primes in one interval. It does not settle the carry inequality in \cite[Section 7]{words}, nor does it rule out arguments using more than the weighted count, such as information on the order of the hits or estimates with several genuine prime conditions.
+\sect{Verification and finite examples}\label{sec:checks}
+The formal files use Lean 4.33.1. In their zero-based arrays, the entry \texttt{b 0} represents $b_1$. They separate the following steps from the asymptotic argument.
+\begin{itemize}[itemsep=3pt]
+\item \texttt{HankelDisk} and \texttt{HankelRoots} prove the energy identity and rule out every closed-disk root under the coefficient equations, normalization and strict contraction.
+\item \texttt{HankelEnergy} and \texttt{HankelBuild} derive the coefficients from the tail equations, verify absence of poles, differentiate the quotient and give the scalar bound on its derivative.
+\item \texttt{BandAccount} verifies the boundary norm, summation by parts and the finite inequality for the corrected derivative under explicit bounds on the expenses.
+\item \texttt{HankelTransfer} uses the product and half-plane lemmas of \cite{previous} to give a finite inequality for positive laws with the indicated local growth and derivative estimates.
+\end{itemize}
+
+The band construction, the uniform asymptotic estimates, the application of the signed measures, the limiting constant and the matching square are paper proofs. The exact finite tests in \texttt{tests/verify.py} enumerate 64 outcomes in three models, including unequal band probabilities. They check the coefficient equations, the quadratic correction and cancellation under every choice of forced bands. The small examples use a stronger sufficient norm condition. Neither the finite tests nor the table below are used to take a limit.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$q$ & $m$ & $\kappa/\log(1/q)$ & $e^\gam\kappa/(2\log(1/q))$\\
+\midrule
+$.50$ & 24 & 1.0000000 & .8905362\\
+$.75$ & 64 & .7151173 & .6368379\\
+$.90$ & 180 & .6137063 & .5465277\\
+$.95$ & 360 & .5863468 & .5221631\\
+$.98$ & 900 & .5711402 & .5086210\\
+$.99$ & 1800 & .5662558 & .5042713\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table uses numerical integration of the finite product in Section~\ref{sec:constant}. The script also compares the numerical integral with explicit sums over seven small Bernoulli models.
+
+\sect{Notation and references}\label{sec:refs}
+\begin{center}
+\begin{tabular}{@{}p{.225\linewidth}p{.70\linewidth}@{}}
+\toprule
+Symbol & Meaning\\
+\midrule
+$G,Y,K$ & $\log X$, the modulus bound $X^\theta$ and the bound on the number of active labels.\\[4pt]
+$R,R'$ & The unexcluded residue count and its counterpart on the signed bit space.\\[4pt]
+$D,\Delta$ & Degree of the interpolation polynomial and spacing of its exponential frequencies.\\[4pt]
+$b,H,B,\Phi$ & The frequency coefficients, their Hankel matrix, the vector of their tail sums and $(I+H)^{-1}B$.\\[4pt]
+$x_j,q_j$ & A bit indicating no hit in band $j$ and its probability of being one.\\[4pt]
+$a_j,t_j$ & Probability of survival beyond band $j$ and the cost $a_{j-1}$.\\[4pt]
+$A,Z_j$ & The empty-column indicator and its conditional expectation after band $j$.\\[4pt]
+$m,h_j$ & Number of preceding bands used separately and the first such band, $\max(1,j-m)$.\\[4pt]
+$Q_j,\overline Q_j$ & Contribution to the quadratic expense from pairs with larger index $j$, and its mean conditional on the prefix up to $h_j-1$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{4pt}
+\bibitem{previous} signozian, \emph{A first-moment bound for divisor weights}. \href{https://github.com/signozian/open-math-agents/tree/3f2bdd7483a23c1995f4a6f6cb93d775e53716dc/research/erdos251/divisor-weights}{Paper, Lean files and tests}.
+\bibitem{mertens} A. Granville, \emph{Chapter 2}, \href{https://dms.umontreal.ca/~andrew/Courses/Chapter2.pdf}{Section 2.13, Mertens' theorem}.
+\bibitem{words} signozian, \emph{Binary words in consecutive prime gaps}. \href{https://github.com/signozian/open-math-agents/tree/c90a715a8aa44cb30e7820f6414161db116c078d/research/erdos251/stable-words}{Paper, Lean files and tests}.
+\bibitem{maynard} J. Maynard, \emph{Dense clusters of primes in subsets}. \href{https://arxiv.org/abs/1405.2593}{arXiv:1405.2593}. Background on the product profiles used for the lower bound.
+\bibitem{poly} D. H. J. Polymath, \emph{Variants of the Selberg sieve, and bounded intervals containing many primes}. \href{https://arxiv.org/abs/1407.4897}{arXiv:1407.4897}. Background on the variational problem for squares.
+\end{thebibliography}
+\end{document}
