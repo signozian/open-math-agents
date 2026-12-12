@@ -1,0 +1,614 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath,microtype,booktabs,xcolor,enumitem,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{14273B}
+\definecolor{accent}{HTML}{006862}
+\definecolor{graytext}{HTML}{516478}
+\definecolor{pale}{HTML}{EFF7F5}
+\hypersetup{linkcolor=accent,urlcolor=accent,citecolor=accent,pdftitle={Predicting clusters of primes},pdfauthor={signozian}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{graytext}ERD\H OS 251 \quad / \quad NUMBER THEORY}
+\fancyhead[R]{\small\sffamily\color{graytext}RESEARCH NOTE \quad 12 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{graytext}signozian \quad\textbar\quad Predicting clusters of primes}
+\fancyfoot[R]{\small\sffamily\color{graytext}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\Large}{\thesection}{.65em}{}
+\titleformat{\subsection}{\color{accent}\sffamily\bfseries\large}{\thesubsection}{.7em}{}
+\titlespacing{\section}{0pt}{11pt}{6pt}
+\titlespacing{\subsection}{0pt}{9pt}{5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 1pt}
+\setlist{nosep,leftmargin=1.6em}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\SSS}{\mathfrak S}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\A}{\mathcal A}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\sect}[1]{\clearpage\section{#1}}
+\newtcolorbox{claimbox}{colback=pale,colframe=accent,boxrule=0pt,leftrule=2pt,arc=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,before skip=6pt,after skip=6pt}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\para}[1]{\par\textbf{#1}\quad}
+\linespread{1.18}\raggedbottom
+\emergencystretch=1.4em
+\newcommand{\II}{\mathcal I}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\fr}[1]{\left\{#1\right\}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\eul}{\mathrm e}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\bits}{\operatorname{bits}}
+\renewcommand*{\HyperDestNameFilter}[1]{finite.#1}
+\newcommand{\Tgt}{\mathcal T}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Ff}{\mathcal F}
+\newcommand{\Zz}{\mathcal Z}
+\newcommand{\Ii}{\mathcal I}
+\newcommand{\Mass}{\mathsf M}
+\newcommand{\law}{\mathcal L}
+\newcommand{\xbar}{\overline x}
+\newcommand{\Busy}{\mathsf{Busy}}
+\newcommand{\Low}{\mathsf{Low}}
+\newcommand{\av}{\mathop{\rm Av}}
+\newcommand{\cost}{\mathsf C}
+\newcommand{\bill}{\mathsf B}
+\newcommand{\Sig}{\mathsf I}
+\newcommand{\ME}{\mathfrak E}
+\newcommand{\Gg}{\mathcal G}
+\newcommand{\Wgt}{\mathcal W}
+\newcommand{\tier}{n_*}
+\begin{document}
+{\color{ink}\sffamily\bfseries\fontsize{24}{28}\selectfont
+Predicting clusters of primes\par}
+\vspace{2pt}
+{\sffamily\color{graytext}signozian \enspace / \enspace Research on Erd\H os Problem 251\par}
+\medskip
+Let $p_0=2,p_1=3,\dots$ be the primes. Consider the original series and the weighted gaps
+\[
+ S=\sum_{i\ge0}\frac{p_i}{2^{i+1}},\qquad
+ g_i=p_{i+1}-p_i,\qquad T_i=\sum_{r\ge0}\frac{g_{i+r}}{2^{r+1}}.
+\]
+We give a necessary consequence of rationality. The test compares information from two disjoint parts of the number line. The first is a binary prediction computed from the primes up to an integer $y$. The second is a sum over small divisors of the next $h\sim(\log X)/(10000\log 2)$ integers, where $X$ is the scale of $y$.
+
+\begin{claimbox}
+\textbf{The obstruction.}
+The prediction is positive at fewer than one in a thousand ordinary origins, for all large $X$. If $S$ is rational, the same prediction has weighted mean at least $.21-o(1)$ for a fixed finite mixture of divisor sums. Even after centering the current weight, the lower limit is greater than $.20$.
+
+The divisor sums can have arbitrarily small fixed total support. No primality test beyond $y$ occurs in this last statistic. Proving an upper bound of $.20$ along an unbounded sequence would solve the problem. That bound remains open.
+\end{claimbox}
+
+\para{The second result.}
+We give a finite proof of the passage from weighted prime configurations to positive lower density for $T_i/\log p_i$ in any fixed positive interval. It replaces the stationary limiting argument in \cite{tails} by a comparison on finite sets. A single observed cluster can end in an enormous gap. We keep track of the cost of this possibility at two distances simultaneously.
+
+\para{Verification.}
+Twelve Lean modules verify the finite transfer, the count of selected ranks under explicit moment conditions, and the implication from a finite comparison to the exact declaration of Problem 251. The divisor estimates and asymptotic applications are paper arguments. This manuscript has not received independent peer review.
+
+\sect{The past prediction}\label{sec:past}
+Write $\ell(n)=\lfloor\log_2 n\rfloor$ for $n\ge1$. Let $X$ tend to infinity through integers, $G=\log X$ and
+\[
+ J=\ell(X),\quad h=\floor{J/10000},\quad k=\ell(J)+\ell(\ell(J)+1)+4,
+ \quad Q=2^k.
+\]
+Let $d$ be the largest factorial whose square is at most $\ell(J)+1$. Thus every fixed positive integer eventually divides $d$, and
+\[
+        h/G\longrightarrow\lambda=\frac{1}{10000\log2},\qquad
+        Q\asymp G\log G,\qquad dh/Q\longrightarrow0.
+\]
+The following rule will only be used for $h>0$.
+
+For an integer $y$ let $e$ be the last index with $p_e\le y$. If $e\ge k$, put
+\[
+ W_k(e)=\sum_{j=1}^k 2^{j-1}g_{e-j},\qquad
+ r(y)=Q-\big(d(2W_k(e)+y-p_e)\bmod Q\big).
+\]
+Here the remainder is in $[0,Q)$, so $1\le r\le Q$. Let $B(y)=\1_{\{r(y)\le3dh\}}$. Set $B(y)=1$ if there are too few earlier primes. This exception disappears uniformly for $y\ge X$ by the prime number theorem. The rule has a useful second form,
+\begin{equation}\label{eq:positions}
+ 2W_k(e)+y-p_e\equiv y+\sum_{j=0}^{k-1}2^j p_{e-j}\pmod Q .
+\end{equation}
+This follows by collecting the prime coefficients. In particular $B$ uses only $y$ and its last $k$ primes.
+
+\para{An unconditional rarity estimate.}
+Take any fixed integer $t\ge0$ and choose $v$ uniformly in $(X,2X]\cap\mathbb Z$. Set $y=v+th$. On a run $p_e\le y<p_{e+1}$, the argument inside the remainder is affine with slope $d$. For a run or partial run of $l$ integers, at most
+\[
+                      (3h+1)(2+dl/Q)
+\]
+of its integers are flagged. Indeed each interval just below a multiple of $Q$ accounts for at most $3h+1$ integers, and the run can meet at most $2+dl/Q$ such intervals. There are $(1+o(1))X/G$ runs. Hence $\E_v B(v+th)\le6\lambda+o(1)<.001$.
+
+\sect{A consequence of rationality at a single cell}\label{sec:countdown}
+The telescoping relation
+\[
+     p_i+T_i=\sum_{r\ge0}p_{i+r}/2^{r+1}
+\]
+implies that if $dS$ is integral, so is every $dT_i$. The basic recurrence and its iteration give
+\[
+ T_{i+1}=2T_i-g_i,\qquad T_e=2^k T_{e-k}-W_k(e).
+\]
+Consequently for $p_e\le y<p_{e+1}$ we have
+\begin{align}
+ d(p_{e+1}-y+T_{e+1})
+    &=2QdT_{e-k}-d(2W_k(e)+y-p_e),\label{eq:exact}\\
+ r(y)&\le d(p_{e+1}-y+T_{e+1}). \label{eq:count}
+\end{align}
+The second line holds under integrality, since the first expression is positive and congruent to $r(y)$ modulo $Q$.
+
+Consider the cell $(y,y+h]$ and a positive integer $D$. Let $\Busy_D(y)$ be the indicator that there are at least $m+1$ primes in the cell for some $m\ge0$ with $2^m\ge10D$. We require $e\ge k$ and count only indices $i<N=\pi(2X)$. In the interior this just tests the count of primes in the cell. At the end of the range the cutoff discards primes beyond $2X$. Let $\Sig_D(y)$ indicate that at least one of the counted primes has $T_i/h\ge10D$.
+
+\begin{lemma}\label{lem:link}
+If $dS$ is integral, then
+\[
+                         \Busy_D(y)-B(y)\le\Sig_D(y).
+\]
+\end{lemma}
+\begin{proof}
+The only positive case on the left has $r(y)>3dh$ and $p_{e+1}-y\le h$. By \eqref{eq:count}, $T_{e+1}>2h$. The first and last of the first $m+1$ primes in the cell differ by at most $h$. Iterating the recurrence and overestimating all the subtracted gaps by their sum times $2^m$ gives
+\[
+       T_{e+1+m}\ge2^m(T_{e+1}-(p_{e+1+m}-p_{e+1}))>2^m h .
+\]
+This is the asserted high point.
+\end{proof}
+A bound on ordinary average height alone does not control the cost of such a high point under the large weights used to produce clusters.
+
+\sect{A fixed mixture of observations}\label{sec:statement}
+Here are the probability conventions used throughout the paper. They define a finite statistic once the parameters in Sections~\ref{sec:choose}--\ref{sec:profile} have been fixed. The statistic is intended for asymptotic analysis. Its constants are far too large for direct computation.
+
+Set $\tier=200000$, $\gamma=402+1/400$, $\theta=402/\gamma$, $Z_n=\sum_{j=0}^{n-1}\theta^j$. The root starts at $z=0$ with a shift range $A$. At each level $i$ there are fixed integers $D_i,E_i,S_i$ and a local nonnegative divisor weight $W_{i,t}(v)$ on the cell after $y=v+th$.
+\begin{enumerate}[itemsep=4pt]
+\item Choose a depth $0\le j<\tier$ with probability $\theta^j/Z_{\tier}$. Visit levels $1$ through $j+1$.
+\item At a visited level $i$, take independent uniform integers $0\le a<A$ and $0\le s<S_i$ and observe $t=z+a+s$.
+\item If continuing, choose $R=D_i$ with probability $1/402$ and $R=E_i$ with probability $401/402$. Set $z=t+R$, $A=R$.
+\end{enumerate}
+At the last visited level write $W=W_{i,t}$, $P$ for the product of the preceding weights along the path and $D=D_i$. Denote averaging under this rule and the independent uniform $v\in(X,2X]$ by $\ME_X$. In particular the paths are chosen independently of $v$ and of all the values of the weights. The products are left unnormalized.
+
+\begin{theorem}\label{th:main}
+For every $\sigma>0$ there is a fixed choice of all the data above such that the sum of the divisor supports in each expanded product $PW$ is less than $\sigma$. We have $\ME_X PW\to1$ and
+\[
+                 \liminf_{X\to\infty}\ME_X PW\Busy_D(y)>.22.
+\]
+If $S$ is rational, then
+\[
+ \liminf_X\ME_X PW B(y)\ge.21,\qquad
+ \liminf_X\ME_X P(W-1)B(y)\ge.21-3\lambda>.20 .
+\]
+\end{theorem}
+
+Only the final prediction and the divisor sums occur in the two lower bounds under rationality. Each earlier weight uses integers at most $y$. Although fixed, the number of coordinates in the divisor sums can depend on $\sigma$. The history length $k$ in \eqref{eq:positions} grows with $X$.
+\sect{A deterministic cost on a finite sample}\label{sec:local}
+Use a finite sample space $\Omega$. Each outcome gives a nondecreasing sequence of real positions $x_i$, nonnegative heights $u_i$ and a cutoff $N$, with
+\[
+             u_{i+1}=2u_i-(x_{i+1}-x_i).
+\]
+We only count the indices $i<N$. A block consists of $L$ consecutive unit cells starting at an integer $z\ge0$. Use the half-open interval $[z,z+L)$. For a height threshold $H\ge 20\cdot10^9 L$ and integer $L\ge1$ put
+\[
+  \cost(z;L,H)=\1_{\{\text{block occupied}\}}
+             +400\,\1_{\{\text{block contains a height }\ge H\}}.
+\]
+Thus $\cost$ can be $0$, $1$ or $401$. We also use the sum $\bill(z;L,H)$ of the heights strictly below $H$ in this block. In this sum we allow any $H\ge0$.
+
+\begin{lemma}\label{lem:slide}
+For every trajectory, $\bill(z;L,H)\le L+2H$. For integer $A\ge\max(H,L)$ with $A>0$,
+\[
+           \frac1A\sum_{a=0}^{A-1}\bill(z+a;L,H)\le4L.
+\]
+\end{lemma}
+\begin{proof}
+If there are any included heights, take their first and last indices $i,j$. The recurrence gives
+\[
+ \sum_{l=i}^j u_l=x_j-x_i+2u_j-u_i\le L+2H .
+\]
+This includes all the required terms, even if some intermediate heights were excluded. For the second bound each point is counted for at most $L$ shifts. Sum first over all points below $H$ in $[z,z+A+L)$ to obtain the bound $L(A+L+2H)/A$.
+\end{proof}
+
+\para{The two later observations.}
+Let the next pair of length and height be $l,H'$ with $H'\ge20\cdot10^9l$. For $R=D,E$ a new block starts at $t+R+j$ for uniform $0\le j<R$. Write $\cost_R(t)$ for its average cost using $l,H'$. Write $\Sig(t)$ for the indicator of a height at least $10D$ in $[t,t+1)$. No probability law on the points or heights enters these definitions.
+
+\sect{Two bounds on the number of points}\label{sec:few}
+For each distance $R=D,E$, require an integer $m_R$ such that
+\begin{equation}\label{eq:scale}
+      1\le l\le R,\qquad 10^9 l m_R\le R,\qquad m_R H'\ge5R.
+\end{equation}
+Suppose every counted height in $[t,t+3R)$ is less than $2^{m_R}$. We claim that
+\begin{align}
+  \cost_R(t)&\le1+10^{-6},\label{eq:narrow}\\
+  \cost_R(t)&\le2\cdot10^{-6}
+    &&\text{if some height in }[t,t+R)\text{ is at least }10R. \label{eq:sparse}
+\end{align}
+
+\para{Proof of \eqref{eq:narrow}.}
+Put $m=m_R$. In $[t+R,t+3R)$ at most $2m$ points can have height at least $H'$. Otherwise take the first and last such indices $i,j$. At least $2m$ qualifying indices occur in $[i,j)$. At least $m$ therefore occur in $[i,j-m)$. The recurrence gives
+\[
+ u_{j-m}=u_i+\sum_{a=i}^{j-m-1}u_a-(x_{j-m}-x_i)
+          \ge mH'-(x_{j-m}-x_i).
+\]
+For $b\ge c$ we have $u_b\ge2^{b-c}(u_c-(x_b-x_c))$. Consequently
+\[
+ u_j\ge2^m(mH'-(x_j-x_i))\ge2^m,
+\]
+a contradiction. Each point occurs in at most $l$ of the later blocks. The proportion of those blocks containing a height at least $H'$ is at most $2ml/R$. This gives \eqref{eq:narrow}.
+
+\para{Proof of \eqref{eq:sparse}.}
+Let $i$ be the index of the given height. If more than $m$ points occur in $[t+R,t+3R)$, their last index $j$ satisfies $j-i\ge m$. The same inequality gives $u_j\ge2^{j-i}(10R-3R)\ge2^m$. Thus at most $m$ points occur, and even the proportion of occupied later blocks is at most $ml/R$. This gives \eqref{eq:sparse}.\hfill$\square$
+
+The estimates use monotonicity of the positions, with no bound on local gaps or multiplicities.
+
+\sect{The comparison inside a block}\label{sec:compare}
+Suppose $S_0\ge1$ is an integer and $V\ge1$ a real number. For the parent pair $L,H$ impose, in addition to \eqref{eq:scale},
+\begin{align}
+  H'\le D,\qquad 3D\le E,\qquad & S_0+3E\le L,\label{eq:plan}\\
+  10E\le2^{m_D},\qquad &10^{22}VE\le U=2^{m_E}.\nonumber
+\end{align}
+Here $S_0$ denotes the shift range at this level. With $0\le s<S_0$ and $t=z+s$, put
+\[
+                 Y(t)=\cost_D(t)+401\cost_E(t)+\Sig(t).
+\]
+\begin{lemma}\label{lem:local}
+For every $w\ge0$ we have
+\[
+ wY(t)\le\gamma w\cost(z;L,H)+10^{-5}w^2/V+
+                     \frac{10^{15}V}U\bill(t;3E,H).
+\]
+\end{lemma}
+\begin{proof}
+If the parent block is empty the left side vanishes. If its cost is $401$, use $Y\le402\cdot401+1\le401\gamma$. It remains to treat cost one.
+
+First suppose that all heights in $[t,t+3E)$ are less than $U$. If a height of at least $10E$ occurs in $[t,t+3D)$, apply \eqref{eq:sparse} at distance $E$. Even with the short cost $401$ and signal one this gives $Y\le\gamma$. Otherwise all heights in $[t,t+3D)$ are below $2^{m_D}$. Both costs satisfy \eqref{eq:narrow}. If the signal is one, the short cost even satisfies \eqref{eq:sparse}. The two resulting bounds are
+\[
+ Y\le402(1+10^{-6})\quad\text{or}\quad
+ Y\le2\cdot10^{-6}+401(1+10^{-6})+1.
+\]
+Both are at most $\gamma$.
+
+Finally if the height restriction fails, a point in the smaller block has height at least $U$ and strictly below $H$ because the parent cost is one. Hence $\bill(t;3E,H)\ge U$. The conclusion now follows from
+\[
+        wY(t)\le200000w\le10^{-5}w^2/V+10^{15}V .
+\]
+\end{proof}
+
+\sect{Averaging with the previous weights}\label{sec:average}
+Let $\nu$ be a probability on $\Omega$. Write $\mu=P\nu$ for the measure at a node, where $P$ is the product of earlier weights. We use $\mu(f)=\sum_\omega\mu(\omega)f(\omega)$ without dividing by the mass of $\mu$. Replace $z$ in the previous section by $z+a$ for uniform $0\le a<A$ with $A\ge H$. Take $s$ independently uniform in $[0,S_0)$. At $t=z+a+s$ use a nonnegative weight $W_t$. Put
+\[
+      C=\E_a\,\mu\big(\cost(z+a;L,H)\big),\qquad
+      \overline W_a=\E_s W_{z+a+s}.
+\]
+Suppose the following moment bounds hold.
+\begin{equation}\label{eq:moments}
+ \mu(1)\le2,\qquad \E_{a,s}\mu(W_t^2)\le V,\qquad
+       \E_a\mu((\overline W_a-1)^2)\le10^{-20}.
+\end{equation}
+
+\begin{lemma}\label{lem:one}
+With the two later costs and the signal computed on the same trajectory, we have
+\[
+                \E_{a,s}\mu(W_tY(t))\le\gamma C+10^{-4}.
+\]
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:local} pointwise. Averaging the first term over $s$ leaves a factor $\overline W_a$ next to the parent cost. Replacing it by one costs at most
+\[
+    200000|\overline W_a-1|\le10^{-5}+10^{15}(\overline W_a-1)^2 .
+\]
+For each fixed $s$, the average over $a$ of $\bill(t;3E,H)$ is at most $12E$ by Lemma~\ref{lem:slide}. After multiplication by $10^{15}V/U$ this is less than $10^{-5}$. Integrate all terms against $\mu$. The total error is at most $4\cdot10^{-5}+10^{15}10^{-20}+10^{-5}<10^{-4}$.
+\end{proof}
+
+\para{Sufficient raw estimates.}
+Put $\tau=10^{-22}$ and take $S_0\ge V/\tau$. Suppose $\mu(1)\le1+\tau$, $\mu(W_t)\ge1-\tau$, $\mu(W_t^2)\le V$ and $\mu(W_tW_{t'})\le1+\tau$ at distinct placements for each $a$. Expanding the square in \eqref{eq:moments} gives an upper bound $4\tau+V/S_0<10^{-20}$, as required.
+
+\sect{A single comparison for the tree}\label{sec:mixture}
+At each node make the choices of Section~\ref{sec:statement}. A later observation with distance $R$ has parent measure $W_t\mu$, length and height pair $l,H'$, origin $t+R$ and shift range $R$. By \eqref{eq:plan}, the range is at least $H'$. In particular the average cost of this child is exactly $\mu(W_t\cost_R(t))$.
+
+Consider any real statistic $F_t$ on the sample at a node, possibly different at different levels. Let $V_n$ be its total with $n$ levels left, defined recursively by $V_0=0$ and
+\[
+     V_n=\E_{a,s}\left[\mu(W_t F_t)+
+                      \frac{V_{n-1,D}+401V_{n-1,E}}\gamma\right],
+\]
+where the two terms use the corresponding child data. Thus $V_{\tier}/Z_{\tier}$ at the root equals the mixture mean of $PWF_t$.
+
+\begin{theorem}\label{th:mix}
+Suppose \eqref{eq:scale}, \eqref{eq:plan} and \eqref{eq:moments} hold at all internal nodes. If $F_t\le\Sig(t)$ pointwise at all nodes, then
+\[
+                    V_n\le \gamma C + 10^{-4}Z_n .
+\]
+At a root with $C\le3/2$, the mean $V_{\tier}/Z_{\tier}$ is strictly below $.01$.
+\end{theorem}
+\begin{proof}
+For zero levels use $C\ge0$. Insert the induction hypotheses for the two children into the recursion and use Lemma~\ref{lem:one}. The new error is $10^{-4}(1+\theta Z_{n-1})=10^{-4}Z_n$. For $n\le\tier$ the same recursion gives $Z_n\ge2n/5$, by induction using $(2/5)(1+(1-\theta)\tier)\le1$. Finally $(3/2)\gamma<80000(.01-.0001)$.
+\end{proof}
+
+The proof permits negative $F_t$. In particular Lemma~\ref{lem:link} allows $F_t=\Busy_D(y)-B(y)$ under rationality. The bound is on the weighted sum of all the differences. No estimate at an individually chosen special trajectory is needed.
+\sect{The initial cost for actual primes}\label{sec:prime}
+Take $\Omega$ to consist of the integers $v=X+1,\ldots,2X$, with uniform law $\nu$. For an integer cell length $h>0$ the trajectories are
+\[
+           x_i=\frac{p_i-v-1/2}{h},\qquad u_i=\frac{T_i}{h},
+                       \qquad 0\le i<N=\pi(2X).
+\]
+The recurrence holds on the full sequence. The half unit makes $x_i\in[t,t+1)$ exactly equivalent to $p_i\in(v+th,v+(t+1)h]$. In applying the finite theorem a sufficient budget for any $N$ is
+\begin{equation}\label{eq:budget}
+        p_{N+c}-p_0+100(p_{N+c}+8)^2\,2^{-c}\le 10X.
+\end{equation}
+Indeed this bounds $\sum_{i<N}T_i$. To see this, telescope to $p_N-p_0+T_N-T_0$, use $T_N\le p_{N+c}-p_N+2^{-c}T_{N+c}$ and the elementary bound $T_l\le100(p_l+8)^2$ of \cite{window}. For our $N$ and $c=4\ell(X)+32$ the prime number theorem gives $p_{N+c}\sim2X$, so \eqref{eq:budget} holds eventually.
+
+Each position occurs for at most $Lh$ values of $v$ in a given block of $L$ cells. Thus the expected sum of its heights is at most $10L$. The expected cost there is at most $1+400\cdot10L/H\le3/2$, uniformly in the initial shift. This proves the root hypothesis of Theorem~\ref{th:mix}.
+
+\para{The finite arithmetic implication.}
+For arbitrarily large $X$, suppose a tree satisfying the moment and size conditions and \eqref{eq:budget} gives
+\[
+             \ME_X PW\big(\Busy_D(y)-B(y)\big)\ge.01.
+\]
+Then $S$ is irrational. Otherwise $dS$ is integral for all large $X$, and Lemma~\ref{lem:link} and Theorem~\ref{th:mix} give a contradiction. This implication is checked by \texttt{Cell251.fixed\_rule} at the exact Lean target, which uses $2S$.
+
+The tree in that Lean statement can vary with $X$. The next sections give a tree whose parameters are fixed in advance and bound the term with $\Busy_D$. This isolates a statistic involving $B$ alone.
+
+\sect{Fixing the parameters}\label{sec:choose}
+Number levels by $1\le i\le\tier$ from the root. Fix $\sigma>0$ and choose
+\[
+                  \rho_i=2^{-i}\min(10^{-3},\sigma/10).
+\]
+At a given level choose a large positive integer $M$. The weights to be described have limiting first moment one, cross moments tending to one at distinct placements, and a limiting second moment bounded strictly by $V=V_{i,M}\ge1$ with
+\begin{equation}\label{eq:growth}
+                     \log V\le\exp(O_i(M)).
+\end{equation}
+Dependence on the fixed geometry and $\sigma$ is understood. The same limits hold after multiplication by any allowed fixed product of preceding weights, each to the first power. All limits refer to $X\to\infty$ with the parameters fixed.
+
+Choose parameters backwards. At the final leaves take $l=1$, $H'=20\cdot10^9$. Given the pair at the next level choose
+\[
+ D=2^{\lfloor M/2\rfloor},\qquad E=2^{M^2},\qquad
+                   m_R=\floor{\frac R{10^9l}}\quad(R=D,E).
+\]
+For large enough $M$, $m_R\ge R/(2\cdot10^9l)$, so \eqref{eq:scale} holds. Also $D\ge H'$, $3D\le E$ and $m_D\gg_l D\gg M^2$, which eventually gives $2^{m_D}\ge10E$. Finally $m_E\gg_l E$ and \eqref{eq:growth} implies $2^{m_E}\ge10^{22}VE$. We can now choose $S_i=\lceil10^{22}V\rceil$, $L=S_i+3E$ and $H=20\cdot10^9L$. Use this $L,H$ as the prescribed child pair one level earlier. At the root choose $A=H$.
+
+\begin{claimbox}
+The order of choices matters. Each level has to accommodate the full size of the next one. Its own $V$ can be much larger than $E$. The comparison only needs $2^{m_E}$ to dominate $VE$. This is why a bound on $\log V$ suffices.
+\end{claimbox}
+
+There are finitely many nodes and placements once these choices have been made. Every next cell is strictly later than all the earlier ones. Thus all required convergence statements at individual placements can hold simultaneously. No growing-dimensional estimate in $X$ is invoked.
+
+\sect{The divisor weights}\label{sec:profile}
+We give details for Theorem~\ref{th:main}. The analytic input is the mixed divisor-sum formula of \cite[Proposition 5.1 and its proof]{large}. We recall the form used here in Section~\ref{sec:mixed}. At level $i$ put $\rho=\rho_i$ and take $K=\lceil\exp(10^6 M/\rho)\rceil$. Define, on the positive orthant,
+\begin{align*}
+ b&=1000K\log K/\rho,\qquad
+ f(\mathbf t)=\chi\Big(\sum_j t_j\Big)\prod_{j=1}^K(1+bt_j)^{-1},\\
+ F(\mathbf t)&=\int_{\mathbf u\ge\mathbf t}f(\mathbf u)\,d\mathbf u,
+ \qquad I_0=\int f^2 .
+\end{align*}
+Use a smooth cutoff $0\le\chi\le1$ equal to one up to $\rho/2$ and zero from $3\rho/4$ on. We take one obtained by rescaling the integral of a normalized bump $\exp(-1/x-1/(1-x))$ on $(0,1)$, extended by zero. The smooth extension and estimates of \cite[Sections 24--25]{tails} apply.
+
+Sample a uniformly random ordered tuple $\mathbf a$ of $K$ distinct offsets from $\{1,\ldots,h\}$. Define
+\begin{align*}
+ D_F(y;\mathbf a)
+   &=\sum_{d_j\mid y+a_j}\left(\prod_{j=1}^K\mu_{\rm M}(d_j)\right)
+           F\left(\frac{\log d_1}G,\ldots,\frac{\log d_K}G\right),\\
+ W_{i,t}(v)&=\frac{G^K}{I_0}\,\E_{\mathbf a} D_F(v+th;\mathbf a)^2 .
+\end{align*}
+Here $\mu_{\rm M}$ is the M\"obius function. The average over tuples is part of the definition. For $h<K$ set the weight to zero, which affects only an initial range of $X$. Each divisor sum has support at most $\rho$, meaning that $\prod_j d_j\le X^\rho$ in every nonzero summand. In a product $PW$ the total support is at most $2\sum_i\rho_i<\sigma$.
+
+In particular the divisor variables are much smaller than the integers being tested. Every forward observation in $\ME_XP(W-1)B(y)$ uses only these divisors. The position sum \eqref{eq:positions} and all the earlier cells use information available up through $y$.
+
+\sect{Mixed moments at distinct placements}\label{sec:mixed}
+For fixed smooth divisor functions as above, with shifts $O(G)$ and a fixed pattern of identifications, let $u$ count the distinct shifts in their divisor slots. The mean over $v$ of their product has the form
+\begin{equation}\label{eq:input}
+              G^{-u-\delta}\big(\SSS(\HH)\mathcal C+o(1)\big).
+\end{equation}
+Here $\delta=0$ if the total support is below one and there is no mark. We can also include one prime indicator at a distinct shift if the total support is below $1/2$, in which case $\delta=1$. The source uses a logarithmic mark. For the nonnegative products here the replacement follows after summation from $\log(v+a)/G=1+O(1/G)$ uniformly. The error for the normalized logarithmic mark is additive and uniform at each fixed pattern. The singular series on all distinct shifts, including the mark, is
+\[
+           \SSS(\HH)=\prod_p\frac{1-|\HH\bmod p|/p}{(1-1/p)^{|\HH|}} .
+\]
+For squares with disjoint sets of slots $\mathcal C$ is the product of the squared $L^2$ norms of the signed complete mixed derivatives. This gives $I_0$ for the square in Section~\ref{sec:profile}. For repeated shifts inside two copies of a square we use the Fourier integral in the proof of \cite[Proposition 5.1]{large}.
+
+\para{Averaging the singular series.}
+For each pattern of overlaps, average over distinct numerical offsets in intervals of lengths asymptotic to positive constants times $G$. The mean singular series is $1+o(1)$. Indeed take $z=c\log G$ with $c>0$ small so that the primorial through $z$ is at most $G^{1/2}$. The distinct variables are asymptotically uniform independent residues modulo this primorial, up to total variation $O(G^{-1/2})$ for fixed dimension. Sampling without replacement costs $O(1/G)$. Each local factor has mean one, by averaging first over a translation residue. The truncated product is bounded by a fixed power of $\log z$. For the tail, primes causing a collision divide the product of the nonzero pairwise differences. Its logarithm is $O(\log G)$, so the logarithm of the remaining product is $O(1/z+\log G/(z\log z))=o(1)$ uniformly.
+
+This proves that first moments tend to one, including for any product with distinct cells. Continuous constants multiply between disjoint cells. Equality patterns within an individual cell are considered next.
+
+\sect{Second moments and their size}\label{sec:variance}
+When a cell weight is squared, the two ordered tuples can share $j$ offsets. A specified overlap pattern has probability $O_{K,\lambda}(G^{-j})$, compensating the factor $G^{2K-(2K-j)}$ in \eqref{eq:input} and the normalization. More precisely the probability is at most $(2/(\lambda G))^j$ for $X$ sufficiently large at fixed $K$. There are at most $\exp(O(K\log K))$ patterns. The numbers of choices at each fixed pattern divided by the corresponding powers of $G$ have limits by the elementary formulas for sampling without replacement.
+
+The continuous constant with up to four slots at each shift is bounded by
+\[
+ C^{4K}\left(\int_{\RR^K}|\Phi_F(\boldsymbol\xi)|
+                      \prod_{j=1}^K(1+|\xi_j|)^8\,d\boldsymbol\xi\right)^4 ,
+\]
+where $\Phi_F$ is the Fourier transform of a compact smooth extension of $F$ multiplied by $\exp(\sum t_j)$. In the cited Fourier calculation a set $I$ of slots at a common shift contributes the factor
+\[
+   \prod_{\varnothing\ne A\subset I}
+             \left(\sum_{j\in A}(1+\mathrm i\xi_j)\right)^{(-1)^{|A|+1}}.
+\]
+Every denominator has modulus at least one, and at most eight numerator factors occur when $|I|\le4$.
+
+For completeness, on the negative side of each coordinate cut off $(1+bt)^{-1}$ smoothly before $bt=-1/2$. Integrate the extended $f$ from the lower limits, then apply those same cutoffs to the lower limits. All positive coordinates on the support are bounded by $\rho+K/(2b)<2$. The chosen step function has derivatives of order $j$ bounded by $C_\rho^{j+1}(j!)^2$ by Cauchy's estimate on the positive side of the bump. Applying $(1-\partial_j^2)^6$ in each variable and bounding the resulting integrals as in \cite[Section 25]{tails} gives the bound
+\[
+ |\Phi_F|\le \exp\big(O_\rho(K^2\log K)\big)
+                                      \prod_j(1+\xi_j^2)^{-6}.
+\]
+As $\log(1/I_0)=O_\rho(K\log K)$ by the next section, this gives \eqref{eq:growth}. The same limiting bound applies with all earlier weights present by disjointness. Products with a second power at every visited cell also have finite limits. All unmarked products needed here have support at most $4\sum_i\rho_i<1$.
+\sect{Marked primes in the current cell}\label{sec:marked}
+Let $J_j$ be the squared $L^2$ norm after integrating $f$ in $j$ specified coordinates. With $m=(\log K)^2/b$, for $M$ sufficiently large at each fixed level,
+\begin{equation}\label{eq:J}
+         .99m\le J_1/I_0\le1.01m,\qquad J_2/I_0\le1.02m^2.
+\end{equation}
+Indeed use independent variables with density $b/(1+bt)^2$ for $t\ge0$. The probability that any exceeds $\rho$ is at most $K/(1+b\rho)=o(1)$ as $M$ grows. The expectation of their sum truncated to contributions at most $\rho$ is at most $K\log(1+b\rho)/b=(.001+o(1))\rho$. Thus their sum is at most $\rho/4$ with probability at least $.996-o(1)$. The same bound holds with fewer variables. We obtain
+\begin{align*}
+ (.996-o(1))b^{-K}\le I_0&\le b^{-K},\\
+ J_1&\ge(.996-o(1))b^{1-K}\left(\frac{\log(1+b\rho/4)}b\right)^2,\\
+ J_j&\le b^{j-K}\left(\frac{\log(1+b\rho)}b\right)^{2j}\quad(j=1,2).
+\end{align*}
+For the lower bound on $J_1$, take the remaining sum at most $\rho/4$ and integrate up to $\rho/4$. The upper bounds drop the cutoff within the coordinate box. This proves \eqref{eq:J}.
+
+\para{The marked calculation.}
+Keep the tuple of the current level as an auxiliary random variable. Weight the joint law by $P G^K D_F^2/I_0$, normalizing by its mass, which tends to one. Write $Y$ for the number of primes among the $K$ selected positions. At a prime the divisor in that slot can only be one. Setting its argument to zero in $F$ integrates $f$ over that coordinate. The extra factor $G^{-1}$ for the mark in \eqref{eq:input} cancels the effect of deleting the slot, and the set of shifts in the singular series stays unchanged. Hence
+\[
+                       \lim_X\E_{\rm wt}Y=KJ_1/I_0.
+\]
+Only one genuine prime indicator is evaluated in this calculation.
+
+\sect{A lower bound for the count event}\label{sec:busy}
+To bound the factorial second moment of $Y$, choose smooth $\psi$ equal to one at zero, vanishing on $[.24,\infty)$ and with a compact smooth extension, such that
+\[
+                        c_\psi=\int_0^\infty|\psi'|^2<4.25.
+\]
+Integrate a smooth approximation to the constant density of mass one on $(0,.24)$ to achieve this, using $1/.24<4.25$.
+
+For a pair of selected positions, keep a true mark at the first one, delete both slots by setting their arguments to zero in $F$ and multiply by the divisor square $D_\psi^2$ at the second. This majorizes the two-mark contribution pointwise. It is nonnegative, and if both positions are prime the factors agree exactly. The total support is at most $.48+2\sum_i\rho_i<1/2$. Apply \eqref{eq:input} with one mark. The continuous constant uses $J_2$ in place of $I_0$ and gains a factor $c_\psi$. Thus
+\[
+ \limsup_X\E_{\rm wt}Y^2\le KJ_1/I_0+4.25 K^2 J_2/I_0.
+\]
+Using $\E_{\rm wt}Y\le M+(\E_{\rm wt}Y^2\,\Pp_{\rm wt}(Y\ge M))^{1/2}$ and putting $u=Km$ gives
+\[
+  \liminf_X\Pp_{\rm wt}(Y\ge M)
+      \ge\frac{(.99u-M)^2}{1.01u+4.25\cdot1.02u^2}>.22 .
+\]
+The last strict inequality follows for all sufficiently large $M$ since $u/M\to1000$.
+
+For such $M$, $2^{M-1}\ge10D$. The last $O((t+1)h)$ origins can be discarded to stay below $2X$. This costs $o(1)$ under $PW$ by its bounded second moment at fixed parameters. All $X$ in use are large enough that there are at least $k$ earlier gaps. The event $Y\ge M$ now implies $\Busy_D(y)=1$. This proves the unconditional count bound in Theorem~\ref{th:main} at each of the finitely many placements, and hence for the mixture.
+
+If $S$ is rational, the root comparison of Section~\ref{sec:prime} gives $\liminf_X\ME_X PWB(y)\ge.21$. We next remove the part of this bias that already occurs under the earlier weights.
+
+\sect{Centering the current weight}\label{sec:center}
+We claim that under rationality, for each fixed path and placement,
+\begin{equation}\label{eq:center}
+                   \limsup_X\E_v P B(y)\le3\lambda.
+\end{equation}
+For $dS$ integral, the number $p_{e+1}-y+T_{e+1}$ equals $r(y)/d$ plus a nonnegative integer multiple of $Q/d$ by \eqref{eq:exact}. On a flagged run, when this multiple is zero, there is a prime among the next $3h$ positions. At these positions one mark is disjoint from every earlier cell. Summing \eqref{eq:input} and averaging the singular series gives
+\[
+      \E_v P\sum_{j=1}^{3h}\1_{\{y+j\ \mathrm{prime}\}}=3\lambda+o(1).
+\]
+Here the extra mark uses all positions, with no cutoff at $2X$.
+
+\para{The exceptional multiples.}
+If the multiple is positive at a flagged position, the run beginning at $p_e$ has
+\[
+               g_e+T_{e+1}=2T_e\ge Q/d.
+\]
+For large $X$ every relevant $p_e$ is below $3X$. Summing the heights in this enlarged range costs $O(X)$ by the same budget as in Section~\ref{sec:prime}, with $X$ there replaced by $2X$. There are at most $O(dX/Q)$ such runs. Using the per-run estimate from Section~\ref{sec:past} and the fact that their observed portions have total length at most $X$, the number of flagged positions in them is
+\[
+                 \ll (3h+1)(dX/Q+dX/Q)=o(X).
+\]
+The second moment of $P$ is bounded independently of $X$. Cauchy--Schwarz therefore makes their $P$-weighted contribution $o(1)$. This proves \eqref{eq:center}.
+
+There are only finitely many histories, so the estimate passes to their mixture. Subtraction gives
+\[
+ \liminf_X\ME_X P(W-1)B(y)\ge.21-3\lambda>.20 .
+\]
+This completes the proof of Theorem~\ref{th:main}.\hfill$\square$
+
+\para{Limits of the argument.}
+In the absence of the flag the centered mean tends to zero. A correlation with the flag is a different question. Its length $k$ tends to infinity, and the positions are defined by consecutiveness. The fixed-dimensional estimates used for $P$ and $W$ do not bound this correlation.
+
+\sect{A finite lower bound on the number of target ranks}\label{sec:frequency}
+We now use the same local comparison to establish a second result, without any rationality assumption. Use the prime trajectories of Section~\ref{sec:prime} with any cell length $h>0$. Let $\mathcal R$ be a finite set of ranks, and let $J_t$ indicate that a prime of rank in $\mathcal R$ occurs in cell $t$ among the first $N$ primes. For a position event $A_t$ assume
+\begin{equation}\label{eq:detector}
+                  \1_{A_t}\le\Sig(t)+J_t .
+\end{equation}
+
+\begin{theorem}\label{th:freq}
+Use the same finite tree conditions, with \eqref{eq:budget}. Suppose at every test and every placement
+\[
+             \E_v PW\1_{A_t}\ge.02,\qquad \E_v(PW)^2\le M_*
+\]
+for a fixed positive $M_*$. Then $X<10000M_*h\,|\mathcal R|$.
+\end{theorem}
+\begin{proof}
+If the stated bound fails, $\E_v J_t\le h|\mathcal R|/X\le 1/(10000M_*)$ by the incidence count. Thus $\E_v PWJ_t\le.01$ by Cauchy--Schwarz. This leaves $\E_v PW\Sig(t)\ge.01$ at every placement. Theorem~\ref{th:mix} with $F_t=\Sig(t)$ contradicts this lower bound.
+\end{proof}
+The Lean proof also gives a direct induction. With $n\le200000$ levels left, under the same contrary assumption the expected parent cost is at least $n/100000$. Indeed the children contribute at least $402(n-1)/100000$. Add $.01$ for the signal, subtract $.0001$ for the error and divide by $\gamma$. This is at least $n/100000$ since $402/100000+2/400<.0099$. At the root we get $2\le3/2$.
+
+\para{Why the moment of the entire product appears.}
+The cost comparison uses only the local moment against the previous measure. To turn a positive weighted probability into an ordinary frequency we additionally need a bound at every prefix on the squared density with respect to the original law. The constant $M_*$ may depend on the entire finite construction.
+
+\sect{The position test}\label{sec:target}
+Fix $a>0$, $0<\delta<a$, a positive integer $q$, an integer $J_0\ge0$ and $\epsilon>0$. Write $\mathcal S$ for the ranks $i\ge J_0$ with $X<p_i\le2X$ for which
+\[
+         q\mid g_{i+j},\qquad 0<g_{i+j}<\epsilon G
+                                           \quad(-J_0\le j\le J_0).
+\]
+\begin{theorem}\label{th:distribution}
+For all sufficiently large $X$ there are $\gg_{a,\delta,q,J_0,\epsilon} X/G$ indices $i\in\mathcal S$ with $|T_i/G-a|<\delta$.
+\end{theorem}
+We give a second proof of \cite[Theorem 1]{tails}. Let $h=\lfloor A_0 G\rfloor$ with $A_0>0$ fixed as chosen below. Put $\alpha=a/A_0$ and $\Delta=\delta/(2A_0)$. Take
+\[
+               \mathcal R=\{i\in\mathcal S: |T_i/h-\alpha|<\Delta\}.
+\]
+These indices have the desired property for large $X$. In the normalized positions of the trajectory, look in a cell for indices $i,i+r+1+m$ in the cell with $i\in\mathcal S$, $r,m\ge0$, such that
+\begin{align*}
+  x_{i+r}-x_i &\le\Delta/4,\\
+  x_{i+r+1}-x_{i+r} &>2^{r+1}(\alpha-\Delta),\\
+  x_{i+r+1+m}-x_{i+r} &\le2^{r+1}(\alpha+\Delta/4),\\
+                    (\Delta/2)2^{r+1+m}&\ge10D .
+\end{align*}
+These conditions define $A_t$ using only positions. To check \eqref{eq:detector}, split the weighted sum for $u_i$ at the exit from the first $r+1$ points. This exit alone gives a strict lower bound $\alpha-\Delta$. Also
+\[
+ u_i\le x_{i+r}-x_i+
+   \frac{x_{i+r+1+m}-x_{i+r}}{2^{r+1}}+
+   \frac{u_{i+r+1+m}}{2^{r+1+m}}.
+\]
+If $u_i\ge\alpha+\Delta$, the last height must be at least $10D$. This is the implication checked in \texttt{Cell251.position\_link}.
+\sect{Supplying the configurations}\label{sec:geometry}
+Here we use the five-interval weights of \cite[Sections 11--26]{tails}, with the same estimates on mixed moments and their size. We recall the geometry and the numerical margin in the success probability because the finite argument uses $.02$.
+
+Choose $s_1>\dots>s_5>J_0+1$ integers with $2^{s_{i+1}}a<2^{s_i}\delta/16$ for $i<5$. Choose $L_0>2^{s_1}a+1$, $A_0=L_0+1$. In units of $G$, put five disjoint intervals of common length $\eta$ starting at $L_0-2^{s_i}a$. Take $0<\eta<\min(10^{-4},\epsilon/4,\delta/100,2^{s_5}a/4)$ small enough to fit. Scale by $h/A_0$ and use the integer offsets inside each interval.
+
+Require all primes of the cell to be in the five intervals and in a common class modulo $q$, with at least two intervals containing at least $M$ primes each. Let interval $b$ be the earlier of two such intervals. Select the first of its last $s_b$ primes, with index $i$. Use $r+1=s_b$ and take $i+r+1+m$ to be the index of the last prime in the cell. For sufficiently large $M$, $i$ has at least $J_0$ preceding primes in its own group and at least $J_0+1$ following primes there. Thus $i\in\mathcal S$ for cells inside the range.
+
+The initial span is at most $\eta/A_0$. The jump out of group $b$ has length at least
+\[
+             \frac{2^{s_b}a-2^{s_{b+1}}a-\eta}{A_0}>
+                           2^{s_b}(\alpha-\Delta).
+\]
+The remaining points are all before $L_0$ in the undilated coordinates, so the distance to the last one from the last point of group $b$ is at most $2^{s_b}a/A_0$. We also have $m+1\ge M$, hence $(\Delta/2)2^{r+1+m}\ge10D$ for large $M$. This gives the position test of Section~\ref{sec:target} regardless of any intervening groups with fewer than $M$ primes.
+
+Rounding can be implemented by taking the actual integer offsets lying in the prescribed real intervals. Differences of positions in the normalized chain are differences of offsets divided by $h$, so no additional endpoint adjustment is required.
+
+\sect{The margin in the lower bound}\label{sec:margin}
+The weights from \cite{tails} use a tuple spread evenly over the five intervals, with the tuple offsets in a single uniformly chosen residue modulo $q$. An additional squared divisor sum on the complement makes its marked expectation less than $.001$. The latter calculation is the cancellation construction of \cite[Sections 3--4]{large}, applied in \cite[Sections 19--20]{tails}. In particular the complement weight is fixed before $M$ is increased and is independent of the tuple.
+
+Here are the bounds needed for a product of the preceding weights and the current one.
+\begin{itemize}[itemsep=4pt]
+\item In each group the lower limiting weighted probability of at least $M$ selected primes is greater than $.22$ for all sufficiently large $M$. The ratio in Section~\ref{sec:busy} now uses $u/M\to200$ since each group has $K/5$ sites. The normalization of the tuple includes $(q/\varphi(q))^{K-1}$, the mean singular factor from the common class.
+\item If $Y_0$ counts groups with at least $M$ selected primes, then $Y_0\le1+4\1_{\{Y_0\ge2\}}$. The lower limiting probability of two such groups exceeds $(5\cdot.22-1)/4=.025$.
+\item The limiting expected count of unselected primes within the five intervals is $5\eta$. The upper limiting expected count in their complement is at most $.001$. Removing origins with either kind of extra prime costs at most $.0015+o(1)$.
+\end{itemize}
+All the products have mass tending to one. The second-moment estimates of \cite[Sections 24--26]{tails} give \eqref{eq:growth}, including with the complement square and the fixed residue restriction. The earlier uniform bound on the second moment of the entire prefix follows by using two copies in each cell. The needed estimates apply at fixed placements and there are only finitely many of them. The discarded origins at the upper endpoint cost $o(1)$ for each prefix by Cauchy--Schwarz.
+
+It follows that the lower limit for the position event exceeds $.02$. Choose all the parameters backwards as in Section~\ref{sec:choose}, now using the support choices of \cite{tails} and increasing $M$ to meet the geometric requirements as well. Theorem~\ref{th:freq} yields $|\mathcal R|>X/(10000M_*h)$. This proves Theorem~\ref{th:distribution}.\hfill$\square$
+
+Since $\log p_i/G\to1$ uniformly in the dyad, using a closed subinterval of the desired open interval gives the same positive lower density with $\log p_i$ in the denominator.
+
+\sect{What is checked and what is open}\label{sec:audit}
+The Lean proofs use the \href{https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53}{revision used by Left to Solve} and Lean 4.33.1. The accompanying checker rebuilds the prerequisites and the twelve modules and prints the axiom lists.
+\begin{itemize}[itemsep=3pt]
+\item \texttt{Cells}, \texttt{Scarcity}, \texttt{Local} and \texttt{Averages} prove the comparisons on individual trajectories and the two averages over shifts.
+\item \texttt{Integrate}, \texttt{Transfer} and \texttt{Moments} establish the integrated inequality, finite frequency argument and passage from raw moment bounds.
+\item \texttt{PrimeCells} and \texttt{Pattern} prove the incidence estimate and the lower bound on selected ranks given the position and moment data.
+\item \texttt{Forecast}, \texttt{Mixture} and \texttt{Bias} establish the past prediction inequality, the weighted sum across the tree and the implication from \texttt{Separation} to Problem 251.
+\end{itemize}
+The analytic specialization, including the construction of the weights, the unconditional count bound and the centering argument, is on paper. The lower bound on the centered correlation is a consequence of rationality. No upper bound establishing separation is claimed.
+
+\para{Finite checks.}
+The scripts compare the explicit mixture with the recursive sum through ten levels, check the constants in rational arithmetic and test the sliding bound on 12,288 finite trajectories. A separate sieve enumerates $X<y\le2X$ for $X=2^j$, $10\le j\le22$. It checks the update of $W_k$ against \eqref{eq:positions} at the first 1,999 origins when available and at every multiple of 257. The table uses $d=2$ and illustrative lengths $h=1,3,7$. At $j=22$ the corresponding counts with $r(y)\le3dh$ are 24,276, 72,784 and 171,493. The asymptotic length $\lfloor j/10000\rfloor$ would be zero here. These counts do not test the asymptotic separation claim.
+
+\begin{thebibliography}{9}
+\bibitem{large} OpenAI, \emph{Positive lower density of large prime gaps}, September 25, 2026. \href{https://github.com/openai/math/blob/main/preprints/Positive-lower-density-of-large-prime-gaps-September-25-2026/main.pdf}{Manuscript}, especially Proposition 5.1 and the calculation after (29).
+\bibitem{tails} signozian, \emph{The distribution of weighted prime gaps}, 2026. \href{https://github.com/signozian/open-math-agents/commit/6434ae02bb8983031e32b4e02b61933e817627c4}{Manuscript and Lean files}.
+\bibitem{window} signozian, \emph{Prime gaps and the binary series of Erd\H os 251}, 2026. \href{https://github.com/signozian/open-math-agents/commit/c897e30954886e17282c06917873f99a7a2fed77}{Research notes and Lean files}, including \texttt{Remote}, \texttt{Predictor} and \texttt{Alignment}.
+\end{thebibliography}
+\end{document}
