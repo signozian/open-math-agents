@@ -1,0 +1,468 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath,microtype,booktabs,xcolor,enumitem,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{14273B}
+\definecolor{accent}{HTML}{006862}
+\definecolor{graytext}{HTML}{516478}
+\definecolor{pale}{HTML}{EFF7F5}
+\hypersetup{linkcolor=accent,urlcolor=accent,citecolor=accent,pdftitle={Forecasting a single prime gap},pdfauthor={signozian}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{graytext}ERD\H OS 251 \quad / \quad NUMBER THEORY}
+\fancyhead[R]{\small\sffamily\color{graytext}RESEARCH NOTE \quad 12 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{graytext}signozian \quad\textbar\quad Forecasting a single prime gap}
+\fancyfoot[R]{\small\sffamily\color{graytext}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\Large}{\thesection}{.65em}{}
+\titleformat{\subsection}{\color{accent}\sffamily\bfseries\large}{\thesubsection}{.7em}{}
+\titlespacing{\section}{0pt}{11pt}{6pt}
+\titlespacing{\subsection}{0pt}{9pt}{5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 1pt}
+\setlist{nosep,leftmargin=1.6em}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\SSS}{\mathfrak S}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\A}{\mathcal A}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\sect}[1]{\clearpage\section{#1}}
+\newtcolorbox{claimbox}{colback=pale,colframe=accent,boxrule=0pt,leftrule=2pt,arc=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,before skip=6pt,after skip=6pt}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\para}[1]{\par\textbf{#1}\quad}
+\linespread{1.18}\raggedbottom
+\emergencystretch=1.4em
+\newcommand{\II}{\mathcal I}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\fr}[1]{\left\{#1\right\}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\eul}{\mathrm e}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\bits}{\operatorname{bits}}
+\renewcommand*{\HyperDestNameFilter}[1]{forecast.#1}
+\newcommand{\Tgt}{\mathcal T}
+\newcommand{\dist}{\operatorname{dist}}
+\begin{document}
+{\color{ink}\sffamily\bfseries\fontsize{23}{26}\selectfont
+Forecasting a single prime gap\par}
+\vspace{2pt}
+{\sffamily\color{graytext}signozian \enspace / \enspace Research on Erd\H os Problem 251\par}
+\medskip
+Let $p_0=2,p_1=3,\ldots$ list the primes. Write $g_n=p_{n+1}-p_n$ and
+\[
+           S=\sum_{n\ge0}\frac{p_n}{2^{n+1}} .
+\]
+Is $S$ irrational? We give two tests on the actual prime sequence. The first is equivalent to irrationality. The second concerns the mean score of the primes compared to that of all the integers. In both tests the rule is fixed before the integer or gap being predicted is observed.
+\begin{claimbox}
+\textbf{One gap suffices for a match.} At each prime $p_e$ form a positive number $U_e$ using the previous gaps. Look at a finite list of future gaps. Give gap $g_{e+h}$ the discounted value
+\[
+           \frac{(h+1)(h+2)}{2^{h+1}}\,g_{e+h}.
+\]
+If $S$ is rational, then at every sufficiently late rank at least one discounted gap reaches $U_e$. If $S$ is irrational, then at arbitrarily late ranks \emph{all} discounted gaps fall below $U_e/d_e$, where $d_e\to\infty$ is specified in advance.
+\end{claimbox}
+
+The width is chosen using the past. It is within a bounded mean error of $\log_2\log X$ plus a small explicit allowance on $X<p_e\le2X$. The proof finds the last gap satisfying each of two size conditions. A large gap that would spoil an earlier test can itself extend the history examined at the next prime. This deals with the possibility that all changes in the binary phase occur near unusually large gaps.
+
+\textbf{Status.} Lean checks the exact equivalence and the multiplicative score inequality. We do not prove that the required misses occur arbitrarily late. The question remains open. The final part proves irrationality and normality results for modified exponents, keeping every prime coefficient.
+
+\sect{The integer test at rank \texorpdfstring{$e$}{e}}\label{sec:integer}
+Use $\ell(n)=\lfloor\log_2 n\rfloor$ for $n\ge1$, with $\ell(0)=0$. Write
+\[
+ f(n)=\max\{u!:u\ge0,\ (u!)^2\le1+\ell(\ell(n))\},\quad
+ C_n=8 f(n)^2 f(n+1),\qquad d_e=f(\lfloor e/2\rfloor).
+\]
+The nondecreasing function $f$ tends to infinity and eventually absorbs any fixed denominator by divisibility. All statements in this test use $e\ge1$.
+
+\para{Read the past.}
+Set $a=g_{e-1}$. A lag $0\le r<e$ is eligible if
+\[
+      2^s g_{e-1-s}\le(r+2)(r+3)a
+                     \quad\text{for all }0\le s\le r.
+\]
+Let $r_e$ be the largest eligible lag. Zero is always eligible. Set
+\[
+  H_e=(r_e+2)(r_e+3)a,\qquad K_e=\min(e,\ell(C_e H_e)),
+       \qquad Q_e=2^{K_e}.
+\]
+Fold the last $K_e$ gaps by starting with zero, doubling and adding each gap in time order. With $W_e$ the result, put
+\[
+ R_e(d)=Q_e-(dW_e\bmod Q_e),\qquad U_e(d)=R_e(d)/d,
+       \qquad U_e=U_e(d_e).
+\]
+An exact multiple gives $R_e(d)=Q_e$. This convention keeps all predictions positive.
+
+\para{Check the future.}
+Let $J_e=32+4\ell(e+8)$ and $B_e=\max_{0\le h<J_e}(h+1)(h+2)g_{e+h}/2^{h+1}$. The strict miss at $e$ is $U_e>d_e B_e$. It can be checked using only the integer inequalities
+\begin{equation}\label{eq:miss}
+     d_e^2(h+1)(h+2)g_{e+h}<2^{h+1}R_e(d_e)
+                 \qquad(0\le h<J_e).
+\end{equation}
+
+\begin{theorem}\label{th:gap}
+If $S$ is rational, eventually $U_e\le B_e$. Irrationality is equivalent to \eqref{eq:miss} at arbitrarily late ranks. At the ranks obtained under irrationality we have $U_e(d)>d_e B_e$ simultaneously for every positive divisor $d$ of $d_e$.
+\end{theorem}
+
+\sect{Paying for the entire tail}\label{sec:future}
+Let
+\[
+ T_i=\sum_{h\ge0}g_{i+h}2^{-h-1}.
+\]
+By summing the differences, $T_i\equiv 2^i(S-2)\pmod 1$, $T_{i+1}=2T_i-g_i$, and $T_i>0$. We use the elementary estimates of \cite{window} verified in \texttt{Remote.lean},
+\[
+  p_i\le17(i+2)^2,\qquad
+  T_i\le 17(i+2)^2+34(i+2)+51.
+\]
+For $J=J_e$ these give $(J+1)T_{e+J}\le2^J$. Indeed $v=e+8$ satisfies $J\le8v$, and
+\[
+ 100(J+1)(e+J+8)^2\le72900v^3\le 2^{28}v^4
+                   \le2^{32+4\ell(v)}.
+\]
+
+\begin{lemma}\label{lem:cap}
+The infinite tail satisfies $T_e\le B_e$.
+\end{lemma}
+\begin{proof}
+The term $h=0$ gives $B_e\ge g_e\ge1$. Since
+\[
+ \sum_{h<J}\frac1{(h+1)(h+2)}=1-\frac1{J+1},
+\]
+the first $J$ terms in $T_e$ have sum at most $B_e(1-1/(J+1))$. All the remaining terms together have sum $2^{-J}T_{e+J}\le1/(J+1)$.
+\end{proof}
+
+\para{Rationality.}
+For a positive integer $d$ with $dS$ integral, both $dT_e$ and $dT_{e-K_e}$ are positive integers. The identity
+\[
+                Q_e T_{e-K_e}=W_e+T_e
+\]
+gives $dT_e\equiv-dW_e\bmod Q_e$. Its least positive representative is $R_e(d)$, so $U_e(d)\le T_e\le B_e$. When $S$ is rational, $d=d_e$ works at all sufficiently late ranks. This proves the first assertion of Theorem~\ref{th:gap}.
+
+\sect{How the selected windows cover every start}\label{sec:coverage}
+\begin{lemma}\label{lem:coverage}
+For every $n\ge128$ there is $1\le k\le n$ such that at $e=n+k$,
+\[
+              k\le K_e,\qquad C_n B_e\le2^k.
+\]
+\end{lemma}
+\begin{proof}
+First take the \emph{last} $l\ge1$ with $2^l\le C_n g_{n+l-1}$. Next take the last $k\ge l$ with
+\begin{equation}\label{eq:second}
+             2^k\le C_n(k-l+1)(k-l+2)g_{n+k-1}.
+\end{equation}
+The first search succeeds at $1$ and the second at $l$. Neither can succeed beyond $n$. For $j>n$, $f(n),f(n+1)\le2j$ and $g_{n+j-1}\le17(3j)^2$. Replacing $k$ by $j$ in the right side of \eqref{eq:second} gives at most $39168j^7<2^j$. The last inequality follows by induction from $j=128$. The same bound covers the first search.
+
+Set $e=n+k$. The failure of \eqref{eq:second} at $k+h+1$ gives, for every $h\ge0$,
+\[
+ C_n(h+1)(h+2)g_{e+h}
+ \le C_n(k+h+2-l)(k+h+3-l)g_{e+h}<2^{k+h+1}.
+\]
+This proves the assertion about $B_e$.
+
+Take $r=\max(0,k-l-1)$. Then $2^k\le C_n(r+2)(r+3)g_{e-1}$. For $1\le s\le r$ we have $k-s>l$. The failure of the first test at $k-s$ gives
+\[
+       2^s C_n g_{e-1-s}<2^k\le C_n(r+2)(r+3)g_{e-1}.
+\]
+The condition at $s=0$ holds trivially. Hence $r$ is eligible and $2^k\le C_n H_e\le C_e H_e$. Since $k\le e$, we get $K_e\ge k$.
+\end{proof}
+
+The two retrospective searches are used in the proof. The actual choice of $K_e$ at $p_e$ uses only earlier gaps.
+
+\sect{Fitting the rational approximations together}\label{sec:align}
+Write $x=S-2$. The alignment lemma in \cite{window} states that if for all sufficiently late $n$ there is an integer $z_n$ with
+\begin{equation}\label{eq:close}
+              f(n+1)\left|2^n f(n) x-z_n\right|\le 1/8,
+\end{equation}
+then $x$ is rational. Indeed the integer $2f(n+1)z_n-f(n)z_{n+1}$ then has absolute value at most $3/8$. Thus all the fractions $z_n/(2^n f(n))$ are equal and tend to $x$.
+
+Suppose $S$ is irrational. Choose arbitrarily large $n$ at which \eqref{eq:close} fails for all integers. Use Lemma~\ref{lem:coverage} to obtain $k$ and $e=n+k$. We have $\lfloor e/2\rfloor\le n$, hence $d_e\mid f(n)$. Fix any $d\mid d_e$, $d>0$. The residue identity and $K_e\ge k$ show that for some $z\in\mathbb Z$,
+\begin{equation}\label{eq:phase}
+        2^n f(n)x-z=\frac{f(n)}{2^k}\big(T_e-U_e(d)\big).
+\end{equation}
+To see this directly, $d(T_e-U_e(d))$ is $Q_e$ times $dT_{e-K_e}$ minus an integral multiple of $Q_e$. The factor $2^{K_e-k} f(n)/d$ is integral. Use the congruence for $T_{e-K_e}$ from Section~\ref{sec:future}.
+
+If $U_e(d)\le d_e B_e$, then both $U_e(d)$ and $T_e$ belong to $[0,f(n)B_e]$. Multiplying \eqref{eq:phase} in absolute value by $f(n+1)$ gives an upper bound
+\[
+          \frac{f(n)^2 f(n+1) B_e}{2^k}\le\frac18,
+\]
+contradicting the choice of $n$. The same endpoint works for all $d$. This proves Theorem~\ref{th:gap}.\hfill$\square$
+
+\para{Equivalent tests.}
+One may replace the strict miss by the weaker $U_e>B_e$ and still obtain an equivalence with irrationality. One may also require the test for all the divisors at once. In fact $U_e(d)\ge U_e(d_e)$ if $d\mid d_e$, by minimality of the positive residue. This explains the agreement of the two corresponding columns in the numerical table.
+
+\sect{Typical lengths for the actual primes}\label{sec:typical}
+The remainder of this section uses analytic estimates on paper. Choose $e$ uniformly among ranks with $X<p_e\le2X$ and put $G=\log X$. For $h\in\mathbb Z$ with $|h|\le A\log X$ for any fixed $A$, and every $u>0$,
+\begin{equation}\label{eq:gaptails}
+     \Pp(g_{e+h}>uG)\ll 1/u,\qquad
+     \Pp(g_{e+h}\le uG)\ll u .
+\end{equation}
+The constants may depend on $A$. All shifted ranks lie in $(X/2,3X]$ in physical prime coordinates, by the prime number theorem. The first estimate follows by telescoping the gaps. For the second we can take $u\le1$. For any positive even $a\le uG$, the pair sieve \cite[Theorem 4.1]{kuperberg} gives an upper bound
+\[
+           \ll \frac X{G^2}\prod_{\substack{p\mid a\\p>2}}
+                            \left(1+\frac1{p-2}\right)
+\]
+for the number of such gaps equal to $a$. Expand the product and sum over multiples of squarefree odd divisors. Up to any $y\ge1$ the sum of the products is at most $y\prod_{p>2}(1+1/(p(p-2)))\ll y$. Divide by the sample size $\sim X/G$ to obtain \eqref{eq:gaptails}.
+
+Let $h_e$ be the first maximizing offset in $B_e$. Both $r_e$ and $h_e$ are $O(\log X)$ deterministically. This follows for $r_e$ from $2^{r_e}\le(r_e+2)(r_e+3)g_{e-1}$, and for $h_e$ from the horizon. For each integer $t\ge0$,
+\begin{equation}\label{eq:lags}
+        \Pp(r_e\ge t)+\Pp(h_e\ge t)\ll(t+3)2^{-t/2}.
+\end{equation}
+Indeed, for $r_e=r$ either $g_{e-1}\ge G2^{r/2}/(r+3)$ or $g_{e-1-r}\le G(r+3)2^{-r/2}$. The case $h_e=r$ gives the same alternative with $g_{e+r}$ in place of $g_{e-1}$ and $g_e$ in place of $g_{e-1-r}$, since $B_e\ge g_e$. Sum the estimates \eqref{eq:gaptails} over $r\ge t$.
+
+\sect{The amount of history read}\label{sec:memory}
+We obtain the following estimate with a bounded additive error,
+\begin{equation}\label{eq:meanK}
+          \E\left|K_e-\log_2 G-\log_2 C_e\right|\ll1 .
+\end{equation}
+For $X$ large the restriction $K_e\le e$ is inactive by the polynomial gap bound and the bound on $r_e$. Up to a rounding error of at most one, the difference inside the absolute value is
+\[
+     \log_2(g_{e-1}/G)+\log_2((r_e+2)(r_e+3)).
+\]
+Both terms have exponentially decaying absolute tails by \eqref{eq:gaptails} and \eqref{eq:lags}. Since $f(n)^2\le 1+\ell(\ell(n))$, the extra term $\log_2 C_e$ is $O(\log\log G)$.
+
+\para{Choosing the width costs little additional history.}
+Set $a=g_{e-1}$ and find the largest $R<e$ with $2^R\le(R+2)(R+3)a$ using $a$ alone. No larger lag can qualify. Check earlier gaps in order of increasing $s$, keeping a running maximum of $2^s g_{e-1-s}$. Stop at $R$ or when the running maximum exceeds $(R+2)(R+3)a$. The latter event excludes all remaining lags. Write $T$ for the number of gaps read in this preliminary scan.
+
+For every integer $t\ge\log_2 G$ with $T>t$, we have $t\le R$ and $2^{t-1}g_{e-t}\le(R+2)(R+3)a$. If $a\le G2^{t/4}$, then $R=O(1+\log a)=O(t+1)$, so $g_{e-t}\ll(t+1)^2 G2^{-3t/4}$. Consequently
+\[
+      \Pp(T>t)\ll 2^{-t/4}+(t+1)^2 2^{-3t/4}.
+\]
+The fold reuses the past gaps already read. Replacing $K_e$ by $\max(K_e,T)$ in \eqref{eq:meanK} therefore preserves the bound.
+
+\begin{claimbox}
+The future search has an explicit worst-case horizon of $O(\log X)$ ranks. The bound \eqref{eq:lags} concerns the location of the maximizing gap. Certifying that no later gap is larger can require reading past that location.
+\end{claimbox}
+
+\sect{How many phase errors can one miss detect?}\label{sec:counting}
+Write $N=2^j$. A start $n\in[N,2N)$ is exceptional if \eqref{eq:close} fails for every integer. Let $\alpha$ be the number of exceptional starts divided by $N$. Let $\beta$ be the number of strict misses in $[N,4N)$ divided by $3N$.
+\begin{proposition}\label{prop:count}
+For large $j$,
+\[
+               \alpha\ll\beta\log(2/\beta),
+\]
+with value zero at $\beta=0$. The constant is absolute.
+\end{proposition}
+\begin{proof}
+Associate to each exceptional start the endpoint in Lemma~\ref{lem:coverage}. Each is a strict miss by \eqref{eq:phase}. The proof of the lemma gave the more precise inequalities
+\[
+                 B_e\le2^{e-n}/C_n\le H_e.
+\]
+At a fixed endpoint $e$, the middle expression changes by a factor at least two with each unit decrease in $n$. Thus the number of starts assigned to it is at most $1+\log_2^+(H_e/B_e)$ where $\log_2^+(x)=\max(0,\log_2 x)$.
+
+For $e$ uniform on $[N,4N)$, the estimates \eqref{eq:gaptails}--\eqref{eq:lags} hold with $G=\log N$ by the same proofs and $p_{4N}\sim4N\log N$. Since $B_e\ge g_e$ and $H_e=(r_e+2)(r_e+3)g_{e-1}$, this multiplicity bound has tail $\ll 2^{-ct}$ at $t$ for an absolute $c>0$. Hence the sum divided by $3N$ over any set of density $\beta$ is at most a constant times $\sum_{t\ge0}\min(\beta,2^{-ct})\ll\beta\log(2/\beta)$. Apply this to the set of strict misses.
+\end{proof}
+
+The proof allows the missed endpoints to be selected by the prime data themselves. It does not impose a probability law on the binary expansion of $S$. We have no unconditional positive lower bound on $\alpha$.
+
+\sect{A fixed denominator and a fixed margin}\label{sec:fixed}
+For fixed positive integers $d,A$, the one-gap test has a simpler form. Use $C=8Ad^2$ at every rank, $K_e=\min(e,\ell(CH_e))$, and multiplier $d$ throughout. Then
+\[
+  dS\text{ is a dyadic rational}
+     \quad\Longleftrightarrow\quad
+  U_e(d)\le A B_e\text{ at all sufficiently late ranks}.
+\]
+If $dS$ is dyadic, eventually $dT_i$ is integral and $e-K_e\to\infty$ by the polynomial bound. The proof of Section~\ref{sec:future} applies. Conversely use the two last occurrences of Section~\ref{sec:coverage} with the constant $C$. Exponential growth gives the same conclusion for all sufficiently late starts. If $U_e(d)\le A B_e$ there, the constant-multiplier version of \eqref{eq:phase} gives
+\[
+              \|2^n d(S-2)\|_{\mathbb R/\mathbb Z}
+                          \le dA B_e/2^k\le1/(8d)
+\]
+for every sufficiently late $n$. The nearest integers then double exactly. Their errors also double, hence must vanish. This proves the equivalence. In this fixed test \eqref{eq:meanK} reads $\E|K_e-\log_2 G|\ll_{d,A}1$.
+
+\para{A uniform bound on the number of future offsets needed for a nonzero frequency.}
+Keep the parameters fixed, or return to the scheduled test. For a fixed integer $t\ge1$, test only $0\le h<\min(t,J_e)$. If $S$ is rational and the scheduled test is used, the upper limiting fraction of apparent strict misses is $O((t+3)2^{-t/2})$ as $X\to\infty$. This follows from \eqref{eq:lags} and eventual matching. The same applies in the fixed test when $dS$ is dyadic.
+
+Thus if there is a positive lower bound independent of $t$ on the upper limiting fraction of apparent strict misses for each fixed $t$, irrationality follows. This sufficient condition uses no growing number of future gaps inside the limit. The earlier word still grows, and the asserted lower bound remains open.
+
+\sect{A sufficient test using only earlier primes}\label{sec:pastonly}
+There is a simpler way to eliminate the search over later gaps at the cost of a frequency hypothesis. Put $D_X=\min_{X<p_e\le2X}d_e$. This tends to infinity. Consider the event
+\begin{equation}\label{eq:pastonly}
+                        R_e(d_e)>d_e^2 g_{e-1}.
+\end{equation}
+All its inputs are available at $p_e$.
+
+\begin{corollary}\label{cor:pastonly}
+If $S$ is rational, then for every sufficiently large $X$ the fraction of these primes satisfying \eqref{eq:pastonly} is $O(D_X^{-1/2})$. In particular unboundedness of that fraction times $\sqrt{D_X}$ suffices for irrationality.
+\end{corollary}
+\begin{proof}
+Rationality gives $U_e\le B_e$. For \eqref{eq:pastonly} we must have $g_{e-1}\le G/\sqrt{D_X}$ or $B_e>G\sqrt{D_X}$. The first event has probability $O(D_X^{-1/2})$ by \eqref{eq:gaptails}. Since a maximum of nonnegative terms is at most their sum, the first-moment proof of \eqref{eq:gaptails} gives
+\[
+           \E B_e\ll G\sum_{h\ge0}(h+1)(h+2)2^{-h-1}
+             =8G.
+\]
+Only shifts up to the largest $J_e$ enter the expectation. Markov's inequality treats the second event.
+\end{proof}
+
+\para{The difference in quantifiers.}
+One strict miss on arbitrarily late ranks in \eqref{eq:miss} is sufficient. The past-only test requires a quantitative count. Individual successes of \eqref{eq:pastonly} could arise if a large gap follows the observed rank. It is the first moment of the future charge that bounds how often this explanation is possible.
+
+\sect{The measured one-gap tests}\label{sec:data}
+Two independent sieves compute the integer comparisons. A segmented sieve reads $536{,}871{,}168$ primes, ending at $11{,}891{,}274{,}277$. It includes the extra ranks used to finish the last test. A direct, unsegmented calculation checks all the data columns for $8\le j\le18$ with the complete horizon $J_e$.
+
+For $2^j\le e<2^{j+1}$ the following table gives the fraction with $U_e>B_e$, the fraction with $U_e>d_e B_e$, and the sample means of $K_e$ and $h_e$. The maximizing lag $h_e$ is zero-based.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$j$ & $d_e$ & miss & strict miss & mean width & mean lag\\
+\midrule
+8  &1&.992188&.992188&14.059&1.941\\
+12 &2&.993164&.986816&14.367&2.008\\
+16 &2&.988586&.977554&14.573&2.048\\
+20 &2&.986491&.972939&14.794&2.063\\
+24 &2&.984326&.968688&14.978&2.075\\
+28 &2&.982427&.965020&15.139&2.085\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{claimbox}
+The strict test succeeded at $518{,}571{,}979$ out of $536{,}870{,}656$ ranks. The multiplier never exceeded two. No finite sample proves the assertion about arbitrarily late ranks.
+\end{claimbox}
+
+\para{Checking the shortcuts.}
+The segmented code checks that every gap read is below $4096$. Hence $h\ge20$ gives a charge below one, since $21\cdot22\cdot4096<2^{21}$ and the weight decreases from there. Also $r\ge24$ cannot qualify since $2^{24}>4096\cdot26\cdot27$ and $2^r/((r+2)(r+3))$ increases for $r\ge1$. The upper limits apply only to this computation. The proofs use the general definitions. The second program checks both last-occurrence searches for $128\le n<1024$ as well.
+
+\sect{A prime prediction with an arbitrary ratio}\label{sec:forecast}
+We give a second consequence for the unmodified series. It compares all the primes in a band with all the integers in the very same interval. At each step the score of the integer about to be tested is already specified. It uses no information about the following gap.
+
+Set $N=2^j$, $j\ge8$, and fix the following parameters for the entire band.
+\[
+    k=\ell(j)+\ell(\ell(j)+1)+4,\quad d=f(N),\quad
+    H=2^k/d,\quad t=36C/j,
+\]
+where $C>0$ is any fixed real. At $p_e$, $N\le e<2N$, fold the preceding $k$ gaps into $W$ as in Section~\ref{sec:integer} and set $U=(2^k-(dW\bmod 2^k))/d$. At $p_e+h$, beginning with $h=1$, assign
+\begin{equation}\label{eq:score}
+        b_t(2U-h),\qquad
+ b_t(v)=\frac{F_t(v)-F_t(v+1)}{1-\exp(-t)},\qquad
+ F_t(v)=\exp(-t\max(v,0)).
+\end{equation}
+Reset at the next prime after scoring it. The score is in $[0,1]$ and equals $\exp(-tv)$ when $v\ge0$. Let $P_j(C)$ and $M_j(C)$ be its mean on the primes and on all the integers, respectively, in $(p_N,p_{2N}]$.
+
+\begin{theorem}\label{th:advantage}
+If $S$ is rational, then for every $C>0$ and all sufficiently large $j$,
+\begin{equation}\label{eq:ratio}
+             P_j(C)>C M_j(C)+\tfrac12\exp(-2160 C).
+\end{equation}
+\end{theorem}
+
+\para{What would finish the problem.}
+It is enough to find one $C>0$ at which \eqref{eq:ratio} fails for arbitrarily large $j$. Although the additive margin can be very small, the coefficient $C$ can be chosen arbitrarily large. Each value specifies a different rule. The proof in \texttt{Advantage.lean} uses no prime number theorem. The arithmetic bound needed to contradict \eqref{eq:ratio} remains unknown.
+
+\sect{An exact identity within a gap}\label{sec:identity}
+For the moment fix any positive $d,k,t$ with $dS$ integral. At rank $e\ge k$ define $U$ as above. Write $q=1-\exp(-t)$. The contribution of a single gap to the total at primes minus $q$ times the total at all integers is
+\begin{align*}
+ \Delta_e
+    &= b_t(2U-g_e)-q\sum_{h=1}^{g_e} b_t(2U-h)\\
+    &= F_t(2U)+b_t(2U-g_e)-F_t(2U-g_e).
+\end{align*}
+When $T_e<H$, the least positive representative gives $U=T_e$, so $2U-g_e=T_{e+1}>0$. The last two terms cancel and $\Delta_e=\exp(-2t T_e)$. Otherwise $U\le H\le T_e$, and the two terms together cost at most one. Thus always
+\begin{equation}\label{eq:gapcharge}
+                 \Delta_e\ge \exp(-2t T_e)-T_e/H .
+\end{equation}
+For $l$ successive ranks starting at $s\ge k$ take any $B\le la$ with $\sum_{i<l}T_{s+i}\le B$. The tangent-line inequality at $a$ gives
+\[
+             \sum_{i<l}\Delta_{s+i}\ge l\exp(-2ta)-B/H.
+\]
+A completely finite choice from \cite{window} works for every nonnegative integer $c$,
+\[
+      B=p_{s+l+c}-p_s+100(p_{s+l+c}+8)^2\,2^{-c}.
+\]
+This proves the finite form \texttt{Intensity251.finite\_lower}. Alternatively, for the dyadic band we can take $B=p_{4N}-p_N+1\le30Nj$ by the explicit estimates in \cite{window}.
+
+\para{A sharper asymptotic constant on paper.}
+Take $a_j=j\log 2$, $s=l=N$ and $c=4j+32$ in the finite choice. The prime number theorem gives $B/(Na_j)\to1$, $(p_{2N}-p_N)/(Na_j)\to1$ and $H/a_j\to\infty$ for the scheduled $d$. With $t=C/a_j$ the resulting bound is
+\[
+      \liminf_{j\to\infty}\big(P_j-C M_j\big)\ge \exp(-2C)
+\]
+for the means at this new slope. This specialization uses the prime number theorem.
+
+\sect{An elementary lower bound for the span}\label{sec:binom}
+For the fully formal result we need a lower bound for $D=p_{2N}-p_N$. Put $P=p_{2N}$. Each of the $N$ primes in $(p_N,P]$ exceeding $D$ divides $\binom{P}{D}$ since it exceeds both $D$ and $P-D$. The others divide the primorial through $D$. Hence
+\[
+                N^N\le 4^D\binom PD.
+\]
+The term of degree $D$ in $(1+1/128)^P$ shows
+\[
+           \log\binom PD\le P/128+7D\log 2.
+\]
+Chebyshev's estimate gives $P\le32Nj$ for $j\ge8$. The explicit calculation is in \texttt{BandLength.lean}. Taking logarithms and using $\log 2\ge1/2$ now gives
+\[
+                       N j\le18D .
+\]
+When $j\ge36C$ we have $0<t\le1$, so $q\ge t/2=18C/j\ge CN/D$. As $M_j(C)$ is nonnegative, the estimate of Section~\ref{sec:identity} gives
+\[
+  P_j(C)-C M_j(C)\ge \exp(-2160C)-30j/H
+                        \ge \exp(-2160C)-15/d.
+\]
+The final step uses $2^k>2jd^2$ proved in \texttt{Boundary251.wide}. Under rationality $dS$ is integral for all large $j$, and $d\to\infty$. This proves Theorem~\ref{th:advantage}.\hfill$\square$
+
+\para{A finite illustration at a different slope.}
+With $\exp(-t)=j/(j+c)$ the score on these data is rational because $d=2$. In the band $j=28$ we obtain the following figures, rounded to six places. The last column is the total contrast divided by $N$.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$c$ & primes & all integers & ratio & contrast\\
+\midrule
+1 & .028741 & .028279 & 1.016317 & .006432\\
+2 & .015080 & .014615 & 1.031822 & $-.007210$\\
+4 & .008255 & .007779 & 1.061157 & $-.013991$\\
+8 & .004855 & .004358 & 1.113862 & $-.017303$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These figures concern only the specified rational score computation.
+
+\sect{Keeping all primes with modified exponents}\label{sec:clock}
+The remaining results concern a different series. In this part $K_n$ denotes the cumulative width. Assign the term of rank $n$ a positive integral width $w_n$, put $K_n=\sum_{i<n}w_i$, and set
+\[
+            S_w=\sum_{n\ge0}p_n 2^{-K_{n+1}}.
+\]
+Width one everywhere gives the original series. We prove unconditional results for narrower spacings than those in the stretched-clock appendix of \cite{ringer}, where the widths grow like $\log_2\log n$. All unmarked logarithms are natural.
+\begin{claimbox}
+\textbf{Irrationality.} The choice $w_n=\lceil\log_2(6\log\log(n+16))\rceil$ suffices. Here $K_n\sim n\log_2\log\log n$. The number $6$ can be replaced by any constant greater than $2\eul$, with positive initial widths.
+
+\smallskip
+\textbf{Normality.} For example, $w_n=\max(1,\lceil(\log_2\log\log(n+16))^2\rceil)$ gives a number normal to base two. A factor tending arbitrarily slowly to infinity over the triple logarithm suffices under the regularity conditions of Section~\ref{sec:normal}.
+
+\smallskip
+\textbf{Sparse changes.} One can also keep width one outside short intervals of ranks. A prescribed construction has $K_n-n=O(n^{3/5}\log\log\log n)$. Selecting intervals by prime counts gives $K_n-n=n^{o(1)}$. Both constructions give irrationality.
+\end{claimbox}
+
+The proof bounds the number of occurrences of one specified string of digits by counting prime tuples in reverse order. A last-gap correction absorbs the unknown continuation. The parity condition on prime gaps cancels precisely the factor at two in the singular series.
+
+\textbf{Scope.} The threshold on the width inside each selected interval still tends to infinity. Passing to the unit clock would require another argument. In particular irrationality of the modified series, even with subpower total extra width, does not imply the original claim.
+\input{clock.tex}
+
+\sect{Verification and sources}\label{sec:sources}
+The Lean 4.33.1 checks use the \href{https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53}{formal-conjectures revision pinned by Left to Solve}. Its statement uses twice the series $S$ of this note. The scaling is included in the verification.
+
+\begin{itemize}[itemsep=4pt]
+\item \texttt{OneGap251.pinned\_iff} in \texttt{OneGap.lean} proves both directions of Theorem~\ref{th:gap}. The hypothesis and conclusion use finite natural-number comparisons and the exact declaration type. The key intermediate results \texttt{tail\_le} and \texttt{coverage} are in \texttt{Future.lean} and \texttt{Past.lean}.
+\item \texttt{Advantage251.eventually\_beats} in \texttt{Advantage.lean} proves Theorem~\ref{th:advantage}. The underlying computations are in \texttt{Intensity.lean} and \texttt{BandLength.lean}.
+\item \texttt{ClockCode.lean} proves the digit-to-residue identity with its complete end correction, the two-lift calculation, and the backwards congruence for a gap. The distribution and existence arguments for the modified series are on paper.
+\end{itemize}
+
+The analytically estimated typical lengths, exceptional-start counts, fixed-parameter variation, and the prime-number-theorem asymptotic for the geometric score are paper arguments. The numerical programs check the finite calculations independently of the formal statements.
+
+\begin{thebibliography}{9}
+\bibitem{window} signozian, \emph{Prime gaps and the binary series of Erd\H os 251}, 2026. \href{https://github.com/signozian/open-math-agents/commit/c897e30954886e17282c06917873f99a7a2fed77}{Manuscript, Lean sources and finite tests}. See also the \href{https://github.com/lefttosolve2/open-math-agents/pull/260288}{short-window reduction}.
+\bibitem{kuperberg} V. Kuperberg, \emph{Sums of singular series with large sets and the tail of the distribution of primes}, \href{https://arxiv.org/html/2210.09775v2\#S4}{Theorem 4.1, arXiv:2210.09775v2}.
+\bibitem{ringer} S. Ringer, \emph{Local gap statistics, telescoping, and normality}, 2026. \href{https://github.com/StefanRinger/erdos-251/blob/main/paper/prime_gap_normality.tex\#L2089}{Appendix on the stretched clock}.
+\bibitem{gm} L. Guth and J. Maynard, \emph{New large value estimates for Dirichlet polynomials}, \href{https://arxiv.org/html/2405.20552v2}{Corollary 1.3, arXiv:2405.20552v2}.
+\end{thebibliography}
+\end{document}
