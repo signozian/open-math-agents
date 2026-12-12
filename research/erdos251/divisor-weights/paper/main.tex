@@ -1,0 +1,470 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath,microtype,booktabs,xcolor,enumitem,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{14273B}
+\definecolor{accent}{HTML}{006862}
+\definecolor{graytext}{HTML}{516478}
+\definecolor{pale}{HTML}{EFF7F5}
+\hypersetup{linkcolor=accent,urlcolor=accent,citecolor=accent,pdftitle={A first-moment bound for divisor weights},pdfauthor={signozian}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{graytext}ERD\H OS 251 \quad / \quad NUMBER THEORY}
+\fancyhead[R]{\small\sffamily\color{graytext}RESEARCH NOTE \quad 12 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{graytext}signozian \quad\textbar\quad A first-moment bound for divisor weights}
+\fancyfoot[R]{\small\sffamily\color{graytext}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\Large}{\thesection}{.65em}{}
+\titleformat{\subsection}{\color{accent}\sffamily\bfseries\large}{\thesubsection}{.7em}{}
+\titlespacing{\section}{0pt}{11pt}{6pt}
+\titlespacing{\subsection}{0pt}{9pt}{5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 1pt}
+\setlist{nosep,leftmargin=1.6em}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\SSS}{\mathfrak S}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\A}{\mathcal A}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\sect}[1]{\clearpage\section{#1}}
+\newtcolorbox{claimbox}{colback=pale,colframe=accent,boxrule=0pt,leftrule=2pt,arc=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,before skip=6pt,after skip=6pt}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\para}[1]{\par\textbf{#1}\quad}
+\linespread{1.18}\raggedbottom
+\emergencystretch=1.4em
+\newcommand{\II}{\mathcal I}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\fr}[1]{\left\{#1\right\}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\eul}{\mathrm e}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\bits}{\operatorname{bits}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\defi}{\operatorname{def}}
+\newcommand{\gam}{\gamma_{\mathrm E}}
+\newcommand{\ps}{\mathcal P}
+\begin{document}
+{\color{ink}\sffamily\bfseries\fontsize{23}{26}\selectfont
+A first-moment bound\\for divisor weights\par}
+\vspace{2pt}
+{\sffamily\color{graytext}signozian \enspace / \enspace Research on Erd\H os Problem 251\par}
+\medskip
+Can one force a sufficiently long cluster of primes just by enlarging the class of nonnegative weights in a single-prime distribution estimate? We bound what the first moment can give even when the weight is an arbitrary nonnegative sum of residue-class functions with signed coefficients. The bound also holds when the weight has a small negative part.
+
+\begin{claimbox}
+Put $G=\log X$ and let $K\to\infty$ with $K=o(G)$. In the model below the number of unexcluded positions has weighted mean at most
+\[
+                            (1+o(1))\log K.
+\]
+At level $\theta$ the prime-count main term is therefore at most
+$(e^\gam\theta+o(1))\log K$, where $\gam$ is Euler's constant.
+At level $1/2$ this gives a coefficient $0.890536\ldots$ in front of $\log K$. The binary length $\log_2 G$ has coefficient $1.44269\ldots$ in front of $\log G$.
+\end{claimbox}
+
+\para{Method.}
+We record the first divisor of each position. We construct complex functions of these records so that averaging cancels every positive exponential frequency, while forcing divisors permits growth proportional to their total log size. An estimate on a half-plane then bounds the number of positions with no recorded divisor.
+
+\para{Scope.}
+The bound concerns a weighted average. It leaves open the existence of individual clusters and the irrationality of $\sum_{n\ge1}p_n/2^n$. Section~\ref{sec:application} states the extra conditions for a conclusion about the actual primes. The proof is on paper, with six Lean modules checking parts of the argument. It has not received independent peer review.
+
+\sect{The complete residue space}\label{sec:model}
+All logarithms are natural unless a base is shown. Fix $\theta>0$ and put $Y=X^\theta$. Write $D$ for the least common multiple of the positive integers up to $Y$ and take $v$ uniformly modulo $D$. Let $\W_Y$ be the real linear span of all functions of $v\bmod d$ for $d\le Y$. Thus $w\in\W_Y$ need not factor, and there is no bound on its coefficients. Put
+\[
+   \defi(w)=\E \max(-w,0),\qquad V(y)=\prod_{p\le y}(1-1/p).
+\]
+Throughout the paper $p$ denotes a prime.
+
+Take a finite list of distinct integer shifts $u_i$. Suppose the shifts are distinct modulo every prime in $(G^{20},Y]$. For every specification of the residues of $v$ at $p\le G^{20}$, suppose at most $K$ shifts satisfy $p\nmid v+u_i$ for all these primes. Define
+\[
+   E_i=\{p\nmid v+u_i\text{ for every }p\le Y\},\quad
+   R=\sum_i\1_{E_i},\quad M_i(w)=\E[w\mid E_i].
+\]
+The Chinese remainder theorem gives $\Pp(E_i)=V(Y)$, with no assumption of independence between the $E_i$.
+
+\begin{theorem}\label{th:main}
+Let $K\to\infty$, $K=o(G)$. Under the preceding assumptions, if $w\in\W_Y$, $\E w=1$ and $\defi(w)=o((\log K)/K)$, then
+\begin{align}
+  \E[w R]&\le(1+o(1))\log K,\label{eq:unhit}\\
+  \frac1G\sum_i M_i(w)&\le(e^\gam\theta+o(1))\log K.\label{eq:mertens}
+\end{align}
+\end{theorem}
+The second assertion follows from the first since $\E[wR]=V(Y)\sum_i M_i(w)$ and $V(y)\sim e^{-\gam}/\log y$ by Mertens' product theorem \cite{mertens}. For bounded $K$ and $w\ge0$, use $R\le K$ directly. The signed version allows a small perturbation of a probability density in the complete residue space.
+
+\sect{The range of the shifts}\label{sec:shifts}
+Theorem~\ref{th:main} applies to any subset of an interval of $H=o(G\log G)$ consecutive integer shifts. We give the counting detail to allow arbitrary residue specifications, including ones selected by $w$.
+
+For $H$ large let $Q=\floor{H^{1/4}}$. At a fixed specification of the residues for $p\le G^{20}$ let $A$ be the remaining shifts, translated inside $[1,H]$. For each prime $p\le Q$ they avoid one class. By the Chinese remainder theorem choose $v_0$ such that $v_0+u$ is coprime to every such prime for $u\in A$. Write $e(s)=\exp(2\pi\mathrm i s)$.
+
+For squarefree $q\le Q$, the sum of $e(a(v_0+u)/q)$ over the reduced residues $a$ is $\mu(q)$ by multiplication over primes. Cauchy--Schwarz gives
+\[
+  \sum_{a\bmod q}^{*}\left|\sum_{u\in A} e(au/q)\right|^2
+       \ge |A|^2/\varphi(q).
+\]
+Summing yields a lower bound $\gg |A|^2\log H$. Indeed the squarefree harmonic sum through $Q$ is $\gg\log Q$ by discarding all multiples of $n^2$, $n\ge2$, and using $\sum_{n\ge2}n^{-2}<1$.
+
+The distinct reduced fractions are spaced at least $1/Q^2$ apart modulo one. The Gram matrix of their exponential vectors on $[1,H]$ has diagonal entries $H$. An entry at distance $\delta$ from its row frequency has absolute value $\le1/(2\delta)$ by geometric summation. The off-diagonal absolute row sums are $O(Q^2\log(2Q))$. The row-sum bound for the operator norm gives an upper bound $O(H|A|)$ for the same sum of squares. Hence $|A|\ll H/\log H$.
+
+This is $o(G)$ when $H=o(G\log G)$, by treating $H\le\sqrt G$ trivially. We may increase the bound to a growing $K=o(G)$ if needed. The separation assumption is automatic. In particular the result covers lengths $o(\log X\log\log X)$ without requiring an admissibility assumption on the initial shifts.
+
+\sect{One column of independent bits}\label{sec:time}
+Set
+\[
+ Z=\exp\left(\max\left(20\log G,\frac{\log Y}{K\log K}\right)\right),
+ \quad \ps=\{p:Z<p\le Y\},\qquad a=V(Y)/V(Z).
+\]
+In each specification of $v\bmod p$ for $p\le Z$ keep just the $k\le K$ surviving shifts. The independent model below will later be related to these shifts by a signed measure. Put $L=\log(1/a)$. We will use
+\begin{align}
+ a&=(1+o(1))\max\left(\frac{20\log G}{\theta G},\frac1{K\log K}\right),
+   & L&\sim\log K, & Ka/L&=o(1). \label{eq:scale}
+\end{align}
+Indeed Mertens' estimate gives the first relation. When the first term dominates, $K\log K\gg G/\log G$, so $\log K\sim\log G$. The other case follows directly.
+
+In one column take independent bits $Y_p$ with $\Pp(Y_p=1)=1/p$, $p\in\ps$. A column is empty if all bits are zero. Otherwise record the first $p$ with $Y_p=1$. Put
+\[
+       \tau_p=\prod_{\substack{r\in\ps\\ r>p}}(1-1/r).
+\]
+The intervals $[(1-1/p)\tau_p,\tau_p]$ tile $[a,1]$ up to endpoints. On recording $p$, choose a time $t$ in its interval according to the measure $a\,dt/t^2$ normalized there. The mass of this interval before normalization is
+\[
+ a\left(\frac1{(1-1/p)\tau_p}-\frac1{\tau_p}\right)
+   =\frac1p\prod_{\substack{r\in\ps\\r<p}}(1-1/r).
+\]
+Thus the empty column has mass $a$ and the remaining time variable has law $a\,dt/t^2$. The auxiliary randomization will always be integrated out. Uniformly for $p\in\ps$,
+\begin{equation}\label{eq:tau}
+                  \tau_p=(1+o(1))\log p/\log Y .
+\end{equation}
+\sect{The local analytic functions}\label{sec:local}
+Fix an integer $m\ge2$ and let $\lambda_j=j/m$, $1\le j\le m$. Put $u_j=1/(m-1)$ for $j<m$ and set
+\[
+  h_j=u_j/\lambda_j\ (j<m),\quad h_m=-1,\qquad
+  J=\sum_{j<m}u_j\log(1/\lambda_j),\quad
+  C=\sum_{i,j=1}^m \min(\lambda_i,\lambda_j)h_i h_j.
+\]
+We have $\sum_j\lambda_j h_j=0$ and $J,C>0$. For $C$ use
+\[
+     C=\int_0^1\left(\sum_{\lambda_j\ge v} h_j\right)^2\,dv.
+\]
+
+For small $D>0$ define $P(z)=\sum_{j=1}^m h_j z^j$ and
+\[
+                 B(z;D)=\frac{1+D P(z)}{1+D P(1/z)}.
+\]
+The denominator is bounded away from zero for $|z|\ge1$, and $|B|=1$ on $|z|=1$. The positive Laurent coefficients $\beta_j(D)$ satisfy the explicit descending recursion
+\begin{equation}\label{eq:beta}
+ \beta_j(D)=D h_j-D\sum_{i>j}h_{i-j}\beta_i(D),
+                      \qquad j=m,m-1,\ldots,1 .
+\end{equation}
+This follows by multiplication by the denominator. The remaining series has absolutely summable coefficients, uniformly for small $D$, by geometric expansion. In particular $\beta_m=-D$ and each $\beta_j$ for $j<m$ is positive and increasing near $0$.
+
+\begin{lemma}\label{lem:local}
+For $j<m$ put $b_j(D)=\lambda_j\beta_j(D)$. Then
+\[
+ b_j(D)=u_j D+c_j D^2+O_m(D^3),\qquad \sum_{j<m}c_j=C .
+\]
+\end{lemma}
+Indeed \eqref{eq:beta} gives $\sum c_j=-\sum_{i>l}(\lambda_i-\lambda_l)h_i h_l$ by setting $l=i-j$. This is $C$ since
+$\min(x,y)=x-\max(x-y,0)$ and $\sum \lambda_i h_i=0$.
+
+\sect{Cancelling the positive frequencies}\label{sec:rec}
+Fix $c>C/J$ and $\epsilon>0$. Put
+\[
+             d=\frac1{(c+\epsilon)L},\qquad
+             U(t)=\frac1{(c+\epsilon)L+c\log t},\qquad a\le t\le1.
+\]
+Use $D(t)=d$ for $t\ge1/m$. For $a\le t<1/m$ set
+\begin{equation}\label{eq:rec}
+                D(t)=\sum_{j<m} b_j(D(t/\lambda_j)).
+\end{equation}
+Every argument on the right is larger by a factor at least $m/(m-1)$. The recursion is finite and gives measurable functions. We claim
+\begin{equation}\label{eq:major}
+             0<D(t)\le U(t)\le1/(\epsilon L).
+\end{equation}
+At $t\ge1/m$ this is immediate. Otherwise, writing $U=U(t)$,
+\[
+ U(t/\lambda_j)=\frac U{1+c U\log(1/\lambda_j)}
+                 =U-c\log(1/\lambda_j)U^2+O_{m,c}(U^3).
+\]
+Lemma~\ref{lem:local} gives
+\[
+    \sum_{j<m} b_j(U(t/\lambda_j))=U+(C-cJ)U^2+O_{m,c}(U^3)\le U
+\]
+for large $X$. Positivity and monotonicity prove \eqref{eq:major} by induction.
+
+For $a\le v\le1$ let
+\[
+            r(v)=D(v)-\sum_{\substack{j<m\\\lambda_j\ge v}}
+                      b_j(D(v/\lambda_j)).
+\]
+This vanishes below $1/m$. For $v>1/m$ the arguments in every term lie on the constant part of $D$. At least one of the positive $u_j$ is omitted, so $r(v)\ge0$ for large $X$. Its value at $1/m$ will not matter. Use the empty-column test
+\begin{equation}\label{eq:A}
+                 A(s)=1+\int_{1/m}^1 (e^{vs}-1)r(v)\frac{dv}{v^2}.
+\end{equation}
+This is a probability mixture of exponentials, including the constant one, since the nonconstant mass is $O_m(d)$. In particular $|A(\mathrm i y)|\le1$.
+
+\sect{The lower endpoint of the time interval}\label{sec:end}
+For a nonempty column at time $t$ write $z=\exp(ts/m)$. If $t\ge ma$ put $B_t(s)=B(z;D(t))$. If $t<ma$ set
+\begin{equation}\label{eq:bottom}
+ B_t(s)=1-D(t)(z^m-1)+2D(t)(z^{-m}-1)
+       +\sum_{\substack{j<m\\\lambda_j t\ge a}}\beta_j(D(t))(z^j-1).
+\end{equation}
+Thus the positive frequencies $\lambda_j t$ have precisely the coefficients in \eqref{eq:beta}, except that all frequencies below $a$ are removed.
+
+For $t<ma$, $B_t$ has modulus at most one on the imaginary axis. To see it, first consider
+\[
+           1-D(e^{\mathrm i y}-1)+2D(e^{-\mathrm i y}-1).
+\]
+With $u=\cos y$ the squared modulus is $(1-D(1-u))^2+9D^2(1-u^2)\le1$ when $0\le D\le1/9$. In \eqref{eq:bottom} the sum of included $\beta_j$ is $b=O_m(D(t))$. Use the preceding function with coefficient $D(t)/(1-b)$ and mixture weight $1-b$, then add the exponentials $z^j$ with weights $\beta_j$. This proves the assertion.
+
+Let $F(y;s)$ be $A(s)$ on the empty bit vector $y$, and the average of $B_t(s)$ on the time interval of its first hit otherwise. Each test equals one at the origin. Each is holomorphic on the right half-plane and continuous on its closure, by uniform bounds on compact sets and local holomorphic continuation of the integrands.
+
+\begin{lemma}\label{lem:growth}
+The unconditioned mean $\E F(y;s)$ is bounded for $\re s\ge0$. If some bits are required to be one and the earliest required bit is at $p$, the conditional mean has absolute value $\ll\exp(\tau_p\re s)$ there.
+\end{lemma}
+For the second assertion the observed time is at most $\tau_p$. Both formulas give $|B_t(s)|\ll\exp(t\re s)$ uniformly.
+
+\sect{From one column to a product}\label{sec:product}
+For the first assertion of Lemma~\ref{lem:growth}, use the exact mean
+\[
+                a A(s)+a\int_a^1 B_t(s)\frac{dt}{t^2}.
+\]
+After dividing by $a$, the positive frequencies of the integral have density
+\[
+ \left[-D(v)+\sum_{\substack{j<m\\\lambda_j\ge v}}
+              \lambda_j\beta_j(D(v/\lambda_j))\right]\frac{dv}{v^2}
+                =-r(v)\frac{dv}{v^2}
+\]
+on $[a,1]$ by the substitution $v=\lambda_j t$. They cancel \eqref{eq:A}. All other frequencies are nonpositive with finite total absolute mass for each fixed $X$. This proves the lemma.\hfill$\square$
+
+\para{Values at a small positive real argument.}
+From \eqref{eq:A} and the constant part of $D$ we obtain
+\begin{equation}\label{eq:der}
+   \alpha=A'(0)=d\log m-\sum_{j<m} b_j(d)\log(m\lambda_j)
+                         =dJ+O_m(d^2).
+\end{equation}
+For $0\le s\le1$ we have $A(s)\ge1+s\alpha$. Also $P'(1)=0$, so $B(\exp(w/m);D)$ has zero derivative at $w=0$. Replacing $w$ by $-w$ takes the reciprocal, hence its second derivative is zero too. Uniformly for $0\le w\le1$ its difference from $1$ is $O_m(D w^3)$, by the third derivative bound from the rational formula. The bottom formula costs $O_m(D(t)as)$.
+
+From now on take $s_*=L/K$. For each bit vector $y$, with an implicit constant depending only on the fixed parameters,
+\[
+  1+s_*\alpha\1_{\{y=0\}}-\eta \ \le\ F(y;s_*)\ \le\ 1+O(s_*/L),
+   \qquad \eta=O((a s_*+s_*^3)/L),\quad\eta\ge0 .
+\]
+For $k\le K$ columns and $R'$ empty columns this implies
+\begin{equation}\label{eq:prod}
+     (1-K\eta)(1+s_*\alpha R')\le\prod_{i=1}^k F(y_i;s_*)\le C_0
+\end{equation}
+with fixed $C_0$. Indeed $1+q-\eta\ge(1+q)(1-\eta)$ for $q\ge0$. Also $K\eta=o(s_*)$ by \eqref{eq:scale}.
+\sect{One residue for competing labels}\label{sec:kernel}
+Average $w$ over the lifts of the residues modulo the primes $p\le Y$. Then specify the residues at $p\le Z$ and number the remaining shifts from $1$ to $k$. At $p\in\ps$, use a categorical variable $x_p$ equal to $i$ if $p\mid v+u_i$ and to zero otherwise. The positive labels are mutually exclusive. Average out all remaining information. These operations preserve $\E[wR]$ after recombination and do not increase $\E|w|$. They also preserve the following property on each fixed small-prime specification. The averaged weight is a finite sum of functions depending on sets $D_0\subseteq\ps$ with $\prod_{p\in D_0}p\le Y$. Indeed each original summand only uses primes dividing its period, and all the averaging is coordinatewise. We retain the notation $w$ for this average.
+
+Take the independent bits of $k$ columns at $p$, with row law $\nu_p$, $b=1/p$ and $N=\sum_i Y_{pi}$. Define signed measures by the densities
+\begin{equation}\label{eq:rows}
+ \frac{dM_{p,j}}{d\nu_p}=\frac{Y_{pj}}{b}\quad(1\le j\le k),\qquad
+ \frac{dM_{p,0}}{d\nu_p}=\frac{1-N}{1-kb}.
+\end{equation}
+All have mass one. Their mixture with the law of $x_p$ is exactly $\nu_p$. Write $\|\cdot\|_1$ for the total absolute mass. The positive-label rows are probability measures and
+\[
+  \|M_{p,0}\|_1\le1+\frac{(kb)^2}{1-kb}
+\]
+by $|1-N|\le1-N+N(N-1)$ and the first two factorial moments. Thus the product measure $M_x=\bigotimes_p M_{p,x_p}$ has norm $\le1+O(K^2/G^{20})$ uniformly in $x$.
+
+\para{The signed law.}
+Draw the small residues and $x$ from their original distributions, give them the weight $w$, then integrate against $M_x$. Denote the resulting signed measure by $\mu$, keeping the small-residue specification as part of the outcome. It has mass one and
+\[
+     \|\mu\|_1\le(1+2\defi(w))(1+O(K^2/G^{20}))=1+o(s_*).
+\]
+Here the deficit can be taken from the original weight in Theorem~\ref{th:main}.
+
+\sect{The empty-column count}\label{sec:marks}
+We next verify that the signed bit law measures the intended count. When $x_p=i$ the $i$th bit is one with mass one, so the mass of an empty $i$th column is zero. When $x_p$ is another positive label the mass of a zero $i$th bit is $1-b$. In the blank row this mass is
+\[
+      \frac{\E_{\nu_p}[(1-Y_{pi})(1-N)]}{1-kb}
+       =\frac{(1-b)(1-(k-1)b)}{1-kb}
+       =1+\frac{(k-1)b^2}{1-kb}.
+\]
+It follows that any label unhit in $x$ has empty-column mass under $M_x$ between
+\[
+        1-\sum_{p:x_p>0}\frac1p
+        \quad\text{and}\quad 1+O(K/G^{20}).
+\]
+If at most $G^2$ of the $x_p$ are positive this is $1+O(G^{-18})$.
+
+\para{Exceptional rows.}
+For each small-prime specification, under the original categorical product law, $N_+=\#\{p:x_p>0\}$ satisfies
+\[
+        \E 2^{N_+}=\prod_{p\in\ps}(1+k/p)\le\exp(O(K\log G)).
+\]
+We may use the supremum of the original weight here. Each additive Fourier coefficient of $w$ on the complete residue space is at most $\E |w|=1+o(1)$ in absolute value. The frequencies of a function of period $d$ are multiples of $1/d$, so the number of frequencies of the entire sum is at most $\sum_{d\le Y}d$. Thus $\|w\|_\infty\le\exp(O_\theta(G))$ even after the averaging in Section~\ref{sec:kernel}.
+
+The exceptional rows $N_+>G^2$ consequently have weighted absolute mass $\exp(-\Omega(G^2))$ or less. Since $k\le K$ and the kernel norms are bounded, the empty-column count obeys
+\begin{equation}\label{eq:match}
+                      \int R'\,d\mu=\E[wR]+o(1).
+\end{equation}
+In particular the argument costs no factor depending on the probability of a given small-prime specification.
+
+\sect{The analytic estimate}\label{sec:analytic}
+Define
+\[
+                       H(s)=\int\prod_{i=1}^k F(y_i;s)\,d\mu .
+\]
+Then $H(0)=1$ and $|H(\mathrm i y)|\le\|\mu\|_1$ for real $y$. We claim that on the right half-plane,
+\begin{equation}\label{eq:rough}
+             |H(s)|\le C_X\exp(b_X\re s),\qquad b_X=1+o(1).
+\end{equation}
+The size of $C_X$ does not affect the result.
+
+Fix the small-prime specification and one summand of $w$ using a set $D_0$ as in Section~\ref{sec:kernel}. Expand this summand in indicators prescribing the values $x_p$ for $p\in D_0$. At all other primes the mixture of the measures \eqref{eq:rows} is the independent law. At each prescribed prime the density in \eqref{eq:rows} is affine linear, so its expansion requires at most one bit to be one. After the expansion the columns are independent and some have forced successes. If $p_i$ is the earliest forced success in column $i$, Lemma~\ref{lem:growth} bounds the exponent of the product by
+\[
+       \sum_{i:\,p_i\ {\rm defined}}\tau_{p_i}
+       \le \sum_{p\in D_0}\tau_p
+       \le (1+o(1))\frac{\log\prod_{p\in D_0}p}{\log Y}\le1+o(1).
+\]
+The bound is uniform by \eqref{eq:tau}. Sum these finitely many bounds, allowing arbitrary absolute constants. This proves \eqref{eq:rough}.
+
+Apply the maximum modulus principle to $e^{-b_Xs}H(s)/(1+\delta s)$ on right half-disks. The bound on a semicircle of radius $r$ tends to zero as $r\to\infty$ for fixed $\delta>0$. Letting $\delta$ decrease to zero yields
+\begin{equation}\label{eq:precise}
+                          |H(s)|\le\|\mu\|_1\,e^{b_X\re s}.
+\end{equation}
+Only this final estimate uses the boundary norm. The local growth constants may be arbitrarily large.
+
+\sect{Proof of the first-moment bound}\label{sec:conclude}
+Use \eqref{eq:prod} on the positive part of $\mu$ and its upper bound on the negative part. Since $1-K\eta>0$ for large $X$, this gives
+\[
+  (1-K\eta)\left(1+s_*\alpha\int R'\,d\mu\right)
+       \le H(s_*)+C_0\,\frac{\|\mu\|_1-1}{2}.
+\]
+The right side is at most $1+(1+o(1))s_*$ by \eqref{eq:precise}. We have $K\eta=o(s_*)$, so \eqref{eq:match} implies $\alpha\E[w R]\le1+o(1)$. By \eqref{eq:der} and \eqref{eq:scale},
+\[
+           \limsup_{X\to\infty}\frac{\E[wR]}{\log K}
+               \le\frac{c+\epsilon}{J}.
+\]
+First let $\epsilon$ decrease to zero and $c$ decrease to $C/J$. For the chosen uniform $u_j$,
+\begin{align*}
+  J&=\frac1{m-1}\sum_{j=1}^{m-1}\log(m/j)\longrightarrow 1,\\
+  C&=\sum_{i,j<m}\frac{u_i u_j}{\max(\lambda_i,\lambda_j)}-1
+     =\frac{m}{(m-1)^2}\sum_{j=1}^{m-1}\frac{2j-1}{j}-1\longrightarrow1 .
+\end{align*}
+The first limit follows from Stirling's formula and the second from grouping pairs by their maximum. Letting $m\to\infty$ proves \eqref{eq:unhit} and Theorem~\ref{th:main}.\hfill$\square$
+
+\para{A check on the choice of frequencies.}
+For any positive $u_j$ of sum one, put $f(v)=\sum_{\lambda_j\ge v} h_j$. Then $\int_0^1 f=0$, $\int_0^1 f^2=C$ and
+\[
+             \int_0^1 f(v)\big(\log(1/v)-1\big)\,dv=J.
+\]
+The second factor has squared integral one. Thus $J^2\le C$. The limiting choice above minimizes this particular ratio. We make no claim that the first-moment bound is sharp over the entire class of weights.
+\sect{Application to primes}\label{sec:application}
+We now use the character argument of \cite[Sections 20--21]{previous}. We state the conditions explicitly, since nonnegativity on the integers being counted alone imposes no sign condition on the complete residue space.
+
+\begin{corollary}\label{cor:genuine}
+Take $0<\theta<1/2$ fixed. Let the shifts in Theorem~\ref{th:main} lie in $[0,G^2]$. Suppose in addition that $w(v)\ge0$ for integers $X<v\le2X$ and
+\[
+  w(v)=\sum_{d\le Y}\sum_{a\bmod d} c(d,a)\1_{v\equiv a\bmod d},
+  \qquad \max_d\sum_a |c(d,a)|\le \exp(O(G^\rho))
+\]
+for a fixed $0<\rho<1$. Choose $\max(\rho,1/2)<\sigma<1$, $U_0=\exp(G^\sigma)$. Omit moduli divisible by one prime factor of the possible exceptional conductor for Gallagher's theorem at $U_0$. Then
+\[
+  \frac{\sum_{X<v\le2X} w(v)\#\{i:v+u_i\ {\rm prime}\}}
+       {\sum_{X<v\le2X} w(v)}
+          \le(e^\gam\theta+o(1))\log K.
+\]
+\end{corollary}
+The denominator is $X+O(Y\exp(O(G^\rho)))$ by ordinary counting. Fix a shift $u$. Let $D_1$ be the least common multiple of the moduli actually used. Expand $w(n-u)$ on the units modulo $D_1$ in multiplicative characters. The constant coefficient is $M_i(w)$ for $u=u_i$ since adjoining unused primes does not affect the mean.
+
+For a primitive character $\chi$ of conductor $d\mid D_1$ the corresponding coefficient $C(\chi)$ is the complete unit average of $w(n-u)\overline{\chi(n)}$. Hence $|C(\chi)|\le\E|w|/V(Y)=O_\theta(G)$. In the original expansion a term of modulus $q$ contributes zero unless $d\mid q$, by summing on the fibers of reduction of the units. Thus there are no contributions for $d>Y$.
+
+\sect{Summing the character errors}\label{sec:chars}
+For each shift use
+\[
+    S_\chi=\sum_{\substack{X+u<p\le2X+u\\p\ {\rm prime}}}
+                              (\log p)\chi(p).
+\]
+Every prime in the sum is a unit modulo $D_1$. For $d\le U_0$ Gallagher's prime number theorem \cite[Theorem 11.2]{gall}, with the exceptional conductor removed, gives
+\[
+     |S_1-X|+\sum_{\substack{1<d\le U_0\\d\mid D_1}}
+           \sum_{\chi\bmod d}^{*}|S_\chi|
+        \ll X\exp(-c_1G^{1-\sigma})
+\]
+with a fixed $c_1>0$. The star denotes primitive characters. Use upper endpoint $2X$ and length $X$. Removing higher prime powers and shifting the endpoints costs at most $U_0^2 X^{1/2}G^{O(1)}$ in total, negligible here. Multiply by the preceding $O_\theta(G)$ coefficient bound.
+
+For $d>U_0$ use the original expansion to obtain
+\[
+        |C(\chi)|\le\exp(O(G^\rho))\sum_{\substack{q\le Y\\d\mid q}}
+                   \frac1{\varphi(q)}
+                  \ll\frac{G\exp(O(G^\rho))}{\varphi(d)}.
+\]
+We used $\varphi(dm)\ge\varphi(d)\varphi(m)$. The estimate $\sum_{m\le Y}1/\varphi(m)\ll\log(2Y)$ follows by expanding $m/\varphi(m)$ as $\sum_{r\mid m}\mu^2(r)/\varphi(r)$. For $U<d\le2U$, Vaughan's mean-value estimate \cite[Theorem 1.2]{vah} gives
+\[
+ \sum_{U<d\le2U}\frac1{\varphi(d)}\sum_{\chi\bmod d}^{*}|S_\chi|
+ \ll G^{O(1)}(X/U+X^{1/2}U+X^{2/3}U^{1/2}+X^{5/6}).
+\]
+Use the two endpoints separately and absorb the higher powers in the second term. Sum over dyadic ranges $U_0\le U\le Y$. Since $\theta<1/2$ and $\rho<\sigma$, the total error after inserting the coefficients is $O(X\exp(-G^\sigma/2))$.
+
+\sect{What the comparison excludes}\label{sec:consequence}
+For each shift the resulting prime sum with factor $\log p$ is $XM_i(w)+o(X/G^4)$ uniformly. There are $O(G^2)$ shifts. Since $w$ is nonnegative on the sampled integers, we can divide the upper bound by $G\le\log p$. Theorem~\ref{th:main} now proves Corollary~\ref{cor:genuine}.\hfill$\square$
+
+\begin{claimbox}
+\textbf{Implication for the binary length.}
+Take $K=o(\log X)$. Even at the limiting comparison level $1/2$, the coefficient $e^\gam/2$ is strictly less than $1/\log 2$. The full-residue main term in Theorem~\ref{th:main} stays below the target $(1-o(1))\log_2\log X$ for any fixed $\theta<e^{-\gam}/\log 2$. Corollary~\ref{cor:genuine} uses the smaller range $\theta<1/2$.
+\end{claimbox}
+
+\para{Why that length arises.}
+Index primes from $p_0=2$, put $S=\sum_{i\ge0}p_i2^{-i-1}$, $g_i=p_{i+1}-p_i$ and $T_i=\sum_{r\ge0}g_{i+r}2^{-r-1}$. Then $T_i=2^iS$ minus an integer, and
+\[
+          T_i=\sum_{j=0}^{k-1}\frac{g_{i+j}}{2^{j+1}}
+                     +2^{-k}T_{i+k}.
+\]
+Rationality places all $T_i$ on one fixed lattice. To use the first $k$ terms to determine a lattice point with a vanishing uncertainty from an $O(G)$ terminal bound alone requires $G/2^k\to0$. This explains the target for a construction that seeks the entire length inside one short interval using one weighted prime count.
+
+The argument leaves room for methods using several prime marks, information about the order of the primes, or more precise terminal control. The earlier quadratic result \cite{previous} gives sharper constants in its own class. Here the complete-residue estimate applies even to nonnegative functions with no prescribed representation as sums of squares.
+
+\sect{Verification and numerical checks}\label{sec:verify}
+The formal statements use Lean 4.33.1. They separate the following steps from the asymptotic argument.
+
+\begin{itemize}[itemsep=3pt]
+\item \texttt{HalfPlane} proves the growth rules, the half-plane estimate and an exact boundary derivative bound.
+\item \texttt{Columns} derives the growth of a product test under a finite separated expansion, together with a derivative bound for a positive law.
+\item \texttt{SignedTest} and \texttt{ResidueKernel} check the signed comparison, affine mixture identities, variation and empty-column calculations under the stated moment hypotheses.
+\item \texttt{TransferCost} checks the quadratic identity and inequalities used for the envelope. \texttt{Survivors} proves the product lower bound and the finite signed estimate at the start of Section~\ref{sec:conclude}, combined with \eqref{eq:precise}.
+\end{itemize}
+
+The construction with continuous times, its asymptotic estimates and the application to primes are paper proofs. The finite tests check exact coefficients, signed measures and discrete cancellations. The table shows how the constant changes with the number of frequencies. Its entries are rounded.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$m$ & $J$ & $C$ & $C/J^2$ & $e^\gam C/(2J^2)$\\
+\midrule
+ 2 & .69315 & 1.00000 & 2.08137 & 1.85353\\
+ 3 & .75204 & .87500 & 1.54713 & 1.37778\\
+ 5 & .81492 & .84896 & 1.27836 & 1.13842\\
+10 & .88016 & .87297 & 1.12687 & 1.00352\\
+64 & .96826 & .95550 & 1.01918 & .90761\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{thebibliography}{9}
+\footnotesize
+\setlength{\itemsep}{2pt}
+\bibitem{mertens} A. Granville, \emph{Chapter 2}, \href{https://dms.umontreal.ca/~andrew/Courses/Chapter2.pdf}{Section 2.13, Mertens' theorem}.
+\bibitem{previous} signozian, \emph{Marked sieve estimates and congruent prime runs}. \href{https://github.com/signozian/open-math-agents/tree/781129fa158bb6bdd186b51ce11adfbd3eae5f8c/research/erdos251/marked-moments}{Manuscript and source files}.
+\bibitem{gall} O. Ramar\'e, \emph{Local models and pseudo-caracters}, \href{https://ramare-olivier.github.io/Maths/ChennaiLectures2010.pdf}{Chapter 11, Theorems 11.1--11.2}.
+\bibitem{vah} A. Akbary and K. Hambrook, \emph{A variant of the Bombieri--Vinogradov theorem with explicit constants and applications}, \href{https://arxiv.org/abs/1309.2730}{Theorem 1.2}.
+\end{thebibliography}
+\end{document}
