@@ -1,0 +1,613 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath,microtype,booktabs,xcolor,enumitem,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{14273B}
+\definecolor{accent}{HTML}{006862}
+\definecolor{graytext}{HTML}{516478}
+\definecolor{pale}{HTML}{EFF7F5}
+\hypersetup{linkcolor=accent,urlcolor=accent,citecolor=accent,pdftitle={Paired prime positions and deletions},pdfauthor={signozian}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{graytext}ERD\H OS 251 \quad / \quad NUMBER THEORY}
+\fancyhead[R]{\small\sffamily\color{graytext}RESEARCH NOTE \quad 12 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{graytext}signozian \quad\textbar\quad Paired prime positions and deletions}
+\fancyfoot[R]{\small\sffamily\color{graytext}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\Large}{\thesection}{.65em}{}
+\titleformat{\subsection}{\color{accent}\sffamily\bfseries\large}{\thesubsection}{.7em}{}
+\titlespacing{\section}{0pt}{11pt}{6pt}
+\titlespacing{\subsection}{0pt}{9pt}{5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 1pt}
+\setlist{nosep,leftmargin=1.6em}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\SSS}{\mathfrak S}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\A}{\mathcal A}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\sect}[1]{\clearpage\section{#1}}
+\newtcolorbox{claimbox}{colback=pale,colframe=accent,boxrule=0pt,leftrule=2pt,arc=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,before skip=6pt,after skip=6pt}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\para}[1]{\par\textbf{#1}\quad}
+\linespread{1.18}\raggedbottom
+\emergencystretch=1.4em
+\newcommand{\II}{\mathcal I}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\fr}[1]{\left\{#1\right\}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\eul}{\mathrm e}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\bits}{\operatorname{bits}}
+\renewcommand*{\HyperDestNameFilter}[1]{entropy.#1}
+\newcommand{\Tgt}{\mathcal T}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\HHb}{\mathsf H_2}
+\newcommand{\sm}{\mathcal S}
+\newcommand{\code}{\mathcal D}
+\newcommand{\frameword}{\mathcal F}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\begin{document}
+{\color{ink}\sffamily\bfseries\fontsize{23}{26}\selectfont
+Paired prime positions and deletions\par}
+\vspace{2pt}
+{\sffamily\color{graytext}signozian \enspace / \enspace Research on Erd\H os Problem 251\par}
+\medskip
+Write $p_0=2,p_1=3,\dots$ and $S=\sum_{i\ge0}p_i2^{-i-1}$. The irrationality of $S$ remains open. This study asks how much of a row of primes could be reconstructed if $S$ were rational. We give one finite obstruction and one based on the information content of a set containing the primes.
+
+\begin{claimbox}
+\textbf{Actual primes.} Read gaps backwards from several end ranks. For any two of the rows, require the first differing gaps to differ by two modulo four. If the end ranks are in a common class modulo a hypothetical period and each terminal tail is at most $2B$, there can be at most $B$ such rows after the initial transient. A finite list of ordinary gap inequalities suffices to check the tail bound.
+
+\smallskip
+\textbf{A larger set.} For the integers whose least prime factor exceeds
+\[
+           z(x)=x^{1/(\log\log x\,\log\log\log x)},
+\]
+any subsequence retaining a proportion $\delta>0.772908$ has an irrational binary sum if the proportion converges to $\delta$. Retaining a proportion tending to one gives normality. The deletions can be chosen after inspecting the entire sequence.
+\end{claimbox}
+
+The second statement includes deleting every prime from that larger set. It also tolerates additional sparse changes to the retained values. The proof is unconditional and uses the ordinary unit spacing in the binary series. It builds on the question of normality for rough integers studied in \cite{ringer}.
+
+\para{The gap to the primes.}
+For a cutoff $z(x)=x^{0.49}$ the primes have a sufficiently large fraction of the eligible points. The missing ingredient is a lower bound for the entropy of paired choices at this larger cutoff. Section~\ref{sec:actual} gives an explicit sufficient bound. All unmarked logarithms are natural. Entropy is measured in bits.
+
+\sect{One obstruction on the actual primes}\label{sec:rows}
+Let $g_i=p_{i+1}-p_i$ and put
+\[
+       T_i=\sum_{h\ge0} g_{i+h}2^{-h-1},\qquad
+       J_i=32+4\lfloor\log_2(i+8)\rfloor .
+\]
+For $B\in\NN$, call an end rank $e$ bounded at $2B$ when
+\begin{equation}\label{eq:terminal}
+    (h+1)(h+2)g_{e+h}\le 2B\cdot2^{h+1}\qquad(0\le h<J_e).
+\end{equation}
+This bounds $T_e$ by $2B$ by the finite maximum lemma of \cite{single}. It follows from summing $1/((h+1)(h+2))$ and bounding the remaining term using a quadratic majorant on the primes.
+
+Fix $r\ge2$. The row with start $n\ge2$ ends at $e=n+r$. Read the $r-1$ gaps
+\[
+                   g_{e-1}, g_{e-2},\ldots,g_{n+1}.
+\]
+We omit $g_n$ to avoid one ambiguous bit. A family is compatible if for any two different starts the rows differ and the first differing gaps in this order are opposite modulo four, meaning that their difference is $2\bmod 4$. All these gaps are even.
+
+\begin{theorem}\label{th:packing}
+If $S$ is rational, there are a positive integer $t$ and a threshold $N$ such that the following holds for all $B,r$. Every compatible family with starts at least $N$ in one residue class modulo $t$, and with all end ranks bounded at $2B$, has at most $B$ rows.
+
+If the odd part of the denominator is $d$, the corresponding bound without the common rank class is $dB$.
+\end{theorem}
+
+Consequently it suffices, for each fixed $t$ and each lower bound on the starts, to beat $B$ for some choice of $r,B$ and one rank class. The choice of $B$ need not involve the period. This is the hypothesis \texttt{RankClass251.Branches}. For a related parity test see \cite{plasma}. Its realization arbitrarily far out is open.
+
+\sect{Why a branching pair needs two distinct tails}\label{sec:packing}
+For a row with end rank $e=n+r$, write $x_i=p_{n+i}-p_e$ for $0\le i<r$, and set $P_n=p_n+T_n$. The exact identity
+\begin{equation}\label{eq:offset}
+      2^r(P_n-p_e)=W(x)+T_e,\qquad
+      W(x)=\sum_{i<r}2^{r-1-i}x_i
+\end{equation}
+follows by iterating $P_{n+1}=2P_n-p_n$. Also $P_n\equiv2^nS\bmod1$.
+
+Two compatible rows have a largest index $j\ge1$ with $x_j\ne x'_j$. The entries farther right agree. At index $j$ the difference is two modulo four because this is the first differing gap when reading backwards. All earlier entries differ by even numbers. Hence
+\[
+                 v_2(W(x)-W(x'))=r-j<r.
+\]
+The condition allows the pair of alternatives at each step to depend on the suffix already read.
+
+\para{One rank class.}
+If $S$ is rational, choose an eventual period $t$ of $2^n S\bmod1$. For sufficiently late $n,m$ in one class, $P_n-P_m$ is integral. Equality of the two terminal tails would make $W(x)-W(x')$ divisible by $2^r$ by \eqref{eq:offset}. Thus the tails are distinct. Moreover
+\[
+                        T_e=2P_{e-1}-p_{e-1}-p_e,
+\]
+so their pairwise differences are even integers. The interval $(0,2B]$ accommodates at most $B$ such values.
+
+\para{All rank classes.}
+Write $S=u/(2^a d)$ with $d$ odd. For $n\ge a$ the number $dP_n$ is integral, and $dT_e$ is an even integer for $e\ge a+2$. Multiplying \eqref{eq:offset} by $d$ leaves the displayed valuation unchanged. The distinct positive even integers $dT_e\le 2dB$ give the second assertion of Theorem~\ref{th:packing}.\hfill$\square$
+
+\sect{Computing the maximum family}\label{sec:dp}
+For fixed admissible end ranks and a common $r$, group the reversed rows by their first gap. Inside each group solve the same question on the remaining entries. A family may select at most one group of each half-gap parity. Any two groups of opposite half-gap parity can be combined without further restrictions between the groups. Thus the maximum is
+\[
+ \max_{\substack{v\text{ a first gap}\\v\equiv0\bmod4}} M_v+
+ \max_{\substack{v\text{ a first gap}\\v\equiv2\bmod4}} M_v,
+\]
+where $M_v$ is the maximum after removing the gap $v$ within that group. A missing parity contributes zero. Identical complete rows have maximum one if present. This recursion also gives explicit witnesses.
+
+We used $r=12$, $B=10$, $2^j\le e<2^{j+1}$, and $e\equiv0\bmod t$. The table gives the optimum sizes at selected indices.
+\begin{center}
+\begin{tabular}{r|rrrrrrr}
+\toprule
+$j\backslash t$ & 1 & 12 & 60 & 420 & 2520 & 27720 & 360360\\
+\midrule
+15&35&12&9&3&1&1&0\\
+17&43&18&9&5&2&0&0\\
+19&57&22&14&6&2&1&0\\
+21&69&28&18&9&5&2&0\\
+23&91&40&23&11&6&3&0\\
+24&103&45&26&15&9&4&1\\
+25&116&53&30&15&9&4&2\\
+26&130&58&38&18&11&6&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last band has $491$ end ranks passing both the $2520$-class restriction and \eqref{eq:terminal}. It contains the following eleven compatible end ranks,
+\[
+\begin{array}{rrrr}
+ 86010120&90392400&96024600&96722640\\
+ 101361960&108982440&118777680&119070000\\
+ 120554280&124417440&125173440&
+\end{array}
+\]
+all divisible by $2520$. This excludes period $2520$ or any divisor thereof if the transient ends before the first relevant starting rank, including one preceding step. The example alone gives no information about arbitrarily long periods.
+
+\sect{Information in a row of candidate positions}\label{sec:frame}
+Now let $\mathcal A$ be an increasing set of candidate integers. Let $X$ tend to infinity through integers and let $G=G_X$ satisfy $\log G\sim\log\log X$ and
+\[
+               \#(\mathcal A\cap(X,2X])\sim X/G.
+\]
+Fix a constant $\kappa>0$ and use
+\[
+        m=\lceil\kappa\log_2 G\rceil,\qquad H=\lfloor mG\rfloor.
+\]
+Take $v$ uniformly among the integers in $(X,2X]$. Record the ordered list of $s$ offsets $x$ with $1\le x\le H$ and $v+x\in\mathcal A$. Then $\E s\sim m$, since each interior point is counted $H$ times and the total boundary error is $O(H^2)$ before division by $X$.
+
+\para{What is disclosed.}
+A public record $\frameword$ specifies the number and order of all positions. At each position it specifies either the exact offset or two alternatives differing by two modulo four. The true offset is one of the alternatives. We allow any further information in the record. Let $C$ be the word of orientation bits, one per position, using zero at each fully disclosed position. Given $\frameword$ and $C$ the ordered offsets are known. With Shannon entropy in bits, define
+\[
+                           L_X=\Ent(C\mid\frameword).
+\]
+In particular $0\le L_X\le\E s$. All probabilities here come from counting the translates of the actual set over the finite interval of possible origins.
+
+\begin{claimbox}
+\textbf{A particular record.} Fix $y=(\log G)^{10}$ and disclose $v$ modulo $\prod_{p\le y}p$. Remove offsets divisible after translation by any $p\le y$. All remaining offsets have one parity. In each successive cell of length $\lfloor\sqrt G\rfloor$, including a possible last shorter cell, pair the two allowed classes modulo four in their respective increasing orders. In a cell with exactly one observed offset belonging to a pair and no other observed offset, disclose the pair. Otherwise disclose all occupied offsets in that cell.
+\end{claimbox}
+This record applies when the candidates survive the removal. In all applications below they do, for large $X$.
+
+\sect{Arbitrary deletions and integer corrections}\label{sec:channel}
+Let $q_0<q_1<\cdots$ enumerate an infinite subset of $\mathcal A$. Assume $q_i\ll(i+2)^b$ for a fixed $b\ge1$. Choose integers $a_i$ with $|a_i|\le \log q_i$ after any fixed initial segment. Put
+\[
+                Y=\sum_{i\ge0}(q_i+a_i)2^{-i-1}.
+\]
+In each sample let $r$ be the number of retained points and let $u$ count those with a nonzero correction. Define
+\[
+      \delta_X=\frac{\E r}{\E s},\qquad
+      \mu_X=\frac{\E u}{\E r},\qquad
+      \rho_X=\mu_X\log_2(2\log(3X)+1).
+\]
+Work along a sequence of scales with $\liminf\delta_X>0$ and bounded $\rho_X$. The no-edit case has $\rho_X=0$. Let $\HHb(t)=-t\log_2 t-(1-t)\log_2(1-t)$, continuously extended at $0,1$.
+
+If the retained positions in the sample start at rank $n$, put
+\[
+          D=\floor{2^r\fr{2^nY}} .
+\]
+This is the integer value of the $r$ binary digits at the corresponding places. For $r=0$ set $D=0$.
+
+\begin{theorem}\label{th:info}
+For every such sequence of scales and any public record satisfying Section~\ref{sec:frame},
+\begin{equation}\label{eq:entropy}
+   \frac{\Ent(D\mid r)}{m}\ \ge\
+   \frac{L_X}{m}-\HHb(\delta_X)-(1-\delta_X)
+                -\delta_X\rho_X-\frac1\kappa-o(1).
+\end{equation}
+\end{theorem}
+
+\para{Specialization to a rational number.}
+If $Y$ has denominator $d$, every $r$ gives at most $d$ values of $D$. Hence $\Ent(D\mid r)\le\log_2 d$. Positive upper limit of the right side of \eqref{eq:entropy} proves irrationality.
+
+\para{Corrections to differences.}
+The same formula applies to changing $q_{i+1}-q_i$ by $a_i$, keeping $q_0$ fixed. The resulting change of the series is $\sum_i a_i2^{-i-1}$ by geometric summation. The modified sequence in this interpretation has cumulative corrections to its values.
+
+\sect{How the unobserved choices are recovered}\label{sec:extract}
+Fix a sample with $r\ge1$. Let $x_0,\ldots,x_{r-1}$ now denote just the retained offsets, and put $V_j=\sum_{i\ge0}(q_{j+i}+a_{j+i})2^{-i-1}$. Iteration, using $\sum_{i<r}2^{r-1-i}=2^r-1$, gives
+\[
+     2^r(V_n-v)=W(x+a)+V_{n+r}-v,
+ \qquad W(x+a)=\sum_{i<r}2^{r-1-i}(x_i+a_{n+i}).
+\]
+Since $2^nY-V_n$ is integral, it follows that
+\begin{equation}\label{eq:recovery}
+       D\equiv W(x+a)+Z\pmod{2^r},\qquad
+              Z=\floor{V_{n+r}-v}.
+\end{equation}
+Use $Z=0$ when $r=0$. The signed integer $Z$ is the only information about the continuation needed by this calculation.
+
+\begin{lemma}
+Given the public record, the mask of retained positions, the orientation bits of the deleted positions, the first retained orientation if present, the edits at retained positions, $D$ and $Z$, one can recover all of $C$.
+\end{lemma}
+\begin{proof}
+Two possible completions with the same data would have a largest differing retained index $j\ge1$. The difference at $j$ is two modulo four, all earlier differences are even, and the disclosed edits are identical. Therefore $W(x+a)-W(x'+a)$ has valuation $r-j<r$, contrary to \eqref{eq:recovery}.
+\end{proof}
+
+\para{Why the first bit is transmitted.}
+The first coefficient in $W$ is $2^{r-1}$. Multiplying its change by this coefficient gives zero modulo $2^r$. Revealing the first orientation therefore costs one bit in the worst case, independent of the window length.
+
+\para{Dependence.}
+There is no independence hypothesis on the decisions to retain or correct points. The mask can use the full list and all the undisclosed orientations. The proof charges the mask its description length.
+
+\sect{The terminal integer costs one logarithm}\label{sec:terminal}
+For each fixed sequence satisfying the polynomial growth hypothesis,
+\[
+                            \Ent(Z)\le\log_2 G+o(m).
+\]
+We separate a few terminal ranks to allow very large jumps in a sparse subsequence.
+
+\para{Proof.}
+Write $V_j^0$ for the tail with the corrections omitted. For $j\le3X+1$ the correction satisfies $|V_j-V_j^0|\ll\log X$ by polynomial growth. For a nonempty window ending with $q_i$, use
+\[
+          0\le V^0_{i+1}-v
+              \le H+V^0_{i+1}-q_i
+              =H+2(V^0_i-q_i).
+\]
+The rightmost equality uses the shift recurrence. The same $q_i$ can be last at most $H$ times.
+
+Put $M=\#\{i:q_i\le3X\}$ and $K=\lceil(2b+4)\log_2 X\rceil$. For large $X$, $M>K$ by the polynomial growth bound. Call the last $K$ candidate ranks below $M$ exceptional. The tail $V^0_{M-K}$ is at most $3X+O(2^{-K}(X+1)^b)$ since its first $K$ coefficients are at most $3X$ and $M\le3X$. Therefore
+\[
+        \sum_{i<M-K}(V_i^0-q_i)=V_{M-K}^0-V_0^0\ll X .
+\]
+Let $Z'$ equal $Z$ on nonexceptional windows and zero on exceptional windows. The bound above gives $\E|Z'|\ll H+\log X$. The exceptional windows have probability at most $KH/X$. The integer $Z$ on them has absolute value $O((X+1)^b)$, so their additional entropy cost is at most $1+O(KH\log X/X)$, including a flag.
+
+An integer with mean absolute value $R$ has entropy at most $1+\log_2(\eul(1+R))$. Send its sign, then use the geometric distribution of mean $R$ as a reference law on nonnegative integers. Nonnegativity of relative entropy gives the bound, including $R=0$ by continuity. Since $H=O(G\log G)$ and $\log G\sim\log\log X$, the entropy estimate follows.\hfill$\square$
+
+\sect{Accounting for the mask and edits}\label{sec:mask}
+The number $r$ costs at most $\log_2(\eul(1+\E r))=o(m)$ bits in entropy. Conditional on $s,r$, the mask has at most $\binom sr$ possibilities. By the binomial theorem and concavity,
+\[
+ \E\log_2\binom sr
+ \le \E\big[s\HHb(r/s)\big]
+ \le (\E s)\HHb(\delta_X).
+\]
+For $s=0$ the term is zero. In the last inequality the probability of a sample is reweighted by $s/\E s$. The orientation bits of the deleted positions cost at most $\E(s-r)$ and the first retained bit costs at most one.
+
+To describe the nonzero corrections, use $o(m)$ bits in entropy for $u$, at most $(\E r)\HHb(\mu_X)$ for the locations by the same calculation, and at most
+\[
+      (\E u)\log_2(2\log(3X)+1)=\rho_X\E r
+\]
+for the values. Bounded $\rho_X$ implies $\mu_X=o(1)$ and hence $\HHb(\mu_X)=o(1)$. Finitely many exceptional initial corrections are absent from our samples for large $X$.
+
+Apply the chain rule for entropy to the data in the recovery lemma. The cost of the output is at most $\Ent(D\mid r)$ since $r$ has already been supplied. All the upper bounds remain valid with the public data disclosed. Section~\ref{sec:terminal} gives the cost of the remaining terminal integer. We conclude that
+\begin{align*}
+ L_X\le {}& (\E s)\HHb(\delta_X)+\E(s-r)+\rho_X\E r\\
+          &+\log_2 G+\Ent(D\mid r)+o(m).
+\end{align*}
+Use $\E s\sim m$ and $\log_2 G=m/\kappa+o(m)$ to obtain Theorem~\ref{th:info}.\hfill$\square$
+
+\para{What is gained.}
+The number of positions in a row can grow with the scale. The terminal integer still costs at most one logarithm. Once $m$ exceeds the binary logarithm of the mean spacing, a positive fraction of the orientation information can reach the output if it survives the mask.
+
+\sect{A test on primes and semiprimes}\label{sec:actual}
+Let $1/3<\alpha<1/2$ and let $\mathcal A$ contain exactly the integers $n\ge2$ with least prime factor exceeding $n^\alpha$. Besides the primes this includes only products of two primes. With
+\[
+       c_\alpha=1+\log((1-\alpha)/\alpha),\qquad
+       G=\frac{\log X}{c_\alpha},
+\]
+we have $\#(\mathcal A\cap(X,2X])\sim X/G$.
+
+Indeed, summing over the smaller prime $p$ in each product, the main term for the number of products is
+\[
+    \sum_{X^\alpha<p\le\sqrt X}
+                     \frac X{p\log(X/p)}
+       \sim\frac X{\log X}\int_\alpha^{1/2}\frac{du}{u(1-u)}.
+\]
+The prime number theorem applies uniformly to the second factor. Replacing the lower boundary by $(2X)^\alpha$ costs $O(X/\log^2 X)$ by the prime number theorem, as does including smaller factors from $\sqrt X$ through $\sqrt{2X}$. The integral follows by partial summation, and equals $\log((1-\alpha)/\alpha)$. Squares obey the same count up to a negligible boundary error.
+
+Take the primes as the retained sequence. Then $\delta_X\to\delta=1/c_\alpha$. Theorem~\ref{th:info} with no corrections gives the following sufficient condition for the exact target.
+\begin{equation}\label{eq:criterion}
+     \limsup_{X\to\infty}\frac{L_X}{m}>
+                    1-\delta+\HHb(\delta)+1/\kappa .
+\end{equation}
+The implication holds for any choice of public record satisfying Section~\ref{sec:frame}. The lower bound in \eqref{eq:criterion} is open.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$\alpha$ & $\kappa$ & limiting prime fraction & sufficient lower target\\
+\midrule
+$.45$&16&$.832868$&$.881$\\
+$.49$&16&$.961534$&$.337$\\
+$.499$&32&$.996016$&$.073$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column rounds the right side up. For example, at $\alpha=.499$, strictly more than $0.073$ bits per expected candidate on a subsequence of scales would suffice. These are thresholds, with no numerical claim about the actual entropy.
+
+\sect{Passing to the frequencies of fixed words}\label{sec:frequencies}
+Fix $h\ge1$. For each $q_i\in(X,2X]$ record the binary word of $Y$ of length $h$ beginning at position $i+1$ after the point. Use terminating zeros at dyadic rationals. Let $F_X$ be the empirical distribution of these words. For any limiting distribution $F$ along a subsequence of scales,
+\begin{equation}\label{eq:frequencyentropy}
+         \limsup \frac{\Ent(D\mid r)}{\E r}\ \le\ \frac{\Ent(F)}h
+\end{equation}
+along that subsequence.
+
+\para{Proof.}
+Choose any strictly positive reference probability vector $w$ on the $2^h$ words. With $r$ known, partition the output into disjoint words of length $h$, leaving at most $2h$ bits at the two ends. For each of the $h$ possible alignments, entropy is at most $2h$ plus the expected sum of $-\log_2 w(u)$ over the full words $u$. This follows by nonnegativity of relative entropy against the product law, with fair bits at the boundary. It also covers $r<h$.
+
+Average these bounds over the alignments. Each wholly internal occurrence is counted once in the total over alignments. Dropping the requirement of being wholly internal only enlarges the cost. Every start at a retained point in $(X,2X]$ occurs in at most $H$ windows. The at most $H$ additional positions near the right boundary of the dyad cost $O_w(H^2/X)$ in the expectation. Finally
+\[
+      \E r=\frac H X\#\{i:q_i\in(X,2X]\}+O(H^2/X)\asymp m.
+\]
+Divide by $\E r$, take the limit superior and then let $w$ tend to $F$ through strictly positive probability vectors. This proves \eqref{eq:frequencyentropy}.\hfill$\square$
+
+\para{Consequence.}
+If $L_X/m\to1$ for every fixed $\kappa>0$, $\delta_X\to\delta>0$ and $\limsup\rho_X\le\rho$, then Theorem~\ref{th:info} and \eqref{eq:frequencyentropy} imply
+\[
+               \frac{\Ent(F)}h\ge1-\frac{\HHb(\delta)}\delta-\rho .
+\]
+Here one sends $\kappa$ to infinity after taking the limits in $X$. Ratios of sample expectations can equivalently be computed from the dyad counts, with an $O(H^2/X)$ error before normalization.
+
+\sect{The range in which the full bit rate is proved}\label{sec:rough}
+Consider the increasing set
+\[
+  \mathcal A=\{n:P^-(n)>z(n)\},\qquad
+          z(x)=\exp\left(\frac{\log x}{\log\log x\,\log\log\log x}\right)
+\]
+for sufficiently large $n$, with arbitrary fixed initial convention. Here $P^-(n)$ is the least prime divisor. Put
+\[
+          V(y)=\prod_{p\le y}(1-1/p),\qquad
+          G=1/V(z(X)),\qquad L=\log G .
+\]
+Mertens' product theorem gives $G\sim \eul^\gamma\log z(X)$, where $\gamma$ is Euler's constant. In particular $L\sim\log\log X$.
+
+\begin{theorem}\label{th:rough}
+For the record using the small primes and ordered pairs in Section~\ref{sec:frame}, and every fixed $\kappa>0$,
+\[
+           \#(\mathcal A\cap(X,2X])\sim X/G,\qquad
+                    L_X=m-o(m).
+\]
+\end{theorem}
+
+The normality of the series for the whole set is already treated by the rough-integer argument of \cite{ringer}. Our aim is the conditional entropy estimate, with the public data retained. The next sections give a proof to keep track of the uniformity needed for arbitrary deletions. The comparison uses the same idea of sifting a growing number of positions.
+
+\para{The finite probability space.}
+Initially use the fixed cutoff $z=z(X)$ throughout the dyad. Compare the offsets in the window to the following model. For each prime $p\le z$, independently choose one uniformly random forbidden class modulo $p$ and remove the offsets in that class. For the actual candidate set the forbidden class is $-v\bmod p$. The model retains the classes through $y=L^{10}$ as public data, representing them by a single residue of $v$ via the Chinese remainder theorem. Write $P_y=\prod_{p\le y}p$.
+
+\sect{Joint counts after the small primes}\label{sec:joint}
+Fix the residue of $v$ modulo $P_y$. The following estimate will be used with any two fixed constants $B,K>0$. For any $k\le Bm$ specified distinct offsets surviving this first stage, let $\nu(p)$ be the number of their classes modulo $p$. Their joint probability of surviving through $z$ in the actual fixed-cutoff sample is
+\begin{equation}\label{eq:joint}
+        \big(1+O(\exp(-K m))\big)
+           \prod_{y<p\le z}(1-\nu(p)/p)
+\end{equation}
+uniformly in the residue and offsets. The product is the exact probability in the comparison model.
+
+\para{Proof by prime ranges.}
+Use the ranges $(z^{2^{-i-1}},z^{2^{-i}}]$, $i\ge0$, intersected with $(y,z]$. Let $H_i$ denote the probability of survival in one such range in the model. The number of nonempty ranges is $O(\log\log z)$. Since $\nu(p)\le k$ and $y\gg m$, Mertens' theorem gives
+\[
+          \sum_{p\text{ in range }i}\frac{\nu(p)}p\le Ck,
+               \qquad H_i\ge\exp(-2Ck)
+\]
+with absolute $C$ for all large $X$.
+
+Use the even Bonferroni upper polynomial $U_i$ of degree $d_i=2\lceil A(m+i+1)\rceil$ and the adjacent odd lower polynomial $D_i$ of degree $d_i-1$ on the forbidden events. The joint survival indicator lies between
+\[
+   \prod_i U_i -\sum_i(U_i-D_i)\prod_{j\ne i}U_j
+             \qquad\text{and}\qquad \prod_i U_i .
+\]
+Indeed, each actual survival indicator is between zero and $U_i$ and at least $D_i$. Telescope the difference of the two products. In the model the mean of $U_i-D_i$ divided by $H_i$ is at most
+\[
+             \exp(2Ck)(\eul Ck/d_i)^{d_i}.
+\]
+Choose $A$ sufficiently large in terms of $B,K,C$. The sum of these relative errors is $O(\exp(-2Km))$. Independence among the ranges gives the required relative approximation for both polynomials in the model.
+
+\sect{The cost of integer rounding}\label{sec:round}
+Every squarefree modulus $d$ arising in the preceding expansion satisfies
+\[
+ \log d\le (\log z)\sum_{i\ge0}2^{-i}d_i=O_{A,\kappa}(m\log z)
+                                        =o(\log X).
+\]
+This is the use of the moving roughness threshold. The same calculation would fail with $z=X^{0.49}$. Also $P_y=X^{o(1)}$.
+
+For a fixed $d$ the simultaneous forbidden events select at most $k^{\omega(d)}$ classes of the remaining progression parameter. Each class contributes a rounding error at most one before normalization. If $D$ is the upper bound on the moduli just obtained, the sum of the possible errors for one product of polynomials is at most
+\[
+ \sum_{\substack{d\le D\\d\ {\rm squarefree}}}k^{\omega(d)}
+        \le D\prod_{p\le D}(1+k/p)=X^{o(1)}.
+\]
+Use the empty product for the empty subset. The sum over the prime ranges in the lower polynomial changes this bound by at most another factor $X^{o(1)}$. The number of possible $v$ in each fixed class is $X^{1-o(1)}$, while the Euler product in \eqref{eq:joint} is at least $\exp(-O(k\log\log z))=X^{-o(1)}$. This proves \eqref{eq:joint}.\hfill$\square$
+
+\para{Counting single points.}
+The same calculation with one offset and the initial residue averaged gives the stated dyadic density for the frozen cutoff. The offset zero can be included here. The residues modulo $P_y$ differ from the uniform distribution in total variation by $O(P_y/X)$.
+
+\para{An estimate for cofactors.}
+For each prime $z(X)\le p\le z(3X)$, integers $a\le3X$ divisible by $p$ and free of all primes through $z(X)$ number $O(X/(pG))$. Apply the one-point upper argument to the cofactor on $[1,3X/p]$, whose length is still $X^{1-o(1)}$. If $p$ is among the excluded primes the count is zero.
+
+\sect{Removing the frozen cutoff}\label{sec:freeze}
+For $X\le u\le3X$, elementary differentiation gives $\log z(u)-\log z(X)=O(1)$ and the function is increasing for large $X$. Hence $z(3X)/z(X)$ is bounded. The prime number theorem bounds the reciprocal sum of the primes between the two cutoffs by $O(1/\log z(X))=O(1/G)$. The cofactor estimate in Section~\ref{sec:round} shows that at most $O(X/G^2)$ integers in $(X,3X]$ have changed membership.
+
+In particular the dyadic density in Theorem~\ref{th:rough} holds for the moving cutoff. The probability that an entire window changes is $O(H/G^2)=o(1)$, by the union bound. There is no change in the small-prime record itself. Also $\#(\mathcal A\cap[1,X])\sim X/G$. For example, sum the dyadic estimates down to $X\exp(-\sqrt{\log X})$, where $G_u/G_X=1+o(1)$ uniformly, and bound the shorter initial segment by its length.
+
+\para{Counting the available sites.}
+For each fixed small-prime record, the number $M_y$ of offsets left in $[1,H]$ is
+\[
+          M_y=H V(y)(1+o(L^{-5})).
+\]
+In each full cell of length $a=\lfloor\sqrt G\rfloor$ the same assertion holds with $H$ replaced by $a$. In either of the two allowed classes modulo four the count in such a cell is
+\[
+             \tfrac12 a V(y)(1+o(L^{-5})).
+\]
+To see these estimates, take adjacent Bonferroni orders $\sqrt L+O(1)$. The discarded main term is bounded by $(\eul(1+\log y)/\lfloor\sqrt L\rfloor)^{\lfloor\sqrt L\rfloor}$ up to an inessential adjustment of the order. The sum of all rounding costs is $\exp(O(\sqrt L\log L))$ by the Chinese remainder theorem. Both errors are small enough since $V(y)\gg1/\log y$ and $a=\exp((1/2+o(1))L)$. For the counts modulo four use the odd primes only on the indicated progression.
+
+\sect{Controlling all the window patterns at once}\label{sec:tv}
+Fix a set $E$ of $k\le Bm$ available offsets. For $y<w\le z$ the survival probability in the model through $w$ after the small primes satisfies
+\begin{equation}\label{eq:mult}
+   \prod_{y<p\le w}(1-\nu_E(p)/p)=
+                (1+o(1))\left(\frac{V(w)}{V(y)}\right)^k
+\end{equation}
+uniformly in these choices. Primes without collisions cost $O(k^2/p^2)$ in the logarithm of the ratio. At collision primes use the upper bound
+\[
+       \sum_{i<j}\ \sum_{\substack{p>y\\p\mid x_i-x_j}}\frac{2}{p}
+             \ll \frac{k^2\log H}{y\log y}
+\]
+for the additional logarithmic cost, where $x_i$ are the members of $E$. In the estimate of the negative error one only needs the no-collision bound. These errors tend to zero.
+
+For $s$ the count after the complete sieve, in the model
+\[
+       \E\binom sk\le(1+o(1))\frac{(M_y V(z)/V(y))^k}{k!}
+                    \le\frac{(2m)^k}{k!}.
+\]
+For $k=1,2$ the corresponding asymptotic is $(1+o(1))m^k/k!$, by \eqref{eq:mult}. In particular $s/m\to1$ in probability. The same estimates hold in the actual frozen sample, using \eqref{eq:joint}. The empty tuple has probability one.
+
+\para{Inclusion and exclusion.}
+Take $b=\lceil 40m\rceil$ and use \eqref{eq:joint} with $B=42,K=10$. For each proposed exact set of size $j\le2m$, condition the expansion on inclusion of that set and expand the absence of every other point through total order $b-1$. In other words, use joint inclusion probabilities without dividing by the probability of the specified set. The absolute truncation error for this event is at most the sum of joint probabilities with $b$ points and the specified subset included.
+
+\sect{From counts to total variation}\label{sec:couple}
+Summing those absolute errors over all the proposed sets of size at most $2m$ costs at most
+\[
+                    2^b\E\binom sb\le(4\eul m/b)^b=o(1)
+\]
+for each law. In the truncated main sum, each prescribed inclusion of order $k$ can occur at most $2^k$ times. The total difference coming from \eqref{eq:joint} is therefore
+\[
+            \ll \exp(-10m)\sum_{k<b}2^k(2m)^k/k!=o(1).
+\]
+The remaining mass with $s>2m$ is $o(1)$ in both laws. We conclude that the complete list of positions together with the small-prime record has total variation distance $o(1)$ from the model. This includes averaging the small-prime residue and then restoring the moving cutoff. No individual exact configuration is required to have a relative asymptotic.
+
+\para{Typical cells in the model.}
+The expected number of pairs of final points in a common cell is $o(1)$, uniformly in the small-prime data. Indeed there are $O(H\sqrt G)$ candidate pairs before sifting and each available pair survives with probability $O((V(z)/V(y))^2)$, giving $O(m(\log y)^2/\sqrt G)$. The imbalance in the counts in the two allowed classes leaves $o(L^{-5})M_y$ unpaired sites in the full cells. Their expected number of hits is $o(1)$. The short final cell has expected cost $O(\sqrt G V(z)/V(y))=o(1)$.
+
+Consequently, with probability tending to one, every occupied cell has a single point with a publicly specified pair and an undisclosed orientation. We next bound how many of the bits can be recovered by guessing.
+
+\para{Why total variation alone needs care.}
+The number of possible small-prime records grows rapidly. A continuity estimate involving the logarithm of the entire public alphabet could lose too much. We use a coupling and bound the conditional probability of an exact guess on a high-probability event.
+
+\sect{Uniform thinning after the window length}\label{sec:thin}
+Continue to fix the small-prime record and work in the model. Let $M$ be the number of sites after primes through $H$ have acted. Set $\beta=V(H)/V(y)$. By independence $\E M=M_y\beta\asymp H/\log H$. Changing one forbidden class at a prime $y<p\le H$ changes $M$ by at most $2(H/p+1)$. The sum of the squares of these bounds is $O(H^2/y)$. Therefore,
+\begin{equation}\label{eq:conc}
+         \Pp\{M<(1-1/L)M_y\beta\}\le\exp(-c L^6)
+\end{equation}
+for some absolute $c>0$ and all sufficiently large $X$ for fixed $\kappa$. For completeness, reveal the independent classes in order and take the martingale of conditional expectations of $M$. A difference with conditional range length $b$ has exponential moment at argument $t$ at most $\exp(t^2 b^2/8)$ by convexity of the exponential and the zero conditional mean. Multiply these bounds and optimize in $t$ to get the bounded differences inequality used in \eqref{eq:conc}.
+
+After this step, every prime larger than $H$ acts symmetrically on the remaining offsets. Each forbidden class can remove at most one position. Conditional on the set of $M$ sites and the final number $s$, the final set is uniform among its $s$-subsets.
+
+Fix an exact set $E$ of $s\le2m$ available offsets. For this set to be the final one, every member must survive through $H$. This has probability $(1+o(1))\beta^s$ by \eqref{eq:mult}. Hence
+\[
+  \Pp\{\text{final set}=E,\ M\ge(1-1/L)M_y\beta\}
+   \le \frac{(1+o(1))\beta^s}
+             {\binom{\lfloor(1-1/L)M_y\beta\rfloor}{s}}
+   \le\frac{\exp(o(m))}{\binom{M_y}{s}} .
+\]
+For the last inequality, expand the falling products. The logarithmic cost is $O(s/L+s^2/(M_y\beta))=o(m)$, uniformly in the chosen set. No independence of the final hit flags is used.
+
+\sect{The entropy after disclosure}\label{sec:guess}
+Restrict to the model event on which $M$ meets its lower bound, $s=(1+o(1))m$ and every occupied cell has one paired point. We may choose a deterministic relative tolerance tending to zero slowly enough to give this event probability $1-o(1)$. For given small-prime data and $s$, the number of possible public records on this event is at most
+\[
+                         \binom{\lfloor M_y/2\rfloor}{s}.
+\]
+Indeed the list of occupied pairs then specifies all the disclosed positions. For each record any deterministic guess of the orientation word can succeed on at most one final set. By Section~\ref{sec:thin} its probability of succeeding on the event, summed over all public records, is at most
+\[
+     \sum_{s=(1+o(1))m}
+       \exp(o(m))\frac{\binom{\lfloor M_y/2\rfloor}{s}}{\binom{M_y}{s}}
+                     \le 2^{-m+o(m)}.
+\]
+There are only $O(m)$ possible counts. This estimate is uniform in the small-prime data, so it remains valid after averaging over them.
+
+\para{Transfer to actual integers.}
+Couple the actual sample and the model so that the full position lists and small-prime data agree with probability $1-o(1)$. For finite laws, matching the smaller mass at each point and coupling the remaining mass arbitrarily gives such a coupling by Section~\ref{sec:couple}. Let $I$ be the event of agreement and the model event just used. Then $\Pp(I)=1-o(1)$.
+
+For the conditional law of the actual sample on $I$, any guess from $\frameword$ thus has success probability at most $2^{-m+o(m)}/\Pp(I)$. Shannon entropy dominates the negative binary logarithm of the largest point mass. Apply this conditionally at each public record and use Jensen's inequality for the negative logarithm. Taking the best guess at each record shows
+\[
+              \Ent(C\mid\frameword,I=1)\ge m-o(m).
+\]
+Here and below the notation $I=1$ means that the event occurs. Further conditioning on its indicator can only decrease conditional entropy on average. Thus $L_X\ge\Pp(I)(m-o(m))=m-o(m)$. The reverse bound follows from $L_X\le\E s\sim m$. This proves Theorem~\ref{th:rough}.\hfill$\square$
+
+\sect{What survives arbitrary deletions}\label{sec:deletions}
+In the setting of Theorem~\ref{th:rough}, suppose
+\[
+   \frac{\#\{i:q_i\le X\}}{\#(\mathcal A\cap[1,X])}\longrightarrow\delta>0.
+\]
+Then $q_i\ll(i+2)^2$ by the counting estimate and $\delta_X\to\delta$ by subtraction on the dyad. With no edits we obtain
+\begin{equation}\label{eq:survives}
+           \frac{\Ent(F)}h\ge 1-\frac{\HHb(\delta)}\delta
+\end{equation}
+for every fixed word length $h$ and every limiting frequency distribution on the corresponding dyads.
+
+\para{Irrationality.}
+The equation $\HHb(t)=t$ has just one root $\delta_*$ in $(0,1)$, since $\HHb(t)/t$ is strictly decreasing there, with derivative $\log_2(1-t)/t^2$. Numerically $\delta_*=0.77290780478\ldots$. For $\delta>\delta_*$ the right side of \eqref{eq:survives} is positive. A rational binary expansion has at most a fixed number of different sufficiently late words at any length, so its entropy divided by $h$ tends to zero as $h\to\infty$. This proves irrationality.
+
+\para{Normality.}
+If $\delta=1$, then \eqref{eq:survives} forces the uniform distribution at every fixed length. Partitioning the prefix through $X$ into successive dyads ending at $X,X/2,\ldots$ gives the same frequencies on initial segments. Integer rounding of endpoints contributes at most $O(\log X)$ observations, negligible against $X/G$. Taking $X=q_i$ covers arbitrary prefixes. Thus every density-one subsequence gives a binary normal number. In particular removing all primes still gives normality, since $\pi(X)=o(X/G)$.
+
+\para{With edits.}
+For a bounded local edit cost as in Section~\ref{sec:channel}, subtract $\rho=\limsup\rho_X$ from the right side of \eqref{eq:survives}. A positive result still suffices for irrationality. When $\delta=1$ and $\rho=0$, both coefficient and gap corrections preserve normality.
+
+\sect{A sharp rate for editing the gaps}\label{sec:edits}
+For the unthinned rough set write $q_i$ for its increasing enumeration. Allow nonnegative integer corrections at most $\log q_i$ to the gaps $q_{i+1}-q_i$. The preceding results show that a rational output requires
+\[
+ \limsup_{X\to\infty}
+     \frac{\#\{i:X<q_i\le2X,\ a_i\ne0\}}{\#\{i:X<q_i\le2X\}}
+                              \log_2\log X\ \ge1 .
+\]
+Indeed, if the upper limit were less than one, the cost parameter $\rho$ would also be less than one. The expected local edit count agrees with the physical count after normalization, up to $O(H^2/X)$ in the expectation.
+
+\para{Attainment for permitted edit locations.}
+The corresponding upper construction works for any increasing positive integer sequence of polynomial growth, including the primes, by a direct coding of successive blocks. Start at a sufficiently large index $b_0$ and put
+\[
+    b_{j+1}=b_j+\lfloor\log_2\log b_j\rfloor,\qquad
+    0\le a_{b_{j+1}}<2^{b_{j+1}-b_j}.
+\]
+Use no other corrections. Since $q_i\ge i+1$, these choices satisfy the size bound. The allowed increments of the sum
+\[
+            \sum_{j\ge0}a_{b_{j+1}}\,2^{-b_{j+1}-1}
+\]
+fill the entire interval $[0,2^{-b_0-1}]$. Indeed the binary places from $b_j+2$ through $b_{j+1}+1$ can be assigned arbitrarily. In particular one can obtain a rational output.
+
+For the rough set the number of available locations on a dyad, divided by its count there, is $(1+o(1))/\log_2\log X$. This follows directly by bounding the step between consecutive $b_j$ by its minimum and maximum on that range of indices, all of order $X/G$. Together with the lower bound this gives the exact threshold for the upper limiting rate. Earlier perturbation results such as \cite{cook} impose additional congruences in the construction. Our lower bound uses the entropy of the unedited rough set.
+
+\sect{From entropy to actual compatible families}\label{sec:families}
+For the prime specialization of Section~\ref{sec:actual}, the entropy criterion \eqref{eq:criterion} in fact implies the family hypothesis of Theorem~\ref{th:packing} for each requested period and each lower bound on the starts.
+
+Suppose this fails for some $t,N$. For a given public record and mask, also disclose the orientations of deleted coordinates, the first and last retained orientations when present, and the rank of the first retained prime modulo $t$. This costs at most
+\[
+                 \E s\,\HHb(\delta_X)+\E(s-r)+o(m)
+\]
+bits, including $r$ and the constant cost of the extra data. If $r\le2$ nothing is left to disclose. Otherwise fix these data and group the remaining possibilities by orientation word. The last retained point is the anchor of a row of length $r-1$. Its offset from $v$ is known. Two distinct possible words differ at an interior retained point. At their rightmost difference the relative offsets differ by two modulo four. Thus representative rows are compatible, with common rank class and sufficiently late starts.
+
+Order the possible orientation words by the least observed value of $\lceil B_e/2\rceil$ at their anchoring prime, breaking ties lexicographically. Here $B_e$ is the finite maximum of the discounted gaps in \eqref{eq:terminal}, with no factor of two in its definition. The failure assumption implies that at most $b$ distinct words have least value at most $b$, for each positive integer $b$. Choose one attaining occurrence per word to see this. Consequently the one-based index of the actual word is at most $\lceil B_e/2\rceil$.
+
+The expected index is $O(H+1)$, assigning index one in the trivial cases. Indeed each terminal prime can be last at most $H$ times, and $\sum_{X<p_e\le3X}B_e\ll X$ by telescoping the shifted gaps and summing the weights $(h+1)(h+2)/2^{h+1}$. The shifted primes stay below $4X$ by the prime number theorem. The entropy cost of the index is at most $\log_2 G+o(m)$ as in Section~\ref{sec:terminal}. This contradicts \eqref{eq:criterion} and proves the assertion.
+
+\sect{Formal and computational scope}\label{sec:scope}
+The finite obstruction is encoded with Lean 4.33.1 at \href{https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53}{the pinned revision of formal-conjectures}. With primes indexed from zero, the formal statement concerns $2S$. The proofs handle this normalization.
+
+\begin{itemize}[itemsep=4pt]
+\item \texttt{Paired251.extracted} proves the last-difference lemma with pairs that can depend on the suffix. \texttt{Paired251.code\_eq} and \texttt{Paired251.recover} check the integer code and recovery with disclosed corrections.
+\item \texttt{Packing251.packing} gives the bound involving $d$. \par The rank-class argument in \texttt{RankClass251.bound} removes $d$ from the bound.
+\item The two \texttt{pinned} theorems use their respective open hypotheses to reach the exact target. Neither theorem supplies its hypothesis.
+\end{itemize}
+
+The entropy bounds, growing-dimensional sieve, density calculations, and edit threshold are paper arguments. The programs in \texttt{tests} independently check the row examples. A segmented C++ pass builds a largest family by the recursion of Section~\ref{sec:dp}. A separate Python sieve counts all $134{,}217{,}920$ primes through $2{,}777{,}109{,}109$, reconstructs the $1{,}679$ listed rows across $84$ certificates, and checks their full future bounds, differences and fold residues. It independently recomputes optimal sizes on the first five bands for all seven periods.
+
+\begin{thebibliography}{9}
+\bibitem{single} signozian, \emph{Forecasting a single prime gap}, 2026. \href{https://github.com/signozian/open-math-agents/commit/7a5247fa474fbe1abe40f70d1c604096a3cabe92}{Paper and formal proof of the terminal bound}.
+\bibitem{ringer} S. Ringer, \emph{Local gap statistics, telescoping, and normality}, 2026. \href{https://github.com/StefanRinger/erdos-251/blob/main/paper/prime_gap_normality.tex\#L1640}{Appendix on the rough-integer case}.
+\bibitem{cook} W. Cook, \emph{Reading eight Erd\H os problems together}, 2026, discussion of Problem 251. \href{https://wcook04.github.io/practical-formal-verification/papers/optimal-sparse-perturbations.pdf\#page=17}{Sparse perturbations}.
+\bibitem{plasma} Plasma AI, \href{https://erdosproblems.ai/wiki/research/prime_binary_new_attack/proof_sketch}{\emph{Parity prediction for the prime binary series}}, research notes on the half-gap parity criterion.
+\end{thebibliography}
+\end{document}
