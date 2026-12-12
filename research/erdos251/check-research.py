@@ -16,13 +16,14 @@ REV = '9097e2f90e66d2f6244209cb1c07f7120d17ec53'
 TARGET = 'FormalConjectures.ErdosProblems.251'
 STUDIES = ('window-sieve', 'marked-moments', 'one-gap', 'paired-positions',
            'weighted-tails', 'finite-transfer', 'divisor-spectrum', 'one-bit',
-           'divisor-weights')
+           'divisor-weights', 'stable-words')
 PRINCIPAL = (
     'Dichotomy251.single_trial_iff', 'OneGap251.pinned_iff', 'RankClass251.pinned',
     'Cell251.target_frequency', 'Cell251.fixed_rule', 'Spectrum251.online_pinned',
     'Spectrum251.logarithmic_pinned', 'Boolean251.direct_pinned',
     'Boolean251.fixed_thresholds', 'Divisor251.Growth.half_plane',
-    'Divisor251.survivor_bound',
+    'Divisor251.survivor_bound', 'Window251.weighted_code',
+    'Window251.weighted_stability', 'Window251.true_word', 'Window251.pivot_pinned',
 )
 ALLOWED = {'propext', 'Classical.choice', 'Quot.sound'}
 
@@ -77,9 +78,10 @@ def build(root, fc, tmp):
                 shutil.copyfile(src, obj / src.name)
             else:
                 shutil.copytree(src, obj / src.name)
+    lean_lib = (Path(run('lean', '--print-prefix')) / 'lib/lean').resolve()
     deps = [(fc / s).resolve() for s in run('lake', 'env', 'printenv', 'LEAN_PATH').split(os.pathsep) if s]
     deps = [s for s in deps if s != built and
-            ((fc / '.lake/packages').resolve() in s.parents or s == Path(run('lean', '--print-prefix')) / 'lib/lean')]
+            ((fc / '.lake/packages').resolve() in s.parents or s == lean_lib)]
     require(deps, 'No Lake dependencies found')
     env = dict(os.environ, LEAN_PATH=os.pathsep.join(map(str, [obj] + deps)))
     modules = collect(root)

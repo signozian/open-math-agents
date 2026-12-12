@@ -1,0 +1,544 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath,microtype,booktabs,xcolor,enumitem,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{14273B}
+\definecolor{accent}{HTML}{006862}
+\definecolor{graytext}{HTML}{516478}
+\definecolor{pale}{HTML}{EFF7F5}
+\hypersetup{linkcolor=accent,urlcolor=accent,citecolor=accent,pdftitle={Binary words in consecutive prime gaps},pdfauthor={signozian}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{graytext}ERD\H OS 251 \quad / \quad NUMBER THEORY}
+\fancyhead[R]{\small\sffamily\color{graytext}RESEARCH NOTE \quad 12 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{graytext}signozian \quad\textbar\quad Binary words in consecutive prime gaps}
+\fancyfoot[R]{\small\sffamily\color{graytext}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\Large}{\thesection}{.65em}{}
+\titleformat{\subsection}{\color{accent}\sffamily\bfseries\large}{\thesubsection}{.7em}{}
+\titlespacing{\section}{0pt}{11pt}{6pt}
+\titlespacing{\subsection}{0pt}{9pt}{5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 1pt}
+\setlist{nosep,leftmargin=1.6em}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\SSS}{\mathfrak S}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\A}{\mathcal A}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\sect}[1]{\clearpage\section{#1}}
+\newtcolorbox{claimbox}{colback=pale,colframe=accent,boxrule=0pt,leftrule=2pt,arc=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,before skip=6pt,after skip=6pt}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\para}[1]{\par\textbf{#1}\quad}
+\linespread{1.18}\raggedbottom
+\emergencystretch=1.4em
+\newcommand{\II}{\mathcal I}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\fr}[1]{\left\{#1\right\}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\eul}{\mathrm e}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\bits}{\operatorname{bits}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\defi}{\operatorname{def}}
+\newcommand{\gam}{\gamma_{\mathrm E}}
+\newcommand{\ps}{\mathcal P}
+\newcommand{\HHH}{\mathcal H}
+\newcommand{\cl}{\operatorname{col}}
+\newcommand{\req}{\operatorname{res}}
+\newcommand{\capx}{\mathcal B}
+\newcommand{\Guard}{\operatorname{Guard}}
+\begin{document}
+{\color{ink}\sffamily\bfseries\fontsize{23}{26}\selectfont
+Binary words in consecutive\\prime gaps\par}
+\vspace{2pt}
+{\sffamily\color{graytext}signozian \enspace / \enspace Research on Erd\H os Problem 251\par}
+\medskip
+Let $p_0=2,p_1=3,\dots$ be the primes. Put $g_i=p_{i+1}-p_i$ and
+\[
+  W(n,k)=\sum_{j=0}^{k-1}2^{k-1-j}g_{n+j},\qquad
+  R(n,k)=W(n,k)\bmod 2^k\ \in[0,2^k).
+\]
+We prescribe leading digits in the $k$-bit representation of $R(n,k)$, including any initial zeros. The prime gaps are consecutive in the full list of primes. Write $G=\log X$, $L=\log G$ and $s=\log_2 G$.
+
+\begin{claimbox}
+\textbf{Two constructions.}
+For every fixed $0<\beta<\log 2/(4+\log 2)$ there is a $\gamma>0$ such that at width $b=\floor{\beta s}$ every $\floor{\gamma s}$-bit word occurs at least $X^{1-o(1)}$ times, even with all remaining digits zero.
+
+A separate construction makes the leading digits persist as we append a growing number of gaps. Their \emph{total} length is $o(2^b)$. This uses a smaller initial width, chosen from four possibilities, each a fixed positive multiple of $s$ up to rounding.
+\end{claimbox}
+
+\para{Connection to the problem.}
+The original question is whether $S=\sum_{i\ge0}p_i2^{-i-1}$ is irrational. A finite gap sum can differ from the true binary digits of $S$ because of carries from later primes. Section~\ref{sec:price} gives a necessary inequality for those carries under rationality. The bound needed to contradict it remains open.
+
+\para{Verification.}
+Nine Lean modules verify finite implications and the reduction to the pinned statement. The analytic sieve estimates and the resulting existence theorems are paper proofs. They have not received independent peer review.
+
+\sect{Two results for the actual primes}\label{sec:statements}
+The counts below refer to distinct starting ranks $n$ with $X<p_n\le2X$. Each assertion holds for all sufficiently large $X$, uniformly in the requested word at that scale. The statement $X^{1-o(1)}$ permits a proportion tending to zero.
+
+\begin{theorem}\label{th:fixed}
+Fix $0<\beta<\log 2/(4+\log 2)=0.14769\ldots$. There are constants $\gamma>0$ and $\nu<1$ with the following property. Put $b=\floor{\beta s}$ and $r=\floor{\gamma s}$. For every integer $0\le h<2^r$ there are at least $X^{1-o(1)}$ starting ranks with
+\begin{align*}
+    R(n,b)&=h\,2^{b-r},\quad R(n+r,b)=0,\\
+    2^b&\mid g_{n+b+i}\quad(0\le i<r),\qquad
+                    p_{n+b+r}-p_n\le G^\nu .
+\end{align*}
+\end{theorem}
+
+For the second result put $\nu_i=.8\cdot10^{-4(i-1)}$ for $1\le i\le5$ and
+\[
+    b_i=\floor{\nu_i s/8000},\quad
+    r=\floor{10^{-17}s},\qquad t=\floor{5\cdot10^{-21}s}.
+\]
+The exponents in this construction are very small.
+
+\begin{theorem}\label{th:stable}
+For every integer $0\le h<2^r$ there are at least $X^{1-o(1)}$ starting ranks such that for some $i\in\{1,2,3,4\}$, with $b=b_i$, we have
+\begin{align}
+  h+\tfrac14\ \le\ \frac{2^r R(n,b+l)}{2^{b+l}}
+                  &\ \le\ h+\tfrac34 \qquad(0\le l\le t),\label{eq:guard}\\
+             p_{n+b+t}-p_{n+b}&\le2G^{\nu_{i+1}}=o(2^{b-r}), \label{eq:span}\\
+             p_{n+b+t}-p_n&\le 3G^{.8}.\nonumber
+\end{align}
+\end{theorem}
+
+In Theorem~\ref{th:fixed}, the very next gap is at least $2^b$ for large $X$. Theorem~\ref{th:stable} rules out that immediate obstruction, at the cost of smaller exponents. We give one common sieve estimate for both constructions.
+
+\sect{Counting primes in ordered groups}\label{sec:groups}
+Take a fixed number $m$ of disjoint ordered groups of shifts in $[1,H]$, $H=O(G^\nu)$, $0<\nu<1$. Group $j$ offers a progression of even integers, with step a power of two and length $\gg G^{\lambda_j}$, where $\lambda_j>0$ is fixed. Here length means the number of terms. The shifts in an earlier group all precede those in a later group. Put
+\[
+  0<\alpha_j<\lambda_j,\quad K_j\sim c_jG^{\alpha_j}\quad(c_j>0),
+   \quad K=\sum_{j=1}^m K_j.
+\]
+We can take all the $K_j$ equal when all $\alpha_j,c_j$ are the same.
+
+\begin{lemma}\label{lem:groups}
+Choose $\xi_j>0$, $\eta=\sum_j\xi_j<1/4$, $c>1$ and $0<\sigma<1/4-\eta$. There are $K_j$ candidates in each group and a probability law on integers $v\in(X,2X]$ such that every prime in $(v,v+H]$ is a translate of a candidate. Write $Y_j$ for the number of such primes in group $j$. Under this law
+\[
+   \mu_j=\E Y_j\sim\frac{\xi_j\alpha_j}{c}L,\qquad
+   \E Y_j^2\le\mu_j+(1+o(1))\mu_j^2/\sigma.
+\]
+Every atom has mass at most $X^{-1+o(1)}$. All error terms are uniform in the locations and residue classes of the progressions subject to the given size and separation conditions.
+\end{lemma}
+
+The proof in Sections~\ref{sec:presieve}--\ref{sec:finish} uses individual prime distribution and an upper sieve for a second prime. For clarity we first prove the two applications. Even the second moment in Lemma~\ref{lem:groups} needs no asymptotic formula for a pair of primes.
+
+\begin{claimbox}
+\textbf{One distinction in the use of these moments.}
+The first construction needs many hits in total, with a bound on the largest group. The second needs two populous groups, with the number of hits in each measured on its own scale. In either construction all other group counts can vary.
+\end{claimbox}
+
+\sect{A fixed width and a freely chosen word}\label{sec:fixed}
+Choose constants
+\[
+       0<\alpha<\nu-\beta,\quad \nu<1,\quad
+       0<\eta<1/4,\quad c>1,\quad 0<\sigma<1/4-\eta
+\]
+with $\eta\alpha\log 2/c>\beta$. This is possible since $\beta<(1-\beta)\log 2/4$. Choose an integer $m$ large enough, then $\gamma>0$ small enough, so that
+\begin{equation}\label{eq:parameters}
+ m\gamma<\beta,\qquad
+ \beta+m^2\gamma<\frac{\eta\alpha\log 2}{c}
+                       \left(1-\frac1{\sqrt{\sigma m}}\right).
+\end{equation}
+Number the groups $j=0,\dots,m-1$ in this section. Put $H=\floor{G^\nu}$. Divide $[1,H]$ into $m$ successive intervals of equal length up to rounding. In group $j$ allow only shifts in the class
+\begin{equation}\label{eq:colour}
+                   C_j=h\,2^{b-(j+1)r}\pmod{2^b}.
+\end{equation}
+These are even for large $X$. Each progression has $\gg G^{\nu-\beta}$ members. Use Lemma~\ref{lem:groups} with equal $K_j=\floor{G^\alpha}$ and $\xi_j=\eta/m$. Set
+\[
+               Y=\sum_jY_j,\quad R_*=\max_jY_j,\quad \mu=\E Y.
+\]
+By the second moments and Cauchy--Schwarz,
+\[
+    \E R_*\le\left(\sum_j\E Y_j^2\right)^{1/2}
+                \le(1+o(1))\mu/\sqrt{\sigma m},\qquad \E Y^2=O(L^2).
+\]
+Hence \eqref{eq:parameters} gives $\E(Y-R_*-b-m^2r)\gg L$. Its positive part is at most $Y$, so the probability that
+\begin{equation}\label{eq:many}
+                            Y>b+R_*+m^2r
+\end{equation}
+is bounded below by a positive constant, again by Cauchy--Schwarz.
+\sect{Reading the word at a selected rank}\label{sec:read}
+In a row satisfying \eqref{eq:many}, some group $j$ has at least $b$ primes in earlier groups and $Y_j>(j+1)r$. Indeed, count up to the first group in which the cumulative number reaches $b$. This costs at most $b+R_*$ primes. If the asserted group does not exist, all remaining groups together cost at most $\sum_{j<m}(j+1)r\le m^2r$.
+
+Let $\ell$ be the rank of the first prime of this group and $D=b-jr$. All earlier groups have color zero modulo $2^D$ by \eqref{eq:colour}. The previous $D$ primes are therefore congruent to $v\bmod 2^D$. The first $D-1$ gaps between them are zero modulo $2^D$ and the entry gap has residue $h2^{D-r}$. Consequently
+\[
+                       W(\ell-D,D)\equiv h\,2^{D-r}\pmod{2^D}.
+\]
+Inside group $j$ the gaps are all divisible by $2^b$. Appending $jr$ of them gives $R(\ell-D,b)=h\,2^{b-r}$. The group still has at least $r$ more gaps. After these, the residue modulo $2^b$ is zero. Only the last $b$ gaps affect that residue, proving the identities for $n=\ell-D$.
+
+By the atom bound in Lemma~\ref{lem:groups} there are at least $X^{1-o(1)}$ successful translations. Each starting rank can account for at most $H$ integers $v$, and dropping primes beyond $2X$ discards at most $H$ ranks. This proves Theorem~\ref{th:fixed}.\hfill$\square$
+
+\para{Parameters illustrating \eqref{eq:parameters}.}
+Take $\nu=.9998$, $\alpha=.9997-\beta$, $c=1.0001$, $\sigma=.2499-\eta$.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$\beta$ & $\gamma$ & $m$ & $\eta$ & left side & right side\\
+\midrule
+$.01$ & $5\cdot10^{-5}$ & 15 & $.115$ & $.021250$ & $.023429$\\
+$.05$ & $2\cdot10^{-6}$ & 65 & $.176$ & $.058450$ & $.062989$\\
+$.10$ & $10^{-8}$ & 711 & $.220$ & $.105055$ & $.107431$\\
+$.14$ & $2\cdot10^{-14}$ & 199024 & $.246$ & $.140792$ & $.141315$\\
+$.147$ & $10^{-23}$ & 1547060464 & $.249$ & $.147024$ & $.147031$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These examples concern the asymptotic parameters. They indicate no practical lower threshold for $X$.
+
+\sect{Groups at decreasing distances from a pivot}\label{sec:layout}
+We now prove Theorem~\ref{th:stable}. Number the groups from $1$ to $5$. Set
+\[
+ B=\floor{3G^{.8}},\qquad H=B,\qquad
+          \alpha_i=.95\nu_i,\qquad K_i=\floor{G^{\alpha_i}}.
+\]
+Use shifts $u$ at the distances
+\[
+                         G^{\nu_i}\le B-u\le2G^{\nu_i}.
+\]
+For $i\le4$ put $M_i=2^{b_i-(r+2)}$, $C_i=(4h+2)M_i$. Require
+\begin{equation}\label{eq:pivot}
+                  u\equiv B-C_i\pmod{2^{b_i}} .
+\end{equation}
+Choose $B$ even by decreasing it by one if necessary. Then all shifts permitted by \eqref{eq:pivot} are even for large $X$. Allow all even shifts in the fifth group. The first four progressions have $\gg G^{\nu_i-\nu_i/8000}$ members each and the fifth has $\gg G^{\nu_5}$. All groups are disjoint and ordered for large $X$.
+
+The point of the construction is that for each $i\le4$,
+\begin{equation}\label{eq:small}
+           2G^{\nu_{i+1}}=o(M_i).
+\end{equation}
+In fact $\nu_{i+1}=\nu_i/10000$ and
+$\nu_i/8000-10^{-17}>\nu_{i+1}$ even for $i=4$.
+
+\para{Two groups suffice.}
+Apply Lemma~\ref{lem:groups} with
+\[
+   \eta=.0245,\quad \xi_i=.0245/5,\quad \sigma=.225,\quad c=1.001 .
+\]
+Then $2(\eta+\sigma)=.499<1/2$. For all sufficiently large $X$ and every group,
+\[
+  \E[(Y_i/\mu_i)^2]\le4.47,\qquad
+  \max(b_i,t+1)\le\mu_i/25 .
+\]
+For the latter use
+$1/(8000\log 2)<.04\cdot .0245\cdot .95/(5\cdot1.001)$
+and $b_5=\floor{10^{-20}s}$. The minimum size exponent is positive.
+
+\sect{Why the digits persist}\label{sec:stable}
+For any real $z$,
+\[
+                 \1_{\{z\ge1/25\}}\ge .42(z-1/25)-.0441z^2.
+\]
+Use $z=Y_i/\mu_i$ to see that each group has probability at least $.206$ of having $Y_i\ge\mu_i/25$. The expected number of qualifying groups is at least $1.03$, so the probability of at least two is at least $.03/4$.
+
+Let $i$ be the earlier of two qualifying groups. Write $b=b_i$, $M=M_i$, $C=C_i$ and $H_0=v+B$. Start at rank $n$ of the first of the last $b$ primes of this earlier group. The later qualifying group supplies at least $t+1$ primes. Thus $p_{n+b},\dots,p_{n+b+t}$ all belong to later groups, including any intervening groups with a few hits. For every $0\le l\le t$,
+\[
+            0\le H_0-p_{n+b+l}\le 2G^{\nu_{i+1}}\le M.
+\]
+The preceding $b$ primes have class $H_0-C$ modulo $2^b$. Therefore
+\[
+ R(n,b)=C-(H_0-p_{n+b}),\quad
+ (4h+1)M\le R(n,b)\le(4h+2)M.
+\]
+There is no wrap, since $h<2^r$ and $(4h+3)M<2^b$.
+
+Appending $l$ gaps gives
+\[
+   W(n,b+l)=2^l W(n,b)+W(n+b,l),
+  \qquad 0\le W(n+b,l)\le2^l(p_{n+b+l}-p_{n+b}).
+\]
+In particular $2^lR(n,b)+W(n+b,l)$ is between $2^l(4h+1)M$ and $2^l(4h+3)M$. This is still below the new modulus, proving \eqref{eq:guard}. The same placement gives \eqref{eq:span}. Counting distinct ranks as in Section~\ref{sec:read} proves Theorem~\ref{th:stable}.\hfill$\square$
+
+\begin{claimbox}
+The $t$ further gaps need satisfy no congruences. Their total span is small because the subsequent groups lie close to the same pivot. The first group with many hits need not be known before choosing the translation.
+\end{claimbox}
+
+\sect{The price of an unobserved carry}\label{sec:price}
+Write $T_n=\sum_{l\ge0}g_{n+l}2^{-l-1}$. Then $2^nS-T_n$ is an integer and $2T_n=g_n+T_{n+1}$. For every $n,k$ there is an integer $z$ with
+\begin{equation}\label{eq:identity}
+        2^n S-z=\frac{R(n,k)+T_{n+k}}{2^k}.
+\end{equation}
+Use the finite upper bound $T_e\le\capx_e$ from \cite{one}, checked in \texttt{OneGap251.tail\_le}, where
+\[
+       J_e=32+4\floor{\log_2(e+8)},\qquad
+       \capx_e=\max_{0\le i<J_e}
+                     \frac{(i+1)(i+2)g_{e+i}}{2^{i+1}}.
+\]
+When \eqref{eq:guard} holds at $k=b+l$ and $2^{r+2}\capx_{n+k}<2^k$, equation \eqref{eq:identity} gives
+\[
+                    h<2^r(2^nS-z)<h+1.
+\]
+The word then occurs in the true series starting at digit $n+1$.
+
+Conversely, suppose $d S$ is integral with $d$ a positive integer. Apply Theorem~\ref{th:stable} at $h=0$ and take $k=b+t$. When $2d\le2^r$, the positive right side of \eqref{eq:identity} is at least $1/d$, whereas $R(n,k)/2^k\le3/(4\cdot 2^r)<1/(2d)$. It follows that
+\begin{equation}\label{eq:necessary}
+   2^k<2dT_{n+k},\qquad
+   2^k\,2^{i+1}<2d(i+1)(i+2)g_{n+k+i}
+                     \quad\text{for some }0\le i<J_{n+k}.
+\end{equation}
+
+\begin{claimbox}
+\textbf{Remaining step.}
+For each $d\ge1$ it suffices to find one such zero word with $2^r\ge2d$ and no gap satisfying the second inequality of \eqref{eq:necessary}. Theorem~\ref{th:stable} controls gaps up to rank $n+k$. The test begins with the gap out of that rank. For these exponents $2^k=o(G)$, so even an ordinary gap of order $G$ can satisfy the inequality.
+\end{claimbox}
+\sect{Proof of the group estimate}\label{sec:presieve}
+We give details of Lemma~\ref{lem:groups} because the numbers of candidates in the different groups can grow at very different rates. The proof uses the character estimate in \cite[Sections 20--21]{marked} and product profiles as in \cite{maynard,window}. We recall the needed form of the character estimate and specify how the factors are combined.
+
+Fix
+\[
+           \nu<\rho<1,\qquad 2(\eta+\sigma)<\theta<1/2.
+\]
+Use the possible exceptional prime $B_0$ of \cite{marked}, with an auxiliary exponent between $\max(\rho,1/2)$ and one. Omit this prime everywhere below. It can be taken to tend to infinity when present. Put $z=G^\rho$ and let $W$ be the product of non-omitted primes up to $z$, with $V=\varphi(W)/W$.
+
+\para{Choosing a residue.}
+Choose an odd class $v_0\bmod W$. At each odd prime up to $L^6$ impose any residue. Within each offered progression the number surviving these tests is asymptotic to the original length times the product of the survival factors. Indeed each odd prime removes one residue of the progression index. Adjacent Bonferroni truncations near degree $\sqrt L$ cost $\exp(O(\sqrt L\log L))$ in rounding, negligible compared to a fixed power of $G$. The remaining product error is smaller than every inverse power of $L$, by the elementary symmetric sum bound and Mertens' estimate.
+
+Choose the other residues independently uniformly. A pair of different positions has joint survival probability $(1+o(1))$ times the product of the individual probabilities at these primes. Noncollisions cost $O(\sum_{p>L^6}p^{-2})$ in the logarithm. The colliding primes divide a nonzero difference of size at most $H$, so the sum of their reciprocals is $O(\log(2H)/L^6)=o(1)$. The expected number left in group $j$ is $\gg G^{\lambda_j}/L$, much larger than $K_j$. The second moment thus gives simultaneous availability in all the fixed groups. Select $K_j$ of these sites per group.
+
+\sect{The candidate weight}\label{sec:weight}
+For each unselected position in $[1,H]$, set $v_0$ modulo a distinct prime of $[z/2,z]$ to the negative of that position. There are enough such primes by the prime number theorem. They exceed $H$, so this cannot remove a candidate. Write $u_i$ for the $K$ selected positions. All primes in $(v,v+H]$ must be at the selected sites when $v\equiv v_0\bmod W$.
+
+For a non-omitted prime $\ell>z$, label the residue $-u_i$ by $i$ and use label zero for all remaining classes. Write $\E_0$ for the product of the uniform distributions over these residues, at primes through $X^{\max(\eta,\sigma)}$. Use the centered functions
+\[
+ X_{\ell i}=\begin{cases}
+ 1/\sqrt{\ell(\ell-K)},&\text{label zero},\\
+ 1/(\sqrt{\ell}(\sqrt{\ell}+\sqrt{\ell-K}))-\1_{\{i=j\}},
+                        &\text{label }j>0.
+ \end{cases}
+\]
+Direct summation gives $\E_0 X_{\ell i}X_{\ell j}=\1_{\{i=j\}}/\ell$.
+
+Let $\mathbf d=(d_1,\dots,d_K)$ run over squarefree pairwise coprime integers supported on these primes, including one. Impose
+\[
+           \prod_i d_i\le X^\eta,\qquad
+                   \sum_i\omega(d_i)\le J_0=\floor{K L^2}.
+\]
+For coordinate $i$ in group $j$ set $v_i=cK_j\log K_j/\xi_j$, $f_i(t)=(1+v_i t)^{-1}$ and $t_d=\log d/G$. Use
+\[
+     F(v)=\sum_{\mathbf d}\prod_i\left(f_i(t_{d_i})\prod_{\ell\mid d_i}X_{\ell i}(v)\right),
+       \qquad w(v)=\1_{\{v\equiv v_0\bmod W\}}F(v)^2 .
+\]
+Then $Z=\E_0 F^2=\sum_{\mathbf d}\prod_i f_i(t_{d_i})^2/d_i\ge1$ by orthogonality. For one or two coordinate indices $I$, write $\E_I$ for the product law conditioned on the absence of all labels in $I$.
+
+\sect{Removing one or two labels}\label{sec:remove}
+With the same individual prime restrictions, sum over squarefree $d\le X^\eta$ and put
+\[
+ M_{i,a}=\sum_d\frac{f_i(t_d)^a}{d}\qquad (a=1,2).
+\]
+We will show, uniformly for $1\le |I|\le2$,
+\begin{equation}\label{eq:condition}
+            \frac{\E_I F^2}{Z}\sim\prod_{i\in I}\frac{M_{i,1}^2}{M_{i,2}},
+ \quad M_{i,1}\sim VG\,\frac{\log v_i}{v_i},\quad M_{i,2}\sim\frac{VG}{v_i}.
+\end{equation}
+
+\para{Local matrices.}
+At $\ell$ take the matrix of expectations of pairs from $1,X_{\ell1},\ldots,X_{\ell K}$ in $\E_I$. Use the reference entries $1$ at $(0,0)$, $1/\ell$ on diagonals of unremoved labels, and $1/\ell$ at $(0,i),(i,0)$ for $i\in I$. All remaining reference entries are zero.
+
+Indeed, to pass from the unconditional matrix to the conditional one, subtract $1/\ell$ times the outer product of the value vector at each removed label, then divide by $1-|I|/\ell$. At a removed label $j$, the coordinate $i$ has value $-\1_{\{i=j\}}+O(1/\ell)$. Thus the constant entry is exact. The error in any entry on a diagonal or touching zero or a removed index is $O(1/\ell^2)$. Every other error is $O(1/\ell^3)$. The sum of absolute errors over all entries and primes is
+\[
+                          O(K/z+K^2/z^2)=o(1).
+\]
+In the product expansion fix all primes and entries at which an error is used. Delete those primes from both assignments. This is injective for the fixed deleted data, increases the profile factors and preserves the upper restrictions. The remaining matrix terms are nonnegative reference terms. The absolute error is therefore at most the full reference sum times $\prod_\ell(1+E_\ell)-1=o(1)$, where $E_\ell$ is the absolute error sum at $\ell$.
+
+\sect{Size of the divisor coordinates}\label{sec:coordinates}
+For fixed $0<\delta<1-\max_j\alpha_j$, the harmonic sum over the allowed $d\le e^u$ is $(1+o(1))Vu$ uniformly for $G^\delta\le u\le\eta G$. To see this, count integers coprime to $W$ using adjacent Bonferroni truncations near $L^2$. The rounding cost is $\exp(O(L^3))$ and the Euler product error is smaller than any power of $L^{-1}$. Partial summation from $\exp(G^{\delta/2})$ leaves an initial contribution $O(1+G^{\delta/2})$. The squareful part costs $O((1+u)/z)$ by deleting a square. A larger omitted prime costs $O((1+u)/z)$ too.
+
+Partial summation against $f_i$, $f_i^2$, $tf_i^2$ and $t^2f_i^2$ now gives the last two estimates in \eqref{eq:condition} and, under the probability with masses $f_i(t_d)^2/(dM_{i,2})$,
+\[
+      m_i:=\E t_d\sim\frac{\log v_i}{v_i}\asymp 1/K_j,\qquad
+                               \E t_d^2=O(1/v_i).
+\]
+Indeed, below $u=G^\delta$ use the trivial harmonic bound multiplied by $(G^{\delta-1})^a$ for a profile with an extra $t^a$. Above that point use $t|f_i'(t)|\le f_i(t)$ in the partial summation error. Direct integration gives the claimed values. The first-power mass is unchanged to relative $o(1)$ by reducing the upper exponent to any smaller fixed positive constant.
+
+\para{Disjoint assignments.}
+Remove up to two coordinates and temporarily keep only the individual upper bound $d_i\le X^\eta$ and the pairwise coprimality. Use the resulting law proportional to $\prod f_i(t_{d_i})^2/d_i$. The mass with more than $J_0/3$ prime factors is at most
+\[
+    2^{-J_0/3}\prod_{z<\ell\le X^\eta}(1+2K/\ell)
+                         =\exp(-\Omega(KL^2)).
+\]
+The normalizer is at least one. The same estimate works for a fixed number of additional first-power slots if the constant inside the product is increased.
+
+\sect{The total support restriction}\label{sec:total}
+Condition on all coordinates but one. Outside the exceptional set in Section~\ref{sec:coordinates}, deleting the primes used elsewhere costs at most $J_0/z=o(1)$ of this coordinate's unrestricted mass, by removing the offending prime and using the decreasing profile. In the first moment of $t_d$ the relative loss is at most
+\[
+        \frac{J_0}{z}\left(1+\frac{\log z}{Gm_i}\right)=o(1).
+\]
+Here we used that $(\log \ell)/\ell$ decreases, and $K_j\log z=o(G)$ for all groups. The exceptional set can be defined using only the other coordinates and its contribution absorbs any fixed power of $G$.
+
+Consequently the mean of each coordinate is $(1+o(1))m_i$ and for distinct indices the mixed second moment is $(1+o(1))m_i m_l$, uniformly. This follows by conditioning on the others in the product $t_{d_i}t_{d_l}$. The diagonal second moments sum to $O(\sum_j K_j/v_{i(j)})=o(1)$, with $i(j)$ any coordinate of group $j$. Thus the total log size converges in mean square to $\eta/c<\eta$, even with up to two coordinates removed.
+
+\para{Computing the ratio.}
+In the reference sum of Section~\ref{sec:remove} each unremoved coordinate is the same on the two sides of the square. For each removed label the reference entries leave two separate slots with first-power weights. All slots must use distinct primes. Relative to the partition sum for the unremoved coordinates alone, inserting these slots contributes $(1+o(1))\prod_{i\in I}M_{i,1}^2$. For the upper bound drop all additional restrictions. For the lower bound first use a typical unremoved assignment with a fixed positive margin below $\eta$ and at most $J_0/3$ prime factors. Give each new slot a sufficiently small fixed upper exponent and at most $J_0/10$ prime factors. The first-power estimates and successive deletion of forbidden primes lose only a relative $o(1)$. There are at most four slots.
+
+For $Z$ the insertion instead contributes $(1+o(1))\prod_{i\in I}M_{i,2}$ by the same reasoning. This proves \eqref{eq:condition}. No lower bound on the probability that independent unrestricted assignments are disjoint has been used.
+\sect{The individual prime sums}\label{sec:transfer}
+For clarity the character estimate used here applies to any everywhere nonnegative periodic weight expanded in residue classes of moduli $q\le X^\theta$ avoiding $B_0$. The absolute coefficient sum at each modulus must be at most $\exp(O(G^{\rho'}))$ for some $\rho'<1$. The auxiliary exponent for the exceptional conductor is chosen above $\max(1/2,\rho')$. Write $M_u$ for its complete mean conditioned on $v+u$ being a unit modulo the common period. For $0\le u\le G^2$, its sum against $(\log(v+u))\1_{v+u\ {\rm prime}}$ on $(X,2X]$ is
+\[
+           XM_u(1+O(e^{-c_0G^{1-a}}))+O(X e^{-G^a/2}),
+\]
+where $a<1$ is that auxiliary exponent and $c_0>0$ is fixed. See \cite[Sections 20--21]{marked} or \cite[Sections 12--14]{weights}. The proof collects primitive characters up to conductor $\exp(G^a)$ before taking absolute values. Positivity on units bounds each coefficient by $M_u$ and Gallagher's estimate \cite{gall} controls the sum. Above that conductor, Vaughan's mean-value estimate \cite{vah} absorbs the coefficient bound since $\theta<1/2$.
+
+The weight $w$ has support $q\le WX^{2\eta}$. Each local factor is a constant $O(1/\ell)$ plus $K$ single-label indicators with bounded coefficients. On expanding the square, the absolute coefficient sum at a fixed modulus $Wq'$ is at most
+\[
+      (C K)^{4\omega(q')}\prod_{z<\ell\le X^\eta}(1+C K/\ell)^2
+            =\exp(O(KL^3)),
+\]
+using $\omega(q')\le2J_0$. This allows every role and label at primes in $q'$, and only constant terms elsewhere. The same exponential bound holds pointwise on the interval by choosing the active primes from the $O(KG)$ prime divisors of $\prod_i(v+u_i)$. Thus one can use $\rho'=\rho$. Ordinary residue counting gives
+\[
+             \sum_{X<v\le2X} w(v)\sim X Z/W,
+\]
+since the rounding error is $O(X^{2\eta+o(1)})$ and $W=\exp(O(G^\rho))$.
+
+\sect{The pair upper bound}\label{sec:pair}
+Use the law proportional to $w$. The atom bound follows immediately. For candidate $i$, let $P_i$ indicate primality of $v+u_i$. Its unit mean for the weight is $\E_{\{i\}}F^2/\varphi(W)$, so
+\[
+  \E_w P_i\sim\frac{\E_{\{i\}}F^2}{GVZ}
+       \sim \lambda_i:=\frac{M_{i,1}^2}{GV M_{i,2}}
+       \sim\frac{(\log v_i)^2}{v_i}.
+\]
+This gives $\mu_j\sim\xi_j\alpha_j L/c$ on summing within group $j$.
+
+For two distinct candidate indices $i,j$ retain the prime at $i$. To bound the other, form $F^*$ from $F$ by replacing the value of every local factor on label $j$ by its average on the residues avoiding $i,j$, keeping every other value. Under $\E_{\{i\}}$ let $J_\ell$ indicate label $j$. Given all $J_\ell$, resample the $j$ positions independently and uniformly from the residues avoiding both labels. The resulting input has law $\E_{\{i,j\}}$ after averaging over the retained positions. Each monomial uses at most one label at a prime. Thus $F^*$ is the conditional expectation over the resampling and
+\[
+      \E_{\{i\}}[(F^*)^2\mid(J_\ell)_\ell]\le\E_{\{i,j\}}F^2 .
+\]
+
+Take squarefree $d\le X^\sigma$ with $\omega(d)\le L^2$ and the same prime restrictions. Put
+\[
+ A_0=\sum_d\prod_{\ell\mid d}\frac1{\ell-2},\qquad
+ D_j=\frac1{A_0}\sum_d\prod_{\ell\mid d}\frac{1-(\ell-1)J_\ell}{\ell-2}.
+\]
+The independent $J_\ell$ have means $1/(\ell-1)$. The local factors are centered with second moment $1/(\ell-2)$, so $\E_{\{i\}}D_j^2=1/A_0$. The harmonic estimate of Section~\ref{sec:coordinates} at upper exponent $\sigma$ gives $A_0\sim\sigma GV$. Indeed the factor-count cutoff loses $\exp(-\Omega(L^2))$ and the remaining products differ from $1/d$ by relative $O(L^2/z)$.
+
+\sect{Concluding the estimate for groups}\label{sec:finish}
+At a prime in position $j$, the modifications have no effect and $D_j=1$. Hence
+\[
+             F^2 P_i P_j \le (F^*D_j)^2 P_i,\qquad
+  \E_{\{i\}}(F^*D_j)^2 \le \frac{\E_{\{i,j\}}F^2}{A_0}.
+\]
+The new nonnegative square with the same small progression has modulus at most $WX^{2\eta+2\sigma}<X^\theta$ for large $X$. Replacing the value at a single label preserves the constant-plus-indicators description of each factor. The extra local factors in $D_j$ have a constant $O(1/\ell)$ and a bounded coefficient on label $j$. The square therefore meets the same coefficient estimate with $2(J_0+L^2)$ in place of $2J_0$.
+
+Apply Section~\ref{sec:transfer} with a single prime mark at $i$. By \eqref{eq:condition}, uniformly for distinct $i,j$,
+\begin{align*}
+ \E_w[P_i P_j]
+ &\le(1+o(1))\frac{\E_{\{i,j\}}F^2}{GVZA_0}
+                      +O(e^{-G^a/3})\\
+ &\le(1+o(1))\frac{\lambda_i\lambda_j}{\sigma}.
+\end{align*}
+The additive error is negligible compared with the main scale, since $W\le\exp(O(G^\rho))$, $\rho<a$, $Z\ge1$ and both $\lambda$ factors are bounded below by an inverse power of $G$. Sum within each group and add the diagonal contribution $\mu_j$. This proves Lemma~\ref{lem:groups}.\hfill$\square$
+
+\begin{claimbox}
+The existence results use no distribution hypothesis for growing prime tuples. The two-label product calculation occurs in an upper bound for a pair. The only sums requiring a theorem on the distribution of primes are single-prime sums against nonnegative periodic weights.
+\end{claimbox}
+
+\para{The choice of parameters.}
+The strict inequality $\eta+\sigma<1/4$ permits combining the two sieves. In Theorem~\ref{th:fixed} one can make $\sigma$ very small by allowing many groups. In Theorem~\ref{th:stable} we need a large enough probability in each of five groups, so most of the support goes to the second sieve.
+
+\sect{A positive proportion at fixed depth}\label{sec:positive}
+For fixed parameters a stronger statement holds with a different arithmetic input. Put
+\[
+          \capx_e^*=\sup_{j\ge0}\frac{(j+1)(j+2)}{2^{j+1}}g_{e+j}.
+\]
+\begin{theorem}\label{th:positive}
+Fix $b,r\in\NN$, $1\le r$, $5r<b$, and $0\le h<2^r$. For any fixed $C,\epsilon>0$ and integer $J\ge r$, a positive lower proportion of $X<p_e\le2X$ have
+\[
+ R(e-b,b)=h\,2^{b-r},\quad
+ \capx_e^*<\epsilon G,\quad
+ 2^b\mid g_{e+i}\quad(0\le i<J).
+\]
+We can additionally require $g_{e-jr-1}>CG$ for some $1\le j\le4$.
+\end{theorem}
+
+We give the reduction to the fixed-dimensional sieve and the argument with two distances in \cite{tails}. The needed input from that paper is the following. Choose five disjoint intervals of the same sufficiently small positive length $\lambda$ inside $(0,A)$, interpreted in units of $G$. Require all primes of the cell of length $AG$ to be in the five intervals, with a prescribed even offset of their residue classes relative to one common class modulo $2^b$. Require two groups each to have at least $M$ primes. For a test with these properties, if failure of the desired prime event implies that the last height in the cell, in units of $AG$, is at least $10(\sqrt 2)^{M/2}$ for all sufficiently large $M$, that event occurs at a positive lower proportion. The height here is
+\[
+            U_e=\sum_{i\ge0}g_{e+i}/(\sqrt2)^{i+1}.
+\]
+This is the version of the argument in Sections 11 and 27 of \cite{tails}. It uses the mixed smooth divisor estimates of \cite[Proposition 5.1]{large}. The passage from a weighted event to ordinary positive density uses the two distances, since a large terminal height could invalidate a direct unweighting.
+
+\sect{The fixed-depth construction}\label{sec:positiveproof}
+We detail the change in the residue classes for Theorem~\ref{th:positive}. In the five-interval argument of \cite{tails}, use the five offsets in \eqref{eq:colour}, indexed from zero. The offsets are even. The proof of the weight estimate in that paper is unchanged. At the prime two all the constrained sites have a common parity. For odd primes the step $2^b$ is a unit. A shared site between two copies lies in the same interval in both copies and forces equality of the two common residue parameters. Thus the same singular-series averages hold, including for the repeated sites in the second moment. There is no requirement that the five offsets be distinct.
+
+Choose the intervals separated by more than $C+1$ in units of $G$, taking $A$ sufficiently large. Write
+\[
+                C_0=\sup_{j\ge0}(j+1)(j+2)\,2^{-(j+1)/2}<\infty.
+\]
+Take $2\lambda<\epsilon/(2 C_0)$ and $\lambda<10^{-4}$. Work with $M>b+4r+J+2$. Let $j$ be the later of two groups having at least $M$ primes. At its first prime of rank $\ell$ there are at least $b$ earlier primes in the cell. The same calculation as in Section~\ref{sec:read} gives the required word at $e=\ell+jr$, the following $J$ divisible gaps and the preceding separation at $\ell-1$.
+
+If $\capx_e^*\ge\epsilon G$ then $U_e\ge\epsilon G/C_0$. Let $f$ be the last rank of group $j$, so $f-e\ge M-1-4r$. The recurrence $U_{i+1}=\sqrt2\,U_i-g_i$ gives
+\[
+          U_f\ge(\sqrt2)^{f-e}\left(U_e-(p_f-p_e)\right)
+                \ge(\sqrt2)^{M-1-4r}\frac{\epsilon G}{2C_0}.
+\]
+For the last rank $l$ of the cell use $U_l\ge(\sqrt2)^{l-f}(U_f-AG)$. Thus for all large fixed $M$ the final normalized mark exceeds $10(\sqrt2)^{M/2}$. The cited result gives Theorem~\ref{th:positive}.\hfill$\square$
+
+This assertion takes $b,r,h,C,\epsilon,J$ fixed before $X$ tends to infinity. In particular it supplies no uniform proportion as the bit depth grows.
+\sect{Finite examples and scope of the checks}\label{sec:tests}
+The tests illustrate the arithmetic of the two constructions. They make no inference from the displayed ranks to an unbounded sequence.
+
+\para{Two examples of the pivot conditions.}
+Take $b=4$, $r=t=1$, $M=2$ and let $H_0$ be the sixth prime of the row. The listed differences are the five gaps starting at $n$.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & $p_n$ & gaps & $h$ & $\capx_{n+5}$\\
+\midrule
+26375452 & 500391523 & $16,32,16,42,2$ & 1 & $119/8$\\
+64682218 & 1288533707 & $32,48,16,18,2$ & 0 & $15$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last gap is two in both rows. At the second row, $2\capx_{n+5}=30<32=2^5$ fails the necessary condition \eqref{eq:necessary} for $d=1$. The argument for a general denominator needs a new witness for each $d$. The script checks the ranks using a counting sieve on the distinct quotients $\floor{p_n/j}$ and checks all the local prime positions by trial division.
+
+\para{Actual digits.}
+The table \texttt{checkpoints.csv} records a separate example for each of the 256 possible eight-bit words. It uses $b=17$, $r=8$ and $t=7$. Each example has \eqref{eq:guard} for all eight truncations and satisfies the sufficient bound $2^{10}\capx_{n+24}<2^{24}$. Thus the indicated eight bits actually occur in $S$. The starting ranks in this table range from 8192 to 10929. Independently of the cap calculation we checked each digit block with 160 gaps and the upper bound $T_{n+160}\le100(p_{n+160}+8)^2$ of \texttt{Remote251.terminal\_bound}.
+
+\para{Group selection.}
+The test also enumerates finite group sizes with empty groups permitted, checking 99,940 selected groups against the stated modular identities. These are increasing integer examples of the algebra. The arithmetic comparison for genuine primes uses Lemma~\ref{lem:groups}.
+
+\sect{Formal statements and references}\label{sec:verification}
+The Lean files compile with Lean 4.33.1 and the pinned formal-conjectures revision \texttt{9097e2f90e66}. Their roles are as follows.
+
+\begin{itemize}[itemsep=4pt]
+\item \texttt{WindowCode}, \texttt{Crossing} and \texttt{WordGroups} prove the entry congruence, the selection of a group and the fixed-width word identity.
+\item \texttt{WordMean} gives existence from the mean and the upper bound on the sum of the second moments, for any finite probability space.
+\item \texttt{StableWord} proves the remainder bounds for every extension up to a given rank. \texttt{FiveCounts} finds two groups under the separate moment bounds.
+\item In \texttt{FiveIntervals}, the theorem \texttt{weighted\_stability} combines the placements with the moment bounds. It uses \texttt{WordPivot} for the integer calculation.
+\item \texttt{WordExit} proves the transfer to digits and the necessary large gap. In \texttt{WordPivot}, the theorem \texttt{pivot\_pinned} reduces the original statement to the remaining comparison in Section~\ref{sec:price}.
+\end{itemize}
+
+The arithmetic distribution theorems, the asymptotic specialization of the moments, the count of distinct witnesses and the positive proportion conclusion are paper arguments. No Lean theorem in this study claims unconditional irrationality.
+
+\begin{thebibliography}{9}
+\footnotesize
+\setlength{\itemsep}{2pt}
+\bibitem{maynard} J. Maynard, \emph{Dense clusters of primes in subsets}. \href{https://arxiv.org/abs/1405.2593}{arXiv:1405.2593}.
+\bibitem{window} signozian, \emph{Prime gaps and the binary series of Erd\H os Problem 251}. \href{https://github.com/signozian/open-math-agents/tree/c897e30954886e17282c06917873f99a7a2fed77/research/erdos251/window-sieve}{Manuscript and source files}.
+\bibitem{marked} signozian, \emph{Marked sieve estimates and congruent prime runs}. \href{https://github.com/signozian/open-math-agents/tree/781129fa158bb6bdd186b51ce11adfbd3eae5f8c/research/erdos251/marked-moments}{Manuscript and source files}.
+\bibitem{weights} signozian, \emph{A first-moment bound for divisor weights}. \href{https://github.com/signozian/open-math-agents/tree/3f2bdd7483a23c1995f4a6f6cb93d775e53716dc/research/erdos251/divisor-weights}{Manuscript and source files}.
+\bibitem{one} signozian, \emph{One-gap comparison}. \href{https://github.com/signozian/open-math-agents/tree/7a5247fa474fbe1abe40f70d1c604096a3cabe92/research/erdos251/one-gap}{Manuscript and source files}.
+\bibitem{tails} signozian, \emph{The distribution of weighted prime gaps}. \href{https://github.com/signozian/open-math-agents/tree/6434ae02bb8983031e32b4e02b61933e817627c4/research/erdos251/weighted-tails}{Manuscript and source files}.
+\bibitem{large} OpenAI, \emph{Positive lower density of large prime gaps}. \href{https://github.com/openai/math/tree/main/preprints/Positive-lower-density-of-large-prime-gaps-September-25-2026}{Preprint}, 25 September 2026.
+\bibitem{gall} O. Ramar\'e, \emph{Local models and pseudo-caracters}, \href{https://ramare-olivier.github.io/Maths/ChennaiLectures2010.pdf}{Chapter 11, Theorems 11.1--11.2}.
+\bibitem{vah} A. Akbary and K. Hambrook, \emph{A variant of the Bombieri--Vinogradov theorem with explicit constants and applications}, \href{https://arxiv.org/abs/1309.2730}{Theorem 1.2}.
+\end{thebibliography}
+\end{document}
