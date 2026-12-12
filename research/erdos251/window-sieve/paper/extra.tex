@@ -1,0 +1,84 @@
+\sect{A refinement for the original prescribed pattern}\label{sec:refine}
+The placement in Section~\ref{sec:positions} improves even the first route, without growing the number of extra prime tests beyond two. In this application use the very same core $A$ as in Section~\ref{sec:input}. The new feature is that the prime tail need only be close to the desired value \emph{modulo one}. The earlier construction gave an approximation in the real line.
+
+\begin{corollary}\label{cor:single}
+For $0<\theta<1$ and
+\[
+                 1-\frac{\theta\log 2}{2}<a<1,
+\]
+Hypothesis AP for the core of Section~\ref{sec:input} and up to two extra sites implies irrationality. Here $\kappa<1$ must again be sufficiently close to one. In particular $a=0.83$ works at $\theta=1/2$.
+\end{corollary}
+
+\para{Proof.}
+Let $m=\lfloor as\rfloor$ and let $m_0=m+2$ be the number of core sites. Choose $\eta<\theta/2$, $c>1$ and $a<\alpha<\nu<\rho<\kappa<1$ with $b=a+\eta\alpha\log 2/c>1$. In the construction of Section~\ref{sec:choose} start at $d_0=a$ and end at $d_{J+1}=b$. Use proportions $(d_j-d_{j-1})/(b-a)$ and the same bounds on the mesh, $b_*$ and $\epsilon$. Take $h$ to be a multiple of $2^{m_0}$ nearest $6G^\nu$, so $h=(6+o(1))G^\nu$. The entire prescribed pattern occurs before the first group. Use \eqref{eq:packet} with $D_j=\lceil(d_j+\epsilon)s\rceil+2$ and the same upper bound on $e$, including for the first group. There are $\gg G^{\nu-(d_j-d_{j-1})-3\epsilon}$ choices in each such group. The final group is unchanged.
+
+Apply the small-prime construction of Section~\ref{sec:holes}, and the estimates with two marks from Sections~\ref{sec:weight}--\ref{sec:marks}. Use a common profile with $K=\lfloor G^\alpha\rfloor$ and $v'=cK\log K/\eta$. Its total candidate mean is $(b-a+o(1))s$. All groups and late counts concentrate, by just the two marked moments. Thus we get $(d_j-d_{j-1}+o(1))s$ prime hits per group and both late lower bounds.
+
+\sect{Checking the fractional part of the prefix}\label{sec:prefix}
+The relative rank in group $j$ is now between $(d_{j-1}+o(1))s$ and $(d_j+o(1))s$. The argument in Section~\ref{sec:packetid} bounds the combined remainders after the prefix by $o(1)$ and the exit contribution by $o(1)$. The contribution from the $m_0$ earlier positions relative to $v+h$ is
+\[
+       \sum_{i=0}^{m_0-1}\frac{D\,a_i-h}{2^{i+1}},
+\]
+where $a_i$ are the undilated offsets $0,2,8,14,18,\ldots$. The $h$ part is integral. The infinite model sum of the $a_i$ is $37/8$ with these weights. The missing model tail after dilation is $O(Dm^2 2^{-m})=o(1)$, by the geometric series with a quadratic factor. Hence
+\[
+               \|2^nS-37D/8\|_{\mathbb R/\mathbb Z}=o(1).
+\]
+For a rational $S$ with odd part of the denominator $d$, every sufficiently late $2^nS$ belongs to $d^{-1}\mathbb Z$. The distance to $37D/8$ modulo one would then be at least $1/(8d)$. This proves Corollary~\ref{cor:single}.\hfill$\square$
+
+\para{A growing prescribed word.}
+The same refinement for the cores of Section~\ref{sec:words} gives the word conclusion if
+\[
+       0<\gamma<\frac{a-1+(\theta/2)\log 2}{1+(\theta/2)\log 2}.
+\]
+In this case $m_0=m$ and the origin $h$ is a multiple of $2^m$. Take $\alpha<1-\gamma$ close enough to $1-\gamma$ that $a+\eta\alpha\log2/c>1+\gamma$, with $\eta,c$ suitably chosen. Choose $\nu>\max(a,\alpha+\gamma)$ and $\rho,\kappa$ successively larger, all below one. Use the same groups with $b_*$ between $\max(a,\alpha+\gamma)$ and $\nu$, and small enough mesh and $\epsilon$.
+
+In the earlier groups take $0\le e\le G^{d_{j-1}-\gamma-2\epsilon}$ and in the final group $0\le e\le G^{b_*-\gamma-2\epsilon}$. The available exponents still exceed $\alpha$. The total error after the prefix is $o(G^{-\gamma})$, taking $\tau<b-1-\gamma$. The omitted model sum is $O(G^\gamma m^2 2^{-m})=o(G^{-\gamma})$ since $2\gamma<a$. The midpoint argument of Section~\ref{sec:words} now applies, including its multiplicity estimate. The MS versions of both refinements follow by Section~\ref{sec:inversion}.
+
+\sect{A limitation of single-prime quadratic estimates}\label{sec:matrix}
+One might try to replace the higher marked moments by combining the information from every test vector of the continuum sieve. The following fact gives a precise limitation of this proposal. It concerns a relaxation of the sieve. It allows artificial joint distributions of the prime indicators.
+
+Fix $0<\eta<1$, put $\Delta=\{t\in[0,\eta]^K:\sum_i t_i\le\eta\}$, and let $\mathcal H=L^2(\Delta)$ with Lebesgue measure. Extend each function by zero to the cube. Write $I_i$ for integration over coordinate $i$ and $A_i=I_i^* I_i$ on $\mathcal H$. Suppose we know all the one-mark matrices $A_i$ and the unmarked matrix $I$. If $M_S$ describes the matrix of the event that the set of hits is precisely $S$, the necessary constraints include
+\[
+      M_S\succeq 0,\qquad \sum_S M_S=I,\qquad
+                   \sum_{S\ni i} M_S=A_i .
+\]
+
+\begin{proposition}\label{prop:cap}
+For every fixed $\epsilon>0$ these constraints have a solution with $M_S=0$ whenever $|S|>(\eta+\epsilon)\log K$, for all sufficiently large $K$.
+\end{proposition}
+The same matrices work simultaneously for all test vectors. Thus these positivity and marginal conditions alone cannot improve the leading coefficient beyond $\eta$, even by a matrix argument. Additional conditions imposed by the arithmetic of actual translations remain available.
+
+\para{Proof.}
+For $K\ge2$ write $M_K'=K\log K/(K-1)$ and put $M_1'=1$. Then
+\[
+             \sum_i\|I_iF\|_2^2\le\eta M_K'\|F\|_2^2.
+\]
+Indeed, at fixed remaining coordinates let $l_i=\eta-\sum_{j\ne i}t_j$. In the one-dimensional Cauchy--Schwarz inequality use the weight $t_i+l_i/(K-1)$, whose reciprocal integrates to $\log K$ on $[0,l_i]$ when $l_i>0$. On $\Delta$ the weights sum to $K\eta/(K-1)$. This proves the estimate. The one-coordinate case is immediate.
+
+Write $I_S$ for simultaneous integration over coordinates of $S$. Applying the estimate after each removal and using $M_j'\le M_K'$ for $j\le K$ gives
+\[
+      r!\sum_{|S|=r}\|I_S F\|_2^2\le (\eta M_K')^r\|F\|_2^2 .
+\]
+Here the ordering of integrations supplies the factorial. The functions remaining after integration are supported on the lower-dimensional simplex.
+
+\sect{A joint distribution with a cap on the number of hits}\label{sec:matrixcap}
+On the full cube, take the $K$ commuting orthogonal projections that average one coordinate at a time. Their joint spectral projections are indexed by subsets and have sum equal to the identity. Compress them to $\mathcal H$ by zero extension and restriction. This yields positive matrices of total mass $I$. For an event that all labels in $S$ are present the compressed quadratic form is $\eta^{-|S|}\|I_S F\|_2^2$.
+
+Choose $\eta<b<\min(1,\eta+\epsilon)$. Independently retain each present label with probability $b$. Write $D_S$ for the resulting positive matrices. For any unit vector $F$, the numbers $\langle F,D_S F\rangle$ form a probability law. Write $Y=|S|$ under that law. Its marginals are given by $(b/\eta)A_i$, and its factorial moments satisfy $\E(Y)_r\le(b M_K')^r$. In particular, for fixed $t>0$,
+\[
+  \E\big[Y(1+t)^Y\big]
+   =(1+t)\sum_{r\ge0}\frac{t^r}{r!}\E(Y)_{r+1}
+        \le (1+t)b M_K'\exp(tb M_K').
+\]
+Let $R=\lfloor(\eta+\epsilon)\log K\rfloor$. For small enough fixed $t>0$, $b t<(\eta+\epsilon)\log(1+t)$. Thus $\E[Y\1_{Y>R}]=o(1)$ uniformly in the vector. In operator order,
+\[
+          0\preceq \sum_{|S|>R}|S|D_S\preceq o(1) I .
+\]
+
+Multiply all matrices by $\eta/b$ and add $(1-\eta/b)I$ to the empty outcome. We now have the required marginals. For each $|S|>R$, remove the matrix $(\eta/b)D_S$ from that outcome and add the same matrix to each singleton in $S$. This leaves the one-label marginals unchanged. To preserve the total mass subtract
+\[
+       (\eta/b)\sum_{|S|>R} (|S|-1)D_S
+\]
+from the empty outcome. The preceding operator bound shows that the empty outcome stays positive. All remaining hits have the required size bound when $R\ge1$. This proves Proposition~\ref{prop:cap}.\hfill$\square$
+
+The construction does not preserve the two-label matrices. This is precisely where it ceases to test the hypotheses of Theorem~\ref{th:packets}.

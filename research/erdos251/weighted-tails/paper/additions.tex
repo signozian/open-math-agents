@@ -1,0 +1,100 @@
+\sect{A bound on every individual future gap}\label{sec:slow}
+In the finite comparison of \cite{single} the relevant quantity is an upper bound on the entire tail provided by one maximally weighted gap. Define its untruncated version by
+\[
+           B_e^*=\sup_{j\ge0}\frac{(j+1)(j+2)}{2^{j+1}}g_{e+j}.
+\]
+It is finite by polynomial prime growth and $T_e\le B_e^*$ by the telescoping sum for $1/((j+1)(j+2))$.
+
+\begin{theorem}\label{th:large}
+For every $C,\epsilon>0$ and positive integers $q,J$, a positive lower proportion of primes $p_e$ satisfy
+\[
+     g_{e-1}>CG,\qquad B_e^*<\epsilon G,\qquad q\mid g_{e+i}
+                                                 \quad(0\le i<J).
+\]
+Also, Theorem~\ref{th:bit} holds with $B_e^*$ replacing $T_e$.
+\end{theorem}
+
+\para{The slower discount.}
+Fix $\beta=\sqrt2$. Set
+\[
+    T^{(\beta)}_i=\sum_{j\ge0}\frac{g_{i+j}}{\beta^{j+1}},\qquad
+    C_\beta=\sup_{j\ge0}(j+1)(j+2)(\beta/2)^{j+1}.
+\]
+Then $B_i^*\le C_\beta T^{(\beta)}_i$ with $C_\beta<\infty$.
+
+The proof of Theorem~\ref{th:exclusion} applies with recurrence $u_{i+1}=\beta u_i-(x_{i+1}-x_i)$ and $D_M=\lfloor\beta^{M/2}\rfloor$. Here are the changes. Replace $2^{j-i}$ in \eqref{eq:amplify} by $\beta^{j-i}$. The left side of \eqref{eq:telescope} gains a factor $\beta-1$. Lemma~\ref{lem:many} then gives $\beta^m((\beta-1)mY-L)$. The expected cell bound in Lemma~\ref{lem:first} becomes $1/(\beta-1)$ by the sum of the transport weights. The initial arithmetic bound on the sum of the new tails is still $O_\beta(X)$, by the same telescoping identity and the prime number theorem.
+
+\sect{A large preceding gap and a small continuation}\label{sec:large}
+In \eqref{eq:exception} take threshold $\beta^{\eta E}$ and include $1/(\beta-1)$ in the bound under the square root. In Section~\ref{sec:escape} use $Y=100/((\beta-1)\eta)$ and exponential growth in base $\beta$. We still have $\log E=o(D_M)$ and the same asymptotic second-moment requirement. The mass transitions \eqref{eq:options} are unchanged.
+
+To prove Theorem~\ref{th:large} choose $A=C+3$ and put the five intervals of rule (a) entirely inside
+\[
+            (C+1,C+1+\ell),\qquad
+            0<\ell<\min(1,\epsilon/(4C_\beta)).
+\]
+Choose the common individual length sufficiently small. In a successful cell let $p_e$ be the first prime and $p_f$ the last. For any fixed $M>J$ and all sufficiently large $X$,
+\[
+   g_{e-1}>CG,\qquad p_f-p_e<2\ell G,\qquad
+             f-e\ge 2M-1.
+\]
+Every internal gap is divisible by $q$. If $B_e^*\ge\epsilon G$, then $T^{(\beta)}_e/G\ge\epsilon/C_\beta$. The preceding amplification estimate now forces
+\[
+                T^{(\beta)}_f/h_X
+                   \ge \frac{G}{h_X}\frac{\epsilon}{2C_\beta}\,\beta^{2M-1}
+                   \ge10 D_M
+\]
+for sufficiently large fixed $M$ and all sufficiently large $X$ depending on $M$. The exclusion argument proves the first assertion.
+
+For the strengthened bit assertion choose the cell length parameter $A<\min(\epsilon/4,\epsilon/(4C_\beta))$ and use the same five colors as before. If the chosen rank $e$ fails the new bound then $T^{(\beta)}_e/G\ge\epsilon/C_\beta$. At least $M-b$ later ranks remain in the cell. The same amplification and exclusion prove the assertion.\hfill$\square$
+
+\para{A stronger preceding separation.}
+In the first construction one may make the first prime follow a gap longer than $C G$ while the discounted contribution from \emph{every} subsequent gap satisfies the bound in $B_e^*$. This gives the future part of the one-gap test at a positive proportion of ranks with a large preceding gap. It does not determine the high bits of the preceding weighted word.
+
+\sect{A necessary forecast at those ranks}\label{sec:signal}
+At any prime $p_e$ preceded by a gap $g_{e-1}>C G$, set $k=\lfloor\log_2 g_{e-1}\rfloor$. For a fixed integer $d\ge1$ put
+\[
+              U_e(d)=\frac{2^k-(dW_k(e)\bmod 2^k)}d .
+\]
+This particular length depends only on the last gap, and the rest of the rule uses earlier observations. The growth estimate $p_e=O(e\log(e+2))$ gives $k=O(\log e)$.
+
+If $S$ is rational with odd denominator part $d$, then $U_e(d)\le T_e$ eventually. On the ranks in Theorem~\ref{th:large} we must therefore have
+\[
+              1-\frac{2d\epsilon}{C}
+                    <\frac{dW_k(e)\bmod 2^k}{2^k}<1 .
+\]
+Indeed $2^k>g_{e-1}/2$ and $U_e(d)\le B_e^*$. This is an upper bound on the forecast error at ranks whose positive lower abundance is proved here. Proving that even one such late rank escapes the required interval for each candidate denominator, beyond its unknown initial transient, is a different matter.
+
+\begin{claimbox}
+For example, fix $d$ and $l\ge1$. With $\epsilon<C/(2^{l+1}d)$, the leading $l$ bits of the length-$k$ residue must all be ones at the indicated ranks under the rationality hypothesis. The location of these bits in the integer changes with the preceding gap.
+\end{claimbox}
+
+The normalized support theorem leaves the displayed condition on $dW_k(e)$ undecided. A fixed number of congruences on the last few gaps controls low positions of the word. The displayed condition concerns its most significant positions.
+
+\sect{Numerical checks at finite heights}\label{sec:samples}
+Take $X=2^j$. The table counts the primes in $(X,2X]$ and selected outcomes. All thresholds use $G=j\log 2$.
+\begin{itemize}[itemsep=3pt]
+\item The small column requires $T_e<G/4$.
+\item The interval column requires $G/2<T_e<G$ and each of $g_{e-1},g_e,g_{e+1}$ divisible by four and smaller than $G$.
+\item The bit column requires $W_4(e)\equiv8\bmod16$, $16\mid g_e$ and $T_e<G$. It leaves the neighboring gap sizes unrestricted.
+\end{itemize}
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$j$ & total & small & interval & bit\\
+\midrule
+18&20390&1&277&16\\
+22&268216&162&2500&557\\
+24&985818&964&12317&2257\\
+27&7027290&11936&68747&18046\\
+29&26207278&56837&357682&71895\\
+31&98182656&256417&1161741&288030\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A sieve reads $203{,}280{,}326$ primes up to $4{,}294{,}969{,}319$, including the continuation beyond $2^{32}$. At each tested rank use $k=104$ and enclose $2^k T_e$ between the $k$-gap word beginning at $e$ and that word plus
+\[
+                17(e+k+2)^2+34(e+k+2)+51.
+\]
+This is the elementary bound from \texttt{Remote251.G\_le\_poly} in \cite{window}. The two adjacent dyadic bounds on $\log 2$ at denominator $2^{54}$ are checked using the series for $2\operatorname{arctanh}(1/3)$. No measured bin boundary has an ambiguous comparison. An independent direct sieve recomputes the first ten complete intervals with $160$ gaps per tail and a different terminal estimate.

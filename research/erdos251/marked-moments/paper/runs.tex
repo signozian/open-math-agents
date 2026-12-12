@@ -1,0 +1,176 @@
+\sect{A result on actual consecutive primes}\label{sec:real}
+We give a separate application to the matching-gap problem in the R2 reduction of Erd\H os 251 \cite{R2}. This part uses distribution theorems for a single prime and the elementary divisor weight below. It does not assume asymptotics for pairs or larger tuples of primes.
+
+Let $p_0=2,p_1=3,\ldots$ and $g_i=p_{i+1}-p_i$. In this part $G=\log X$, $L_0=\log G$. A prime interval means an interval of physical positions, not of ranks.
+
+\begin{theorem}\label{th:run}
+Fix $0<\nu<1$, $0\le\beta<\nu$, and $0<\epsilon<(\nu-\beta)/4$. Let $H=\lfloor G^\nu\rfloor$, $r=\lfloor\beta\log_2 G\rfloor$. For every sufficiently large $X$ there are $X^{1-o(1)}$ integers $v\in(X,2X]$ such that
+\begin{enumerate}
+\item at least $((\nu-\beta)/4-\epsilon)L_0$ of the integers $v+u$, $1\le u\le H$, are prime,
+\item all primes in that interval have the same residue modulo $2^r$,
+\item no prime lies in $(v+H,v+5H]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{claimbox}
+\textbf{Consequence for the gap comparison.}
+For every $\delta< (\log 2)/(8+\log 2)=0.0797348\ldots$ and every $A>0$ there are arbitrarily late ranks $i$ and $j=i+r$, with $r\to\infty$, and positive integers $t,M$ such that
+\begin{align*}
+ \max(i,j)+2r+2&\le2^t, & A(t+1)^\delta&<2^r,\\
+        2^{k+1}&\mid g_{i+k}-g_{j+k} &&(0\le k<r),\\
+     g_{i+r+k}&\le M \quad(0\le k<r), &4M&\le g_{j+r}.
+\end{align*}
+The original R2.H1 asks for $\delta=2$. The new exponent is positive and much smaller. The other hypothesis R2.H2 is a separate open upper bound on prime gaps.
+\end{claimbox}
+
+The proof of Theorem~\ref{th:run} uses the classical mean-value estimates of Gallagher and Vaughan. In the range of small conductors the sign of the whole weight is essential. Taking absolute values of its divisor coefficients before collecting the characters would lose the range of $\nu$ close to one.
+
+\sect{Separating conductors in a nonnegative weight}\label{sec:character}
+Here is the transfer estimate. Fix $0<\rho<1$ and $0<\theta<1/2$, and choose $\max(\rho,1/2)<\sigma<1$. Set $R=\exp(G^\sigma)$ and $Q=X^\theta$. A possible exceptional primitive character of conductor at most $R$ will be avoided by excluding one prime $B$ dividing its conductor. If none exists set $B=1$. We can use the largest prime divisor, which tends to infinity when present. Indeed a primitive real conductor has bounded 2-part and squarefree odd part, and a fixed conductor cannot remain exceptional as the boundary tends to 1.
+
+Consider a real periodic weight on all integers, nonnegative everywhere, with an expansion
+\[
+  w(n)=\sum_{\substack{q\le Q\\(q,B)=1}}\ \sum_{a\bmod q}
+                c(q,a)\1_{n\equiv a\bmod q},
+   \qquad \max_q\sum_a|c(q,a)|\le\exp(O(G^\rho)).
+\]
+Let $D$ be a common multiple of the moduli with nonzero coefficients, taken as their least common multiple. For an integer $0\le u\le G^2$ put
+\[
+     M_u=\frac{1}{\varphi(D)}
+       \sum_{b\bmod D}^{*} w(b-u),\qquad
+     \lambda(n)=(\log n)\1_{n\text{ prime}}.
+\]
+The star denotes unit classes.
+\begin{lemma}\label{lem:positive}
+Uniformly in $u$ the weighted prime sum is
+\[
+  \sum_{X<n\le 2X}w(n)\lambda(n+u)
+  = X M_u\bigl(1+O(e^{-cG^{1-\sigma}})\bigr)
+     +O(X e^{-G^\sigma/2})
+\]
+for some $c>0$, with fixed constants in the coefficient bound.
+\end{lemma}
+
+\para{Proof.}
+For a primitive character $\chi$ of conductor $d\mid D$ let
+\[
+   C(\chi)=\frac1{\varphi(D)}\sum_{b\bmod D}^{*}w(b-u)\overline{\chi(b)}.
+\]
+It satisfies $|C(\chi)|\le M_u$. On inserting one modulus $q$ into this formula the result vanishes unless $d\mid q$. Indeed the average of a character on a fiber of the surjective reduction of unit groups is zero unless the character factors through the quotient, in which case $d\mid q$ by primitivity.
+
+\sect{The small and large conductors}\label{sec:vaughan}
+Thus $C(\chi)$ vanishes for $d>Q$ and for the remaining conductors it is
+\[
+       \sum_{\substack{q\le Q\\d\mid q}}
+         \frac1{\varphi(q)}
+           \sum_{\substack{a\bmod q\\(a+u,q)=1}}c(q,a)\overline{\chi(a+u)}.
+\]
+Each prime $n+u>X$ is a unit modulo $D$, since every prime divisor of $D$ is at most $Q$. Character expansion on the units gives the desired sum exactly as $\sum_{\chi} C(\chi) S_\chi$, where $S_\chi=\sum_{X<n\le2X}\lambda(n+u)\chi(n+u)$, with the trivial character included.
+
+Gallagher's prime number theorem in the form of \cite[Theorem 11.2]{gall} with $x=2X$, interval length $X$ and conductor bound $R$ gives
+\[
+ |S_1-X|+\sum_{1<d\le R,\ (d,B)=1}
+               \ \sum_{\chi\bmod d}^{*}|S_\chi|
+      \ll X\exp(-cG^{1-\sigma}).
+\]
+The star on characters denotes primitivity. The theorem applies since $R\ge\exp(\sqrt{\log(2X)})$ and $R$ is a subpower of $X$. The possible exceptional character is absent. Dropping higher prime powers and shifting the endpoints costs $O(R^2 X^{1/2}G^{O(1)})$ in total, negligible here. Multiplying by the bound $M_u$ for each combined character coefficient handles these conductors, independently of the size of the original expansion.
+
+For $R<d\le Q$, use the expansion in coefficients. We have
+$|C(\chi)|\ll\exp(O(G^\rho)) G/\varphi(d)$ by summing $1/\varphi(q)$ over multiples of $d$. For $U<d\le2U$, Vaughan's character mean-value estimate \cite[Theorem 1.2]{vah} gives
+\begin{align*}
+ \sum_{U<d\le2U}\frac1{\varphi(d)}\sum_{\chi\bmod d}^{*}|S_\chi|
+ &\ll G^{O(1)}\left(X/U+X^{1/2}U+X^{2/3}U^{1/2}+X^{5/6}\right).
+\end{align*}
+Indeed one divides the estimate with weight $d/\varphi(d)$ by $U$. The endpoints are at most $3X$ and the cost of dropping prime powers fits in the second term. Sum over dyadic ranges with $R\le U\le Q$. Since $\rho<\sigma$ and $\theta<1/2$, this yields the final error in Lemma~\ref{lem:positive}.\hfill$\square$
+
+\sect{Selecting the allowed positions}\label{sec:unpositions}
+Choose fixed parameters satisfying
+\[
+   0<\alpha<\nu-\beta,\quad 0<\eta<1/4,\quad c>1,
+   \qquad \eta\alpha/c>(\nu-\beta)/4-\epsilon .
+\]
+Choose $\nu<\rho<1$, $2\eta<\theta<1/2$, and use $B$ from Lemma~\ref{lem:positive}. Write $z=G^\rho$ and let $W$ be the product of the primes $\ell\le z$ other than the possible omitted prime. Write $V=\varphi(W)/W\asymp1/L_0$. We seek $K=\lfloor G^\alpha\rfloor$ candidates among the multiples of $2^{\max(1,r)}$ in $[1,H]$. This progression has $G^{\nu-\beta+o(1)}$ members.
+
+Choose a residue $b_0\bmod W$ uniformly. Each displayed shift $u$ has probability $V$ of making $b_0+u$ a unit. The expected number exceeds $K$, so some residue leaves at least $K$ survivors. Choose any $K$ of them, $u_1,\ldots,u_K$. For every other site in $[1,5H]$ choose a distinct prime $\ell\in[z/2,z]$ dividing $W$ and replace $b_0\bmod\ell$ by the negative of that site. This is possible by the prime number theorem since $H=o(z/\log z)$. Every such prime exceeds $5H$, so no candidate loses its unit status. For $v\equiv b_0\bmod W$ the only possible primes among the translated sites are at the candidates.
+
+\para{The product model.}
+At each allowed prime $p>z$ label the residues $-u_i$ by their distinct indices, and all other residues by zero. Under the uniform law each nonzero label has probability $1/p$, and the primes act independently. Write $\E_0$ for this finite model through $X^\eta$. Use the orthonormal local columns
+\[
+ Y_{pi}=\begin{cases}
+  (p-K)^{-1/2},&\text{label zero},\\
+  (\sqrt p+\sqrt{p-K})^{-1}-\sqrt p\,\1_{i=j},&\text{label }j>0.
+ \end{cases}
+\]
+Direct summation gives mean zero and pairwise inner products $\delta_{ij}$. This is the empty-core version of the columns in \cite[Section 4]{companion}. The omission of $B$ applies also to primes above $z$.
+
+\sect{The one-prime second moment}\label{sec:runmoment}
+Use squarefree pairwise coprime $d_1,\ldots,d_K$ with allowed prime factors above $z$. Restrict $\prod d_i\le X^\eta$ and $\sum\omega(d_i)\le J_0=\lfloor K L_0^2\rfloor$. Put $t_d=\log d/G$, $v'=cK\log K/\eta$, $f(t)=(1+v't)^{-1}$ and
+\[
+   F(v)=\sum_{\boldsymbol d}
+    \prod_{i=1}^{K}\left(f(t_{d_i})\prod_{p\mid d_i}\frac{Y_{pi}(v)}{\sqrt p}\right),
+   \quad w(v)=\1_{v\equiv b_0\bmod W}F(v)^2 .
+\]
+For $j=1,2$ set $M_j=\sum_{d\le X^\eta} f(t_d)^j/d$, with the individual squarefree and prime restrictions. Under the model excluding label $i$ at every prime, denoted by $\E_i$,
+\begin{equation}\label{eq:onemark}
+ M_1\sim VG\frac{\log v'}{v'},\quad M_2\sim\frac{VG}{v'},\quad
+ Z=\E_0 F^2\ge1,\quad
+              \frac{\E_i F^2}{Z}\sim\frac{M_1^2}{M_2}.
+\end{equation}
+
+We recall the proof for one marked site. For $G^\xi\le u\le\eta G$ and fixed $0<\xi<1-\alpha$, the harmonic sum over the allowed $d\le e^u$ is $(1+o(1))Vu$. Adjacent Bonferroni truncations near $L_0^2$ for the primes below $z$ give a relative $o(1)$ in the counting function above $\exp(G^{\xi/2})$, with rounding cost $\exp(O(L_0^3))$. Partial summation and deletion of square factors above $z$ prove the claim. An omitted larger prime removes at most $1/z$ of the relative harmonic mass by factor deletion.
+
+Integration against the two decreasing profiles proves the first two estimates of \eqref{eq:onemark}. Below $G^\xi$ the crude harmonic bound $O(G^\xi)$ suffices. Under the second-power law the mean of $t_d$ is $\sim\log v'/v'$ and its second moment is $O(1/v')$, by the same partial summation applied to $t f(t)^2$ and $t^2 f(t)^2$.
+
+Orthogonality makes $Z$ the sum of $\prod f(t_{d_i})^2/d_i$ over allowed assignments. With only pairwise coprimality and the individual upper bound $X^\eta$, the mass outside $\sum\omega(d_i)\le J_0/3$ is bounded absolutely by $2^{-J_0/3}\prod_{p\le X^\eta}(1+2K/p)=\exp(-\Omega(KL_0^2))$.
+
+\sect{Uniformity of the one-mark calculation}\label{sec:runcalc}
+Condition on all coordinates except one. Deleting primes used elsewhere costs at most $J_0/z=o(1)$ of its individual mass off the preceding exceptional set, by dropping one prime and using the monotone profile. For the first moment of $t_d$ the relative cost is at most
+\[
+   \frac{J_0}{z}\left(1+\frac{\log z}{G\,\E t_d}\right)=o(1),
+\]
+since $(\log p)/p$ decreases for $p>z$. Thus pair moments for distinct log sizes are asymptotic to the products of their means. The sum of the diagonal second moments is $O(K/v')=o(1)$. The total log size converges in mean square to $\eta/c<\eta$. The same conclusions hold with a coordinate deleted. Inserting that coordinate changes the partition sum by $(1+o(1))M_2$ before the total restrictions, which cost only relative $o(1)$. These are relative estimates, independent of how small the overall probability of disjointness may be.
+
+To see the effect of deleting label $i$ at every prime, use local matrices for $1$ and $Y_{pj}/\sqrt p$. Under the conditioned law retain reference entries $1$ at $(0,0)$, $1/p$ at $(j,j)$ for $j\ne0,i$, and $1/p$ at $(0,i),(i,0)$, with zero elsewhere. The sum of absolute errors over all entries and primes is $O(K/z+K^2/z^2)=o(1)$. Indeed removing the label costs $O(1/p^2)$ in each of $O(K)$ entries touching the marked index, a diagonal or the constant coordinate, and $O(1/p^3)$ in the other off-diagonal entries. The constant entry is exact. Expand the product of the matrices. At any fixed set of error entries remove their factors from the assignments on each side. The resulting reference assignments have at least the old profile coefficients, and the deletion is injective for fixed entries. Thus all terms containing an error cost at most $o(1)$ times the reference mass.
+
+For the reference mass each unmarked coordinate is tied across the square. The marked one has two slots with first-power weights. They must be disjoint from each other and from the remaining assignment. For a typical remaining assignment, truncate both slots to $X^\delta$ for a fixed sufficiently small $\delta>0$ and to at most $J_0/4$ prime factors each. There is room under the total constraints. The individual first-power sums are still $\sim M_1$ by the first estimate in \eqref{eq:onemark}, valid at any fixed positive upper exponent. Excluding already used primes costs $o(1)$ as before. The upper bound follows by dropping these restrictions. Thus the marked slots contribute $(1+o(1))M_1^2$ in place of $M_2$, proving \eqref{eq:onemark}.
+
+\sect{The weighted prime count and the two words}\label{sec:conclude}
+The weight has period dividing a product of the allowed primes. Each local factor $Y_{pi}/\sqrt p$ is a constant $O(1/p)$ plus $K$ single-label indicators with bounded coefficients. On expanding the square the modulus is at most $WX^{2\eta}\le X^\theta$. For a fixed modulus $Wq$ the sum of absolute coefficients is at most
+\[
+ (C K)^{4\omega(q)}\prod_{z<p\le X^\eta}(1+C K/p)^2
+    \le \exp(O(KL_0^3)),
+\]
+since $\omega(q)\le2J_0$. This follows by allowing every choice of role and label at an active prime. At primes outside $q$ use only the constant terms. A contradictory pair of labels gives zero. The same bound holds for $\sup_v F(v)^2$ by allowing the active primes to be chosen among the $O(KG)$ prime divisors of $\prod_i(v+u_i)$ in our interval.
+
+Ordinary counting gives $\sum_{X<v\le2X} w(v)\sim X Z/W$ since the total rounding cost is at most $X^{\theta+o(1)}$. In Lemma~\ref{lem:positive}, the complete mean at shift $u_i$ is $\E_i F^2/\varphi(W)$, by the chosen small-prime class. It exceeds $\exp(-O(G^\rho))$ by \eqref{eq:onemark}. The transfer is therefore relative, and dividing the logarithmic prime weights by $G(1+o(1))$ gives
+\[
+ \E_w \#\{i:v+u_i\text{ prime}\}
+   \sim \frac{K M_1^2}{GV M_2}
+   \sim \frac{\eta\alpha}{c}L_0 .
+\]
+The desired count is smaller by a fixed positive multiple of $L_0$. Since the count is bounded by $K$, the successful fraction of the weight is $\gg L_0/K$. The pointwise weight bound gives $X\exp(-O(G^\rho))$ or more successful translations. The forced sites ensure the other two conclusions of Theorem~\ref{th:run}.\hfill$\square$
+
+\para{Applying the result to R2.}
+Choose $\max(0,\delta)<\beta<(\log 2)/(8+\log 2)$ and $\nu<1$ so close to one that $(\nu-\beta)/4>2\beta/\log 2$. With small enough $\epsilon$, there are at least $2r+1$ primes in the first part of the interval. Use its last $2r+1$ primes. Write $i$ for the initial rank and $j=i+r$. All $2r$ gaps are multiples of $2^r$ and are at most $M=H$. The next gap is greater than $4M$. Take $t=\lceil\log_2(4X)\rceil$. The required rank bound holds for large $X$, and $2^r\gg G^\beta\gg_A A(t+1)^\delta$ with the ratio tending to infinity.
+
+\sect{Exactly what is left in R2}\label{sec:open}
+A concrete choice is $\beta=0.078$, $\nu=0.99$, $\alpha=0.91$, $\eta=0.249$, $c=1.002$, $\rho=0.995$. It has
+\[
+   \frac{2\beta}{\log2}=0.22506\ldots
+         < \frac{\eta\alpha}{c}=0.22613\ldots,\qquad
+   \alpha+\beta<\nu.
+\]
+Choose $\epsilon$ so the desired cluster coefficient lies strictly between the two displayed quantities. Since $13\beta>1$, for every fixed $A>0$ the construction gives the integer inequality $A(t+1)<(2^r)^{13}$. The finite passage from such a run to the comparison is checked in \texttt{Runs251.run\_to\_match} and \texttt{Runs251.scale13\_of\_runs}. The analytic existence of the runs is the paper argument in Sections~\ref{sec:real}--\ref{sec:conclude}.
+
+\begin{claimbox}
+The open hypothesis \texttt{Erdos251.erdos\_251.R2.H1} requires $A(t+1)^2<2^r$ for arbitrarily large $A$. In particular the difference between the two required growth rates cannot be absorbed into a constant. This application does not prove the hypothesis.
+\end{claimbox}
+
+There is an additional limitation of this particular configuration. The short gaps themselves are positive multiples of $2^r$, so the bound $M$ used here must be at least $2^r$. The original proof route needs the discounted tail difference to be strictly smaller than the spacing allowed by rationality. This construction guarantees divisibility and a jump, but it does not force that smallness.
+
+\para{A second consequence with just one block.}
+With only $r+1$ primes required before the empty interval, we may take any
+\[
+               \beta<\frac{\log 2}{4+\log 2}=0.14769\ldots .
+\]
+Every gap in the last $r$ positions is then a multiple of $2^r$. At the last prime, the sum of the preceding $r$ gaps weighted by $2^{r-1},\ldots,1$ has residue zero modulo $2^r$. The following gap is greater than $4H$. This is a result for one residue at a growing depth. It does not assert a positive limiting proportion of all prime ranks, nor does it supply the other lift of zero at this same depth.

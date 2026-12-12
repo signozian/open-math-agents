@@ -1,0 +1,279 @@
+\sect{A lower order using many choices of shifts}\label{sec:packets}
+We next change the family of tuples. We can drop the prescribed quadratic pattern entirely, at the price of allowing many choices of the marked positions. Two changes drive the improvement. First we place the available positions close to multiples of powers of two. Second we use the factorial moments of the number of prime hits in a nonnegative polynomial weight.
+
+Put $x_0=(\theta/2)\log 2$ and
+\[
+ A(\theta)=
+ \begin{cases}
+ 1-2x_0, & 4x_0\le1,\\
+ 2(1-\sqrt{x_0})^2, &4x_0>1 .
+ \end{cases}
+\]
+Here is a simple, slightly redundant formulation of the input.
+\begin{claimbox}
+\textbf{Hypothesis AP$^+$.} For some $A(\theta)<a<1$, assume \eqref{eq:AP} on arbitrarily large common scales for all admissible sets $B\subset[0,20G^2]\cap\mathbb Z$ with $1\le |B|\le\lfloor as\rfloor$. Assume $\kappa<1$ sufficiently close to one in terms of $a,\theta$.
+\end{claimbox}
+\begin{theorem}\label{th:packets}
+Under AP$^+$ the prime binary series is irrational. In fact there is a constant $\gamma>0$ such that each binary word of length $\lfloor\gamma s\rfloor$ occurs at least $X^{1-o(1)}$ times, starting at digit $n+1$ with $X<p_n\le 2X+O(G^2)$. The same conclusions hold with \eqref{eq:MS} in place of \eqref{eq:AP} for these sets, provided $\theta<\min(\sigma,\beta/2)$.
+\end{theorem}
+
+For $\theta=1/2$ we have $A(\theta)=0.6534264\ldots$, so $a=0.66$ is sufficient. In the MS version, $\beta=0.998$, $\sigma=0.499$ and $\theta=0.497$ also permit $a=0.66$, with one more simultaneous prime for the translated test. Neither estimate is known. The numerical improvement over Section~\ref{sec:input} concerns the maximum number of sites in an individual simultaneous test. The two versions require different families of tests.
+
+\para{Plan.}
+We give the placement and deterministic argument first. We then prove the asserted distribution of the counts by a comparison with a tilted Poisson law. A relative $o(1)$ error in each factorial moment would be insufficient here. Sections~\ref{sec:momstatement}--\ref{sec:aggregate} give the more precise error control used in the comparison.
+
+\sect{Choosing the number of hits}\label{sec:choose}
+Choose constants
+\[
+ 0<\eta<\theta/2,\quad c>1,\quad 0<\alpha<\nu<\rho<\kappa<1,\quad
+ x=\frac{\eta\alpha\log 2}{c}.
+\]
+We require $b_0\ge0$, $t>0$, $\delta>0$ and
+\begin{equation}\label{eq:design}
+ b=b_0+x(1+t)^2>1,\qquad b_0+2(1+\delta)xt^2<a.
+\end{equation}
+At $x=x_0$ and $\delta=0$, the choices $t=1$, $b_0=1-4x_0$ if $4x_0\le1$, and $b_0=0$, $t=x_0^{-1/2}-1$ otherwise, give $b=1$ and cost $A(\theta)$. Increase $b_0$ slightly. Choose $\eta$ close to $\theta/2$, $c$ close to one, $\alpha$ close to one and $\delta$ small. The strict inequalities then hold. No optimality is asserted.
+
+Let $K=\lfloor G^\alpha\rfloor$, $z=G^\rho$, $W=\prod_{\ell\le z}\ell$, $V=\prod_{\ell\le z}(1-1/\ell)$, as in the earlier construction. All $K$ candidates now share the same profile. Split them in fixed limiting proportions into finitely many ordered groups. Choose
+\[
+ \alpha< b_* <\nu,\qquad
+ 0=d_0<d_1<\cdots<d_J=b_*<d_{J+1}=b
+\]
+with mesh $\max_{j\le J}(d_j-d_{j-1})<(\nu-\alpha)/2$. Assign proportion $(d_j-d_{j-1})/b$ to group $j$, rounding counts to integers and keeping the sum $K$. Our count argument will realize $(d_j-d_{j-1}+o(1))s$ prime hits in each group. All constants, including the number of groups, are fixed before $X$ grows.
+
+Choose $\epsilon>0$ so small that
+\[
+ 6\epsilon<\min(\nu-b_*,\ b_*-\alpha,\ \nu-\alpha,\ b-1,\ \min_j(d_j-d_{j-1})).
+\]
+For the word assertion take $0<\gamma<\epsilon$ satisfying also $\gamma+b_0+2(1+\delta)xt^2<a$. Choose $0<\tau<b-1-2\epsilon$, with $\tau<1$. Use $I_*,I_{**}$ of Section~\ref{sec:scales} with this $\tau$.
+
+\para{Numerical example.}
+For level $1/2$, take $\eta=0.2498$, $c=1.0005$, $\alpha=0.995$, $\nu=0.998$, $\rho=0.999$, $\kappa=0.9995$, $b_0=0.313$, $t=1$ and $\delta=0.002$. Then $b>1.00178$ and the cost is below $0.65809$. One may take $b_*=0.9965$, $J=1024$ equal first steps, $\epsilon=10^{-4}$ and $\gamma=5\cdot10^{-5}$. These are asymptotic parameters.
+
+\sect{Positioning the candidate primes}\label{sec:positions}
+Take an even integer $h=6G^\nu+O(1)$. Write $v$ for the translation. A prime at $v+y$ has position $y-h$ relative to the integer $v+h$. We first explain the proof without a prescribed prefix. For a word of length $r=\lfloor\gamma s\rfloor$, we will add a prescribed prefix of $m=r+1$ positions. Put $m=0$ in the version without a prefix.
+
+Split $[h-2G^\nu,h-G^\nu]$ into $J$ consecutive intervals of equal length up to rounding. In the $j$th, $j\le J$, allow even sites
+\begin{equation}\label{eq:packet}
+ y=h-2^{D_j} u+e,\qquad
+ D_j=m+\lceil(d_j+\epsilon)s\rceil+2,
+ \quad u\in\mathbb N,\quad
+ 0\le e\le G^{d_{j-1}-2\epsilon},\quad 2\mid e .
+\end{equation}
+In the first group $e=0$. Each of these sets contains $\gg G^{\nu-\gamma-d_j-\epsilon+\max(0,d_{j-1}-2\epsilon)}$ sites. To see it, keep only the bases $h-2^{D_j}u$ in the middle half of the interval. The available even $e$ are distinct modulo $2^{D_j}$ and the bases number $\gg G^{\nu-\gamma-d_j-\epsilon}$. The displayed lower exponent exceeds $\alpha$. For the final group use even sites $y=h+e$ with $0\le e\le G^{b_*-2\epsilon}$. These too are more numerous by a power of $G$ than the required sites.
+
+\para{An optional prefix encoding a word.}
+For $0\le l<2^r$ put $M=3\cdot 2^m$. Take $y_0\equiv h\bmod M$ within $M$ of $h-3.5G^\nu$. Use
+\[
+ y_0+M i^2\quad(0\le i<m-1),\qquad
+ y_0+M(m-1)^2+e_0,
+\]
+where $0\le e_0<M$, $3\mid e_0$ and $e_0\equiv 2l\bmod 2^m$. All positions are even. They lie in $[h-4G^\nu,h-3G^\nu]$ at large $X$. Modulo 3 they occupy one class, and at primes $\ell\ge5$ they occupy at most $(\ell+1)/2+1$ classes. This gives an admissible set $A$. The prescribed last position has remainder $2l$ at period $2^m$. The earlier ones have remainder zero at their respective periods. With no prefix set $A=\varnothing$.
+
+\sect{Making the successful ranks consecutive}\label{sec:holes}
+As in Section~\ref{sec:presieve} choose $v_0\bmod W$ protecting $A$, with $v_0$ odd even when $A$ is empty. Retain at least the required number of surviving candidate sites in every group, and $(1+o(1))V|I|$ sites in each late interval. We give the changes required for these sets.
+
+For an early group take the bases in the middle half as above, and consider each fixed remainder $e$ separately. They form a progression of even numbers of length at least $G^{c_1}$ for some fixed $c_1>0$, and their step is a power of two. The last group is itself such a progression. The Bonferroni argument through $L^6$ applies to all odd primes, since the step is a unit. Thus proportion $(2+o(1))\prod_{\ell\le L^6}(1-1/\ell)$ survives on each progression for every allowed small residue. For the larger primes through $z$, choose residues uniformly among those protecting $A$. The single and pair estimates of Section~\ref{sec:presieve} hold uniformly for the union of the progressions. They require only $O(L)$ members in $A$, distinct added sites, and differences at most $20G^2$. The moments give all requested counts simultaneously.
+
+Choose $K$ of the surviving early sites in the required groups, forming $\U$. For every other site in $[0,h+G^\nu]$ outside $A$, use a distinct prime in $[z/2,z]$ to force compositeness by changing the residue there. There are enough primes, and each exceeds the whole early span. Thus no element of $A\cup\U$ is spoiled. In a late interval of length $H$ we change the survival of at most $O(G^\nu(H/z+1))=o(HV)$ sites. Consequently, in this progression the early primes are exactly the prefix and those sites in $\U$ which turn out to be prime.
+
+\begin{claimbox}
+\textbf{Counts needed.} We will find $X^{1-o(1)}$ translations $X<v\le 2X$ in this progression with $v+A\subset\Pp$, $(d_j-d_{j-1}+o(1))s$ actual hits in each group, and at least $G^\tau/2$ and $5G$ primes in the two translated late intervals, respectively.
+\end{claimbox}
+The proof of these counts is given in Sections~\ref{sec:momstatement}--\ref{sec:choosehits}. When $A$ is empty the root law is on ordinary integers in the progression.
+
+\sect{From the positions to the series}\label{sec:packetid}
+Suppose the counts hold. Let $p_n$ be the first prime of the translated early interval, and $k$ the total number of early primes. For $0\le i<k$ write
+\[
+ p_{n+i}=v+h+2^{i+1}q_i+e_i,\qquad q_i\in\mathbb Z,\quad e_i\ge0.
+\]
+The prefix contributes $\sum_{i<m}e_i2^{-i-1}=l/2^r$ if present. For group $j\le J$, the actual relative indices $i$ satisfy
+\[
+ m+(d_{j-1}+o(1))s\le i < m+(d_j+o(1))s .
+\]
+Thus $i+1\le D_j$ and we may use the remainder in \eqref{eq:packet}. For the final group use $q_i=0$. Summing the geometric discounts separately in each of the finitely many groups gives
+\[
+ 0\le\sum_{m\le i<k}e_i 2^{-i-1}
+       \le 2^{-m}G^{-2\epsilon+o(1)}.
+\]
+Here the first group contributes zero.
+
+Write $T_j$ for the gap tail in Section~\ref{sec:selection}. Iterating the prime average with first coefficient $1/2$ gives the exact identity, for an integer $z_0$,
+\begin{equation}\label{eq:pidentity}
+ 2^nS-z_0=\sum_{i<k} e_i2^{-i-1}+
+            2^{-k}(p_{n+k}-v-h+T_{n+k}).
+\end{equation}
+The last term is strictly positive by the forced holes and the positivity of $T_{n+k}$. Its size is at most
+\[
+ 2^{-k}\left(O(G^{1+\tau})+
+       O(G^2 2^{-G^\tau/3})+O(X^2 2^{-4G})\right)
+      =o(2^{-m}),
+\]
+by using the first late prime, then both late counts with one prime removed, as in Section~\ref{sec:selection}. Indeed $k=m+(b+o(1))s$. The two late counts are used as separate lower bounds starting at the same endpoint.
+
+Hence the right side is strictly between $l/2^r$ and $(l+1)/2^r$ in the word version. Without a prefix it tends to zero from above, also excluding any fixed rational lattice. A given first prime accounts for at most $1+h+G^\nu$ possible translations, so the stated multiplicity follows. The decomposition, finite ceiling, strict cylinder and implication for unbounded zero codes are checked in \texttt{Packets.lean}.
+\sect{The factorial moments needed for selection}\label{sec:momstatement}
+Use the weight \eqref{eq:F} with $A,\U$ just constructed. Set $v_i=cK\log K/\eta=:v'$ for all coordinates. In addition to $\prod r_i\le X^\eta$ use the individual cutoffs
+\[
+ \frac{\log r_i}{G}\le L^{-4},\qquad \omega(r_i)\le L^2.
+\]
+The original factor-count restriction is then automatic. Write $M_j$ for the resulting individual sums of $f(t)^j/r$ over the squarefree, $z$-rough integers, $j=1,2$, where $f(t)=(1+v't)^{-1}$. These satisfy
+\[
+ M_1\sim VG\log v'/v',\qquad M_2\sim VG/v',\qquad
+ \mathbb E_2\frac{\log r}{G}\sim\frac{\log v'}{v'}.
+\]
+Here $\mathbb E_j$ uses the corresponding normalized measure. The proof of Section~\ref{sec:onedim} applies because $\log(v'L^{-4})\sim\log v'$. Weighting by $2^{\omega(r)}$ and using $\prod_{z<\ell\le X}(1+2/\ell)=\exp(O(L))$ shows that the factor cutoff loses $\exp(-\Omega(L^2))$ in these sums and first moments.
+
+Sample translations satisfying the core and progression with probability proportional to $F^2$. In the MS version also use the extra root weight of Section~\ref{sec:inversion}. In the ordinary AP version call a prime hit a success and set $G'=G$. In the MS version put $G'=\log(3X)$ and retain each prime hit at an added site $e$ independently with probability $\log(v+e)/G'$. Only retained hits count as successes for now.
+
+Let $Y$ count candidate successes. For a fixed set $H$ of $h'\le2$ distinct surviving sites in the late intervals let $Z_H$ indicate success everywhere in $H$. Write $(Y)_u=Y(Y-1)\cdots(Y-u+1)$ and $(Y)_0=1$. Put
+\[
+ p'=\frac{M_1^2}{M_2 VG'},\quad \lambda=Kp'\sim \frac{\eta\alpha}c L=xs,\quad p_*=1/(VG').
+\]
+
+\begin{lemma}\label{lem:poly}
+For each fixed $D>0$, uniformly for $u\ge0$ with $m+u+h'\le\lfloor as\rfloor$,
+\begin{equation}\label{eq:facmom}
+ \E[(Y)_u Z_H]=\lambda^u p_*^{h'}\{1+P_H(u)+O_D(G^{-D})\}.
+\end{equation}
+The polynomial $P_H$ has bounded degree depending on $D$ and the fixed parameters. Each coefficient is $O_D(G^{-c_2})$ for some $c_2>0$. With $H=\varnothing$, joint probabilities at any $u$ candidate labels are the same up to absolute errors smaller than every fixed power of $G^{-1}$ times $(p')^u$.
+\end{lemma}
+
+\sect{A disjointness estimate with polynomial errors}\label{sec:disjoint}
+For each of two types of independent random coordinates use the laws $\mathbb P_1,\mathbb P_2$ defined by $M_1,M_2$. Their sets of prime divisors contain at most $L^2$ primes exceeding $z$. The probability of containing a given $\ell$ is at most $1/\ell$ by deleting that factor and using the monotonicity of $f$. Write $Z(n_1,n_2)$ for the probability that the sets for $n_i$ independent coordinates of type $i$ are pairwise disjoint. A semicolon followed by $P$ adds the condition of avoiding a fixed set $P$ of $O_D(L^2)$ primes greater than $z$.
+
+\begin{lemma}\label{lem:avoid}
+Suppose $n_1,n_2$ are integer affine functions of $u=O(L)$ with fixed bounded slopes, $n_1=O_D(L)$, $n_2=K+O_D(L)$ and both are nonnegative. Then
+\[
+ \frac{Z(n_1,n_2;P)}{Z(0,K)}=1+R(u)+O_D(G^{-D})
+\]
+with the polynomial bounds of Lemma~\ref{lem:poly}, uniformly in $P$. The idealized ratio itself is $1+O_D(K L^3/z)$.
+\end{lemma}
+\para{Proof.}
+For a list $V$ of at most $2K$ ordinary coordinates, write $R_i(V)=Z(V+i)/Z(V)$ for the probability of inserting a further coordinate. Disjointness has positive probability by taking all the integers to be 1. Conditional on the original choices, the union bound gives $1-2KL^2/z\le R_i(V)\le1$. For the insertion of the fixed $P$, expose each ordinary coordinate conditional on the others being disjoint. The requirement that it avoid all other sets has probability at least $1-2KL^2/z$ before conditioning. Thus the conditional chance of hitting $P$ is at most $2|P|/z$, and the analogous ratio is $1+O_D(K L^2/z)$. Inserting and deleting $O_D(L)$ coordinates proves the crude estimate.
+
+For the precision assertion let $C(U)$ be the expectation of the sum over connected simple graphs on $U$ of the products of minus the pair-intersection indicators on their edges. The singleton value is one. Expanding the disjointness product over all graphs and isolating the connected component of the newly inserted vertex $i$ gives
+\begin{equation}\label{eq:component}
+ R_i(V)=1+\sum_{\varnothing\ne J\subseteq V}C(\{i\}\cup J)
+                         \frac{Z(V\setminus J)}{Z(V)} .
+\end{equation}
+Here $i$ may be the fixed set $P$.
+
+\sect{Why a polynomial suffices in the disjointness estimate}\label{sec:tree}
+Fix $j=|J|$. The absolute value of the connected sum before expectation is bounded by the number of spanning trees of the intersection graph. To see this, totally order the edges and group connected subgraphs by their greedy minimum spanning tree. For a fixed tree the extra permissible edges are exactly those larger than every edge on the corresponding tree path. Summing the signs over their subsets gives zero unless there are no such edges. Root each tree at $i$ and expose children after parents. Each child has conditional probability $O_D(L^2/z)$ of intersecting its parent. There are at most $(j+1)^j$ rooted trees, by listing parents. Hence
+\[
+ |C(\{i\}\cup J)|\le (j+1)^j (C_D L^2/z)^j .
+\]
+The quotient in \eqref{eq:component} is a product of $j$ reciprocals of insertion ratios for successive ordinary coordinates and is at most $2^j$. With $w=K L^2/z$, the total absolute contribution of all $J$ of size $j$ is at most $(C'_D w)^j$, by $\binom{2K}{j}\le (2eK/j)^j$.
+
+For completeness, one obtains polynomial accuracy $O_{d,D}(w^d)$ for each insertion ratio by induction on a fixed integer $d$. For $d=1$ use 1. For the next order retain only $j<d+1$ in \eqref{eq:component}. In the reciprocal products substitute the preceding polynomial approximations, using the geometric expansion about 1 through degree $d$. The resulting error in each fixed product is $O_{d,D}(w^d)$, hence $O_{d,D}(w^{d+1})$ in the sum. All summands depend on the numbers of each type in $J$, multiplied by $\binom{n_1}{j_1}\binom{n_2}{j_2}$ with $j_1+j_2=j$. The smaller counts in the ratios differ by bounded integers. This gives bounded-degree polynomials in the counts. Terms requiring more coordinates than present have zero binomial factor.
+
+To form the required ratio, delete ordinary type-2 coordinates down to the smaller count, then insert the required coordinates, and finally $P$. Expand the product of $1+O_D(w)$ factors through fixed degree $d$ in their increments. The discarded part is $O_{d,D}((C_D Lw)^{d+1})$. Reciprocals can be expanded as above. Sums of products of bounded-degree polynomials over ordered indices are polynomials in the endpoints by finite summation. Here $n_2=K-u-O_D(1)$ in the application. More generally one can go via $K-C_D\lceil L\rceil$ before inserting coordinates. Choosing $d$ large gives $O_D(G^{-D})$. Interpolation at a fixed number of consecutive bounded $u$ gives the same power saving on the coefficients of the increment, since $w=G^{\alpha-\rho+o(1)}$. If needed, use bounded nonnegative input counts first and then substitute the affine functions. This proves Lemma~\ref{lem:avoid}.\hfill$\square$
+
+\sect{Local moments with many removed residues}\label{sec:manylocal}
+Fix $E\subseteq\U$ of size $u$ and the late set $H$ of size $h'$. Write $s'=u+h'$ and $B=A\cup E\cup H$. All these sets are admissible, by the chosen progression and the size bound above $z$. In the transfer \eqref{eq:transfer} the error, after normalization by $M(B)/d_B(W)$, is smaller than $\exp(-G^\kappa/2)$ for large $X$. Its proof did not require a fixed number of marks. For the empty core with no marks, if needed, ordinary counting in progressions supplies the analogous error, since $2\eta<1$. In the weighted MS case use $X\SSS(B)$ in place of $M(B)$ and the additional factor $(G')^{-s'}$ from thinning.
+
+At each prime $\ell>z$, let $d=\ell-|A|$, $x_0'=1$ and $x_i'=Y_{\ell i}/\sqrt\ell$ for $1\le i\le K$. A zero index in a matrix entry denotes the constant function. Let $D_\ell$ be the set of residues, among the $d$ allowed classes, excluded by the added sites. Including the singular-series ratio gives the local matrix
+\begin{equation}\label{eq:gramlarge}
+ M_\ell(i,j)=(1-1/\ell)^{-s'}
+ \left(M^0_\ell(i,j)-\frac1d\sum_{v\in D_\ell}x_i'(v)x_j'(v)\right),
+\end{equation}
+where $M^0_\ell=\operatorname{diag}(1,1/\ell,\ldots,1/\ell)$. Indeed the allowed fraction $(d-|D_\ell|)/d$ cancels the renormalization of the restricted Gram matrix. Above the individual divisor cutoff retain only entry $(0,0)$. Primes through $z$ have already contributed $V^{-s'}$.
+
+Use the following reference entries $N_\ell$:
+\[
+ N_\ell(0,0)=1,\quad N_\ell(i,i)=1/\ell\ (i\notin E,\ i>0),\quad
+ N_\ell(0,i)=N_\ell(i,0)=1/\ell\ (i\in E).
+\]
+We identify labels and sites here. Other entries are zero. Again suppress nonconstant entries above the cutoff. Thus, for the two copies of $F$, a coordinate outside $E$ has identical assigned primes on both sides, and a coordinate in $E$ has two distinct slots for independent choices. No prime is used in two slots.
+
+Without the total-size constraint, the contribution of the reference entries, including the profiles but excluding the factors from small primes and logarithms, is exactly
+\begin{equation}\label{eq:refmass}
+ M_2^{K-u} M_1^{2u} Z(2u,K-u).
+\end{equation}
+This holds for the full multiplicative expansion, since the profiles factor over coordinates.
+
+\sect{Summing the matrix errors}\label{sec:matrixerrors}
+Write $\Delta_\ell=M_\ell-N_\ell$. Let $c_\ell$ count collisions modulo $\ell$ between an external site in $H$ and a site in $A\cup\U$ or the other external site. Then $\sum_{\ell>z} c_\ell=O(K+L)$ since every difference is nonzero of size $O(G^2)$. Uniformly for $u=O(L)$ we have
+\begin{equation}\label{eq:delta}
+ \sum_{\ell>z}\sum_{i,j}|\Delta_\ell(i,j)|
+ \ll\sum_{\ell>z}\left(\frac{KL+L^2}{\ell^2}
+               +\frac{K^2 L}{\ell^3}
+               +\frac{c_\ell}{\ell}\right)\le G^{-c_3}
+\end{equation}
+for some fixed $c_3>0$. Here and below decreasing a positive exponent absorbs logarithmic factors.
+
+Indeed $x_i'$ for $i>0$ is $-1+O(L/\ell)$ on label $i$ and $O(1/\ell)$ elsewhere. The constant entry differs from one by $O(L^2/\ell^2+c_\ell/\ell)$. For mixed entries the removed own label supplies $1/\ell+O(L/\ell^2)$ if present. Otherwise the entry is $O(L/\ell^2)$. The diagonal entries at positive labels are $1/\ell+O(L/\ell^2)$ for surviving labels, and $O(L/\ell^2)$ for removed ones. Extra removed labels cost $O(c_\ell/\ell)$ in total. Distinct positive indices give $O(1/\ell^2)$ if a corresponding label is removed and $O(L/\ell^3)$ otherwise. There are $O(KL)$ pairs of the former kind. These bounds prove \eqref{eq:delta}.
+
+Expand the product of the matrices as reference entries plus errors. For a fixed choice of error primes and indices, delete their factors in both copies of $F$. This increases the nonnegative profile factors, and leaves an assignment of reference entries. The deletion is injective for the fixed choice. Thus the absolute contribution of terms using at least $d$ error primes divided by \eqref{eq:refmass} is at most
+\[
+ \sum_{i\ge d}G^{-c_3 i}/i!.
+\]
+The bound also holds with the total-size constraint. It suffices to compute contributions from a bounded number of error primes to achieve any specified precision $O_D(G^{-D})$.
+
+\para{Polynomial dependence at the exceptional primes.}
+For fixed indices $i,j$, the sum in \eqref{eq:gramlarge} depends on $E$ only through $u$, membership of $i,j$ and of at most two labels hit by $H$ at $\ell$. At all other marked labels the summand is identical. With these memberships fixed it is affine in $u$.
+
+\sect{The total support and local changes}\label{sec:localchanges}
+We justify ignoring the support condition $\prod r_i\le X^\eta$ at any fixed power accuracy. Under the reference law in \eqref{eq:refmass}, consider the sum of all the log sizes $t_r$ over the $K+u$ slots. Its independent mean is $\eta/c+o(1)$ since the $2u$ type-1 slots each cost at most $L^{-4}$. Tilt each independent coordinate by $\exp(\xi t_r)$ for $0\le \xi\le L^2$. Its mean is increased by a factor at most $\exp(L^{-2})$ and its chance of using $\ell$ is at most $2/\ell$. Conditioning these tilted laws on disjointness increases each mean by at most another factor $(1-O(KL^2/z))^{-1}$, by exposing all the other slots first. Hence the derivative of the logarithm of the disjoint-law moment generating function is at most $\eta/c+o(1)$ throughout this interval of $\xi$. Integrating and using Markov's inequality at $L^2$ shows that the sum exceeds $(\eta+\eta/c)/2$ with probability $\exp(-\Omega(L^2))$ or less.
+
+With at most $d$ fixed error primes, deleting their factors reduces the total log size on either side by at most $dL^{-4}$. The preceding estimate and the deletion bound show that restoring the support restriction costs less than any fixed power of $G^{-1}$ for those terms. The remaining terms have already been bounded by \eqref{eq:delta}.
+
+\para{Computing one fixed choice of errors.}
+Keep the error primes and their matrix indices fixed. Condition on membership in $E$ of all the distinguished labels from Section~\ref{sec:matrixerrors}. There are $O_D(1)$ of them. Remove their ordinary slots from the reference assignment and sum their choices separately, respecting the fixed factors from the errors, the individual cutoffs and the pairwise exclusions on the other primes. Normalize each such slot by its former $M_1$ or $M_2$. These sums have absolute mass at most one by the same deletion argument. In a tied slot, deleting the prescribed factors bounds the two profiles by the ordinary squared profile even if their arguments differ.
+
+For each fixed choice the remaining slots avoid the error primes and all ordinary primes used by the distinguished slots, a set $P$ of $O_D(L^2)$ primes. Their disjointness factor divided by $Z(0,K)$ has the form in Lemma~\ref{lem:avoid}, since the counts of remaining slots are $2u$ and $K-u$ less fixed numbers. Neither the distinguished choices nor their normalized weights depend on $u$ once the membership pattern is fixed.
+
+\sect{Averaging the marks}\label{sec:aggregate}
+We complete the proof of Lemma~\ref{lem:poly}. For fixed $u$, take the uniform distribution on the $u$ marked labels. For $r_1$ specified positive and $r_2$ specified negative membership decisions on distinct labels the probability is
+\[
+             (u)_{r_1}(K-u)_{r_2}/(K)_{r_1+r_2}.
+\]
+This is a polynomial in $u$ and vanishes on impossible choices. In \eqref{eq:gramlarge} replace $(1-1/\ell)^{-s'}$ by its Taylor expansion in $s'$ of fixed high order $d$. The per-entry error is $O_d((C L/\ell)^{d+1})$. Its sum over all primes and entries is $O_d(K^2(CL)^{d+1}z^{-d})$, arbitrarily small in powers of $G^{-1}$. Thus the expansion in a fixed number of errors, divided by $M_2^{K-u}M_1^{2u}Z(0,K)$, averages to a bounded-degree polynomial up to $O_D(G^{-D})$. In detail, the errors from Lemma~\ref{lem:avoid} are multiplied by normalized masses at most one and by products summable in absolute value by \eqref{eq:delta}. These bounds are valid before the membership average, so they also bound its error. Infinite sums may first be truncated. Interpolation on a fixed grid of integers then gives a polynomial limit of the same degree.
+
+The leading value is $1+O(G^{-c_4})$ for some $c_4>0$ by Lemma~\ref{lem:avoid} and \eqref{eq:delta}. Consequently the constant-adjusted polynomial has coefficients $O_D(G^{-c_2})$ by interpolation at fixed nonnegative integers. The normalization with no added sites has the same leading value and can be divided out. If $H=\varnothing$, permutation of all $K$ labels preserves the model, including its profiles and support, so only the superpolynomial transfer error can break exchangeability.
+
+For ordinary AP the remaining logarithmic ratio, after taking out $G^{-s'}$, is the mean of $(G/\log v)^{s'}$ on $[X,2X]$ with density proportional to $(\log v)^{-m}$. Expanding in $s'$ gives another polynomial with the same bounds since $\log(G/\log v)=O(1/G)$. For weighted AP this step is replaced exactly by thinning. Finally $(K)_u/K^u=\prod_{j<u}(1-j/K)$ is one plus a polynomial of this type up to any required accuracy. Expand its logarithm in $1/K$, sum powers of $j$ and exponentiate to fixed order, using $u=O(L)$. The remaining factors are exactly $\lambda^u p_*^{h'}$. This proves \eqref{eq:facmom}.\hfill$\square$
+\sect{A positive weight built from factorial moments}\label{sec:charlier}
+Set $U=\lfloor b_0s\rfloor$, $M=\lceil(1+\delta)\lambda t^2\rceil$. By \eqref{eq:design} and the choice of $\gamma$, $m+U+2M+4\le\lfloor as\rfloor$ at large scales. Define the Charlier polynomial truncation
+\[
+ P(y)=\sum_{j=0}^M t^j [z^j]\left(e^{-\lambda z}(1+z)^y\right),
+ \qquad \mathcal W(y)=(y)_U P(y-U)^2 .
+\]
+Here $[z^j]$ denotes extraction of the indicated coefficient, with $y$ an integer and the binomial series interpreted formally. The weight $\mathcal W$ is nonnegative on nonnegative integers. For $r'=0,1,2$ and $U'=U,U+1$ we claim
+\begin{equation}\label{eq:tilt}
+ \E[(Y)_{U'}(Y-U')_{r'} P(Y-U')^2 Z_H]
+    \sim p_*^{h'}\lambda^{U'+r'}(1+t)^{2r'}\exp(\lambda t^2),
+\end{equation}
+using only the combinations with $U'+r'+h'\le U+4$.
+
+To compute the left side take the coefficients through degree $M$ in each variable and evaluate at $z=w=t$ in
+\[
+ e^{-\lambda(z+w)}(1+z)^{r'}(1+w)^{r'}
+   \sum_{j\ge0}\frac{(z+w+zw)^j}{j!}\E[(Y)_{U'+r'+j} Z_H].
+\]
+This identity follows by factoring $(1+z)^{r'}(1+w)^{r'}$ and expanding the remaining power of $1+z+w+zw$. Terms with $j>2M$ do not enter. Insert \eqref{eq:facmom} and take out $p_*^{h'}\lambda^{U'+r'}$. The main term before truncation becomes
+\[
+                (1+z)^{r'}(1+w)^{r'}e^{\lambda zw}.
+\]
+Its coefficients are nonnegative. Evaluating the truncation gives $(1+o(1))(1+t)^{2r'}e^{\lambda t^2}$ since a Poisson variable of mean $\lambda t^2$ exceeds $M-r'$ with probability $o(1)$, by the variance bound.
+
+The polynomial $P_H(U'+r'+j)$ of Lemma~\ref{lem:poly} contributes $e^{\lambda zw}$ times a bounded-degree polynomial whose coefficients are $O_D(G^{-c_2}L^{O_D(1)})$. Indeed express the polynomial in $j$ in falling factorials. Each $(j)_q$ inserts $[\lambda(z+w+zw)]^q$ in front of the exponential. This error is negligible even after taking absolute values of the resulting coefficients.
+
+\sect{Simultaneous success in all groups}\label{sec:choosehits}
+For the residual error $O_D(G^{-D})$, majorize the coefficients of $e^{-\lambda(z+w)}$ by those of $e^{\lambda(z+w)}$. The absolute contribution after truncation is at most
+\[
+ O_D(G^{-D})(1+t)^{2r'}\exp(\lambda(t^2+4t)).
+\]
+Choose $D>4t\eta\alpha/c+1$. This proves \eqref{eq:tilt}. In particular the normalization $\E\mathcal W(Y)$ is positive.
+
+Under the law reweighted by $\mathcal W(Y)$ the first two factorial moments of $Y-U$ are $(1+o(1))[\lambda(1+t)^2]^{r'}$, $r'=1,2$. Hence $Y/s\to b$ in probability. For a group of size $K_j$, the first two factorial moments of its count are those of $Y$ multiplied by $(K_j)_{r'}/(K)_{r'}$, up to negligible errors. In the symmetric model this is the exact formula obtained by permutation averaging. For actual samples the superpolynomial errors from the transfer remain negligible since expanding the weight in falling factorials involves degrees $O(L)$ with absolute coefficient sum at most $\exp(O(L\log L))$, and expanding into labelled products costs at most $K^{O(L)}=\exp(O(L^2))$. The transfer saves $\exp(-G^\kappa/2)$ before these operations, up to factors $\exp(O(L^2))$. Thus the group counts also concentrate. For the late intervals use \eqref{eq:tilt} at $r'=0$, $h'=1,2$. The means are asymptotic to $G^\tau$ and $10G$, and the variances are little-oh of the squared means.
+
+In the MS case the actual candidate count must agree with the retained count. Conditional on the translation and all other trials, missing a prime has odds $O(1/G)$ relative to retaining it. Summing over candidates bounds the expected number missed under the new law by
+\[
+ \frac{C}{G}\frac{\E[Y\mathcal W(Y-1)]}{\E\mathcal W(Y)}
+    \ll \frac{\lambda}G,
+\]
+where the numerator uses \eqref{eq:tilt} with $U'=U+1$. A zero count contributes zero. The actual late counts need only dominate the retained counts. We have therefore proved all required events with joint probability $1-o(1)$.
+
+The original progression weight has mass $\ge X\exp(-O(G^\rho))$ by the transfer and the empty assignment. The new normalization is $\sim\lambda^U e^{\lambda t^2}$. On $0\le Y\le K$, $\mathcal W(Y)\le\exp(O(L^2))$, by the coefficient formula. With Section~\ref{sec:multiplicity} this gives $X^{1-o(1)}$ successful translations, even after averaging the thinning trials. This proves Theorem~\ref{th:packets}.\hfill$\square$

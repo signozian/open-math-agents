@@ -1,0 +1,203 @@
+\sect{A bound for individual strings}\label{sec:bound}
+Let $X$ be a large integer and $1\le Y\le X$ an integer. In the interval $I=(X,X+Y]$ write
+\[
+ G=\log X,\qquad L=\log G,\qquad m=\lfloor L\rfloor,\qquad
+ \tau=G/\log Y,\qquad N=\#\{n:p_n\in I\}.
+\]
+We consider a sequence of such intervals satisfying
+\begin{equation}\label{eq:density}
+      \log\tau=o(L),\qquad N\ge (1-o(1))Y/G.
+\end{equation}
+In particular $\log Y=G^{1-o(1)}$. Let $0<\xi<1$ be fixed. Partition the ranks in $I$ into consecutive intervals on each of which $w_n$ is constant with $2\le b=2^{w_n}\le G^{1-\xi}$. Suppose the number $R$ of intervals satisfies $R G=o(N)$. Widths outside $I$ can be any positive integers. Consider the string of $mw_n$ bits beginning immediately after position $K_n$ in the binary expansion, using terminating zeros at dyadic rationals. Its integer value is
+\[
+               D_n=\floor{b^m\fr{2^{K_n} S_w}},
+\]
+where braces on real arguments denote fractional part.
+
+\begin{theorem}\label{th:code}
+For each fixed $A>1$ there is a set $\mathcal G$ of at least $(1-1/A-o(1))N$ starting ranks in $I$ with the following property. For every occurring radix $b$ and every $0\le D<b^m$,
+\begin{equation}\label{eq:code}
+ \frac1N\#\{n\in\mathcal G:2^{w_n}=b,\ D_n=D\}
+       \ \le\ \left(\frac{(2\eul+o(1))A m\,\tau}{b}\right)^m .
+\end{equation}
+The errors are uniform in $b,D$ and the widths. All $m$ widths in a counted string are equal to the initial one.
+\end{theorem}
+
+\para{The constant.}
+There is a factor $2$ per prime in the upper sieve, and essentially $G$ possibilities for an integer coming from the end of the string. The choice $m\sim L$ makes $G^{1/m}\to\eul$. Taking $m\sim cL$ instead gives a leading threshold $2c\eul^{1/c}L\tau$ minimized at $c=1$.
+
+\sect{The unknown continuation}\label{sec:tail}
+Put $g_n=p_{n+1}-p_n$ and
+\[
+       T_n=\sum_{j\ge n}p_j 2^{K_n-K_{j+1}}.
+\]
+By the prime number theorem $p_n\ll(n+2)^2$. As the widths are positive, $T_n\ll(n+2)^2$ uniformly, and $2^{K_n}S_w-T_n$ is an integer. Within a constant run use the auxiliary quantity $V_n=(b-1)T_n-p_n$, evaluating it with the same $b$ even at the first rank after a run. At any step in the run
+\[
+     T_{n+1}=bT_n-p_n,\qquad V_{n+1}=b V_n-g_n.
+\]
+Take $J=\lceil5G\rceil$ and discard the last $m+J$ ranks of each run, or the entire run if shorter. This loses $o(N)$ ranks. Denote the rest by $\mathcal I$. For $n\in\mathcal I$ put $e=n+m$. Iterating the recursion gives
+\[
+    V_e=\sum_{i<J}g_{e+i} b^{-i-1}+b^{-J} V_{e+J}.
+\]
+Here $|V_{e+J}|\ll GX^2$, so the last term is $o(1)$ uniformly, with no regularity assumption on later widths.
+
+For each fixed $i<J$ the gaps $g_{e+i}$ for the remaining starts are distinct in rank and lie inside $I$. Their sum is at most $Y$. The same observation for $g_{n+i}$ with $0\le i<m$ gives
+\[
+   \sum_{n\in\mathcal I}|V_{n+m}|\le Y+o(N),\qquad
+   \sum_{n\in\mathcal I}(p_{n+m}-p_n)\le mY.
+\]
+We used $b^{-i-1}\le2^{-i-1}$, so the first inequality covers all the runs together. Retain the ranks satisfying
+\begin{equation}\label{eq:good}
+    |V_{n+m}|\le GL,\qquad p_{n+m}-p_n\le A mG .
+\end{equation}
+Markov's inequality and \eqref{eq:density} give the required size of $\mathcal G$.
+
+\sect{A residue class for each preceding gap}\label{sec:reverse}
+Write $Q=b^m$ and
+\[
+ W=\sum_{i=0}^{m-1}b^{m-1-i}g_{n+i}=Q V_n-V_{n+m}.
+\]
+If $f_n=\fr{2^{K_n}S_w}$, then $Qf_n=D_n+f_{n+m}$. Substituting $T_n=\floor{T_n}+f_n$ in the preceding identity gives
+\begin{equation}\label{eq:residue}
+  W\equiv (b-1)D_n+
+       \floor{(b-1)f_{n+m}}-\floor{V_{n+m}}
+                                  \pmod Q .
+\end{equation}
+Indeed, $(b-1)f_{n+m}-V_{n+m}$ is an integer. On $\mathcal G$ the two floor terms have a \emph{difference} in an interval of length at most $b+2GL+2$. Thus fixing $D_n$ gives $O(GL)$ possibilities for $W\bmod Q$.
+
+\para{Working with even gaps.}
+All the primes exceed two. Write $a_i=g_{n+i}/2$. For a fixed residue of $W$, there are at most two choices for
+\[
+                    U=\sum_{i=0}^{m-1}b^{m-1-i}a_i\bmod Q
+\]
+since $2U\equiv W\bmod Q$. Fix such a lift. If $a_{i+1},\ldots,a_{m-1}$ are already given, subtract their contribution from $U$. Unless the result is divisible by $b^{m-1-i}$ the prefix is impossible. Otherwise divide by $b^{m-1-i}$ and reduce modulo $b$ to recover $a_i\bmod b$. In particular the next gap in reverse order is restricted to a \emph{single} class modulo $2b$.
+
+\begin{claimbox}
+Working backwards from the last point has two advantages. The condition on each new gap is known before counting its possible values. The relative positions of all points already counted remain fixed when an earlier point is added.
+\end{claimbox}
+\sect{Summing the singular series in reverse order}\label{sec:sing}
+For a vector $g=(g_0,\ldots,g_{m-1})$ of positive even gaps, write $E(g)$ for the $m+1$ offsets obtained from their partial sums, including zero. For any such set $E$ let
+\[
+  \SSS(E)=\prod_p\frac{1-\nu_E(p)/p}{(1-1/p)^{|E|}},
+  \qquad \nu_E(p)=\#(E\bmod p).
+\]
+In this section $g$ need not be a word of actual gaps. With $W(g)$ as in Section~\ref{sec:reverse}, we claim that uniformly in the integer $r$,
+\begin{equation}\label{eq:mass}
+ \sum_{\substack{\sum g_i\le A mG\\W(g)\equiv r\bmod b^m}}
+          \SSS(E(g))\le
+          2\eul^m\left(\frac{(1+o(1))AG}{b}\right)^m .
+\end{equation}
+
+\para{Truncation.}
+Put $z=L^8$ and let $D_E$ denote the product of all positive pairwise differences. Then $\log D_E=O_A(L^3)$. For $p>z$ the logarithm of the local factor is $O(m^2/p^2)$ in the absence of a collision. A collision costs at most an additional $O(m/p)$, and its prime divides $D_E$. Thus the total absolute logarithmic cost beyond $z$ is
+\[
+       O\left(\frac{m^2}{z}+\frac{m\log D_E}{z\log z}\right)=o(1).
+\]
+A vanishing factor occurs only in the retained part.
+
+\para{The rooted random sieve.}
+Move the final point to zero. At each odd prime $p\le z$, independently forbid one uniformly random nonzero class. The probability that all points survive at $p$ is $(1-\nu_E(p)/p)/(1-1/p)$. For $V_o=\prod_{2<p\le z}(1-1/p)$, the truncated singular series is therefore $2^m V_o^{-m}$ times the probability of joint survival. The factor $2^m$ is exact since every gap is even.
+
+\sect{An exponential weight on the span}\label{sec:single}
+Fix the forbidden classes and a surviving suffix. For a chosen lift of $W/2$, the next backward gap $h$ must be a positive integer in one class modulo $2b$. It must also avoid one class per odd prime $p\le z$, since the newly added point is the previous left endpoint minus $h$. Uniformly for these choices,
+\begin{equation}\label{eq:onesite}
+       \sum_{h\text{ allowed}}\eul^{-h/(AG)}
+          \le (1+o(1))\frac{AG V_o}{2b}.
+\end{equation}
+
+To prove this, fix an even integer $d=\sqrt L+O(1)$. For $t>0$ count allowed $h\le t$ by the even Bonferroni upper bound through degree $d$. For a subset of odd primes with product $a$, the simultaneous equalities and the class modulo $2b$ give $t/(2ba)+O(1)$ by the Chinese remainder theorem. The total rounding cost is at most $(2z)^{d+1}=\exp(o(L))$. For the main terms use the adjacent odd truncation at $d-1$. Their difference in the factor multiplying $t/(2b)$ is at most
+\[
+        \frac{(\sum_{2<p\le z}1/p)^d}{d!}=o(V_o).
+\]
+For instance, bounding the sum by $1+\log z$ and $V_o$ from below by $\prod_{j=2}^{\lfloor z\rfloor}(1-1/j)\ge 1/z$ already suffices. Integrate the upper bound against $\eul^{-t/(AG)}\,dt/(AG)$. Since $G/b\ge G^\xi$, the rounding cost is negligible compared with the main term. This proves \eqref{eq:onesite}.
+
+On the span-restricted tuples the product of the $m$ exponential weights is at least $\eul^{-m}$. After truncating the singular series we can extend the weighted sum to gaps of any size. Apply \eqref{eq:onesite} once per gap, starting from the fixed final point and summing over each path in the tree of backward choices. Every node has total outgoing weight at most the right side of \eqref{eq:onesite}. Multiply by $2^m V_o^{-m}$ and average over the forbidden classes. The two possible lifts and the factor $\eul^m$ now give \eqref{eq:mass}.
+
+\sect{Counting actual prime tuples}\label{sec:count}
+Apply \cite[Theorem 4.1]{kuperberg} with $x=Y$, $k=m+1$ and the positive shifts $X+E(g)$. This counts translations with initial prime in $(X,X+Y]$. We may ignore the requirement of no intervening primes. The shifts are distinct, $k=o((\log Y)^{1/4})$, and
+\[
+ \frac{\log\log(3Y)+k^4+k\log\log(3D_E)}{\log Y}=o(1).
+\]
+Inadmissible tuples cannot occur since $X>m+1$. For any fixed $\eta>0$, the number of occurrences is at most
+\[
+  (1+o(1))(2+\eta)^{m+1}(m+1)!\,
+         \SSS(E(g))\frac{Y}{(\log Y)^{m+1}}.
+\]
+To bound the fraction in \eqref{eq:code}, sum first over all gap vectors for each residue in \eqref{eq:residue}, then over those $O(GL)$ residues. The denominator is at least $(1-o(1))Y/G$. The result is bounded by
+\[
+ O_\eta(GL\tau)\,(2+\eta)^{m+1}(m+1)!\,\eul^m
+                \left(\frac{(1+o(1))A\tau}{b}\right)^m .
+\]
+By Stirling's formula $((m+1)!)^{1/m}=(1+o(1))m/\eul$, and $(GL\tau)^{1/m}=\eul+o(1)$. Take the upper limit of the $m$th root after division by $A m\tau/b$, and then let $\eta$ decrease to zero. This proves Theorem~\ref{th:code}.\hfill$\square$
+
+\begin{corollary}\label{cor:irr}
+Suppose \eqref{eq:density} and the run hypotheses hold on arbitrarily large intervals, with
+\[
+            \min_{p_n\in I}2^{w_n}\ge (2\eul+\epsilon)L\tau
+\]
+for a fixed $\epsilon>0$. Then $S_w$ is irrational.
+\end{corollary}
+Choose $A>1$ sufficiently close to one. Each code in \eqref{eq:code} accounts for at most $\exp(-c m)$ of the starts for some fixed $c>0$. A rational $S_w$ with denominator $d$ has at most $d$ possible strings at each length since all starting phases lie in $d^{-1}\mathbb Z/\mathbb Z$. The $O(L)$ possible widths therefore cover $o(N)$ good starts, contradicting their positive proportion.\hfill$\square$
+
+\sect{The width can vary slowly}\label{sec:normal}
+Write $L_n=\log\log(n+16)$. For $w_n=\lceil\log_2(C L_n)\rceil$, $C>2\eul$, replace any nonpositive initial widths by one. On $X<p_n\le2X$ the prime number theorem gives $L_n=L+o(1)$ uniformly, the number of runs is bounded, and $\tau=1$. Corollary~\ref{cor:irr} applies. The estimate $K_n\sim n\log_2 L_n$ follows by summation.
+
+\begin{theorem}\label{th:normal}
+Suppose $w_n$ is eventually nondecreasing and, for some $\xi>0$, eventually satisfies
+\[
+       \frac{w_n}{\log_2 L_n}\longrightarrow\infty,
+       \qquad  w_n\le(1-\xi)\log_2\log n.
+\]
+Then $S_w$ is normal to base two.
+\end{theorem}
+We first prove the assertion for intervals of primes with nearly constant widths, and then handle possible jumps. Fix a binary word $u$ of length $h\ge1$ and a tolerance $\delta>0$. Call a word of length $s$ bad if the number of occurrences of $u$ wholly inside it differs from $2^{-h}s$ by more than $\delta s$. For $s$ large the total number of bad words is at most
+\[
+                     2^s\exp(-c_{\delta,h}s).
+\]
+Indeed, split starting positions according to their residue modulo $h$. Each class tests disjoint blocks of independent fair bits. Apply a binomial deviation bound on each class and take the union. The at most $h-1$ missing positions do not affect the estimate.
+
+For any fixed $0<a<1$, on a rank interval $[t,t+\lfloor at\rfloor)$ with constant width $w$ we may take $X=p_{t-1}$, $Y=p_{t+\lfloor at\rfloor-1}-X$. Then $Y\sim aX$ by the prime number theorem, so $Y\le X$ eventually and $\tau\to1$. Apply \eqref{eq:code} with the upper width margin $\xi/2$. Good ranks giving bad words of length $mw$ have proportion at most
+\[
+       \big((2\eul+o(1))A m\tau\big)^m \exp(-c_{\delta,h}mw)=o(1).
+\]
+For variable run lengths a uniform version is needed. We establish it next.
+\sect{Frequency in all binary positions}\label{sec:frequency}
+In the proof of Theorem~\ref{th:code} take $Y=X$, $A=L^2$, and the terminal cutoff $GL^2$ in place of $GL$. The same bound \eqref{eq:code} holds. In fact the new span has logarithm $O(L)$, the bound on $\log D_E$ is still $O(L^3)$, and replacing $GL$ by $GL^2$ in the number of residues costs a factor $L$ whose $m$th root tends to one. The error in \eqref{eq:onesite} is uniform for $1\le A\le L^2$. The loss in \eqref{eq:good} is now $O(N/L^2)$ including all run ends, since there are $O(L)$ runs by monotonicity.
+
+The bad-word estimate just obtained applies for each occurring width with $\tau=1$ and $A=L^2$. The minimum of $w/\log L$ tends to infinity, so even after summing over the widths the proportion of remaining bad starts is $o(L^{-2})$. The initial symbols at all exceptional starts together occupy $O(N/L)$ bits, since $w=O(L)$. This is $o(B_I)$ where $B_I=\sum_{p_n\in I}w_n\ge N$.
+
+\para{Double counting.}
+Use every $m$-symbol window contained in a single run. Their total length is $mB_I+O(m^2 L^2)$ because only $O(m)$ starting symbols per run are omitted. Exceptional windows have total length $o(mB_I)$. Sum the numbers of occurrences internal to all these windows. The result differs from $2^{-h}mB_I$ by at most
+\[
+                          (\delta+o(1))m B_I.
+\]
+Every bit position away from the first and last $m$ symbols of each run appears in precisely $m$ windows. The boundary symbols cost $O(m^2 L^2)$ in this count. At most $h-1$ initial positions per window fail to support a fully internal test at the right boundary. Their total cost is $O(hN)=o(mB_I)$. Dividing by $m$ proves the frequency estimate in the concatenated digits of the dyad. Let $\delta\downarrow0$.
+
+\para{Arbitrary prefixes.}
+Use consecutive physical intervals $(\lfloor Z/2\rfloor,Z]$, then repeat with the lower endpoint. Changing a dyad by one integer costs $O(\log\log Z)$ bits. Each sufficiently large interval has arbitrarily small relative error uniformly in its endpoint. The remaining bounded initial part has negligible weight. Take $Z$ to be the last prime with a complete symbol in a prefix. A partial symbol contributes $O(\log\log Z)$ further bits. This proves Theorem~\ref{th:normal}.\hfill$\square$
+
+\sect{Sublinear changes to the exponents}\label{sec:sparse}
+Here we keep the coefficient at every rank. We specify $w_n>1$ on selected runs and use width one elsewhere. In either construction the proof of irrationality tolerates arbitrary positive widths outside the selected runs, although the bound on $K_n-n$ uses width one there.
+
+\para{Predetermined positions.}
+For each sufficiently large $M=2^j$ use width
+\[
+     \left\lceil\log_2(10\log\log M)\right\rceil
+       \quad\text{for } M\le n<M+\lfloor M^{3/5}\rfloor .
+\]
+Set $X=p_{M-1}$, $Y=\lfloor\tfrac12 M^{3/5}\log X\rfloor$. By the prime number theorem $X\sim M\log M$ and $\log Y/\log X\to3/5$. The interval lies in the range of \cite[Corollary 1.3]{gm}, since $3/5>17/30$. Thus $N\sim Y/G\sim M^{3/5}/2$ and all the corresponding ranks have the indicated width. As $10>2\eul/(3/5)$, Corollary~\ref{cor:irr} applies. Summing the added widths over the powers of two gives
+\[
+                      K_n-n=O(n^{3/5}\log\log\log n).
+\]
+The same argument works for each $17/30<\theta<0.99$ in place of $3/5$ and any coefficient greater than $2\eul/\theta$ in place of $10$.
+
+\para{Positions chosen by prime counts.}
+For each sufficiently large $Z=2^j$, put $G_*=\log Z$, $L_*=\log G_*$ and
+\[
+    Y=\left\lfloor\exp(G_*/\log L_*)\right\rfloor.
+\]
+Partition $(Z,2Z]$ into successive integer intervals of length $Y$, omitting the final incomplete interval. Choose the \emph{first} complete interval $(X,X+Y]$ maximizing the number of primes. The discarded part contains at most $Y=o(Z/G_*)$ primes. By the prime number theorem the chosen interval contains at least $(1-o(1))Y/G_*$. On the ranks therein take
+\[
+                    w_n=\left\lceil\log_2(6 L_*\log L_*)\right\rceil .
+\]
+Here $\tau\sim\log L_*$ and $L\sim L_*$. Apply the same corollary. Each dyad costs $Z^{o(1)}$ added bits, and $p_n\ll n\log(n+2)$. Summing gives $K_n-n=n^{o(1)}$. This rule uses only prime counts to select the intervals.

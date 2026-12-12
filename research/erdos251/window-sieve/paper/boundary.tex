@@ -1,0 +1,88 @@
+\sect{A signed score at the boundary}\label{sec:boundary}
+Return to the dyadic rank bands $N=2^j$ and the definitions of $k,Q,B$ in Section~\ref{sec:tests}. The next criterion uses the preceding word as a predictor of the size of the following word. The limit inequality and the implication of strict positivity below are proved in Lean for the actual prime sequence. They do not use a tuple hypothesis or the prime number theorem.
+
+For $d\in\mathbb N$, $d>0$, set $\phi(x)=x/(1+x)$ for $x\ge0$, and define
+\[
+ U_n=\frac{Q-(dW(n,k)\bmod Q)}{dj},\qquad
+ F_n=\frac{W(n+k,k)}{Qj},\qquad V_n=\frac{T_{n+k}}j .
+\]
+Only $U_n$ and $F_n$ occur in the score
+\begin{equation}\label{eq:score}
+ D_j(d)=\frac1N\sum_{n=N}^{2N-1}\big(\phi(U_n)-\phi(F_n)\big)-\frac B{NQj}.
+\end{equation}
+Let $d_j$ be the largest factorial whose square is at most $1+\lfloor\log_2 j\rfloor$.
+
+\begin{claimbox}
+\textbf{Boundary theorem.} For every $\epsilon>0$, $D_j(d_j)>-\epsilon$ for all sufficiently large $j$. If $S$ is rational, then $D_j(d_j)\le0$ for all sufficiently large $j$, and $D_j(d_j)\to0$. Thus $D_j(d_j)>0$ for arbitrarily large $j$ suffices for irrationality. This strict inequality remains open.
+\end{claimbox}
+
+\para{Rational upper bound.}
+If $dS$ is integral, $dT_n$ is integral at every rank. Hence $dT_{n+k}$ is a positive integer congruent to $-dW(n,k)$ modulo $Q$, giving $U_n\le V_n$. The exact identity
+\[
+          V_n-F_n=T_{n+2k}/(Qj)
+\]
+and the monotone 1-Lipschitz function $\phi$ give $D_j(d)\le0$ by the same budget estimate as in Section~\ref{sec:tests}, with shift $2k$. Every fixed positive denominator divides $d_j$ eventually. In fact one positive band for each fixed $d$ also suffices.
+
+\para{The gap in the argument.}
+A lower limit of zero is compatible with every score being nonpositive. Passing from the non-strict asymptotic inequality to a cofinal strict sign is a separate arithmetic problem.
+
+\sect{Counting visits to a short interval}\label{sec:visits}
+Put $H=Q/(dj)$, $y_i=V_{N+i}-U_{N+i}$ and $x=2^N dT_0$. By the recurrence and the definition of the positive residue, for some integers $z_i$,
+\[
+                    y_i=H(2^i x-z_i).
+\]
+Take $a,b>0$ and positive integers $h,R$ with $b<2^h a$ and $2^{hR}b<H$. Two indices with $a\le y_i\le b$ cannot differ by $l\in[h,hR]$, since then
+\[
+          0<2^l y_i-y_{i+l}=H(z_{i+l}-2^l z_i)<H .
+\]
+On the index set of visits, the map $(i,u)\mapsto i+hu$ for $0\le u\le R$ is injective into $[0,N+hR)$. Thus there are at most $(N+hR)/(R+1)$ visits.
+
+If $y_i<a$, the corresponding $\phi(F_n)-\phi(U_n)$ is at most $a$. It is always at most 1, and for $y_i>b$ we have $V_n/b>1$. Summing gives
+\begin{equation}\label{eq:lowerD}
+ D_j(d)\ \ge\ -a-\frac B{Njb}-\frac{N+hR}{N(R+1)}-\frac B{NQj}.
+\end{equation}
+This holds for any $j\ge8$ and any $d>0$ satisfying the displayed room conditions. In particular it works for arbitrary multipliers with $d=o(\log j)$ in the limit.
+
+\para{Explicit parameters checked by the kernel.}
+Chebyshev's bound gives $B\le30Nj$ for $j\ge8$. One starts from the elementary $p_n\le17(n+2)^2$ to obtain $\log(p_{4N}+1)\le(2j+10)\log2$, then applies the lower bound for $\pi(p_{4N})$ a second time. Also $Q>2jd_j^2$ by the floor-logarithm inequalities. Given a fixed integer $u\ge1$, take
+\[
+             a=1/u,\quad b=R=u,\quad h=u^2 .
+\]
+We have $u^2<2^{u^2}$. Eventually $u^3\le j$ and $2^{u^3}u\le d_j$, since every fixed positive integer eventually divides $d_j$. Then \eqref{eq:lowerD} gives
+\[
+                          D_j(d_j)\ge-63/u .
+\]
+Letting $u$ increase proves the theorem.\par The Lean theorems are \texttt{Response251.unconditional\_lower}, \texttt{Boundary251.lower}, \texttt{Boundary251.zero\_of\_failure} and \texttt{Boundary251.pinned}. The last theorem uses the still-open strict sign.
+
+\sect{Finite measurements of the signed score}\label{sec:scoredata}
+The same 20 bands as in Section~\ref{sec:meaning} give $D_j(d_j)>0$ throughout. They all have $d_j=2$. This last fact limits what these measurements can say about the schedule. The first transition to $d_j=6$ requires $j\ge2^{35}$.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$d$&bands&positive&minimum&maximum\\
+\midrule
+1 &20&20&0.430267&0.488002\\
+2 &20&20&0.378966&0.445438\\
+3 &20&20&0.326130&0.407577\\
+7 &20&20&0.184588&0.298555\\
+9 &20&20&0.135492&0.258509\\
+13&20&20&0.057807&0.191127\\
+31&20&1&$-0.127050$&0.009621\\
+\bottomrule
+\end{tabular}
+\end{center}
+Entries are rounded. The sign comparison uses directed integer bounds. For example $0.414954783325\le D_{27}(2)\le0.414954783326$. A negative value of a single score is consistent with either answer to the problem. For $d=31$ the only positive value in this table occurs at $j=16$, when $Q$ first increases to 1024.
+
+\para{Reproduction.}
+A segmented sieve streams the first $4\cdot2^{27}+1=536{,}870{,}913$ primes. It records counts for $r_n$ and accumulates
+$\sum_n\lfloor 10^{17}\phi(F_n)\rfloor$ by a second sliding word. A fresh direct sieve reconstructs both words independently through $j=20$. From the first residue histogram we recover $U_n$ for each multiplier without needing to pair the words. Put $D_0=10^{17}$ and
+\[
+ L_0=\sum_n\lfloor D_0\phi(U_n)\rfloor-
+      \sum_n\lfloor D_0\phi(F_n)\rfloor-\lfloor D_0 B/(Qj)\rfloor .
+\]
+Then
+\[
+     \frac{L_0-N-1}{ND_0}\le D_j(d)\le\frac{L_0+N}{ND_0}.
+\]
+Rounding outwards to units of $10^{-12}$ gives the machine-readable intervals in \texttt{response.csv}. No limit claim depends on their numerical values.
