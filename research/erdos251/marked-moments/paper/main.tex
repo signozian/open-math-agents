@@ -1,0 +1,480 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath,microtype,booktabs,xcolor,enumitem,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{14273B}
+\definecolor{accent}{HTML}{006862}
+\definecolor{graytext}{HTML}{516478}
+\definecolor{pale}{HTML}{EFF7F5}
+\hypersetup{linkcolor=accent,urlcolor=accent,citecolor=accent,pdftitle={Limits of marked sieve estimates and congruent prime runs},pdfauthor={signozian}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{graytext}ERD\H OS 251 \quad / \quad NUMBER THEORY}
+\fancyhead[R]{\small\sffamily\color{graytext}RESEARCH NOTE \quad 12 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{graytext}signozian \quad\textbar\quad Marked positions and the continuum sieve}
+\fancyfoot[R]{\small\sffamily\color{graytext}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\Large}{\thesection}{.65em}{}
+\titleformat{\subsection}{\color{accent}\sffamily\bfseries\large}{\thesubsection}{.7em}{}
+\titlespacing{\section}{0pt}{11pt}{6pt}
+\titlespacing{\subsection}{0pt}{9pt}{5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}
+\setlist{nosep,leftmargin=1.6em}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\SSS}{\mathfrak S}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\A}{\mathcal A}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\sect}[1]{\clearpage\section{#1}}
+\newtcolorbox{claimbox}{colback=pale,colframe=accent,boxrule=0pt,leftrule=2pt,arc=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,before skip=6pt,after skip=6pt}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\para}[1]{\par\textbf{#1}\quad}
+\linespread{1.04}\raggedbottom
+\emergencystretch=1.4em
+\newcommand{\II}{\mathcal I}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\begin{document}
+{\color{ink}\sffamily\bfseries\fontsize{23}{26}\selectfont
+Marked sieve estimates and\\congruent prime runs\par}
+\vspace{2pt}
+{\sffamily\color{graytext}signozian \enspace / \enspace Companion to the study of Erd\H os Problem 251\par}
+\medskip
+In a weighted prime-tuple argument one knows certain quadratic forms for configurations with a prescribed set of prime positions. How far can positivity and these forms alone force a large number of simultaneous hits? We answer this for the continuum simplex model, including when the number of specified positions grows proportionally to the logarithm of the number of candidates.
+
+\begin{claimbox}
+For $K$ candidates let $L=\log K$. Fix a support parameter $0<\eta<1$. Suppose the available forms specify every joint inclusion through order $q\ge1$, with $q/L\to a\ge0$. The smallest possible upper bound on the number of simultaneous hits, among all positive operator models consistent with these forms, is
+\[
+             \bigl(b(a,\eta)+o(1)\bigr)L,
+ \quad b(a,\eta)=
+ \begin{cases}
+ (\sqrt\eta+\sqrt{a/2})^2, & a\le2\eta,\\
+ a+2\eta, & a\ge2\eta.
+ \end{cases}
+\]
+For $q$ proportional to $L$ we give the more precise estimate
+$L b((q-1)/L,\eta)+O(L^{1/3})$.
+\end{claimbox}
+
+\para{Relevance to the binary series.}
+For a level $1/2$ input the ordinary square of a divisor weight permits $\eta$ approaching $1/4$. With $K$ nearly logarithmic in the prime scale $X$, the target of $\log_2\log X$ hits corresponds to coefficient $1/\log 2$ in units of $L$. Solving the displayed formula gives a critical input order
+\[
+        (1-(\log2)/2)\log_2\log X
+           = (0.6534264\ldots)\log_2\log X .
+\]
+This matches the limiting coefficient in the conditional construction of the companion manuscript \cite{companion}. The obstruction is specific to the stated quadratic information and the objective of forcing a count. It neither imposes an upper bound on actual prime clusters nor establishes the missing prime-distribution input. Erd\H os 251 remains open.
+
+\para{Verification.}
+Lean verifies the scalar analytic inequality and positivity on the entire finite grid. The operator and asymptotic arguments are paper proofs. The same leading threshold holds in the discrete candidate-residue model (Theorem~\ref{th:discrete}). Sections~\ref{sec:real}--\ref{sec:open} separately prove a result for actual consecutive primes and quantify the remaining gap to R2.H1.
+
+\sect{The precise positive operator problem}\label{sec:model}
+Take $[K]=\{1,\ldots,K\}$, let
+\[
+  \Delta_K(\eta)=\{t\in[0,\eta]^K:\sum_{i=1}^K t_i\le\eta\},
+  \qquad \HH=L^2(\Delta_K(\eta),dt).
+\]
+All coordinates use Lebesgue measure. Extend each function by zero to the cube. For $J\subseteq[K]$ let $I_J$ denote integration over the coordinates of $J$. Its output is supported on the simplex in the remaining coordinates. Set $A_J=I_J^*I_J$, in particular $A_\varnothing=I$. These are bounded positive operators on $\HH$. The case of singletons is the usual continuum quadratic form in the Maynard--Tao sieve \cite{poly8}.
+
+A completion through order $q$ consists of bounded positive operators $M_S$ indexed by all subsets of $[K]$, with
+\begin{equation}\label{eq:marginal}
+        \sum_{S\supseteq J} M_S=A_J\qquad (|J|\le q).
+\end{equation}
+Thus for every unit vector $F$, the numbers $\langle F,M_S F\rangle$ give a probability distribution of a random subset. All vectors use the same operators. Write $R(K,q,\eta)$ for the least integer $R$ such that a completion exists with $M_S=0$ whenever $|S|>R$. A completion with $R=K$ is given in Section~\ref{sec:triangular}.
+
+For real $r\ge0$, $\lambda>0$, set
+\[
+ B(r,\lambda)=\inf_{0<t\le1}(1+t)\left(\lambda+\frac{r}{2t}\right)
+ =\begin{cases}
+    (\sqrt\lambda+\sqrt{r/2})^2,&r\le 2\lambda,\\
+    r+2\lambda,&r\ge 2\lambda.
+   \end{cases}
+\]
+This follows by differentiation, with the infimum at $t\downarrow0$ if $r=0$.
+
+\begin{theorem}\label{th:sharp}
+For fixed $0<\eta<1$ there is $C_\eta$ such that for $1\le q\le K$,
+\[
+ R(K,q,\eta)\le\max\{q,\lceil B(q-1,\eta\log K+C_\eta)\rceil\}.
+\]
+If $c_1 L\le q\le c_2 L$ for fixed $0<c_1<c_2$, then
+\[
+ R(K,q,\eta)\ge B(q-1,\eta L)-O_{\eta,c_1,c_2}(L^{1/3}).
+\]
+When $1\le q=o(L)$ one has $R(K,q,\eta)=(\eta+o(1))L$.
+\end{theorem}
+The proof goes through a scalar inequality, a finite redistribution argument and a triangular change of variables, followed by a near-extremal test vector.
+
+\sect{A scalar inequality for Poisson moments}\label{sec:scalar}
+Write $w_j=\lambda^j/j!$ with $\lambda>0$. Normalizing the $w_j$ gives the Poisson law. The common factor $e^{-\lambda}$ cancels in the inequalities.
+
+\begin{lemma}\label{lem:bern}
+If a real polynomial $P$ of degree at most $r$ is nonnegative at every nonnegative integer, then
+\begin{equation}\label{eq:bern}
+           \sum_{j\ge0} j P(j) w_j
+       \le B(r,\lambda)\sum_{j\ge0} P(j)w_j.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Expand $P$ in the basis $(j)_i=j(j-1)\cdots(j-i+1)$, including $(j)_0=1$. Then
+\[
+ H(z)=\sum_{j\ge0}P(j)w_j z^j=e^{\lambda z}Q(z),\qquad \deg Q\le r.
+\]
+The coefficients of $H$ are nonnegative, so $|H(z)|\le H(1)$ on the unit circle. Fix $0<t<1$ and define
+\[
+ Z(w)=\frac{w(1+tw)}{w+t},\qquad
+ A(w)=w^{-r}H(Z(w))\exp\{-\lambda t(w-w^{-1})\}.
+\]
+On $|w|=1$ the argument $Z(w)$ has modulus one and the exponential factor has modulus one. For $|w|>1$ the function $A$ is holomorphic, and its singularity at infinity is removable since $Z(w)=tw+1-t^2+O(1/w)$. The maximum modulus principle applied in the coordinate $1/w$ gives $|A(w)|\le H(1)$ throughout $|w|\ge1$.
+
+At $w=1$ there is equality and $A(1)=H(1)$. On the real line the right derivative is nonpositive. Since $Z'(1)=2t/(1+t)$ this gives
+\[
+       \frac{2t}{1+t}H'(1)\le(r+2\lambda t)H(1).
+\]
+Let $t$ range up to 1 by continuity, then take the infimum. This proves \eqref{eq:bern}, also when $H$ vanishes identically.
+\end{proof}
+
+\para{The formal argument.}
+The Lean module \texttt{Arc} works directly in the disk variable $u=1/w$. The pole cancels in the formula
+\[
+ A(1/u)=\exp\left(\lambda\left[\frac{1-t^2}{1+tu}+tu\right]\right)
+   \sum_{i=0}^r Q_i u^{r-i}\left(\frac{u+t}{1+tu}\right)^i.
+\]
+The theorem \texttt{MarkedSieve.poisson\_bound} checks the parameterized version of \eqref{eq:bern} for arbitrary falling-factorial coefficients.
+
+\sect{From a finite grid to the whole distribution}\label{sec:grid}
+\begin{proposition}\label{prop:scalar}
+Let $q\ge1$ and $R\ge q$ be integers. If $R\ge B(q-1,\lambda)$ then for every real polynomial $P$ of degree at most $q$,
+\begin{equation}\label{eq:grid}
+    P(0),\ldots,P(R)\ge0\quad\Longrightarrow\quad
+            \sum_{j\ge0}P(j)w_j\ge0 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+It suffices to treat a polynomial with $q$ distinct zeros on this grid. Indeed if fewer are present, let $V$ be the product of the linear factors at the zeros. Take two remaining grid points and multiply $V$ by a linear polynomial so that the resulting polynomial $D$ takes the values $1,-1$ there. Its degree is at most $q$. Reverse its sign if needed so that $\sum_{j\ge0}D(j)w_j\ge0$. Put
+\[
+   \delta=\min_{0\le j\le R,\ D(j)>0}\frac{P(j)}{D(j)} .
+\]
+Replacing $P$ by $P-\delta D$ preserves its old zeros, adds a new one and cannot increase the functional. Continue, treating the zero polynomial separately.
+
+If the leading coefficient of the resulting polynomial is positive, the values to the right of the grid are nonnegative as well. If it is negative the point $R$ must be a root. Write $P(x)=(R-x)Q(x)$. The polynomial $Q$ is nonnegative on all nonnegative integers. This holds below $R$ by division and from $R$ onwards by the product of the remaining factors. Apply Lemma~\ref{lem:bern} to $Q$.
+\end{proof}
+
+The theorem \texttt{MarkedSieve.grid\_positive} checks \eqref{eq:grid} under the explicit inequality $2tR\ge(1+t)(q-1+2\lambda t)$ for any $0<t\le1$. For $q=1$ the limiting endpoint $R=\lambda$ also follows from the mean directly. The large-order specialization $R\ge q-1+2\lambda$ is \texttt{grid\_large\_order}.
+
+\para{Interpretation.}
+By separation in $\RR^{q+1}$, \eqref{eq:grid} is equivalent to the existence of a positive quadrature on $0,\ldots,R$ matching the first $q$ Poisson moments and the mass. Positive quadrature for this measure also appears in the study of optimal threshold factors for time integration \cite{poiss}. What we need below is a simultaneous way of redistributing each large outcome while controlling the loss at every small one.
+
+\sect{A common extrapolating polynomial}\label{sec:price}
+\begin{lemma}\label{lem:common}
+For $c_0,\ldots,c_R\ge0$ and $q\le R$, consider the polynomials of degree at most $q$ satisfying $0\le P(i)\le c_i$ at every integer $0\le i\le R$. One member $P_*$ of this set minimizes $P(x)$ simultaneously for all real $x>R$.
+\end{lemma}
+\begin{proof}
+The feasible set is compact in coefficient space because values at $q+1$ distinct nodes control all coefficients. It contains the zero polynomial. Minimize at $x_0=R+1$ to get $P_*$. For another feasible $P$ let $D=P-P_*$. Suppose that $D$ is nonzero and has a real root $u>R$. Express $D(x)=(u-x)H(x)$.
+
+If $H(x_0)=0$, remove the remaining factors $x_0-x$ to obtain $H_0(x)$ with $H_0(x_0)\ne0$. Otherwise put $H_0=H$. Each removed factor is strictly positive on the grid, so $H_0$ has the same signs as $D$ there, including zeros. The two polynomials
+\[
+               H_0(x),\qquad (R+1/2-x)H_0(x)
+\]
+both have degree at most $q$, have the signs of $D$ throughout the grid, and have opposite nonzero signs at $x_0$. Either can be added to $P_*$ with a sufficiently small positive multiplier that keeps each of the finitely many new grid values between those of $P_*$ and $P$. The choice negative at $x_0$ contradicts minimality. It follows that every nonzero $D$ is strictly positive on $(R,\infty)$.
+\end{proof}
+
+\para{A second proof.}
+At a minimizer, evaluation at $x_0$ is in the positive cone of the active lower-bound evaluation functionals and the negatives of the active upper-bound ones. At most $q+1$ signed evaluations are needed. Fewer are impossible by Vandermonde independence. In this basis of $q+1$ nodes the coefficients are Lagrange polynomials at $x_0$, whose signs never change to the right of all the nodes. This also proves simultaneous minimality.
+
+The zero polynomial is feasible, so $P_*(x)\le0$ at every $x>R$. This sign permits truncating the tail in the next argument.
+
+\sect{Redistribution with a loss bound at each node}\label{sec:redist}
+\begin{lemma}\label{lem:redist}
+Suppose \eqref{eq:grid} holds and $K>R\ge q$. There are real coefficients $a_{tj}$ for $R<t\le K$, $0\le j\le R$, satisfying
+\begin{align}
+  \sum_{j=0}^R a_{tj} P(j)&=P(t)\qquad(\deg P\le q),\label{eq:reprod}\\
+  \sum_{t=R+1}^{K}w_t\,(-a_{tj})_+&\le w_j\qquad(0\le j\le R).\label{eq:debit}
+\end{align}
+Here $x_+=\max(x,0)$.
+\end{lemma}
+\begin{proof}
+Write $a_{tj}=u_{tj}-v_{tj}$ with both arrays nonnegative. It suffices to impose \eqref{eq:reprod} and $\sum_t w_t v_{tj}\le w_j$. By Farkas' lemma this system is feasible if and only if
+\begin{equation}\label{eq:dual}
+          \sum_{t>R} w_t P_t(t)+\sum_{j\le R}w_j c_j\ge0
+\end{equation}
+for every family of degree-$\le q$ polynomials $P_t$ and numbers $c_j\ge0$ such that $0\le P_t(j)\le c_j$ on the grid. The $t$ sum in \eqref{eq:dual} ends at $K$.
+
+To check the dual, write $v(j)=(1,j,\ldots,j^q)$. Multiply the reproduction equations $\sum_j (u_{tj}-v_{tj})v(j)=v(t)$ by $w_t$. Introduce nonnegative slacks in the loss bounds. Pair the equations for $t$ with the coefficients of $P_t$ and the loss equations with $c_j$. Nonnegativity on the columns for $u_{tj},v_{tj}$ and the slacks gives respectively $P_t(j)\ge0$, $c_j-P_t(j)\ge0$ and $c_j\ge0$. The right side paired with the same vector is precisely \eqref{eq:dual}.
+
+Use Lemma~\ref{lem:common} for these prices. Since $P_t(t)\ge P_*(t)$, $c_j\ge P_*(j)$ and $P_*(t)\le0$ beyond the grid,
+\[
+   \sum_{R<t\le K} w_t P_t(t)+\sum_{j\le R}w_j c_j
+          \ge\sum_{j=0}^K w_j P_*(j)
+          \ge\sum_{j\ge0} w_j P_*(j)\ge0.
+\]
+The last step is \eqref{eq:grid}. This proves the claim.
+\end{proof}
+No choice of a particular test vector enters this construction.
+
+\sect{A criterion for operator completions}\label{sec:operators}
+For any positive operators $D_T$ on a common Hilbert space indexed by $T\subseteq[K]$, suppose the total is $I$ and
+\begin{equation}\label{eq:insert}
+       \sum_{i\notin S}D_{S\cup\{i\}}\preceq\lambda D_S
+                 \qquad(S\subseteq[K]).
+\end{equation}
+This inequality is in the positive operator order. Iteration counts each extension in all possible orders, giving
+\begin{equation}\label{eq:iterated}
+     \sum_{T\supseteq S,\ |T|=t}D_T
+             \preceq \frac{\lambda^{t-j}}{(t-j)!}D_S
+               \qquad (j=|S|\le t).
+\end{equation}
+
+\begin{proposition}\label{prop:transfer}
+Under \eqref{eq:insert}, one may replace the $D_T$ by positive operators supported on sets of size at most $R$ without changing any joint inclusion operator of order $\le q$, provided $R\ge q$ and \eqref{eq:grid} holds.
+\end{proposition}
+\begin{proof}
+There is nothing to prove if $R\ge K$. Otherwise take the coefficients of Lemma~\ref{lem:redist}. Put $M_S=0$ above the cutoff and for $j=|S|\le R$ put
+\[
+      M_S=D_S+\sum_{t=R+1}^{K}\frac{a_{tj}}{\binom tj}
+                \sum_{T\supseteq S,\ |T|=t}D_T.
+\]
+By \eqref{eq:iterated}, the negative part of the modification is bounded above in operator order by
+\[
+    D_S\sum_{t=R+1}^{K}\frac{(-a_{tj})_+\lambda^{t-j}}{\binom tj(t-j)!}
+      =\frac{D_S}{w_j}\sum_{t=R+1}^{K}w_t(-a_{tj})_+\preceq D_S .
+\]
+Thus every $M_S$ is positive.
+
+For $J$ of size $h\le q$, consider the contribution of a removed operator $D_T$ to $\sum_{S\supseteq J}M_S$. If $J$ is not contained in $T$, this contribution is zero. Otherwise its multiplier is
+\[
+     \sum_{j=0}^R a_{tj}\frac{\binom{t-h}{j-h}}{\binom tj}
+          =\sum_{j=0}^R a_{tj}\frac{(j)_h}{(t)_h}=1
+\]
+by \eqref{eq:reprod}, with terms at $j<h$ interpreted as zero. This also covers the mass constraint $h=0$.
+\end{proof}
+
+\sect{A triangular change of variables}\label{sec:triangular}
+On the interval $[0,\eta]$, let $P$ denote the operator taking a function to the constant equal to its integral. It is $\eta$ times an orthogonal projection. For $S\subseteq[K]$, compress the tensor product of $P$ on $S$ and $I-P$ off $S$ from the cube to the simplex by zero extension and restriction. Denote the resulting operator by $D_S$. Positivity holds since $\eta<1$. Summing over $S\supseteq J$ leaves the tensor product of $P$ on $J$ and the identity elsewhere. After compression this is exactly $A_J$.
+
+To prove \eqref{eq:insert} with the sharp leading coefficient we must compare the exact outcomes $D_S$ including all the excluded labels. On one coordinate write
+\[
+    A_f(x)=\int_x^\eta f(u)\,du,\quad
+    (Tf)(x)=f(x)-\frac{A_f(x)}{1-x},\qquad
+    Jg=\int_0^\eta\frac{g(x)}{1-x}\,dx.
+\]
+The two identities we use are
+\begin{equation}\label{eq:triangle}
+       \|Tf\|_2^2=\|f\|_2^2-\left|\int_0^\eta f\right|^2,
+       \qquad J(Tf)=\int_0^\eta f .
+\end{equation}
+Indeed, $|Tf|^2-|f|^2$ is the derivative of $|A_f(x)|^2/(1-x)$, and $(Tf)(x)/(1-x)$ is the negative derivative of $A_f(x)/(1-x)$. Both statements hold almost everywhere by absolute continuity. The boundary terms give \eqref{eq:triangle}.
+
+Let $T_i,J_i$ act on coordinate $i$ and use a subscript set for the product over its coordinates. Integration toward larger coordinate values preserves simplex support. In particular $G=T_{[K]} F$ is still supported on the simplex. By the tensor products of \eqref{eq:triangle},
+\begin{equation}\label{eq:slot}
+         \langle F,D_S F\rangle=\|J_S G\|_2^2 .
+\end{equation}
+One can check this first on products in the full cube and extend by polarization and density. All operators used in the identities are bounded for fixed $K$ and $\eta<1$.
+
+It is important that the modified integrand has weight $1/(1-x)$, whose value at zero is exactly one. Replacing it by its maximum on the interval would spoil the leading coefficient.
+
+\sect{The upper bound for the number of hits}\label{sec:upper}
+We establish the estimate
+\begin{equation}\label{eq:weighted}
+    \sum_{i=1}^{k}\|J_i g\|_2^2
+       \le (\eta\log k+C_\eta)\|g\|_2^2
+\end{equation}
+for a function supported on $\Delta_k(\eta)$. We use the weighted Cauchy--Schwarz method of \cite[Corollary 6.4]{poly8}, including the extra factor from \eqref{eq:triangle}.
+
+For $k\ge2$ fix all the coordinates except $i$. The remaining interval has length $h_i=\eta-\sum_{j\ne i} t_j$. For $h=h_i>0$ the Cauchy--Schwarz multiplier $x+h/(k-1)$ gives the factor
+\begin{align*}
+ \int_0^h\frac{dx}{(1-x)^2(x+h/(k-1))}
+ &\le \log k+\int_0^h\frac{2x\,dx}{(1-\eta)^2(x+h/(k-1))}\\
+ &\le \log k+\frac{2\eta}{(1-\eta)^2}.
+\end{align*}
+A fiber of length zero contributes zero. The other factor is the integral of $|g|^2$ times the multiplier. Integrate the remaining coordinates and sum over $i$. The multipliers add up pointwise to $\eta k/(k-1)$, proving \eqref{eq:weighted}. For $k=1$ the squared norm is $\eta/(1-\eta)$. For example one may take
+\[
+     C_\eta=\eta+4\eta^2/(1-\eta)^2+\eta/(1-\eta).
+\]
+
+For each $S$ with $|S|<K$, apply \eqref{eq:weighted} to $g=J_S G$ in the $K-|S|$ remaining coordinates. By \eqref{eq:slot}, this is precisely \eqref{eq:insert} with
+\[
+                           \lambda=\eta\log K+C_\eta .
+\]
+Propositions~\ref{prop:scalar} and \ref{prop:transfer} give the first assertion of Theorem~\ref{th:sharp}. The estimate holds for every $q$, including $q$ of order $\log K$. It uses the full set of matrix equalities, simultaneously on all directions of the Hilbert space.
+
+\para{Why the other inequality is needed.}
+A completion only shows what the prescribed forms are consistent with. A lower bound must apply to every completion. It is enough to find a single vector for which the associated scalar count cannot be supported below the claimed threshold.
+
+\sect{A test vector with almost binomial moments}\label{sec:lower}
+Fix $q\le c_2 L$ and let $K$ tend to infinity. Put
+\[
+ v=K L/\eta,\quad h=L^{-6},\qquad
+ f(x)=\frac{\1_{[0,h]}(x)}{1+vx},\qquad
+ F(t)=\1_{\Delta_K(\eta)}(t)\prod_{i=1}^{K}f(t_i).
+\]
+We take $K$ sufficiently large that $h<\eta$. Set
+\[
+  M_j=\int_0^h f(x)^j\,dx,\quad
+  p=\frac{M_1^2}{M_2},\qquad
+  \lambda_1=Kp .
+\]
+Then $M_1=\log(1+vh)/v$, $M_2=h/(1+vh)$ and
+\begin{equation}\label{eq:mu}
+       \lambda_1=\frac{K}{v}\left(1+\frac1{vh}\right)\log^2(1+vh)
+                  =\eta L+O_\eta(\log L).
+\end{equation}
+
+\begin{lemma}\label{lem:binom}
+For every $S$ of size $j\le q$ one has uniformly
+\[
+   \frac{\|I_S F\|_2^2}{\|F\|_2^2}
+          =p^j(1+O(e^{-c_3 L^3})),
+\]
+where $c_3>0$ may depend on $\eta,c_2$.
+\end{lemma}
+\begin{proof}
+Let $X_i$ be independent variables of density $f^2/M_2$. Direct integration gives
+\[
+ K\E X_i = \frac{K}{v}\left[(1+1/(vh))\log(1+vh)-1\right]
+      =\eta-\frac{5\eta\log L+O_\eta(1)}{L}.
+\]
+At $s=L^4$ the bound $sh=L^{-2}$ gives
+$\log\E e^{sX_i}\le s e^{L^{-2}}\E X_i$. Exponential Markov thus bounds the probability that the sum of any $K-j$ of them exceeds $\eta-jh$ by $\exp(-c_3L^3)$, uniformly for $j\le c_2L$. Indeed $jh=O(L^{-5})$ and the loss $O(L^{-2})$ in the tilted mean is smaller than the available margin.
+
+Integrate the $j$ selected variables first. The inner integral over the selected coordinates is at most $M_1^j$ and equals it whenever the sum of the others is at most $\eta-jh$. Thus the squared norm is $M_2^{K-j}M_1^{2j}(1+O(e^{-c_3L^3}))$. Divide by the case $j=0$.
+\end{proof}
+
+\sect{Recovering the upper edge of the count}\label{sec:jacobi}
+For any completion, normalize the scalar masses $\langle F,M_S F\rangle$ by $\|F\|_2^2$. Condition on inclusion of a fixed set of $u$ labels. This event has positive mass by Lemma~\ref{lem:binom}. Write $Y$ for the number of hits among the $M=K-u$ other labels. The conditional inclusion probabilities are ratios of the estimates in that lemma. Therefore
+\begin{equation}\label{eq:fm}
+     \E (Y)_j=(M)_j p^j (1+O(e^{-c_3 L^3}))\qquad (0\le j\le q-u).
+\end{equation}
+In particular the unconditioned first moment is $\eta L+O_\eta(\log L)$, proving the lower estimate for $1\le q=o(L)$.
+
+Now take $c_1 L\le q\le c_2 L$. Put
+\[
+        d=\min\{\lfloor(q-1)/2\rfloor,\lfloor\eta L\rfloor\},
+        \qquad u=q-1-2d.
+\]
+Thus $d\asymp L$ and we have moments through degree $2d+1$. For the exact binomial reference law $Y_0\sim\mathrm{Bin}(M,p)$ define
+\[
+    P_j(y)=[z^j](1+(1-p)z)^y(1-pz)^{M-y},
+    \qquad N_j=\binom Mj[p(1-p)]^j,\qquad Q_j=P_j/\sqrt{N_j}.
+\]
+These are the Krawtchouk polynomials in a convenient normalization. For $j\le M$ the $Q_j$ are orthonormal. The matrix of multiplication by $y$ on degrees $0,\ldots,d$ is tridiagonal with diagonal and upper off-diagonal entries
+\[
+      a_j=Mp+j(1-2p),\qquad
+      b_j=\sqrt{(M-j)(j+1)p(1-p)} .
+\]
+For a verification, multiply the generating functions in variables $z,w$ and take expectation. Without an extra $Y_0$ the result is $(1+p(1-p)zw)^M$. Inserting $Y_0$ gives
+\[
+ Mp(1+(1-p)z)(1+(1-p)w)(1+p(1-p)zw)^{M-1}.
+\]
+Comparing coefficients yields the displayed entries.
+
+The same matrices of inner products with weights 1 and $Y$ in \eqref{eq:fm} differ entrywise by $o(L^{-10})$. We give the error estimate on the next page, since orthogonal polynomials alone do not ensure stability under relative moment errors.
+
+\sect{Error control and the lower bound}\label{sec:sine}
+Expanding $(1+z/(1-pz))^y(1-pz)^M$ gives
+\[
+    P_j(y)=\sum_{i=0}^j \frac{(y)_i}{i!}
+                   \binom{M-i}{j-i}(-p)^{j-i}.
+\]
+For $j=O(L)$, each absolute coefficient is at most $K^{O(L)}$, and $N_j^{-1/2}\le K^{O(L)}$ by \eqref{eq:mu}. Products in this basis use
+\[
+    (y)_i(y)_j=\sum_{a=0}^{\min(i,j)}
+                    \binom ia\binom ja a!\,(y)_{i+j-a}.
+\]
+Count the common values of two ordered selections to obtain this identity. Multiplication by $y$ uses $y(y)_j=(y)_{j+1}+j(y)_j$. Thus all coefficient sums and the binomial factorial moments needed in \eqref{eq:fm} are at most $\exp(O(L^2))$. The error $e^{-c_3 L^3}$ proves the entrywise assertion and remains negligible after summing over the $O(L^2)$ entries.
+
+Take $w=\lfloor L^{1/3}\rfloor$ and on the last $w$ indices $d-w+1,\ldots,d$ put a positive unit vector proportional to $\sin(\pi j/(w+1))$, $1\le j\le w$. Let $P$ be its polynomial in the $Q_j$ basis. On these indices,
+\[
+  a_i\ge \eta L+d-O(w+\log L),\qquad
+  b_i\ge \sqrt{\eta Ld}-O(w+\log L)
+\]
+for each internal edge. Here $u=O(L)$ and $p\asymp L/K$. Twice the sum of the products of consecutive vector entries is $2\cos(\pi/(w+1))$, by the sine addition formula. With the errors just bounded we get
+\[
+  \frac{\E[Y P(Y)^2]}{\E[P(Y)^2]}
+      \ge \eta L+d+2\sqrt{\eta Ld}-O(w+\log L+L/w^2).
+\]
+The left side is at most $R-u$ for any completion supported through size $R$. By the definition of $u,d$ this is
+\[
+ R\ge q-1+\eta L-d+2\sqrt{\eta Ld}-O(L^{1/3})
+     =B(q-1,\eta L)-O(L^{1/3}).
+\]
+Substituting the nearest integers changes the expressions by $O(1)$. This proves Theorem~\ref{th:sharp}.\hfill$\square$
+
+\sect{The threshold in the prime-tuple construction}\label{sec:erdos}
+In the notation of the companion manuscript let $G=\log X$, $s=\log_2 G$ and $K=\lfloor G^\alpha\rfloor$ with $0<\alpha<1$. A level $\theta$ of distribution permits $2\eta<\theta$ for the square of a divisor weight. As $\alpha\uparrow1$ and $\eta\uparrow\theta/2$, the critical number $s$ of hits becomes $L/\log2$ to leading order. For an input order $q\sim A s$, the boundary between the two predictions for the maximum forced count is
+\[
+       b(A/\log 2,\theta/2)=1/\log 2 .
+\]
+Solving, with $x=(\theta/2)\log2$, gives exactly
+\[
+        A=\begin{cases}
+           1-2x,&4x\le1,\\
+           2(1-\sqrt x)^2,&4x\ge1 .
+        \end{cases}
+\]
+For the two levels in the table the two different branches apply.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+Level $\theta$ & Limit of $\eta$ & Boundary in units of $s$\\
+\midrule
+$1/2$ & $1/4$ & $0.6534264\ldots$\\
+$1$   & $1/2$ & $0.338327\ldots$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last line is a limiting comparison as $\theta$ approaches one.
+
+\para{The scope of the match.}
+The companion argument uses a specific family of short translates, a singular series, a sieve with an increasing number of candidate labels, and prime counts past the last group to bound the infinite tail. Under its distribution assumption, it obtains the required number of actual hits above this boundary. The continuum model isolates just the information in \eqref{eq:marginal}. Below the boundary it permits all the corresponding quadratic measurements while avoiding the desired count. The model makes no assertion about whether a particular completion can be realized by the primes.
+
+In particular, this theorem leaves open strategies based on the order of the hits, additional correlations, other domains of divisor support, or the causal score from the companion manuscript. A bound on the number of hits alone cannot resolve those questions.
+
+\input{discrete}
+
+\input{runs}
+
+\input{nested}
+
+\sect{The scalar endpoint and the formal checks}\label{sec:checks}
+For clarity, the scalar moment comparison behind the operator proof has its own sharp leading order. Let $R_{\rm P}(q,\lambda)$ be the smallest integer cutoff allowing a probability on $0,\ldots,R_{\rm P}$ with the first $q$ moments of a Poisson variable of mean $\lambda$. For $q$ and $\lambda$ growing in a fixed positive ratio,
+\[
+      B(q-1,\lambda)-O(\lambda^{1/3})\le R_{\rm P}(q,\lambda)
+                             \le\lceil B(q-1,\lambda)\rceil .
+\]
+The upper bound follows from Proposition~\ref{prop:scalar}. For the lower bound take $d=\min(\lfloor(q-1)/2\rfloor,\lfloor\lambda\rfloor)$ and $u=q-1-2d$. Reweight a matching law by $(y)_u/\lambda^u$ and subtract $u$ from its argument. Its moments through $2d+1$ now match the original Poisson law by $(y)_u(y-u)_i=(y)_{u+i}$. The tridiagonal coefficients for these moments are $\lambda+j$ and $\sqrt{\lambda(j+1)}$, obtained by the same coefficient computation as in Section~\ref{sec:jacobi} with generating function $e^{-\lambda z}(1+z)^y$. Apply the sine vector of Section~\ref{sec:sine}.
+
+\para{Verification boundaries.}
+The Lean modules \texttt{Arc}, \texttt{PoissonBound}, \texttt{Quadrature} and \texttt{Grid} prove the analytic inequality, its application to falling-factorial expansions and the grid positivity statement, with the endpoint expressed using a choice of $t$. The finite linear program, triangular transformation and asymptotic lower bound are justified above. They do not rely on an unproved assertion about primes. The code checks extra finite examples and the proof is independent of their numerical outcome.
+
+\medskip
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{3pt}
+\bibitem{companion} signozian, \emph{Prime gaps and the binary series of Erd\H os Problem 251}, 12 December 2026. \href{https://github.com/signozian/open-math-agents/tree/c897e30954886e17282c06917873f99a7a2fed77/research/erdos251/window-sieve}{Manuscript, Lean files and tests}.
+\bibitem{poly8} D. H. J. Polymath, \emph{Variants of the Selberg sieve, and bounded intervals containing many primes}. \href{https://arxiv.org/abs/1407.4897}{arXiv:1407.4897}, especially Section 6.
+\bibitem{poiss} R. Ait-Haddou, \emph{Computation of optimal linear strong stability preserving methods via adaptive spectral transformations of Poisson--Charlier measures}. \href{https://arxiv.org/abs/1804.09972}{arXiv:1804.09972}, especially Section 2.
+\bibitem{R2} Left to Solve, \emph{The R2 reduction of Erd\H os 251}. \href{https://github.com/lefttosolve2/open-math-agents/blob/c9629e0795124f9b80be6239d42bf7e285a05fa2/reductions/Erdos251.erdos_251.R2.lean}{Formal statement of both steps}.
+\bibitem{gall} O. Ramar\'e, \emph{Local models and pseudo-caracters}, Chennai lectures, \href{https://ramare-olivier.github.io/Maths/ChennaiLectures2010.pdf}{Chapter 11, Theorems 11.1--11.2}. Gallagher's prime number theorem with the exceptional character isolated.
+\bibitem{vah} A. Akbary and K. Hambrook, \emph{A variant of the Bombieri--Vinogradov theorem with explicit constants and applications}, \href{https://arxiv.org/abs/1309.2730}{arXiv:1309.2730}, Theorem 1.2.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,126 @@
+\sect{The discrete model with competing residues}\label{sec:discrete}
+The leading threshold also holds before passing to the continuum, when a prime can divide at most one candidate. We specify the information allowed in this model. Let $G=\log X$, $L_0=\log G$, $K=\lfloor G^\alpha\rfloor$, $L=\log K$, $z=G^\rho$, $0<\alpha<\rho<1$. Fix $0<\eta\le1/2$ and $y=X^\eta$. Put $V(t)=\prod_{p\le t}(1-1/p)$.
+
+At each prime $z<p\le y$ take an independent categorical variable with values in $\{0,1,\ldots,K\}$. Each positive label has probability $1/p$, and the remaining probability belongs to zero. A zero label records only the absence of the specified candidates. The Hilbert space $\HH_X$ is the span of products of functions of these variables over prime sets $D$ with $\prod_{p\in D}p\le y$. This includes the constant function. Its norm comes from the full product law.
+
+For $J\subseteq[K]$ set $j=|J|$ and prescribe the inclusion forms
+\begin{equation}\label{eq:disform}
+ A_J[F]=(G V(z))^{-j}
+    \prod_{p>z}\frac{1-j/p}{(1-1/p)^j}
+           \E[|F|^2\mid\text{no label in }J\text{ occurs}].
+\end{equation}
+All primes in the infinite product are ordinary primes. The conditioning uses only primes through $y$. This is the normalized leading density with all the candidate shifts distinct modulo each prime above $z$. The quantities are exact definitions here. In particular we are not claiming a prime-tuple asymptotic for actual shifts.
+
+\begin{theorem}\label{th:discrete}
+Let $R_X(q)$ be the minimum support bound for a positive operator completion of \eqref{eq:disform} through order $q$. For $q\ge1$ with $q/L\to a\in[0,\infty)$,
+\[
+                    R_X(q)=(b(a,\eta)+o(1))L .
+\]
+\end{theorem}
+
+We first construct a completion and prove a uniform estimate of the form \eqref{eq:insert}. The main issue is that deleting a single prime in the tensor description would usually lose mutual exclusion of different labels at that prime. We keep the exclusion exactly and show that imposing it costs a vanishing fraction of the available log size.
+
+\sect{Thinning and the exact joint factors}\label{sec:thinning}
+Call a label clean if it never occurs among the categorical variables. Mark only clean labels. Independently of the variables, draw a subset of $[K]$ whose probability of including a given set of $j$ labels is
+\[
+ t_j=\xi^j\prod_{p>y}\frac{1-j/p}{(1-1/p)^j},
+       \qquad \xi=\frac{1}{G V(y)}.
+\]
+Take its intersection with the clean set. Mertens' product theorem gives $\xi\to e^{\gamma_{\!E}}\eta<1$, where $\gamma_{\!E}$ is Euler's constant. This is the reason for the restriction on $\eta$ here.
+
+Such a subset exists at large $X$. Uniformly for $0\le j\le K$, the product in $t_j$ is $1+O(K^2/y)$ by expansion of its logarithm. Inclusion-exclusion gives the probability of one particular exact set $S$, $s=|S|$, as
+\[
+         \sum_{a=0}^{K-s}(-1)^a\binom{K-s}{a}t_{s+a}
+       =\xi^s(1-\xi)^{K-s}+O(2^K K^2/y).
+\]
+Since $K=o(G)$ and $\xi$ stays away from zero and one, the relative error is $O(e^{-cG})$ for some $c>0$. These numbers are positive and sum to one by finite inversion.
+
+The marked inclusion probability at $J$ is $t_j\prod_{z<p\le y}(1-j/p)$. This equals the factor in front of the expectation in \eqref{eq:disform}. Multiplication by the exact outcome indicators followed by compression to $\HH_X$ therefore gives positive operators $D_S$ satisfying all the desired marginals. In the proof of \eqref{eq:insert}, we may instead take independent thinning with probability $\xi$ at each label. Every outcome form is then changed by a relative factor $1+O(e^{-cG})$ in both operator orders, by the pointwise comparison on the underlying finite space.
+
+\para{Condition on $S$ being clean.}
+There remain $k=K-s$ candidate labels. At one prime $p$ each remaining positive label now has probability $1/(p-s)$. On this new product space the restricted $F$ still has log support at most $\eta G$. To form $D_S$, multiply its squared modulus by the probability of accepting all $S$ and rejecting every other clean label, and integrate. For $D_{S\cup\{i\}}$ change just the rejection at $i$ to an acceptance. The common probability of $S$ being clean, and the factor $\xi^s$, cancel in the comparison. We may assume $k\ge1$.
+
+\sect{Embedding the categorical variables}\label{sec:embedding}
+At prime $p$ introduce $k$ independent bits of success probability $b_p=1/(p-K+1)$. Conditional on at most one success, the label of the unique success, or zero, has the required law because each nonzero label has probability $b_p/(1-b_p+k b_p)=1/(p-s)$. Put $\pi_p=\Pr(\text{at most one success})=1-O((K/p)^2)$. Embed a function $f$ of the categorical variable as
+\[
+    U_p f=\pi_p^{-1/2}\1_{\{\text{at most one success}\}} f(\text{label}).
+\]
+This is an isometry, including for integrals against functions of the bits restricted to the indicated event.
+
+Use the orthonormal basis formed by products of the centered functions $(b_p-X_i)/\sqrt{b_p(1-b_p)}$ of the bits $X_i$. Give degree $j$ at prime $p$ log size $j\log p$. Let $B_p$ be diagonal in this basis with eigenvalue $p^{\gamma j}$ at degree $j$, for a small fixed $\gamma>0$ with $\rho(1-\gamma)>\alpha$ and $2\alpha-\rho(1-2\gamma)<1$. Write $P_0,P_+$ for projection onto constants and their orthogonal complement in the categorical space. We claim
+\begin{equation}\label{eq:embed}
+ U_p^* B_p U_p\preceq
+        (1+C K^2 p^{-2+2\gamma})P_0+C p^\gamma P_+ .
+\end{equation}
+
+Indeed, put $a_p=b_p/(1-b_p)=1/(p-K)$. The coefficient on a set $A$ of $j$ bits is
+\[
+ \frac{(1-b_p)^k a_p^{j/2}}{\sqrt{\pi_p}}
+   \left(f(0)-\sum_{i\in A} f(i)+a_p\sum_{i\notin A} f(i)\right).
+\]
+For $f=1$ the parentheses have size $O(K/p)$ at $j=1$ and $O(j)$ for $j\ge2$. Summing the weighted squared coefficients of positive degree costs $O(K^2 p^{-2+2\gamma})$ since $K p^{-1+\gamma}=o(1)$.
+
+For any $f$, $|f(0)|^2\ll\|f\|^2$ and $\sum_{i>0}|f(i)|^2\le p\|f\|^2$. The middle sum in parentheses, squared and summed over $A$ of size $j$, costs at most $j\binom{k-1}{j-1}p\|f\|^2$. The other two terms together cost $O(\binom kj\|f\|^2)$. Thus the weighted sum for $j\ge1$ is $O(p^\gamma)\|f\|^2$. Use these two bounds separately on the constant and orthogonal parts for $B_p-I\succeq0$, bounding the square of a sum by twice the sum of squares. Adding the isometric contribution proves \eqref{eq:embed}.
+
+\sect{The cost of mutual exclusion}\label{sec:cost}
+Let $U=\bigotimes_p U_p$ and $F_S$ be the restriction of $F$ to labels avoiding $S$. Let $D$ index a component of the categorical product basis with nonconstant factors at every prime in $D$. One has $\sum_{p\in D}\log p\le\eta G$, hence $|D|\le\eta G/\log z=o(G)$. Tensoring \eqref{eq:embed} preserves operator order. On any such component the right side is bounded above by
+\[
+    C^{|D|}\exp\left(\gamma\eta G+C K^2\sum_{p>z} p^{-2+2\gamma}\right)
+       =\exp(\gamma\eta G+o(G)).
+\]
+Here take $2\gamma<1$. The last estimate uses $K^2 z^{-1+2\gamma}=o(G)$. Consequently, for any fixed $\delta>0$, the squared mass of $U F_S$ above total log size $(\eta+\delta)G$ is at most
+\begin{equation}\label{eq:tail}
+      e^{-\gamma\delta G+o(G)}\|F_S\|^2 .
+\end{equation}
+This holds uniformly in $S$ and $F$. It was unnecessary to assume that the full event of avoiding all collisions has probability near one.
+
+Group the independent bits by label. The orthonormal basis for one label is indexed by a squarefree product $d$ of primes between $z$ and $y$. Its log size is $\log d$. In these coordinates the one-label acceptance form is $vv^*$, with
+\[
+ v_d=\sqrt{\xi\pi_0}\prod_{p\mid d}(p-K)^{-1/2},
+ \quad \pi_0=\prod_{z<p\le y}(1-b_p),\qquad \|v\|^2=\xi .
+\]
+Indeed all bits of that label must be zero, at which point each centered basis factor equals $\sqrt{a_p}$. Rejection has form $I-vv^*$. This follows on the full product of independent bits, since the isometry already imposes the mutual exclusions.
+
+In increasing order of $d$, take the upper triangular Cholesky factor $T$ with $T^*T=I-vv^*$. Set $w=(T^{-1})^*v$. Then for every $R\ge1$,
+\begin{equation}\label{eq:prefix}
+   \sum_{d\le R}|w_d|^2=\frac{V_R}{1-V_R},
+                 \qquad V_R=\sum_{d\le R}|v_d|^2 .
+\end{equation}
+The leading principal block uses the leading triangular block of $T$, and $T^*w=v$ solves for the initial coordinates first. Inverting the rank-one perturbation on that block gives \eqref{eq:prefix}.
+
+\sect{A uniform bound for the discrete contractions}\label{sec:discreteupper}
+We have $\pi_0=(1+O(K/z))V(y)/V(z)$ by the local factors. Also
+\[
+ \sum_{d\le R}\prod_{p\mid d}\frac1{p-K}
+ \le (1+O(K/z))\sum_{\substack{n\le R\\(n,\prod_{p\le z}p)=1}}\frac1n .
+\]
+On the left the products are squarefree as above. Expand $1/(p-K)=1/p+K/[p(p-K)]$ and extend the sum in the second factor to its Euler product. The rough harmonic estimate in \cite[Section 8]{companion}, with the same proof before removing square factors, now shows that for fixed $0<\epsilon<1-\alpha$ and $0\le t\le\eta+\delta$,
+\[
+      V_{\exp(tG)}\le(1+o(1))t+O(G^{-1+\epsilon}).
+\]
+Use the trivial harmonic bound below $tG=G^{\epsilon/2}$. The factor $1/V(z)=O(L_0)$ is absorbed in this error. In addition $V_R\le\xi<1$ uniformly away from one. By \eqref{eq:prefix}, the corresponding sum for $w$ is bounded above by $(1+o(1))t+O(t^2)+O(G^{-1+\epsilon})$. Thus partial summation, with $h=1/(KL)$, yields
+\[
+     \sum_{\log d\le(\eta+\delta)G}
+       \frac{|w_d|^2}{(\log d)/G+h}\le (1+o(1)) L .
+\]
+Indeed $\log(1/h)=L+\log L$ and $G^{-1+\epsilon}/h=o(1)$.
+
+Set $Z=T^{\otimes k} U F_S$. Up to the common factor from Section~\ref{sec:thinning}, the rejection form is $\|Z\|^2$, and the sum of single insertions is $\sum_i\|J_i Z\|^2$ for the contractions against $w$. The operator $T$ is a contraction and the upper triangular choice can only lower the log size. The mass of $Z$ above the cutoff in \eqref{eq:tail} is negligible even relative to $\|Z\|^2\ge(1-\xi)^k\|F_S\|^2$.
+
+On the low part apply Cauchy--Schwarz in each coordinate with weight $(\log d)/G+h$, then sum over the coordinates. These weights sum to at most $\eta+\delta+Kh$. On the high part use $\|w\|^2=\xi/(1-\xi)=O(1)$, and combine by the triangle inequality in the direct sum. This proves \eqref{eq:insert} with $\lambda=(\eta+\delta+o(1)) L$. Restore the exponentially small relative change of thinning and apply Propositions~\ref{prop:scalar} and \ref{prop:transfer}. Letting $\delta\downarrow0$ gives the required upper limit.
+
+\sect{Matching the discrete lower bound}\label{sec:discretelower}
+For completeness we specify how the moment estimate in the companion proof yields the reverse inequality. Use the divisor weight $F$ in \cite[Sections 23--29]{companion} with empty core, no external sites, $K$ equal profiles and total log size $\eta G$. This is a vector of $\HH_X$. The labels are the categorical variables from Section~\ref{sec:discrete}. Normalize $F$ to unit norm and let $Y$ count the hits of an arbitrary completion on this vector.
+
+For any fixed $c>1$ put $v'=cK\log K/\eta$ in the profiles. For each fixed $D>0$, uniformly through order $q=O(L)$, the calculation gives
+\[
+      \E (Y)_i=\lambda_1^i(1+P_D(i)+O_D(G^{-D})),
+      \qquad \lambda_1\sim\eta L/c .
+\]
+Here the degree of $P_D$ is bounded and its coefficients are $O_D(G^{-c_0})$ for a fixed $c_0>0$. Only the product-model part of the cited calculation enters. Indeed the matrix with the large-prime singular factor built into it, equation (22) there, is precisely the local factor of \eqref{eq:disform}. Neither a progression estimate nor the transfer to prime samples is used. That proof uses $\eta$ only as a fixed positive support bound in its model calculations. Its proof of the polynomial error applies to every fixed bound on $i/L$.
+
+If $a=0$ the mean already gives the result as $c\downarrow1$. For $a>0$, fix $\tau>0$, $b_0\ge0$, and $\delta>0$ with $b_0+2(1+\delta)(\eta/c)\tau^2<a$. Set $u=\lfloor b_0 L\rfloor$, $m=\lceil(1+\delta)\lambda_1\tau^2\rceil$. Weight the count by
+\[
+       (Y)_u\left(\sum_{j=0}^m \tau^j[z^j]e^{-\lambda_1z}(1+z)^{Y-u}\right)^2 .
+\]
+The proof of equation (25) in \cite[Sections 30--31]{companion} applies verbatim to these factorial moments. The normalization is positive and the new mean is $u+(1+o(1))\lambda_1(1+\tau)^2$. Only moments through $u+2m+1\le q$ enter. Hence $\liminf R_X(q)/L\ge b_0+(\eta/c)(1+\tau)^2$. Let $c\downarrow1$ and $\delta\downarrow0$, approaching $\tau=\min(1,\sqrt{a/(2\eta)})$ and $b_0=a-2\eta\tau^2$ with strict slack. This gives $b(a,\eta)$ and proves Theorem~\ref{th:discrete}.\hfill$\square$

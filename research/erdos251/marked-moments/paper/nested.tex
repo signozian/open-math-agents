@@ -1,0 +1,88 @@
+\sect{A second use of the congruent runs}\label{sec:nested}
+Here is a consequence for related integer bases that makes the role of the gap bound explicit. Write
+\[
+             S_B=\sum_{n\ge0}p_n B^{-n-1},\qquad B\in\NN,\quad B\ge2 .
+\]
+Here $B$ denotes the base, independently of the earlier notation for an exceptional prime. The original problem has $B=2$. This section gives a quantitative result at much larger bases.
+
+\begin{theorem}\label{th:bigbase}
+Fix an integer $B\ge 2^{18000}$. If $S_B$ is rational, then for every sufficiently large $X$ there are at least $X^{1-o(1)}$ prime gaps starting in $(X,3X]$ of size
+\[
+            \gg_B (\log X)^{\,0.095+(\log B)/6400}.
+\]
+In particular a Cram\'er-type bound $g_n\ll(\log p_n)^2$ implies irrationality for every such $B$.
+\end{theorem}
+The exponent on the right exceeds $2.044$ at the lower endpoint. No prime-tuple conjecture is used. The Cram\'er-type upper bound itself is open.
+
+\para{Placement.}
+Write $G=\log X$ and $L_0=\log G$. We use ten ordered groups of sites to the left of the even integer $h=4G^{0.995}+O(1)$. For group $j=1,\ldots,10$ put
+\[
+ \nu_j=0.995-0.1(j-1).
+\]
+Use even positions $u$ satisfying $G^{\nu_j}\le h-u\le 2G^{\nu_j}$. For $j\le9$ put
+\[
+        \beta_j=\nu_j-0.096,\qquad
+        l_j=\lfloor\beta_j L_0/\log B\rfloor
+\]
+and require $B^{l_j}\mid h-u$. In the first nine groups there are $\gg G^{0.096}$ choices per group, allowing for evenness. In the last there are $\gg G^{0.095}$. In particular $\nu_{j+1}<\beta_j$.
+
+Take $K=\lfloor G^{0.092}\rfloor$, $z=G^{0.997}$ and $\eta=0.08$, $c=1.002$. We need $K/10+O(1)$ survivors in each group and no unwanted prime in the entire translated interval $[v+1,v+h]$.
+
+\sect{Obtaining two large groups}\label{sec:two}
+Use all the small primes through $z$ except the possible exceptional factor, as in Section~\ref{sec:unpositions}. First choose the odd class of $v$ and residues avoiding $-h$ at all prime divisors of $B$. For fixed $B$ these constraints cost a constant factor. In the last group retain only $u$ with $h-u$ divisible by $2B$, also at constant cost. At the other small primes through $L_0^6$ the progressions have invertible steps. The elementary Bonferroni count of \cite[Section 3]{companion} applies to each of the ten long progressions. The remaining random residues up to $z$ give simultaneous survivor counts by first and second moments. For two distinct sites the exceptional factors divide a difference of size $O(G)$, so their reciprocal sum above $L_0^6$ is $o(1)$. Each group has more than enough survivors. Now force all other sites in the interval to be composite by changing one prime in $[z/2,z]$ per hole. This cannot spoil any selected site.
+
+For the weight from Section~\ref{sec:runmoment} and an individual group count $Y$, we have
+\[
+   \mu=\E_wY\sim\frac{0.08\cdot0.092}{10\cdot1.002}L_0,
+       \qquad \E_wY^2\le\mu+(1+o(1))\mu^2/0.168 .
+\]
+The first assertion follows from Lemma~\ref{lem:positive}. For the pair upper bound apply the conditional averaging argument of \cite[Sections 50--51]{companion}, with the following explicit parameters. Require the first site $i$ to be prime. Average each local factor of the weight polynomial on label $j$ over the classes avoiding both $i$ and $j$, leaving its other values unchanged. At a prime at $j$ this leaves the polynomial unchanged. Multiply by the normalized sum over squarefree $d\le X^{0.168}$ with only allowed factors above $z$ and $\omega(d)\le L_0^2$, using local factors $(1-(p-1)\1_{p\mid v+u_j})/(p-2)$. The normalizer is the sum of $\prod_{p\mid d}1/(p-2)$, asymptotic to $0.168\, GV$. On a prime at $j$ the normalized sum is one.
+
+The resulting nonnegative square has moduli at most $WX^{2(0.08+0.168)}=X^{0.496+o(1)}$ and the same coefficient bound as in Section~\ref{sec:conclude}. Use Lemma~\ref{lem:positive} with $0.496<\theta<1/2$. In the product model, conditional Jensen bounds the averaged square by the two-label conditional norm divided by the normalizer, as in the cited proof. The two-label norm ratio is $(1+o(1))(M_1^2/M_2)^2$ by the same calculation as \eqref{eq:onemark}, with four untied slots in place of two. This yields the stated second moment.
+
+\sect{The negative contribution and the exit}\label{sec:exit}
+Cauchy--Schwarz gives
+\[
+       \Pr_w(Y\ge L_0/6400)
+         \ge 0.168\,(1-L_0/(6400\mu))^2-o(1)>0.103
+\]
+for large $X$. The expected number of qualifying groups is greater than 1.03. With probability bounded below by a positive constant there are at least two, hence $X^{1-o(1)}$ successful translations by the pointwise weight bound.
+
+In one such translation let $j$ be the earlier of two qualifying groups. There are at least $l_j$ primes in it since $\beta_j/\log B<1/6400$. Start at its last $l=l_j$ primes, with $p_n$ the first of these. Put $H=v+h$ and let $t$ count all further primes up to $H$. Thus $t\ge L_0/6400$. Every later position up to $H$ is strictly below the pivot, at distance at most $2G^{\nu_{j+1}}$. The first such distance is at least $G^{0.095}$. Consequently
+\[
+ D=\sum_{i<t}\frac{H-p_{n+l+i}}{B^{i+1}},\qquad
+ \frac{G^{0.095}}B\le D\le\frac{2G^{\nu_{j+1}}}{B-1},\qquad
+                  B^{-l}D=o(1).
+\]
+The last assertion uses the strict exponent gap $\beta_j-\nu_{j+1}=0.004$.
+
+Put $V_a=\sum_{i\ge0}(p_{a+i}-H)B^{-i-1}$, writing $a$ for a rank in this paragraph. The first $l$ primes differ from $H$ by multiples of $B^l$, so for an integer $z_0$,
+\[
+                    V_n=z_0+B^{-l}(B^{-t}V_{n+l+t}-D).
+\]
+If $d S_B$ is integral, $d(B-1)V_n$ is integral. Since $V_{n+l+t}\ge0$ and $B^{-l}D=o(1)$, the parenthesis is nonnegative for sufficiently large $X$. Thus
+\[
+             V_{n+l+t}\ge B^t D\ge B^{-1}G^{0.095+(\log B)/6400}.
+\]
+The signed lattice calculation is formalized in \texttt{Nested251.terminal}. The theorem \texttt{Nested251.pinned} also gives the implication at $B=2$ if suitable configurations with an upper bound on the exit are ever proved there.
+
+\sect{How large a gap is needed?}\label{sec:gap}
+Let $a=n+l+t$ be the first prime rank after the pivot and put $J=\lceil 5G\rceil$. With $M=\max_{a-1\le i<a+J}g_i$ we have
+\[
+ 0\le p_{a+i}-H\le(i+1)M\qquad (0\le i\le J).
+\]
+The contribution beyond $J$ to $V_a$ is $O_B(X^2B^{-J})=o(1)$ by the quadratic prime bound and $a\le3X$ for large $X$. Thus $V_a\le M B/(B-1)^2+o(1)$ and at least one of the indicated gaps has the required order. By the prime number theorem the primes at these ranks lie in $(X,3X]$ for large $X$. Each chosen gap can arise from at most $J+1$ possible last ranks before the pivot, each allowing at most $h$ translations $v$. Dividing by this polylogarithmic factor proves Theorem~\ref{th:bigbase}.\hfill$\square$
+
+\begin{claimbox}
+The large-base result is separate from the open case $B=2$. At base two the first group in this argument would need substantially more hits than the one-prime weight guarantees. The construction gives no contradiction to rationality of the binary series.
+\end{claimbox}
+
+\para{A finite example for R2.}
+This example begins at zero-based rank $929038$ and uses six consecutive primes.
+\[
+ 14312257,\quad14312261,\quad14312269,\quad14312273,\quad
+ 14312281,\quad14312381 .
+\]
+The four internal gaps $4,8,4,8$ are all multiples of 4. Their total is 24, and the next gap 100 exceeds four times that total. The parameters $i=929038$, $j=929040$, $r=2$, $t=20$, $M=24$ give the modified comparison in Section~\ref{sec:open} with $A=3195660$ since $3195660\cdot21<4^{13}$. They do not give $A(t+1)^2<2^r$ even for $A=1$.
+
+The direct and segmented sieves in the test package reproduce this example independently. The larger scan covers 670,180,516 primes below $15\cdot10^9$. The scan is a finite check of the pattern, independent of the existence argument.
