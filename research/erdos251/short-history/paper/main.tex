@@ -1,0 +1,582 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath,microtype,booktabs,array,xcolor,enumitem,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{14273B}
+\definecolor{accent}{HTML}{006862}
+\definecolor{graytext}{HTML}{516478}
+\definecolor{pale}{HTML}{EFF7F5}
+\hypersetup{linkcolor=accent,urlcolor=accent,citecolor=accent,pdftitle={Short histories and the binary prime series},pdfauthor={signozian}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{graytext}ERD\H OS 251 \quad / \quad NUMBER THEORY}
+\fancyhead[R]{\small\sffamily\color{graytext}RESEARCH NOTE \quad 25 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{graytext}signozian \quad\textbar\quad Short histories and the binary prime series}
+\fancyfoot[R]{\small\sffamily\color{graytext}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\Large}{\thesection}{.65em}{}
+\titleformat{\subsection}{\color{accent}\sffamily\bfseries\large}{\thesubsection}{.7em}{}
+\titlespacing{\section}{0pt}{11pt}{6pt}
+\titlespacing{\subsection}{0pt}{9pt}{5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 1pt}
+\setlist{nosep,leftmargin=1.6em}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\SSS}{\mathfrak S}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\A}{\mathcal A}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\sect}[1]{\clearpage\section{#1}}
+\newtcolorbox{claimbox}{colback=pale,colframe=accent,boxrule=0pt,leftrule=2pt,arc=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,before skip=6pt,after skip=6pt}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\para}[1]{\par\textbf{#1}\quad}
+\linespread{1.23}\raggedbottom
+\emergencystretch=1.4em
+\newcommand{\II}{\mathcal I}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\fr}[1]{\left\{#1\right\}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\eul}{\mathrm e}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\bits}{\operatorname{bits}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\defi}{\operatorname{def}}
+\newcommand{\gam}{\gamma_{\mathrm E}}
+\newcommand{\ps}{\mathcal P}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\spec}{\mathcal S}
+\newcommand{\low}{\mathcal L}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\Ew}{\mathbb E_w}
+\newcommand{\coef}{\mathcal B}
+\newcommand{\EL}{\mathbb E_{\!0}}
+\newcommand{\En}{\mathcal E}
+\newcommand{\rot}[1]{\mathrm e\left(#1\right)}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Cont}{\mathcal C}
+\newcommand{\Pd}{\mathbb P_N}
+\newcommand{\Md}{\mathbb M_N}
+\newcommand{\gapclock}{\mathcal D}
+\begin{document}
+{\color{ink}\sffamily\bfseries\fontsize{24}{28}\selectfont
+Short histories and the binary\\prime series\par}
+\vspace{2pt}
+{\sffamily\color{graytext}signozian \enspace / \enspace Research on Erd\H os Problem 251\par}
+\medskip
+For an integer $m$, compute a score from the distances to the preceding primes. Compare its average on primes with its average on all integers. How far into the past must a test look to detect a rational binary sum?
+
+\begin{claimbox}
+Let $G$ be the average prime gap on the band and $L=\log_2 G$. If the series is rational, a bounded explicit score using the last
+\[
+                 k=\lfloor L-c\sqrt L\rfloor\quad(0<c<\sqrt2)
+\]
+prime positions produces a discrepancy $G^{-c^2/2+o(1)}$. The exponent is sharp among general increasing integer sequences of the same growth with rational binary sum.
+\end{claimbox}
+
+\begin{center}
+\includegraphics[width=.96\linewidth]{boundary.pdf}
+\end{center}
+
+The plot shows finite bounds at $L=4^2,5^2,\ldots,16^2$ under the scale assumptions of Section~\ref{sec:scale}. It does not measure the primes.
+
+\para{Open step.}
+A sufficiently small upper estimate for the score on the actual primes would prove irrationality. This estimate remains open. We also give a version testing fewer positions spread over a longer range.
+
+\sect{The two samples}\label{sec:samples}
+Write $p_0=2,p_1=3,\ldots$ and $g_n=p_{n+1}-p_n$. Define
+\[
+ S=\sum_{n\ge0}\frac{p_n}{2^{n+1}},\qquad
+ T_n=\sum_{j\ge0}\frac{g_{n+j}}{2^{j+1}},\qquad
+ W(n,k)=\sum_{j<k}2^{k-1-j}g_{n+j}.
+\]
+The pinned conjecture asks whether $2S$ is irrational, equivalently whether $S$ is irrational \cite{source}. We have
+\begin{equation}\label{eq:tail}
+  T_n\equiv 2^n S\pmod 1,\qquad 2^k T_n=W(n,k)+T_{n+k}.
+\end{equation}
+Indeed $T_n$ equals the discounted sum of prime positions starting at rank $n$, with first coefficient $1/2$, minus $p_n$.
+
+Let $N=2^j$ tend to infinity and put
+\[
+ I=(p_N,p_{2N}]\cap\mathbb Z,\qquad G=\frac{p_{2N}-p_N}{N},\qquad
+ L=\log_2 G.
+\]
+Given $p_n<m\le p_{n+1}$ put $h=m-p_n$. A rule $f(n,h)$ of length $k$ is a function of the offsets $m-p_n,\ldots,m-p_{n-k+1}$ with parameters fixed on the band. In particular it uses $h$ and the previous $k-1$ complete gaps. It does not receive the rank itself or the primality of $m$.
+
+For a complex rule define
+\[
+  D_n(f)= f(n,g_n)-\frac1G\sum_{h=1}^{g_n}f(n,h),\qquad
+   D(f)=\frac1N\sum_{n=N}^{2N-1}D_n(f).
+\]
+Thus $D(f)$ is precisely the prime mean minus the integer mean. The score can be evaluated from a completed band. Its use of $G$ is a common calibration for the two samples.
+
+\sect{A sufficient test below the usual length}\label{sec:main}
+Use $\rot{x}=\exp(2\pi\ii x)$ and define
+\[
+         \Psi(t)=\prod_{j\ge1}
+              \left(1+\left(\frac{2\pi t}{2^j}\right)^2\right)^{-1/2}
+                         \qquad (t>0).
+\]
+The product is positive. For an integer multiplier $d>0$, put
+\[
+        Q=2^k,\qquad a=d/Q,\qquad t=aG,\qquad
+        A=G(\rot a-1).
+\]
+Sections~\ref{sec:past}--\ref{sec:response} define the score $f$ and a complex number $S_*$, both computed without knowing $S$.
+
+\begin{theorem}\label{th:short}
+Fix $0<c<\sqrt2$ and set $k=\lfloor L-c\sqrt L\rfloor$. Let $d$ be any sequence of positive integers with $\log d=o(\sqrt L)$. If $dS$ is integral on every sufficiently late band, then
+\[
+   \frac{D(f)}{S_*}\longrightarrow1,\qquad
+   \frac{|S_*|}{|A|}\sim\Psi(t)=G^{-c^2/2+o(1)} .
+\]
+The rule $f/|A|$ is uniformly bounded and uses the last $k$ positions.
+\end{theorem}
+
+For a single schedule take $d$ to be the largest factorial at most $\sqrt L$ for large $L$. Every fixed integer eventually divides $d$. Thus an unbounded sequence of bands with $|D(f)|\le |S_*|/2$ suffices to settle Problem 251. A saving $|D(f)|/|A|\le G^{-b}$ for any $b>c^2/2$ suffices as well. One can use a real test by taking the real part after rotation by $\overline{S_*}/|S_*|$.
+
+\para{A slower reduction in length.}
+With $k=\lfloor L-L^{1/3}\rfloor$ and the factorial schedule, the same conclusion holds with $\Psi(t)=G^{-o(1)}$. In this case any fixed power saving in $G$ would suffice. All these arithmetic bounds remain to be proved.
+
+\sect{The phase from the preceding positions}\label{sec:past}
+Take $1\le k\le N$ and $G\ge1$. Put $W(n,0)=0$. The first rule is
+\[
+       B(n,h)=\rot{-a\big(2W(n+1-k,k-1)+h\big)}.
+\]
+In the rest of the comparison assume $dS$ is integral. Multiplying the second identity of \eqref{eq:tail} at rank $n+1-k$ and length $k-1$ by $2a$ gives
+\[
+             B(n,h)=\rot{a(2T_n-h)} .
+\]
+Write $Z_b(n)=\rot{bT_n}$ for real $b$. At the prime ending the gap we have $B(n,g_n)=Z_a(n+1)$. Inside the gap the value turns by the same angle at each integer. Summing the geometric progression gives
+\begin{align}
+ (\rot{a}-1)\sum_{h=1}^{g_n}B(n,h)
+     &= Z_{2a}(n)-Z_a(n+1),\notag\\
+             A D_n(B)&=(1+A)Z_a(n+1)-Z_{2a}(n).\label{eq:past}
+\end{align}
+This uses an identity after multiplication, so there is no division by a possibly vanishing difference of phases.
+
+\para{What has to be compared.}
+The right side of \eqref{eq:past} uses infinite tails. A direct approximation to $T_n$ by the preceding congruence class calls for a modulus large enough to dominate $dT_n$, typically of order $dG$. The new comparison permits $Q/G$ to tend to zero. It uses the expectation of the phase at two related frequencies. Neither phase is required to be close to one.
+
+To compute the comparison from earlier primes alone we evaluate the first few terms of a discounted sum when they have all entered the past. This costs a shift of $k$ ranks at the boundary of the sample. The auxiliary rules below account for the distribution of these finite sums, without assuming a law for the prime gaps.
+
+\sect{Accounting for each observed gap}\label{sec:response}
+For $b\in\{a,2a\}$ and $j\le k$ put
+\[
+ U_j(b,n)=\rot{b\,2^{-j}W(n-j,j)},\qquad
+ c_j(b)=G(1-\rot{-b/2^j}),\qquad B_j(b)=(1-c_j(b))^{-1}.
+\]
+For $G\ge1$, $|1-c_j|=|G\rot{-b/2^j}-(G-1)|\ge1$. Begin with $Q_0=1$ and the zero rule $R_0$. For $1\le j\le k$ define
+\begin{align*}
+ E_j(b,n,h)&=U_{j-1}(b,n)\rot{bh/2^j},\\
+ Q_j(b)&=B_j(b)Q_{j-1}(b),\\
+ R_j(b,n,h)&=B_j(b)\big(R_{j-1}(b,n,h)-c_j(b)E_j(b,n,h)\big).
+\end{align*}
+In particular $E_j(b,n,g_n)=U_j(b,n+1)$. The promised test and signal are
+\begin{align}
+       f &= A B-(1+A)R_k(a)+R_k(2a),\label{eq:test}\\
+       S_*&=(1+A)Q_k(a)-Q_k(2a).\label{eq:signal}
+\end{align}
+Here $B$ without a subscript denotes the first rule of Section~\ref{sec:past}. Every term uses at most the specified $k$ positions.
+
+\para{The finite identity.}
+Suppress $b$ in the notation. Summing the increasing phases on one gap gives
+\[
+       U_j(n+1)=B_j\big(U_{j-1}(n)-c_j D_n(E_j)\big).
+\]
+Put $C_0(n)=0$ and $C_j(n)=B_j(C_{j-1}(n)+U_{j-1}(n))$. Then $|C_j(n)|\le j$ and induction yields
+\begin{equation}\label{eq:forward}
+      U_j(n+1)=Q_j+D_n(R_j)+C_j(n)-C_j(n+1).
+\end{equation}
+This calculation is exact for any sequence of positive integer gaps. The geometric law with mean $G$ has characteristic function $B_j$ at frequency $b/2^j$. Here that function has arisen from an algebraic identity for an observed path.
+
+\sect{The finite comparison and the Lean target}\label{sec:finite}
+For $n\ge k$ define $L_b(n)=\sum_{j=1}^k Z_b(n-k+j)$. Then
+\begin{align*}
+ L_b(n+1)-L_b(n)&=Z_b(n+1)-Z_b(n+1-k),\\
+ U_k(b,n+1)&=Z_b(n+1-k)\rot{-b T_{n+1}/Q}.
+\end{align*}
+The second line differs from $Z_b(n+1-k)$ by at most $2\pi |b| T_{n+1}/Q$. Thus \eqref{eq:forward} expresses $D_n(R_k(b))$ as $Z_b(n+1)-Q_k(b)$ plus the forward difference of $C_k-L_b$ and this last error.
+
+Insert this in \eqref{eq:test} and use \eqref{eq:past}. The remaining $Z_{2a}$ terms form a boundary difference. Altogether
+\begin{equation}\label{eq:error}
+ \left|D(f)-S_*\right|\le
+ \frac{2\big((|1+A|+1)2k+1\big)}N+
+ (|1+A|+2)\frac{2\pi a}{QN}\sum_{n=N+1}^{2N}T_n .
+\end{equation}
+For a finite upper bound on the last sum take
+\[
+  H_N=p_{3N+1}-p_{N+1}+100(p_{3N+1}+8)^2\,2^{-N}.
+\]
+Indeed $\sum_{n=N+1}^{2N}T_n=p_{2N+1}-p_{N+1}+T_{2N+1}-T_{N+1}$ by telescoping. Bound the outstanding tail by its first $N$ gaps in full plus $2^{-N}T_{3N+1}$, and use the polynomial bound of \cite{window}.
+
+\begin{claimbox}
+\texttt{Phase251.finite\_comparison} proves \eqref{eq:error} with $H_N$, multiplied through by $N$. The parameter $G$ can be any real number at least one. If for every positive integer $D$ some multiple $d$ and one finite band have $|D(f)|$ plus this allowance below $|S_*|$, then \texttt{Phase251.phase\_pinned} gives the exact pinned theorem. Existence of those bands is still open.
+\end{claimbox}
+
+\sect{The size of the signal}\label{sec:size}
+Under the choices of Theorem~\ref{th:short}, $a=o(1)$, $t\to\infty$ and $\log_2 t=c\sqrt L+o(\sqrt L)$. First,
+\[
+       Q_k(2a)=B_0(a)Q_{k-1}(a),\qquad
+       |Q_k(2a)|\le(1+|c_k(a)|)|Q_k(a)|.
+\]
+Since $|A|\sim2\pi t$ and $|c_k(a)|\le 2\pi t/Q=o(1)$, we have $|S_*|/|A|\sim |Q_k(a)|$. More explicitly, the Lean file \texttt{PhaseGain} proves
+\[
+         |S_*|\ge (|A|-2-|c_k(a)|)|Q_k(a)|.
+\]
+
+Each factor has magnitude
+\[
+ |B_j(a)|=\left(1+4G(G-1)\sin^2(\pi a/2^j)\right)^{-1/2}.
+\]
+Replacing $G-1$ by $G$ and $\sin x$ by $x$ costs $O(k/G+a^2)$ in the logarithm by the Taylor estimate on this range. Restoring the factors after $k$ costs $O((t/Q)^2)$. Hence $|Q_k(a)|\sim\Psi(t)$. With $h_0=\log_2 t$, summing the terms before and after $h_0$ separately gives
+\[
+                   \log_2\Psi(t)=-h_0^2/2+O(h_0+1).
+\]
+Indeed for $j\le h_0$ each negative logarithm is $h_0-j+O(1)$ and the remaining sum is bounded.
+
+The prime number theorem gives $G\sim\log N$ and $H_N/(NG)\to2$. Dividing \eqref{eq:error} by $|A|$ gives an error $O(k/N+t/Q)=G^{-1+o(1)}$. This is $o(\Psi(t))$ since $c^2/2<1$. It proves the two asymptotics, including the stated slower schedule by the same calculation.
+
+\sect{A bounded rule and a fixed reduction in length}\label{sec:bounded}
+We justify the uniform bound on $f/|A|$. For $b=a,2a$ write $u=Gb$. The absolute coefficient sum in $R_k(b)$ is bounded by
+\[
+          \sum_{j=1}^k |c_j(b) B_j(b)|\prod_{l=j+1}^k |B_l(b)|.
+\]
+We have $|c_j B_j|=|B_j-1|\le2$. For $j\le\lfloor\log_2 u\rfloor$ the sine lower bound $\sin x\ge2x/\pi$ on $[0,\pi/2]$ gives $|B_j|\le1/2$ eventually. These terms are bounded by a geometric sum, since every later factor in this range supplies a factor at most $1/2$. For larger $j$ simply bound the summand by $|c_j|\le2\pi u/2^j$. This proves the bound, finishing Theorem~\ref{th:short}.
+
+\para{When $t$ stays bounded.}
+There is also a conclusion for any fixed reduction of the previous length. If $a\to0$ and $t$ stays in a compact subinterval of $(0,\infty)$, then $D(f)-S_*=o(1)$ under integrality and $S_*$ is bounded away from zero in magnitude. Indeed $1-c_0(a)=1+\overline A$ and
+\[
+   \frac{S_*}{Q_k(a)}
+      =\frac{(1+A)(1+\overline A)-1+c_k(a)}
+                 {1+\overline A}.
+\]
+The real part of $c_k(a)$ is nonnegative, and $|1+A|^2-1=(1-1/G)|A|^2$ stays bounded below by a positive constant. Also $|Q_k(a)|\sim\Psi(t)$. This covers $k=\lfloor L\rfloor-b_0$ with $b_0$ and $d$ fixed. The lower constant can be very small when $b_0$ is large.
+
+\para{Logical scope.}
+Only the specific rule in \eqref{eq:test} is at issue. Many other rules can already distinguish primes from arbitrary integers, for instance by testing parity. An estimate for an unspecified bounded rule does not give the required upper bound.
+
+\sect{How much can any such comparison detect?}\label{sec:model}
+For an increasing sequence of positive integers define the samples, heights and gap mean as before. Let $\Delta_k$ be the supremum of $|D(u)|$ over all complex rules of absolute value at most one that use only the last $k$ offsets. These may be arbitrary lookup tables on the observed tuples. This is the total absolute difference of the two empirical probability laws on tuples, with no factor $1/2$.
+
+\begin{theorem}\label{th:optimal}
+There exists a strictly increasing integer sequence $x_n\sim n\log n$ with integral sum $\sum x_n/2^{n+1}$ such that for every fixed $0<c<\sqrt2$, with $k=\lfloor L-c\sqrt L\rfloor$ as before,
+\[
+                \Delta_k\asymp\Psi(G/2^k)=G^{-c^2/2+o(1)} .
+\]
+The lower bound holds for every sequence of this growth with integral sum. The example on the upper side uses integers with no primality condition.
+\end{theorem}
+The lower bound is Theorem~\ref{th:short} with $d=1$. That proof works for every such sequence since the only growth facts used on the band are $G\sim\log N$ and an $O(N\log N)$ upper bound on the sum of the heights. Both follow directly from $x_n\sim n\log n$ and the dyadic discount.
+
+\para{An integer construction.}
+First fix a real parameter $g>2$. Let $W_i$, $i\ge0$, be independent with
+\[
+    \Pp(W_i=j)=(1-r)r^j,\quad j\ge0,\qquad r=(1-1/g)^2.
+\]
+Here the random variables $W_i$ are distinct from the integer words $W(n,k)$. Form
+\[
+  H_i=\left\lfloor\sum_{j=0}^\infty (1+W_{i+j})2^{-j}\right\rfloor ,
+  \quad a_i=2H_i-H_{i+1}.
+\]
+The sum has finite expectation and $H_i\ge2$. Taking the integer part commutes with halving followed by taking the integer part again, giving $H_i=1+W_i+\lfloor H_{i+1}/2\rfloor$. Thus $a_i=2(1+W_i)-(H_{i+1}\bmod2)>0$.
+
+\sect{The law of a finite string of gaps}\label{sec:prob}
+Fix $k$ and $Q=2^k$. For a prescribed string $y_0,\ldots,y_{k-1}$ of positive gaps the necessary condition on the final height is
+\[
+             H_k\equiv-\sum_{i<k}2^{k-1-i}y_i\pmod Q .
+\]
+This also suffices for integer recovery by backward substitution. Indeed taking the condition modulo two allows the final step, and dividing the remaining congruence by two allows induction. The input required at each index is $W_i=\lfloor(y_i-1)/2\rfloor$. The finite part of this recovery is proved in \texttt{IntegerPath}.
+
+Since $H_k$ depends only on inputs from index $k$ onwards, the probability of the string is exactly
+\begin{equation}\label{eq:wordlaw}
+   Q\,\Pp(H_k\text{ has the required residue})\prod_{i<k}p_b(y_i),
+   \quad p_b(2j+1)=p_b(2j+2)=\frac{(1-r)r^j}{2}.
+\end{equation}
+For $p_g(l)=g^{-1}(1-1/g)^{l-1}$, one has $p_b(l)/p_g(l)=1+O(1/g)$ uniformly for all $l\ge1$. We will show that if $k=\log_2 g-c\sqrt{\log_2 g}+O(1)$ with fixed $c>0$, then
+\begin{equation}\label{eq:uniform}
+               \max_z|Q\,\Pp(H_k\equiv z\bmod Q)-1|
+                   \le (2+o(1))\Psi(g/Q).
+\end{equation}
+
+\para{Why the geometric law appears.}
+For independent gaps of law $p_g$, the offsets seen at an endpoint and at an ordinary site have identical distributions after length normalization. Indeed
+\[
+                    g^{-1}\Pp(Y\ge h)=p_g(h)\qquad (h\ge1)
+\]
+for $Y$ of law $p_g$. The other $k-1$ complete gaps have their original independent laws. Thus a relative approximation in \eqref{eq:wordlaw} controls all bounded rules on those observations simultaneously.
+
+\sect{Fourier estimate for the terminal residue}\label{sec:fourier}
+Independently for each $j$ decompose $W_{k+j}=2^j V_j+R_j'$ with $0\le R_j'<2^j$. The geometric probabilities factor, so $V_j$ is independent of $R_j'$ and geometric on the nonnegative integers with ratio $r^{2^j}$. Consequently $H_k$ is the sum of all $V_j$ and an independent integer. The sums converge almost surely by the finite expectation of the original series.
+
+Put $\lambda=-\log(1-1/g)$. At the character $l/Q$ the Fourier magnitude of the terminal residue is at most
+\[
+  C_l=\prod_{j\ge0}\left(1+
+          \frac{\sin^2(\pi l/Q)}{\sinh^2(2^j\lambda)}\right)^{-1/2}.
+\]
+This follows by summing the geometric series for each $V_j$ and passing to the limit by bounded convergence.
+
+For $l=1$ compare with the factors of $\Psi(g/Q)$ indexed by $j+1$. Up to $2^j\le g/\sqrt Q$ the ratios inside the squares are
+\[
+    \frac{\pi g}{Q 2^j}
+     \left(1+O\left(g^{-1}+Q^{-2}+4^j/g^2\right)\right).
+\]
+The total logarithmic error is $o(1)$. The remaining factors of $\Psi$ cost $O(1/Q)$ in the logarithm and the corresponding factors of $C_1$ are at most one. Hence $C_1\le(1+o(1))\Psi(g/Q)$.
+
+For $2\le l\le Q/2$ the sine is at least $2l/Q$. For the first $\lfloor\frac12\log_2(g/Q)\rfloor$ factors, the ratio of the $l$th to the first harmonic factor is at most $1.7/l$ for large $g$, since $\sin(\pi/Q)/\sinh(2^j\lambda)$ tends uniformly to infinity there. Elsewhere the ratio is at most one. Summing the resulting powers over $l\ge2$ gives $o(C_1)$ in total. Fourier inversion and symmetry give \eqref{eq:uniform}.
+
+\sect{Passing to one deterministic sequence}\label{sec:deterministic}
+For $N=2^j$ set $g=\log N$. On the rank band $[N,2N)$ split the $N$ steps into $2^{\lfloor j/6\rfloor}$ equal groups. Within each group form equal pieces of length $b=2^{\lfloor j/3\rfloor}$. In each piece sample independently a stationary path as in Section~\ref{sec:model} for $b-2j$ steps, leaving $2j$ steps for joining.
+
+We record the existence of good samples in every sufficiently late band. The probability that any sampled height exceeds $j^3$ is $o(1)$. Indeed $\E\exp(H_i/(C g))=O(1)$ for a sufficiently large constant $C$, by Jensen with weights $2^{-h-1}$ and the geometric series. Apply the union bound. The same argument controls the first moment of a gap on the tail above $2j^3$ by $\exp(-\Omega(j^2))$.
+
+For any fixed word of $k\le2\log_2 j$ positive gaps at most $2j^3$, consider its frequency within each sampled piece, counting only starts with the whole word in the sample and dividing by $b-2j-k+1$. These frequencies are independent across pieces and bounded by one. The mean is the stationary probability. Within each group, Chebyshev bounds the probability of an error above $2^{-j/10}$ in the average by $O(2^{-3j/10})$, since there are at least $2^{j/2}$ pieces. The number of words over all these lengths is $\exp(O((\log j)^2))$. A union bound over the words and groups tends to zero.
+
+Fix one good collection for each band. The omitted word tails in the stationary law have negligible probability and negligible weighted mass, even when each word is multiplied by its last gap. For example, apply Cauchy--Schwarz using $\E a_i^2=O(g^2)$ and the exponential bound for exceeding $2j^3$ at any of the $k$ slots. The total absolute histogram errors in each group, with or without that multiplier, are $O(2^{-j/12})$ for large $j$ before joining.
+
+\sect{Joining the pieces and controlling every rule}\label{sec:join}
+Join any two sampled pieces by a positive-gap path between their endpoint heights $x,y\ge2$. Wait at $x$ by taking gaps $x$. Then use steps $h\mapsto2h-1$ until $y\le2h-1$ and use the gap $2h-y$ to reach $y$. This needs at most $O(\log j)$ moving steps, even to the next band, since $x,y\le(j+1)^3$. Choose the number of waiting steps to make exactly $2j$ connecting steps. The heights and gaps used are $O(j^3)$.
+
+Start with any positive integer $x_0$ and use the resulting gaps as successive increments, filling the finite beginning by waiting at the first height. The relation $a_i=2H_i-H_{i+1}$ gives $\sum x_i/2^{i+1}=x_0+H_0$ by telescoping, since the heights have at most polynomial growth.
+
+Words meeting the connecting steps or crossing a piece boundary cost $O((2j+k)j^3/b)$ in the normalized histogram with a last-gap multiplier. Thus both histogram errors are still $O(2^{-j/12})$ after harmless enlargement. In particular the mean gap in each group is $g+O(1)$, by the elementary formula for $a_i$. Any incomplete group costs $O(2^{j-\lfloor j/6\rfloor}j^3)=o(N)$ in length. Summing the bands and comparing $\log i$ with $j\log 2$ inside each band gives $x_n\sim n\log n$.
+
+Finally $G=g+O(1)$, so $\Psi(g/Q)\sim\Psi(G/Q)$, by the product formula or its logarithmic derivative of size $O(1+\log(g/Q))$ with respect to $\log g$. For $c<\sqrt2$ one has $k/g=o(\Psi(g/Q))$. By \eqref{eq:wordlaw} and \eqref{eq:uniform} both the endpoint and integer averages of any allowed rule differ by $O(\Psi(G/Q))$ from their independent geometric counterparts. For the integer average use the histogram weighted by the last gap and replace $g$ by $G$ in the normalization at a cost $O(1/g)$. The two geometric expectations agree. This proves Theorem~\ref{th:optimal}.
+
+The good samples were fixed for all the indicated word lengths at once, so the same sequence works for every fixed $c$ in the theorem.
+
+\sect{Fewer positions over a longer range}\label{sec:sparse}
+The preceding theorem measures the length of a consecutive history. A different question counts the number of positions read by a single rule. The ranks queried are fixed before evaluating the rule.
+
+\begin{theorem}\label{th:sparse}
+Fix $2/3<\beta<1$ and let $s=\log_2 G$, $k=\lfloor\beta s\rfloor$ and $J=\lceil2s^2\rceil$. Take the largest factorial $d\le\sqrt s$ and set $a=d/2^k$, $t=aG$. There is a specified probability mixture of real rules of absolute value at most one, each using at most $k$ offsets among the last $J$ primes. If $S$ is rational, their average discrepancy is at least
+\[
+                 2^{-((1-\beta)^2/2+o(1))s^2}
+\]
+on every sufficiently late band.
+\end{theorem}
+
+Evaluating a random member needs just the designated offsets. Computing the exact mean over the whole family can require all $J$ offsets. In particular the theorem does not reduce the maximum rank distance to $\beta s$. The unproved estimate is an upper bound on this specific mixture, not on every possible rule.
+
+\para{The comparison law.}
+Let $Y$ be geometric on the positive integers with mean $G$. For a bounded function $u$ define
+\[
+ v(h)=\E[u(Y)\mid Y>h],\qquad R(h)=u(h)-v(h).
+\]
+The conditional mean obeys $v(h-1)=u(h)/G+(1-1/G)v(h)$. Hence for every positive gap $g$,
+\begin{equation}\label{eq:clock}
+           R(g)-\frac1G\sum_{h=1}^g R(h)=u(g)-v(0).
+\end{equation}
+Also $\|R\|_\infty\le2\|u\|_\infty$. This identity holds with all earlier information treated as fixed parameters. It is what allows a test of a sum over many ranks to use very few positions on each individual gap.
+
+\sect{Replacing increments one at a time}\label{sec:replace}
+Let $F$ be a bounded function of a string of $J$ successive gaps. Write $\E_* F$ for its expectation at independent copies of $Y$ and put
+\[
+ \mathcal E(F)=\frac1N\sum_{i=N}^{2N-1} F(g_i,\ldots,g_{i+J-1})-\E_* F .
+\]
+For $1\le l\le J$, with the first $l-1$ gaps fixed, let $u(y)$ be the mean of $F$ with gap $l$ set to $y$ and all later gaps replaced by independent copies. Apply \eqref{eq:clock} to $u$. The right side is the difference between keeping $l$ actual gaps and keeping $l-1$. Summing these differences telescopes. We obtain a sum of $J$ discrepancies of rules bounded by $2\|F\|_\infty$.
+
+The $l$th discrepancy is initially on a band shifted forward by $l-1$ ranks. Bring it back to the common band at an error at most $4J\|F\|_\infty/N$ by \eqref{eq:clock}, which bounds each entire gap contribution even for a very long gap. Hence the total error is at most $4J^2\|F\|_\infty/N$.
+
+\para{Which ranks are needed?}
+Suppose $F$ depends only on $p_{i+j}-p_i$ for $j$ in a fixed set $U\subseteq[1,J]$. In the $l$th step the current gap follows $p_{i+l-1}$. Read the offsets of $p_i$, $p_{i+l-1}$ and the earlier selected $p_{i+j}$ with $j<l$. All other selected displacements are obtained in the conditional calculation by appending the hypothetical current gap and the independent later increments. Thus each rule needs at most $|U|+2$ preceding positions, at ranks no farther back than $J$.
+
+If $F$ uses simply the first $k$ consecutive gaps, the steps beyond $k$ vanish and at step $l\le k$ at most $l$ earlier positions are needed. This sharper count applies to the initial phase in the next section.
+
+\sect{The two characteristic functions}\label{sec:characteristic}
+Use the parameters of Theorem~\ref{th:sparse}. Let
+\[
+    F_-(i)=\rot{-a W(i,k)},\qquad
+    F_+(i)=\rot{a W(i,J)/2^J}.
+\]
+Both are functions of a string starting at $i$. By \eqref{eq:tail}, if $dS$ is integral, $F_-(i)=Z_a(i+k)$, and
+$|F_+(i)-Z_a(i)|\le 2\pi a\,2^{-J}T_{i+J}$. The band average of $T_{i+J}$ is $O(G)$ by the same telescoping estimate used for $H_N$, since $J=o(N)$. The prime-rank averages of the two functions therefore differ by $O(k/N+t2^{-J})$.
+
+Put $\psi(x)=\E\rot{xY}=(1-G(1-\rot{-x}))^{-1}$ and
+\[
+       Z=\prod_{j\ge1}\psi(a/2^j).
+\]
+The product converges since $|1-\psi(a/2^j)|\le2\pi t/2^j$. If $h_0=\log_2 t=(1-\beta+o(1))s$, then
+\[
+   |Z|=2^{-h_0^2/2+O(h_0+1)},\qquad
+        |\E_* F_+-Z|\le 2\pi t\,2^{-J}.
+\]
+The size estimate follows from Section~\ref{sec:size} with the infinite product, splitting at $h_0$. The sine approximation is uniform, and the logarithmic tail beyond $h_0$ is bounded.
+
+In contrast $\E_* F_-=\prod_{l=0}^{k-1}\psi(-2^l a)$. Put $v=v_2(d)$. For $0\le l<k-v$ the distance of $2^l a$ to an integer is at least $2^{l-k}$, giving $|\psi(-2^l a)|\ll 2^{k-l}/G$. Hence
+\[
+    |\E_* F_-|\le 2^{-((1-\beta)\beta+\beta^2/2+o(1))s^2}
+                    =o(|Z|).
+\]
+Thus rationality makes the two actual means almost equal while their independent references differ by $(1+o(1))|Z|$.
+
+\sect{A sparse approximation of the second phase}\label{sec:expansion}
+Write $P_j=p_{i+j}-p_i$. Summation by parts gives
+\[
+       2^{-J}W(i,J)=\sum_{j=1}^{J-1}2^{-j-1}P_j+2^{-J}P_J .
+\]
+Replace $P_j$ by $\min(P_j,Gs^6)$ in each factor of $F_+$. This changes nothing unless some gap in the string exceeds $Gs^3$, for large $s$. Let $B$ be the indicator of $g_i>Gs^3$. The average absolute error on actual strings is at most
+\[
+            2J\left(\frac1N\sum_{i=N}^{2N-1} B(i)\right)+O(J^2/N)
+\]
+by the union bound and endpoint shifts. Under the independent law the error is $O(J e^{-s^3})$.
+
+Choose fixed $\delta>0$ with $(2+\delta)(1-\beta)<\beta$. Set
+\[
+       m=\lceil h_0+9\log_2 s\rceil,\qquad r=\lceil(1+\delta)h_0\rceil .
+\]
+Keep the first $m$ factors intact. For the remaining positions $m+l$ write each clipped phase as $1+u_l$. Their deviations satisfy $|u_l|\le2^{-l}$ for all sufficiently large $s$, using the larger coefficient at $j=J$ as well. Expand the product and keep only subsets of at most $r$ deviations. Denote the resulting sum by $P$.
+
+Its terms have sum of sup norm bounds at most $\prod_{l\ge1}(1+2^{-l})\le e$. The discarded terms have total absolute value at most
+\[
+        2^{-r(r+1)}\prod_{l\ge1}(1+2^{r-l})
+                    \le 2^{-r(r+1)/2+O(1)}=o(|Z|).
+\]
+For the middle inequality factor out $2^{r-l}$ at $l\le r$ and bound the two convergent residual products. The finite inequality with an arbitrary scaling parameter at least one is proved in \texttt{SparseExpansion}.
+
+\sect{The specified mixture}\label{sec:mixture}
+Consider the real quantity
+\begin{equation}\label{eq:mixture}
+  \re\left(\frac{\overline Z}{|Z|}
+        \left(\mathcal E(F_-)-\mathcal E(P)\right)\right)+2J\mathcal E(B).
+\end{equation}
+Under rationality, for sufficiently large $N$, the absolute difference between the two empirical means before subtracting the independent references is at most
+\[
+          2J\left(\frac1N\sum_{i=N}^{2N-1} B(i)\right)+o(|Z|).
+\]
+The $B$ term in \eqref{eq:mixture} covers this loss. The independent references supply
+$\E_* P=Z+o(|Z|)$, $\E_* F_-=o(|Z|)$ and $J\E_* B=o(|Z|)$. Altogether \eqref{eq:mixture} is at least $(1-o(1))|Z|$.
+
+Apply Section~\ref{sec:replace} separately to each summand. For $F_-$ use the rule for consecutive gaps. Each term in $P$ needs at most $m+r+2\le k$ earlier positions. Take the indicated rotated real parts and include the minus sign in the rules for $P$. The last function $B$ uses one gap. The errors from aligning the bands total $O(J^2/N)=o(|Z|)$.
+
+\para{Normalization.}
+Use the following bounds $C$ on the original terms. Take 1 for $F_-$, $\prod_{l\in U}2^{-l}$ for a term with deviation set $U$, and $2J$ for the last singleton term. Each resulting rule has norm at most $2C$. Divide it by $2C$ and give it probability $2C/(16J)$. There are at most $J$ steps per term and only one for $B$, so the sum of bounds is at most $2J(1+e)+4J<16J$. Use the zero rule for the unused probability.
+
+The mixture depends only on the common band parameters. Its discrepancy is at least $|Z|/(32J)$ for large bands, proving Theorem~\ref{th:sparse}. The independent geometric law is used to specify and evaluate test functions. The actual prime gaps have not been assumed independent.
+
+\sect{A scale calculation with rational bounds}\label{sec:scale}
+Here is a way to check the finite comparison without evaluating small complex products in floating point. In this section take $d=1$, $G=2^{m^2}$, $k=m^2-m$, $Q=2^k$ and $t=G/Q=2^m$. Assume $N\ge G^3$ and $H_N\le3NG$. We do not assert that actual bands have exactly these means.
+
+Put $w=44t/7$. The inequalities $\pi<22/7$ and $\sin(\pi/Q)\ge2/Q$ give $|A|\ge4t$ and $|c_k|\le w/Q$. Therefore Section~\ref{sec:size} bounds $|S_*|/|A|$ below by
+\[
+       \left(1-\frac{2+w/Q}{4t}\right)
+       \prod_{j=1}^k(1+(w/2^j)^2)^{-1/2}.
+\]
+By \eqref{eq:error} the error divided by $|A|$ is at most
+\[
+   \frac{2}{G^3}\left(2k\left(1+\frac2{4t}\right)+\frac1{4t}\right)
+           +3\left(1+\frac3{4t}\right)\frac wQ .
+\]
+The table uses outward rounding. The test script checks the square-root bounds with integer arithmetic.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$\log_2 G$ & $k$ & Signal lower bound & Error upper bound\\
+\midrule
+$64$ & $56$ & $1.742835\cdot10^{-16}$ & $6.719031\cdot10^{-14}$\\
+$81$ & $72$ & $1.084142\cdot10^{-19}$ & $2.047491\cdot10^{-18}$\\
+$100$ & $90$ & $3.370342\cdot10^{-23}$ & $1.560969\cdot10^{-23}$\\
+$121$ & $110$ & $5.237517\cdot10^{-27}$ & $2.976223\cdot10^{-29}$\\
+$144$ & $132$ & $4.069058\cdot10^{-31}$ & $1.418914\cdot10^{-35}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At $m=10$ the lower bound first exceeds twice the error in the tested list $4\le m\le16$. This only separates two analytical quantities. It gives no observation of prime gaps at such sizes.
+
+\sect{Observed discrepancies on finite bands}\label{sec:data}
+The following data use the actual consecutive primes. For $N=2^j$, choose $d=1$ and $k=\lfloor\log_2 G\rfloor+l$. The entries are $|D(f)/S_*|$ rounded to three decimals. The full numerical data include both real and imaginary parts. The first rows sample all integers, as in the definition of the test.
+\begin{center}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Sample & $j$ & $l=-1$ & $l=0$ & $l=1$ & $l=3$\\
+\midrule
+All integers & 10 & 5.855 & 1.534 & 0.472 & 0.188\\
+ & 12 & 6.493 & 1.275 & 0.680 & 0.140\\
+ & 14 & 6.707 & 0.842 & 0.606 & 0.072\\
+ & 16 & 7.786 & 0.656 & 0.603 & 0.055\\
+ & 17 & 8.028 & 0.636 & 0.652 & 0.060\\
+\midrule
+Odd integers & 16 & 0.741 & 0.341 & 0.391 & 0.042\\
+ & 17 & 0.733 & 0.460 & 0.440 & 0.048\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The second version replaces $p_n$ by $(p_n-1)/2$ at positive ranks and uses the corresponding half-size gaps and mean. For $n\ge2$, $dS$ integral implies $d T_n/2$ integral by the preceding even gap. Thus the same argument applies on sufficiently late bands, since it only needs integrality at the observed ranks and their finite history.
+
+These cases illustrate sensitivity to the sample and the length of the history. In particular, the shorter histories at these sizes need not give small observations. No limiting claim follows from the table. With $d=1$, eventual integrality of $T_n$ would hold for any dyadic $S$. Other rational denominators require further multipliers. The script uses finite endpoint identities to evaluate the means efficiently and checks the direct integer-by-integer summation on separate exact integer paths.
+
+\sect{Verification and remaining work}\label{sec:checks}
+The Lean files use version 4.33.1 and the pinned project. They verify the finite comparison and its conditional implication for the primes without appealing to a distribution conjecture.
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.40\linewidth}>{\raggedright\arraybackslash}p{.56\linewidth}@{}}
+\toprule
+Modules & Finite results\\
+\midrule
+\texttt{CirclePhase}, \texttt{ForwardPhase} & Phase estimates and the forward comparison by telescoping on each gap.\\[4pt]
+\texttt{PastPhase}, \texttt{PhaseDelay} & Recovery under integrality, the finite delay and the omitted height.\\[4pt]
+\texttt{PhaseContrast}, \texttt{PhaseBudget}, \texttt{PhaseCriterion} & The signed comparison, endpoint and height budgets, and the implication to the pinned theorem.\\[4pt]
+\texttt{PhaseGain} & Nonvanishing of each response product and the lower bound on the signal.\\[4pt]
+\texttt{EndpointClock}, \texttt{SparseExpansion} & Geometric comparison on a single gap and the pointwise bound for product truncation.\\[4pt]
+\texttt{IntegerPath} & The reverse integer update and terminal congruence, including sufficiency.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\para{Analytic scope.}
+The asymptotic comparisons, the probability argument for the integer sequence and the application to sparse queries are paper proofs. They have not received independent peer review. The test suite also checks finite reverse probabilities, the geometric identity, sparse truncations and the two numerical tables.
+
+\para{The missing estimate.}
+The earlier pulse and two-bit tests \cite{pulse,bit} use longer histories and obtain different bounds. The present test trades signal size for a shorter history. A proof about actual primes must bound the specified discrepancy from above or supply some other arithmetic restriction. The integer example shows why the leading signal size cannot be increased in general using bounded tests of just the same offsets. It is not a counterexample to Problem 251.
+
+\sect{Notation and references}\label{sec:refs}
+\begin{center}
+\begin{tabular}{@{}p{.23\linewidth}p{.70\linewidth}@{}}
+\toprule
+Symbol & Meaning\\
+\midrule
+$G,L$ & Band mean gap and its base-two logarithm.\\[4pt]
+$k,Q$ & Number of previous positions read by the consecutive test and $2^k$.\\[4pt]
+$d,a,t$ & Denominator multiplier, frequency $d/Q$ and frequency in units of the mean gap.\\[4pt]
+$T_n,W(n,k)$ & Infinite discounted height and integer formed from the next $k$ gaps.\\[4pt]
+$B,E_j$ & Rule recovering the phase on the integer lattice and auxiliary rules for the forward sums.\\[4pt]
+$Q_j,R_j,C_j$ & Response product, linear combination of auxiliary rules and boundary term.\\[4pt]
+$f,S_*$ & Full test and its predicted complex response under the integrality assumption.\\[4pt]
+$\Psi$ & Size of the response at the scale $t$ after normalization.\\[4pt]
+$J$ & Largest allowed rank distance in the separate sparse comparison.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{5pt}
+\bibitem{source} \href{https://www.erdosproblems.com/251}{Erd\H os Problem 251}. \href{https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/251.lean#L34}{Pinned Lean statement}.
+\bibitem{window} signozian, \href{https://github.com/signozian/open-math-agents/tree/c897e30954886e17282c06917873f99a7a2fed77/research/erdos251/window-sieve}{Prime windows and finite tail estimates}. See \texttt{Remote.lean} and \texttt{Hybrid.lean}.
+\bibitem{pulse} signozian, \href{https://github.com/signozian/open-math-agents/tree/c2f910e7b688ce08d0464a6846a0d80ef706c5c7/research/erdos251/divisor-spectrum}{Small divisors and the prime binary series}.
+\bibitem{bit} signozian, \href{https://github.com/signozian/open-math-agents/tree/6ee6feb6ec1909d1aa8da50cc612c4c1343f8b30/research/erdos251/one-bit}{A two-bit test for the prime binary series}.
+\end{thebibliography}
+\end{document}
