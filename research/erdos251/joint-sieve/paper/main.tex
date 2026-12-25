@@ -1,0 +1,730 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath,microtype,booktabs,array,xcolor,enumitem,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{14273B}
+\definecolor{accent}{HTML}{006862}
+\definecolor{graytext}{HTML}{516478}
+\definecolor{pale}{HTML}{EFF7F5}
+\hypersetup{linkcolor=accent,urlcolor=accent,citecolor=accent,pdftitle={Joint sieve data and binary carries},pdfauthor={signozian}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{graytext}ERD\H OS 251 \quad / \quad NUMBER THEORY}
+\fancyhead[R]{\small\sffamily\color{graytext}RESEARCH NOTE \quad 25 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{graytext}signozian \quad\textbar\quad Joint sieve data and binary carries}
+\fancyfoot[R]{\small\sffamily\color{graytext}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\Large}{\thesection}{.65em}{}
+\titleformat{\subsection}{\color{accent}\sffamily\bfseries\large}{\thesubsection}{.7em}{}
+\titlespacing{\section}{0pt}{11pt}{6pt}
+\titlespacing{\subsection}{0pt}{9pt}{5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 1pt}
+\setlist{nosep,leftmargin=1.6em}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\SSS}{\mathfrak S}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\A}{\mathcal A}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\sect}[1]{\clearpage\section{#1}}
+\newtcolorbox{claimbox}{colback=pale,colframe=accent,boxrule=0pt,leftrule=2pt,arc=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,before skip=6pt,after skip=6pt}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\para}[1]{\par\textbf{#1}\quad}
+\linespread{1.18}\raggedbottom
+\emergencystretch=1.4em
+\newcommand{\II}{\mathcal I}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\fr}[1]{\left\{#1\right\}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\eul}{\mathrm e}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\bits}{\operatorname{bits}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\defi}{\operatorname{def}}
+\newcommand{\gam}{\gamma_{\mathrm E}}
+\newcommand{\ps}{\mathcal P}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\spec}{\mathcal S}
+\newcommand{\low}{\mathcal L}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\Ew}{\mathbb E_w}
+\begin{document}
+{\color{ink}\sffamily\bfseries\fontsize{24}{27}\selectfont
+Joint sieve data and binary carries\par}
+\vspace{3pt}
+{\sffamily\color{graytext}signozian \enspace / \enspace Research on Erd\H os Problem 251\par}
+\medskip
+Let $p_0=2,p_1=3,\ldots$ be the primes. Is $S=\sum_{n\ge0}p_n/2^{n+1}$ irrational? The unknown part of a finite expansion can change the digits one reads. We ask how much local information about primality would force a carry incompatible with rationality.
+
+\begin{claimbox}
+In a complete residue model on $\lfloor\log X\rfloor$ positions, with moduli up to $X^{1/2}$, the transition in the required tuple order is at
+\[
+                 (1-\tfrac12\log 2)\log_2\log X .
+\]
+Below it a single probability law fits all observations and allows all local rational phases. Above it a signed test forces a contradiction to bounded integer carries. Both statements require fixed slack in the leading coefficient.
+\end{claimbox}
+
+\begin{center}
+\includegraphics[width=.97\linewidth]{boundary.pdf}
+\end{center}
+
+\para{What this gives for primes.}
+Section~\ref{sec:real} gives a sufficient condition using one aggregate per order. It allows errors to cancel across tuples. Proving these estimates for actual primes remains open. The model theorem is a paper proof. Sixteen Lean modules check finite arguments and a conditional implication to the original target.
+
+\sect{Which observations are available?}\label{sec:model}
+Put $G=\log X$, $L=\log G$, $s=\log_2 G$ and $Y=X^\theta$ with $0<\theta<e^{-\gam}$ fixed. Here $\gam$ is Euler's constant. Let
+\[
+  H=G^{\alpha+o(1)}=o(G\log G),\qquad 0<\alpha\le1,\qquad
+  V(w)=\prod_{p\le w}(1-1/p).
+\]
+Take $H$ integral. A row $v$ is a residue modulo $D=\operatorname{lcm}(1,\ldots,\lfloor Y\rfloor)$. Let $\E_0$ denote uniform averaging over rows. The available sites are
+\[
+          A(v)=\{1\le i\le H:\gcd(v+i,D)=1\}.
+\]
+A law assigns probabilities to pairs $(v,T)$ with $T\subseteq A(v)$. A mark is a member of $T$. For an integer $q\ge1$ and every set $J$ of $j\le q$ sites we require
+\begin{equation}\label{eq:data}
+   \E[f(v)\1_{\{J\subseteq T\}}]
+     = t_j\,\E_0[f(v)\1_{\{J\subseteq A(v)\}}],\qquad
+   t_j=\frac{1}{(GV(Y))^j}\prod_{p>Y}\frac{1-j/p}{(1-1/p)^j}.
+\end{equation}
+An empty $J$ is allowed. The tests $f$ span all real linear combinations of congruence indicators with moduli at most $Y$. A different function may be used for every $J$. We call these the ordinary data.
+
+\para{Extra observations.}
+One can also give the observer every prime-power coordinate of $D$ at $p\le G^{20}$ free of charge. Allow any function of those coordinates together with the full coordinates at a set of larger primes whose product is at most $Y$, and take the real span. Call these the enlarged data. They include the ordinary ones.
+
+\para{Scope.}
+Equation~\eqref{eq:data} specifies a finite collection of moments. The law can change the unobserved correlations of $v$. In particular it need not be the uniform law for the full row, and no requirement places a representative near $X$. These distinctions matter for applications to primes.
+
+\sect{The two thresholds}\label{sec:results}
+Suppose $q/s\to a\in[0,\infty)$. Define
+\[
+   x=\frac{\alpha\theta\log 2}{2},\qquad
+   b(a,x)=
+   \begin{cases}
+   (\sqrt x+\sqrt{a/2})^2 & (a\le 2x),\\
+   a+2x & (a\ge 2x).
+   \end{cases}
+\]
+\begin{theorem}\label{th:cap}
+For either data set, the smallest integer $R$ for which a law exists with $|T|\le R$ almost surely is $(b(a,x)+o(1))s$.
+\end{theorem}
+
+For a list $y_0<\dots<y_m$ of marked sites write $g_i=(y_{i+1}-y_i)/2$. These are integers by the condition at 2. A local path with denominator $d\in\NN_{>0}$ consists of positive integers satisfying
+\begin{equation}\label{eq:path}
+                       h_{i+1}=2h_i-dg_i\qquad(0\le i<m).
+\end{equation}
+Its unscaled heights are $2h_i/d$. A list used in the next theorem is consecutive in the increasing order on $T$.
+
+\begin{theorem}\label{th:phase}
+Fix $\beta\ge1$.
+\begin{enumerate}[itemsep=4pt]
+\item If $a<\beta-2x$, there is a law for the enlarged data such that on every pair in its support every nonempty list admits a path for every $d$ and every initial residue $h_0\bmod d$. Its heights are between $2$ and $\max(H,G^\beta)$. Even $\lfloor\delta s\rfloor$ additional initial bits may be fixed for some $\delta>0$, by prescribing the class modulo $d2^{\lfloor\delta s\rfloor}$.
+\item If $a>\beta-2x$, there is a test using the ordinary data with positive expectation whose positive values force a list for which every path with $1\le d\le G^\delta$ has final height greater than $G^{\beta+\delta}$, for some $\delta>0$.
+\end{enumerate}
+\end{theorem}
+The same law works for all choices in part 1. A path can depend on the list, denominator and starting residue. We take no position on the transition at equality.
+
+\sect{Why the path matters}\label{sec:paths}
+Let $G_n=\sum_{i\ge0}(p_{n+i+1}-p_{n+i})2^{-i-1}$. The identity
+\[
+ G_n=\sum_{i\ge0}p_{n+i}2^{-i-1}-p_n
+ \quad\text{gives}\quad
+       G_n\equiv 2^n S\pmod 1,\qquad
+       2G_n=p_{n+1}-p_n+G_{n+1}.
+\]
+Thus $dS\in\mathbb Z$ would imply $dG_n\in\mathbb Z$ and, for $n\ge2$, $dG_n/2\in\mathbb Z$ by the even gaps. For a list of consecutive primes, $h_i=dG_{n+i}/2$ then satisfies \eqref{eq:path}. The pinned statement indexes from zero with denominator $2^n$, and so concerns $2S$. Multiplication by two preserves rationality in both directions.
+
+\para{Lift of a residue.}
+For any starting value $u$ let $h_i(u)$ be obtained by \eqref{eq:path} without a sign constraint. Direct induction gives
+\[
+                    h_i(u+Mk)=h_i(u)+2^i Mk .
+\]
+Given a starting class $u\bmod M$ with $M>0$, its first attainable endpoint at least $A\in\mathbb Z$ is exactly
+\[
+                     A+(h_m(u)-A)\bmod (M2^m),
+\]
+where only the parenthesized difference is reduced. This choice works irrespective of the factorization of $d$. Once this endpoint is chosen, each earlier value is the average of the next one and $dg_i$.
+
+Since $4x<1$, one has $b(a,x)<\beta$ in part 1 of Theorem~\ref{th:phase}. Choose $\delta>0$ so that $b(a,x)+2\delta<\beta$. For the law in Theorem~\ref{th:cap}, put $M=d2^{\lfloor\delta s\rfloor}$ and $A=d\lceil G^\beta/8\rceil$. Uniformly for $m\le |T|$, $M2^m=o(dG^\beta)$. The chosen final height lies between $2$ and $G^\beta$. Backward averaging gives the asserted bounds throughout, including all subwindows of this path. This proves part 1, conditional for now on Theorem~\ref{th:cap}.
+
+\sect{A finite construction of the law}\label{sec:finite}
+Let $\Omega$ be a finite row space, $\U$ a linear space of real tests containing the constants and $C_S\subseteq\Omega$ the rows allowing all marks in $S$. Thus $C_T\subseteq C_S$ if $S\subseteq T$. Write $D_S(f)$ for the integral of $f$ on the exact outcome $S$ of a given law. Let $\lambda>0$. Assume
+\begin{equation}\label{eq:ins}
+  \sum_{i\notin S} D_{S\cup\{i\}}(f)\le\lambda D_S(f)
+   \quad\text{for } f\in\U,\quad f|_{C_S}\ge0 .
+\end{equation}
+The positivity requirement is local to $S$. We show that all the inclusion integrals up to order $q$ then have a common representing law with at most $R$ marks, where $R\ge q$ and
+\begin{equation}\label{eq:gate}
+    (1+t)(q-1+2\lambda t)\le 2tR \quad\text{for some }0<t\le1.
+\end{equation}
+There are $H$ possible sites. Put $w_j=\lambda^j/j!$. The scalar calculation in \cite[Sections 2--3]{marked}, verified there in Lean, says that \eqref{eq:gate} implies
+\begin{equation}\label{eq:scalar}
+  \sum_{j\ge0}w_jP(j)\ge0
+  \quad\text{if }\deg P\le q,\quad P(0),\ldots,P(R)\ge0 .
+\end{equation}
+
+\para{Using the same table for all tests.}
+There exist real numbers $a_{nj}$ for $R<n\le H$ and $0\le j\le R$ with
+\begin{align}
+   \sum_{j=0}^R a_{nj}P(j)&=P(n) \quad(\deg P\le q),\label{eq:table}\\
+   \sum_{R<n\le H} w_n(-a_{nj})_+&\le w_j.\label{eq:pay}
+\end{align}
+This finite statement was used for operator-valued moments in \cite{marked}. Here we include the proof, now checked in Lean, as its simultaneous nature is essential. The case $H\le R$ needs no change to the original law.
+
+\sect{One polynomial for every constraint}\label{sec:dual}
+Fix prices $c_j\ge0$. Among all polynomials of degree at most $q$ with $0\le P(j)\le c_j$ on $0,\ldots,R$, choose $P_*$ minimizing the value at $R+1$. Such a minimum exists by compactness in the coordinates of the first $q+1$ values.
+
+\para{The minimum is simultaneous.}
+For another feasible $P$, put $D=P-P_*$. If $D$ is negative anywhere beyond $R+1$, it has a root $u\ge R+1$. Divide by $u-X$ and remove any remaining factors $R+1-X$. The resulting $Q$ is nonzero at $R+1$, has degree at most $q-1$ and has the signs of $D$ on the grid. One of $Q,(R-X)Q$ is negative at $R+1$. At each grid point its value is a nonnegative multiple of $D(j)$. Adding a sufficiently small positive multiple of this direction to $P_*$ preserves all constraints, a contradiction. Thus $P_*(n)\le P(n)$ for all integers $n>R$. In particular $P_*(n)\le0$ there.
+
+\para{A positive functional.}
+For $H>R$, take inputs $(P_n,c)$, with one polynomial of degree at most $q$ for each $R<n\le H$. Map them to the table of pairs
+\[
+                 (P_n(j),\, c_j-P_n(j))\qquad (0\le j\le R).
+\]
+When all entries are nonnegative, the functional
+\[
+                \sum_{j\le R} w_j c_j+\sum_{R<n\le H}w_n P_n(n)
+\]
+is at least $\sum_{j\le H}w_jP_*(j)$, hence nonnegative by \eqref{eq:scalar} and the sign of the deleted tail. It therefore descends to a positive functional on the image. The image contains the constants by using $P_n=1,c_j=2$. Positive extension in finite dimensions gives nonnegative coefficients $u_{nj},v_{nj}$ representing it on the two entries. Testing one $P_n$ or one $c_j$ at a time yields \eqref{eq:table}--\eqref{eq:pay} with $a_{nj}=(u_{nj}-v_{nj})/w_n$.
+
+\sect{Preserving all joint observations}\label{sec:redistribute}
+For $|S|=j\le R$, iteration of \eqref{eq:ins} gives
+\[
+ \sum_{T\supseteq S,\ |T|=n}D_T(f)
+       \le\frac{\lambda^{n-j}}{(n-j)!}D_S(f),\qquad n\ge j .
+\]
+Each extension is counted in $(n-j)!$ orders and the permitted row sets are nested. Define, on $\U$,
+\[
+   M_S=D_S+\sum_{R<n\le H}\frac{a_{nj}}{\binom nj}
+                 \sum_{T\supseteq S,\ |T|=n}D_T,\qquad
+   M_S=0\ \text{for }|S|>R .
+\]
+For $f$ nonnegative on $C_S$, the possible loss is bounded by
+\[
+       D_S(f)\sum_{R<n\le H}\frac{w_n}{w_j}(-a_{nj})_+\le D_S(f).
+\]
+Thus $M_S$ is positive on these tests. It vanishes on tests identically zero on $C_S$, by applying the same assertion to both signs. Restrict the test space to $C_S$ and extend this functional positively using the constant function. Evaluating on singletons gives a nonnegative measure supported on $C_S$. If $C_S$ is empty take the zero measure.
+
+For $J\subseteq T$, $h=|J|\le q$, $n=|T|>R$, the coefficient of $D_T$ in $\sum_{S\supseteq J} M_S$ equals
+\[
+   \sum_{j=h}^R a_{nj}\frac{\binom{n-h}{j-h}}{\binom nj}
+      = \sum_{j=0}^R a_{nj}\frac{\binom jh}{\binom nh}=1
+\]
+by \eqref{eq:table}. For $J\not\subseteq T$ it is zero. This proves preservation of all inclusion integrals, including total mass.
+
+\begin{claimbox}
+The formulas for $M_S$ may create negative entries if evaluated pointwise on the original space. The extension on $C_S$ is what gives an actual probability law with the required tests.
+\end{claimbox}
+
+\sect{Starting from the complete residue law}\label{sec:initial}
+We construct a starting law for \eqref{eq:data}. First, for every row the number of sites surviving the primes through $H$ is at most
+\[
+               K=\left\lceil C H/\log H\right\rceil
+\]
+for an absolute constant $C$ and large $H$. For a short proof take $U=H^{1/6}$, $W_0=\sum_{r\le U}\mu^2(r)/\varphi(r)$ and
+\[
+  y_r=\frac{\mu(r)}{\varphi(r)W_0},\qquad
+  b_d=d\sum_{\substack{r\le U\\d\mid r}}\mu(r/d)y_r .
+\]
+Then $b_1=1$, $|b_d|\le d$, and $\sum_{d\le U,\ r\mid d}b_d/d=y_r$ by inversion. Sum $(\sum_{d\mid v+i,\ d\le U}b_d)^2$ over the interval. The bound is
+\[
+    H\sum_{d,e\le U}\frac{b_db_e}{[d,e]}+O(U^4)
+     =H\sum_{r\le U}\varphi(r)y_r^2+O(U^4)
+     =H/W_0+O(U^4).
+\]
+Here $W_0\gg\log U$ by summing $1/r$ over squarefree integers, discarding square multiples at a cost at most $\sum_{n\ge2}n^{-2}<1$ times the full harmonic sum. In particular $K=o(G)$ and $\log K\sim\alpha L$.
+
+\para{Exact thinning.}
+Take $v$ uniform. Write $\xi=(GV(Y))^{-1}$ and $r=1-\xi$. Both stay bounded away from zero by Mertens' theorem \cite{mertens} and the range of $\theta$. For $j\le K$ the product in \eqref{eq:data} is $1+O(K^2/Y)$, by expanding the logarithm. Given the row, for each $S\subseteq A(v)$ of size $j$ use probability
+\[
+  \sum_{l=0}^{|A(v)|-j}(-1)^l\binom{|A(v)|-j}l t_{j+l}
+      =\xi^j r^{|A(v)|-j}\big(1+O(e^{-cG})\big)
+\]
+for some fixed $c>0$. Indeed the absolute error is $O(2^K K^2/Y)$ and $K=o(G)$. These probabilities are positive, sum to one and give \eqref{eq:data} by finite inversion.
+
+\sect{The insertion inequality}\label{sec:insert}
+Fix $S$, $j=|S|$ and an enlarged test $f$ nonnegative when $S$ is clean, meaning $S\subseteq A(v)$. Every exact outcome entering \eqref{eq:ins} is supported there. Thus the relative error in Section~\ref{sec:initial} allows us to work with independent thinning of parameter $\xi$. We may also assume this clean event has positive probability.
+
+Freeze all prime-power coordinates at primes through
+\[
+          z_0=\exp\left(\max\left(20L,\frac{\log Y}{K\log K}\right)\right)
+\]
+and restrict to assignments keeping $S$ clean. There remain $k\le K$ sites outside $S$ still active. For $z_0<p\le Y$, each active site has its own residue at $p$ since $p>H$. Conditional on $S$ staying clean, record the site hit by $p$ as $L_p$, or use zero if no active site is hit. Independently for each $p$ a specified site has probability $b_p=1/(p-j)$. Zero has probability $1-kb_p$.
+
+Average the remaining row information conditional on these labels. The resulting $f$ is nonnegative and in the span of functions of sets of primes of product at most $Y$. The averaging acts coordinate by coordinate. Denote expectation over these labels by $\E_c$ and the number of active sites hit by no label by $R_0$. Up to common constants the exact mass of $S$ is $Z=\E_c[f r^{R_0}]$. Summing the one-site extensions multiplies the integrand by $\xi R_0/r$. Ignore rows with $Z=0$ or $k=0$.
+
+\begin{proposition}\label{prop:ins}
+Uniformly over the preceding choices,
+\[
+              \frac{\E_c[f r^{R_0}R_0]}{Z}
+               \le r\left(\frac{e^{-\gam}}2+o(1)\right)\log K .
+\]
+\end{proposition}
+Since $\xi\sim e^\gam\theta$, this implies \eqref{eq:ins} with $\lambda=(\theta/2+o(1))\log K$. The factor $r$ is necessary to cancel the rejection probability in the insertion ratio.
+
+\sect{A biased test for an empty column}\label{sec:biased}
+We use the column construction of \cite[Sections 2--9]{hankel}. Here we specify the facts needed and the change for $r^{R_0}$. Take independent bits of probabilities $b_p$ in one column. Put
+\[
+ a_*=\prod_{z_0<p\le Y}(1-b_p)\sim\frac{\log z_0}{\log Y},
+ \qquad \log(1/a_*)\sim\log K,\qquad K a_*=o(\log K).
+\]
+The shift by $j$ changes the log product by $O(K/z_0)$. The other estimates follow directly from the two choices in the maximum defining $z_0$.
+
+Fix $0<w<1$. Use $N$ bands of successive primes, with $N$ nearest to $\log(1/a_*)/\log(1/w)$. Choose boundaries by splitting the log product as equally as possible. The largest step is $O(1/z_0)$, so each band is empty with probability $w+o(1)$ uniformly. The cost $\tau_l$ of a hit in band $l$ is the probability that this and all later bands are empty. For $p$ in band $l$,
+\[
+           \tau_l\le\prod_{p<p'\le Y}(1-b_{p'})
+               \le (1+o(1))\frac{\log p}{\log Y}
+\]
+by Mertens' theorem. Use $A$ for the indicator that the whole column is empty.
+
+Fix $m\ge1$ and independent Bernoulli variables $B_i$ of parameter $1-w$. Take $\epsilon>0$ and
+\[
+ c>\kappa=\frac{1-w}{w}\E\left[(1+\sum_{i=1}^m w^i B_i)^{-1}\right],
+ \qquad u=\frac{1}{(c+\epsilon)N}.
+\]
+The earlier construction gives real vectors $b$ indexed by the band outcomes, on a mesh $\Delta>0$ of length $D_1$ with $D_1\Delta=O(1)$. Conditional on any prescribed successes, coefficients at positive frequencies greater than the total cost of the prescribed bands have mean zero. With no prescription all positive coefficients have mean zero.
+
+\sect{Changing only the all-empty outcome}\label{sec:rescale}
+For clarity, the remaining column inputs from \cite{hankel} are as follows. For $1\le i,j\le D_1$, take the Hankel matrix $H_{ij}=b_{i+j-1}$ with missing terms zero and $B_i'=\sum_{j\ge i}b_j$. Uniformly in the outcome,
+\[
+       \|H\|=O(N^{-1/2}),\qquad \Delta\|B'\|_2^2=O(N^{-2}).
+\]
+The rational function supplied by that construction is
+\[
+ \Phi=(I+H)^{-1}B',\quad P(z)=1+(z-1)\sum_i\Phi_i z^{i-1},
+ \qquad F(s')=\frac{P(e^{\Delta s'})}{P(e^{-\Delta s'})}.
+\]
+It is holomorphic up to the boundary on $\re s'\ge0$, has modulus one on the imaginary axis and $F(0)=1$. Its unbounded exponential terms are $\sum_j b_j e^{j\Delta s'}$, with bounded remainder in this half-plane. The derivative satisfies
+\[
+ \tfrac12 F'(0)=\Delta\sum_j j b_j-\Delta\ip{B'}{(I+H)^{-1}B'}
+                 \ge uA-O(a_*/N).
+\]
+
+Now replace $b$ by $b/r$ on the all-empty outcome alone and rebuild $F$. The two norm estimates persist. The matrix is still a strict contraction for large $N$, so the same rational interpolation conclusions apply. On that outcome the linear term is divided by $r$ and the new energy is $O(N^{-2})$. Consequently the modified functions satisfy
+\begin{equation}\label{eq:slope}
+ F'(0)\ge (2u/r-O(N^{-2}))A-O(a_*/N).
+\end{equation}
+Also $F(s')=1+O(|s'|/N)$ on $|s'|\le1$ by Cauchy--Schwarz, since $\Delta\sum|\Phi_i|=O(1/N)$.
+
+The positive coefficients of $r^A F$ have the original expectations. Conditional on any hit the entire outcome is unchanged. This gives exactly the previous growth bounds for averages of $r^A F$.
+
+\sect{From competing labels to independent bits}\label{sec:kernel}
+At a prime $p$ use $k$ independent Bernoulli bits $Y_{pi}$ of mean $b=b_p$ with law $\nu_p$. For a positive label $j'$ and for zero define signed measures by
+\[
+ \frac{dM_{p,j'}}{d\nu_p}=\frac{Y_{pj'}}{b},\qquad
+ \frac{dM_{p,0}}{d\nu_p}=\frac{1-\sum_iY_{pi}}{1-kb}.
+\]
+Each has mass one. Mixing according to the categorical probabilities gives $\nu_p$. Let $M_L=\bigotimes_p M_{p,L_p}$ and let $R'$ count the columns with no hit in the bit table. Define the signed measure
+\[
+           d\mu=\frac{1}{Z}\E_c\big[f(L)r^{R'}dM_L\big].
+\]
+We compare it to the probability law of the bit table obtained by exactly copying each categorical label, weighted by $f(L)r^{R_0}/Z$.
+
+\para{Local cost.}
+Each recorded hit stays hit. If $N_e$ counts all extra hits then $r^{R'}/r^{R_0}\le r^{-N_e}$. Charge this factor locally. For a positive label the exact copy has mass $(1-b)^{k-1}$, and the charged mass of the other terms is
+\[
+                (1-b+b/r)^{k-1}-(1-b)^{k-1}=O(K/p).
+\]
+For zero the copy has mass $(1-b)^k/(1-kb)=1+O(K^2/p^2)$. Terms with one hit vanish and the remaining absolute cost is
+\[
+   \sum_{l\ge2}\binom kl b^l(1-b)^{k-l}
+                      \frac{l-1}{(1-kb)r^l}=O(K^2/p^2).
+\]
+With at most $G^2$ positive labels, multiplying the bounds gives copy mass $1+O(G^{-16})$ and total absolute cost of all other terms $O(G^{-16})$, since $z_0\ge G^{20}$.
+
+\sect{A uniform comparison of measures}\label{sec:exception}
+To discard atypical rows one must allow arbitrary coefficients in $f$. For the number $N_+$ of positive labels,
+\[
+                   \E_c 2^{N_+}=\prod_p(1+kb_p)
+                                     \le\exp(O(KL)).
+\]
+We claim $\|f\|_\infty\le Y^3\E_c f$. For a set of primes $D'$ write $E_{D'} f$ for the expectation conditional on those coordinates. The product-space decomposition is the sum over $D'$ of
+\[
+                 \sum_{B\subseteq D'}(-1)^{|D'|-|B|}E_B f .
+\]
+Summing over all sets gives $f$ by inversion. A term vanishes if $\prod_{p\in D'}p>Y$, since on each generating test a missing coordinate pairs the summands off. There are at most $Y$ remaining sets by unique factorization and at most $Y$ subsets per set. Every positive categorical atom has probability at least $1/p$, including the blank atom for large $X$. Nonnegativity gives $E_B f\le Y\E_c f$. This proves the claim.
+
+On all rows the uncharged absolute mass of $M_L$ is at most $1+O(K^2/z_0)$, by the same calculation with $r=1$. Also $Z\ge r^K\E_c f$. It follows that rows with $N_+>G^2$ contribute at most
+\[
+               O(r^{-K}Y^3)\exp(O(KL)-(\log 2)G^2)
+\]
+to either measure in total variation. Combining with Section~\ref{sec:kernel}, the distance in total absolute mass to the weighted copy law is $O(G^{-14})$. In particular
+\begin{equation}\label{eq:tv}
+ \|\mu\|_1=1+O(G^{-14}),\qquad
+ \int R'\,d\mu=\E_c[f r^{R_0}R_0]/Z+o(1).
+\end{equation}
+The argument uses no independence assumption about the columns lost when an extra hit occurs.
+
+\sect{Completing the upper bound}\label{sec:upper}
+Form $J(s')=\int\prod_{i=1}^k F_i(s')\,d\mu$ with the modified test in each column. It is bounded by $\|\mu\|_1$ on the imaginary axis and has growth at most $C_X\exp((1+o(1))\re s')$ for $\re s'\ge0$. Indeed, expand $f$ into terms pinning labels at primes with product at most $Y$. At other primes the mixture is independent. Each pinned density in Section~\ref{sec:kernel} expands into a constant and individual bits. Every term then conditions on at most one success per pinned prime. The factor $r^{R'}$ splits across columns. Sections~\ref{sec:biased}--\ref{sec:rescale} bound the total growth exponent by
+\[
+            (1+o(1))\sum_{p\text{ pinned}}\log p/\log Y\le1+o(1).
+\]
+The constant $C_X$ can depend on the entire expansion.
+
+Writing $b_X$ for this common exponent, apply the maximum modulus principle to $J(s')e^{-b_Xs'}/(1+\epsilon' s')$ on right half-disks. Let the radius tend to infinity and then $\epsilon'\downarrow0$. This gives $|J(s')|\le\|\mu\|_1e^{b_X\re s'}$. On $|s'|\le1/K$ we have $|J(s')|=O(1)$ by the individual disk estimates. Since $J(0)=1+O(G^{-14})$, evaluation at $s'=G^{-4}$ and the Taylor remainder $O(K^2(s')^2)$ yield $J'(0)\le1+o(1)$. All derivatives here are real.
+
+Use \eqref{eq:slope} on the copy law. Changing the measure back costs $O(KG^{-14})$ by the disk estimates. As $K a_*=o(N)$ this gives
+\[
+         (2u/r-O(N^{-2}))\E_c[f r^{R_0}R_0]/Z\le1+o(1).
+\]
+Let $\epsilon\downarrow0$, $c\downarrow\kappa$, then $m\to\infty$, $w\uparrow1$. The limit $\kappa/\log(1/w)\to e^{-\gam}$ is evaluated in \cite[Section 14]{hankel}. This proves Proposition~\ref{prop:ins}. In \eqref{eq:gate}, $\lambda/s\to x$. Minimizing over $0<t\le1$ gives the upper bound in Theorem~\ref{th:cap}, using $t\downarrow0$ when $a=0$.
+
+\sect{Preparing a square with accurate moments}\label{sec:prep}
+We now prove the matching lower bound using only ordinary observations. The construction also supplies the marks for the path obstruction. Choose
+\[
+ 0<\kappa<\nu<\rho<\alpha,\quad
+ 0<\eta<\theta/2,\quad c>1,\quad
+ K=\lfloor G^\kappa\rfloor,\quad z=G^\rho,\quad
+ Z=e^{L^2},\quad W=\prod_{p\le z}p .
+\]
+Here $K,c,\kappa,Z$ have new meanings throughout the lower bound. Choose a row $v_0\bmod W$ and $K$ sites in $[1,O(G^\nu)]$ all surviving there. For the count theorem alone, averaging yields $\gg G^\nu V(z)$ such sites on some row. For the path theorem we will specify their placement. All sites are distinct modulo each prime above $z$.
+
+Let $N_0(v)$ count primes in $(z,Z]$ hitting any of these $K$ candidates. With $D_0$ the smallest even integer at least $K L^2$, use the nonnegative function
+\[
+              B(v)=\sum_{i=0}^{D_0}(-1)^i\binom{N_0(v)}i .
+\]
+Its expansion costs at most $Z^{D_0}=X^{o(1)}$ in the modulus. Under uniform residues, $N_0$ is a sum of independent indicators of total mean $\mu_0=\sum_{z<p\le Z}K/p=O(K\log L)$. By the two adjacent inclusion-exclusion bounds,
+\[
+ 0\le \E_0[B-\1_{\{N_0=0\}}]
+       \le\frac{\mu_0^{D_0+1}}{(D_0+1)!},\qquad
+ \Pp_0(N_0=0)=\prod_{z<p\le Z}(1-K/p)\ge e^{-O(\mu_0)} .
+\]
+The ratio of the error to this probability is smaller than every power of $G^{-1}$. This remains true with any extra condition of avoiding a subset of the same candidates in $(z,Z]$.
+
+This step moves the active divisor calculation out to primes larger than every fixed power of $G$. At the same time it preserves the main density gain from avoiding the intermediate primes.
+
+\sect{A divisor sum beyond the intermediate primes}\label{sec:profile}
+At primes $p>Z$ write $X_{pi}=1/p-\1_{\{p\mid v+i\}}$ for candidate $i$. Put
+\[
+       v_*=\frac{cK\log K}{\eta},\quad f(t)=(1+v_*t)^{-1},
+       \qquad t_d=\frac{\log d}{G}.
+\]
+Let $\mathcal D$ be the squarefree positive integers with prime factors above $Z$ and $t_d\le L^{-4}$. Define
+\[
+ F(v)=\sum_{\mathbf d}\prod_i\left(f(t_{d_i})\prod_{p\mid d_i}X_{pi}\right),
+ \qquad w(v)=\1_{\{v\equiv v_0\bmod W\}}B(v)F(v)^2 ,
+\]
+where $\mathbf d$ runs over pairwise coprime $d_i\in\mathcal D$ with $\sum_i t_{d_i}\le\eta$. Every modulus in $w$ is at most $W Z^{D_0}X^{2\eta}\le Y$ for large $X$. Thus $w$ is an ordinary test.
+
+For $a'=1,2$, write $M_{a'}=\sum_{d\in\mathcal D} f(t_d)^{a'}/d$. We use
+\begin{equation}\label{eq:profile}
+  M_1\sim V(Z)G\frac{\log v_*}{v_*},\qquad
+  M_2\sim \frac{V(Z)G}{v_*},\qquad
+  \frac1{M_2}\sum_{d\in\mathcal D}\frac{t_df(t_d)^2}{d}
+      \sim \frac{\log v_*}{v_*}.
+\end{equation}
+For $0<\epsilon<1-\kappa$, the harmonic mass through $e^u$ is $(1+o(1))V(Z)u$ uniformly on $G^\epsilon\le u\le G L^{-4}$. Indeed count integers avoiding primes through $Z$ by adjacent inclusion-exclusion truncations near $L^2$. The rounding error is at most $\exp(O(L^4))$ and the product error is smaller than any inverse power of $L$. Partial summation starting at $\exp(G^{\epsilon/2})$ gives the assertion, since the initial mass is $O(G^{\epsilon/2}+1)$ and dropping multiples of prime squares above $Z$ costs $O((1+u)/Z)$.
+
+\sect{Conditional moments of the square}\label{sec:square}
+Partial summation now gives \eqref{eq:profile}. Below $G^\epsilon$ use the elementary harmonic bound, and multiply it by $G^{\epsilon-1}$ for the size moment. Above it, $t|P'(t)|\le 3P(t)$ for each of $P=f,f^2,tf^2$. Thus the relative error from the harmonic approximation is $o(1)$ after integration, since the endpoint contributions are bounded by a constant times the integrals. For the main integrals substitute $u=v_*t$ and use $\log(v_*L^{-4})\sim\log v_*$.
+
+Let $I$ be any $j=O(L)$ candidates and write $\E_I$ for expectation conditional on none of these being hit at primes in $(Z,Y]$. We claim, uniformly and for every fixed $D'>0$,
+\begin{equation}\label{eq:square}
+        \E_I F^2=M_2^{K-j}M_1^{2j}\left(1+O_{D'}(G^{-D'})\right).
+\end{equation}
+For one prime the two copies of $F$ use the array of conditional inner products of $1,X_{p1},\ldots,X_{pK}$. Replace it by a reference array with entry $1$ at $(0,0)$, diagonal entries $1/p$ at the unmarked sites, and entries $1/p$ in both orders between $0$ and each site in $I$. Set every other entry to zero.
+
+Indeed a marked coordinate is identically $1/p$. Each unmarked coordinate has conditional mean $1/p-1/(p-j)$ and second moment $1/p+O((1+j)/p^2)$. Distinct coordinates cannot both be hit. The error summed in absolute value over entries at $p$ is therefore $O(K^2(1+j)/p^2)$. Its sum over all $p>Z$ is smaller than every fixed power of $G^{-1}$.
+
+In a term of the expanded product, fix every error prime and its indices. Delete these primes in both copies. This is injective for the fixed data and increases the profile factors weakly. It leaves a permitted reference assignment with nonnegative entries. The relative error is bounded by $\prod_p(1+E_p)-1$ where $E_p$ is the absolute error sum at $p$.
+
+\sect{Removing the restrictions on the reference sum}\label{sec:ref}
+In the reference array, the unmarked coordinates agree across the two copies. Each contributes a slot with masses $f(t_d)^2/d$. Each marked coordinate contributes two separate slots with masses $f(t_d)/d$. The slots must avoid sharing primes, and both total sizes must be within budget.
+
+Normalize all slots independently. The probability that a slot uses $p$ is at most $1/p$ by deleting that factor and using the decreasing profile. Thus the probability of any shared prime is $O(K^2/Z)$. The expected sum of all slot sizes is $\eta/c+o(1)$ by \eqref{eq:profile}, since the $2j$ new slots cost at most $2jL^{-4}$. For $0\le t_d\le L^{-4}$,
+\[
+             e^{L^2t_d}\le 1+(1+O(L^{-2}))L^2t_d.
+\]
+Independence and the exponential Markov inequality therefore bound the probability of a sum greater than $\eta$ by $\exp(-\Omega(L^2))$. The sum across all slots dominates the size of each copy. This proves \eqref{eq:square}, including $j=0$.
+
+\para{The resulting moments.}
+Under any law for the ordinary data define $\E_w$ by reweighting by $w/\E w$. Its normalization is positive. Write $I_i$ for the mark indicator of candidate $i$. For $j=|J|\le q$ and $j=O(L)$ we obtain
+\begin{equation}\label{eq:mom}
+  \E_w\prod_{i\in J} I_i
+   =p_*^j(1+O_{D'}(G^{-D'})),\qquad
+     p_*=\frac{M_1^2}{M_2\,G V(Z)},\qquad
+     Kp_*\sim\frac{\eta\kappa\log 2}{c}s .
+\end{equation}
+To check this, use \eqref{eq:data}. The primes through $z$ are already fixed. Those through $Z$ above $z$ contribute a ratio $1+O_{D'}(G^{-D'})$ by Section~\ref{sec:prep}. The remaining avoidance probability times $t_j$ is
+\[
+     (GV(Z))^{-j}\prod_{p>Z}\frac{1-j/p}{(1-1/p)^j}
+       =(GV(Z))^{-j}(1+O(j^2/Z)).
+\]
+Multiply by \eqref{eq:square} divided by its value at $j=0$. The last asymptotic in \eqref{eq:mom} follows from \eqref{eq:profile}.
+
+\sect{Selecting a larger number of marks}\label{sec:tilt}
+Put $p=p_*$ and $x'=\eta\kappa\log 2/c$. Fix $u\ge0$, $t>0$ and $\epsilon'>0$ such that
+\[
+   u+2(1+\epsilon')x't^2<a,\quad U=\lfloor us\rfloor,\qquad
+   M=\lceil(1+\epsilon')Kpt^2\rceil .
+\]
+Use an auxiliary set $J_0$ chosen uniformly among the $U$-element subsets of the $K$ candidates. With $I=(I_i)$ reweight by the nonnegative polynomial
+\begin{equation}\label{eq:tilt}
+ W_{J_0}(I)=\left(\prod_{i\in J_0}I_i\right)
+    \left(\sum_{\substack{S\cap J_0=\varnothing\\ |S|\le M}}
+            t^{|S|}\prod_{i\in S}(I_i-p)\right)^2 .
+\end{equation}
+It has degree at most $U+2M$. We can afford two further marks in \eqref{eq:mom}.
+
+First compute under independent Bernoulli bits of mean $p$, writing $v=t^2p(1-p)$. The centered products on distinct sets are orthogonal. Given successes on $J_0$ and on $h=0,1,2$ specified further sites, the expectation of the square is
+\begin{equation}\label{eq:partial}
+ \sum_{k=0}^{K-U-h}\binom{K-U-h}k v^k
+    \left(\sum_{\substack{0\le l\le h\\k+l\le M}}
+       \binom hl[t(1-p)]^l\right)^2 .
+\end{equation}
+This follows by grouping terms according to the subset of the remaining bits. The inner sum is bounded by $(1+t(1-p))^h$ and equals it for $k\le M-h$. After division by $(1+v)^{K-U-h}$ the outer weights form a binomial law of mean asymptotic to $Kpt^2$ and variance at most its mean. Consequently \eqref{eq:partial} is
+\[
+          (1+o(1))(1+v)^{K-U-h}(1+t(1-p))^{2h}.
+\]
+In particular $\E W_{J_0}\sim p^U(1+v)^{K-U}$ in the independent calculation.
+
+\sect{Error control and the sharp cap}\label{sec:lower}
+The same estimates hold when using \eqref{eq:mom} for the square times any $h\le2$ extra success indicators. To see this, expand and reduce powers of indicators using $I_i^k=I_i$ for $k\ge1$. A majorant for the absolute coefficients evaluated under independent bits is obtained by changing each $-p$ to $+p$ and dropping the truncation. If the $h$ extra successes are outside $J_0$, the resulting value is
+\[
+ p^{U+h}(1+t(1+p))^{2h}
+        (1+4tp+t^2(p+3p^2))^{K-U-h}.
+\]
+Since $Kp=O(L)$, the loss beyond $p^{U+h}$ is only a fixed power of $G$. We may take $D'$ arbitrarily large in \eqref{eq:mom}.
+
+\para{Counts in groups.}
+Partition the candidates into finitely many groups of limiting proportions $\pi_l>0$. Write $Y_l$ for the count of marks in group $l$ and $Y_0=\sum_l Y_l$. Under the joint tilt \eqref{eq:tilt} and $w$,
+\begin{equation}\label{eq:counts}
+              Y_l/s\ \longrightarrow\ \pi_l b'
+       \quad\text{in mean square},\qquad b'=u+x'(1+t)^2 .
+\end{equation}
+Indeed the mass for each $J_0$ is uniformly asymptotic to the same number. For uniform $J_0$ its group counts have means $U(\pi_l+o(1))$ and variance at most $U$ by sampling without replacement. The tilt preserves their scaled mean-square convergence since $U=O(s)$. Given $J_0$, each unforced site and each pair has success probability asymptotic to $[p(1+t)^2]^h$, by dividing the corresponding expectations in \eqref{eq:partial}. Summing the first two moments proves \eqref{eq:counts}.
+
+As $x'\uparrow x$ and $\epsilon'\downarrow0$, optimize $u+x'(1+t)^2$ subject to $u+2x't^2<a$. At the limiting boundary take $t=\min(1,\sqrt{a/(2x)})$, $u=a-2xt^2$, approaching with strict slack. This yields $b(a,x)$ for $a>0$. For $a=0$ the mean $Kp$ from \eqref{eq:mom} already gives $x$ in the limit. Since $|T|\ge Y_0$, Theorem~\ref{th:cap} follows.
+
+\sect{Placing candidates in groups}\label{sec:placement}
+Assume $a>\beta-2x$ with $\beta\ge1$. Since $4x<1$, choose $x'$ close to $x$, $t=1$, $u>0$ and $\epsilon'>0$ so that
+\[
+                  u+2(1+\epsilon')x'<a,\qquad b'=u+4x'>\beta .
+\]
+Take $\kappa<b_*<\nu$ and a fixed partition
+\[
+            0=d_0<d_1<\cdots<d_J=b_*<d_{J+1}=b'
+\]
+with $d_l-d_{l-1}<(\nu-\kappa)/2$ for $l\le J$. Use proportions $\pi_l=(d_l-d_{l-1})/b'$ for all $l$. Choose $\epsilon>0$ so small that $10\epsilon$ is less than each of
+\[
+      \nu-b_*,\ b_*-\kappa,\ \nu-\kappa,\ b'-\beta,\quad
+                    d_l-d_{l-1}\quad(1\le l\le J+1).
+\]
+
+Choose an even pivot $h=4G^\nu+O(1)$. In this section describe sites by their half-offset $y$, so the actual site is $h+2y$. Partition $[-G^\nu,-G^\nu/2]$ in order into $J$ intervals of equal length. In interval $l$ take
+\begin{equation}\label{eq:packet}
+ y=-2^{D_l}k+e,\quad D_l=\lceil(d_l+\epsilon)s\rceil+2,\qquad
+       0\le e\le G^{d_{l-1}-2\epsilon}
+\end{equation}
+with $k$ a positive integer and $e$ integral. Keep bases $-2^{D_l}k$ in the middle half. In the first group $e=0$. The number of available sites in each group exceeds $K$ by a power of $G$, since
+\[
+           \nu-d_l-\epsilon+\max(0,d_{l-1}-2\epsilon)>\kappa .
+\]
+For the final group use $0\le y\le G^{b_*-2\epsilon}$. All sites are in the first $h+\lfloor G^\nu\rfloor$ positions, inside the specified interval of length $H$.
+
+\sect{Forcing the unselected sites to be absent}\label{sec:small}
+There is a choice of $v_0\bmod W$ keeping $K$ candidates in the desired proportions, up to rounding, and eliminating every other site of the initial span $[1,h+\lfloor G^\nu\rfloor]$. We give details because the order of the marks is essential.
+
+Choose $v_0$ odd and arbitrary residues at odd primes through $L^6$. For each fixed remainder in \eqref{eq:packet}, the allowed sites form a progression of length at least $G^\sigma$ for some fixed $\sigma>0$, with step a power of two. The same applies to the last group. On each progression the surviving fraction is $(2+o(1))V(L^6)$ uniformly. Indeed the number of hits in any prescribed residue modulo a product of odd primes differs from its expected count by at most one. Use adjacent inclusion-exclusion bounds near order $\lceil\sqrt L\rceil$. The total rounding error is $\exp(O(\sqrt L\log L))=G^{o(1)}$ and the product error is $o(V(L^6))$ by the factorial bound of Section~\ref{sec:prep}.
+
+At primes $L^6<p\le G^{(\rho+\nu)/2}$ choose residues independently and uniformly. The survival probability for each remaining site is the product of $1-1/p$ in that range. For any two distinct sites the joint survival probability divided by the square of that product is $1+o(1)$ uniformly. Indeed noncolliding primes cost $O(\sum_{p>L^6}1/p^2)$ in the logarithm, and only $O(L)$ primes can divide the difference, each costing $O(L^{-6})$. Second moments give the required numbers simultaneously in all groups.
+
+Choose the candidates. Use a different prime in $(G^{(\rho+\nu)/2},z]$ for each unwanted site, fixing a residue that hits it. There are enough primes by the elementary bounds for $\pi(z)$ in \cite{mertens}. Each exceeds the span and therefore hits at most one site. At unused primes choose residues hitting none of the span. This finishes the construction by the Chinese remainder theorem.
+
+\para{What is fixed.}
+The progression specifies precisely which early sites remain eligible. The number actually marked in each group is still random. The role of \eqref{eq:counts} is to control those numbers without requiring any particular subset of the candidates to succeed.
+
+\sect{A test excluding all small denominators}\label{sec:exclusion}
+Take the expectation of $W_{J_0}$ over the uniform auxiliary subset, and write it as $P(Y_0)$. Symmetry and multilinear expansion show it is a polynomial in the count of degree at most $U+2M$ on the grid $0,\ldots,K$. Fix a small constant $\sigma>0$ with $(J+1)\sigma<\epsilon/2$, where $J$ counts the early groups. Put
+\[
+    D_{\rm in}=\sum_{l=1}^{J+1}\left(\frac{Y_l}{s}-(d_l-d_{l-1})\right)^2 .
+\]
+The signed score $w P(Y_0)(1-D_{\rm in}/\sigma^2)$ has positive expectation by \eqref{eq:counts}. It uses only ordinary observations through order $U+2M+2\le q$.
+
+At every positive score the initial span has exactly $k=Y_0$ marks, with $|k/s-b'|<\epsilon/2$. List their half-offsets as $y_0,\ldots,y_m$, $m=k-1$. For group $l\le J$ the indices satisfy
+\[
+     (d_{l-1}-\epsilon/2)s\le i<(d_l+\epsilon/2)s .
+\]
+Thus $y_i=2^{i+1}u_i+e_i$ with $u_i\in\mathbb Z$ and the remainder of \eqref{eq:packet}. In the last group use $e_i=y_i$. Since the last group is nonempty, $y_m\ge0$. In each group $0\le e_i<2^i$ for large $X$, so $2e_i$ is the canonical remainder of $2y_i$ modulo $2^{i+1}$. Summing the geometric series separately in each group gives
+\[
+             0\le\sum_{i<m}\frac{e_i}{2^{i+1}}=O(G^{-3\epsilon/2}).
+\]
+For any path, iterating \eqref{eq:path} with $g_i=y_{i+1}-y_i$ now yields
+\[
+    h_0+d y_0-d\sum_{i<m}u_i
+       = d\sum_{i<m}\frac{e_i}{2^{i+1}}+\frac{h_m+d y_m}{2^m}.
+\]
+If $d\le G^\delta$ and $2h_m/d\le G^{\beta+\delta}$, the right side is strictly positive and $o(1)$ for $0<\delta<\epsilon/2$. The left side is integral. This proves Theorem~\ref{th:phase}.
+
+\sect{A single aggregate at each order for primes}\label{sec:real}
+Now take actual translations $X<v\le2X$, $v$ integral. Use $\theta=1/2$, $\alpha=\beta=1$, $a>1-\tfrac12\log 2$ and the choices of Sections~\ref{sec:placement}--\ref{sec:exclusion}, with $t=1$. Let $w$ be the nonnegative weight of Section~\ref{sec:profile}. Use true prime indicators at candidate sites to compute $Y_0,Y_l,D_{\rm in}$. Write $z_v=v+h+\lfloor G^\nu\rfloor$ for the right endpoint. Fix $0<\tau<\epsilon$, and put
+\[
+ \begin{split}
+  N_1&=\pi(z_v+G^{1+\tau})-\pi(z_v),\\
+  N_2&=\pi(z_v+10G^2)-\pi(z_v),\\
+  D_{\rm out}&=(N_1/G^\tau-1)^2+(N_2/(10G)-1)^2,\qquad
+  D_* = D_{\rm in}+D_{\rm out}.
+ \end{split}
+\]
+Decrease $\sigma$ if needed so that $\sigma<1/4$. Let $E_p$ denote independent Bernoulli averaging with parameter $p=p_*$ on the $K$ candidates alone. For an order $j$ write $m_j=\binom Kj p^j$ and set
+\[
+ A_j=\sum_{X<v\le2X} w(v)(1-D_*/\sigma^2)\binom{Y_0}j,\qquad
+ R_j=E_p\left[(1-(D_{\rm in}+\delta_X)/\sigma^2)\binom{Y_0}j\right].
+\]
+
+\begin{theorem}\label{th:real}
+If on arbitrarily large common scales there are $Z_X>0$ and $\delta_X=o(1)$ with
+\begin{equation}\label{eq:real}
+        |A_j/Z_X-R_j|\le G^{-1+o(1)}m_j,\qquad 0\le j\le U+2M,
+\end{equation}
+uniformly in $j$, then $S$ is irrational.
+\end{theorem}
+This is a sufficient condition. The estimate \eqref{eq:real} is open. There is no absolute value inside the average over translations or individual tuples. The common additive adjustment allows for a small mean exterior loss. Expanding the two squared losses needs at most two additional prime indicators.
+
+\sect{Controlling the loss of precision}\label{sec:realproof}
+Average \eqref{eq:tilt} over the auxiliary sets. Reducing the powers of each indicator, symmetry gives
+\[
+     P(Y_0)=\sum_{j=0}^{U+2M} c_j\binom{Y_0}j,\qquad
+     P(n)\ge0\quad(0\le n\le K).
+\]
+The coefficient of each product of $j$ distinct indicators equals $c_j$. For $n\ge U$ an explicit expression is
+\[
+ P(n)=\frac{\binom nU}{\binom KU}
+ \left(\sum_{i+k\le M}\binom{n-U}{i}\binom{K-n}k
+          [t(1-p)]^i(-tp)^k\right)^2.
+\]
+For $n<U$ take zero. Then $c_j=\sum_{i=0}^j(-1)^{j-i}\binom ji P(i)$. The majorant in Section~\ref{sec:lower}, now without any further specified sites, gives
+\begin{align*}
+   \sum_j |c_j|m_j
+     &\le p^U(1+4tp+t^2(p+3p^2))^{K-U},\\
+   E_p P(Y_0)&\sim p^U(1+t^2p(1-p))^{K-U}.
+\end{align*}
+Their ratio is bounded by $\exp(4tKp+o(1))$ times $1+o(1)$ since $Kp^2=o(1)$. Here $t=1$ and
+\[
+                 \frac{4Kp}{L}\longrightarrow\frac{4\eta\kappa}{c}<1.
+\]
+The slack in this inequality allows the factor $G^{-1+o(1)}$ in \eqref{eq:real}. More generally $O(G^{-b_1})$ suffices for any $b_1>4\eta\kappa/c$.
+
+By the independent-bit part of \eqref{eq:counts}, $E_p[P(Y_0)D_{\rm in}]=o(E_p P(Y_0))$. Therefore
+\[
+  \sum_j c_j R_j=(1+o(1))E_p P(Y_0),\qquad
+  \sum_j c_j A_j/Z_X=(1+o(1))E_p P(Y_0)>0.
+\]
+Some translation has $w(v)>0$ and $D_*<\sigma^2$. It lies on the chosen progression. Every unwanted integer of the initial span has a prescribed prime factor smaller than $X$. Thus the marked sites give actual consecutive primes. The two exterior counts are greater than $G^\tau/2$ and $5G$, respectively.
+
+\para{Computing the reference.}
+The quotient $R_j/m_j$ is obtained by forcing a uniform set of $j$ successes, then filling the remaining sites independently with probability $p$. For a group of $K_l$ candidates let $v_l=K_l/K$. Its count has mean $\mu_l=K_l p+(1-p)jv_l$ and variance
+\[
+       p(1-p)(K_l-jv_l)+(1-p)^2\frac{j(K-j)}{K-1}v_l(1-v_l).
+\]
+These follow by conditioning on the number of forced sites in the group. They suffice to compute the reference without enumerating any tuples.
+
+\sect{From a successful row to the pinned statement}\label{sec:exit}
+Let $p_n$ be the first prime of this span and $p_{n+m}$ the last. Put $a_1=\lfloor G^\tau/3\rfloor$, $a_2=\lfloor4G\rfloor$. The two counts give
+\[
+      p_{n+m+a_1}\le z_v+G^{1+\tau},\qquad
+      p_{n+m+a_2}\le z_v+10G^2 .
+\]
+The prime height $G_i$ of Section~\ref{sec:paths} satisfies $G_i\le100(p_i+8)^2$ by the elementary bound verified in \cite{packets}. Discounting the two rank segments from their first weights yields
+\[
+ G_{n+m}\le
+     \frac{p_{n+m+a_1}-p_{n+m}}{2}
+    +\frac{p_{n+m+a_2}-p_{n+m}}{2^{a_1+1}}
+    +\frac{100(p_{n+m+a_2}+8)^2}{2^{a_2}} .
+\]
+The right side is $O(G^{1+\tau})$, using $4\log 2>2$. Consequently the forbidden path of Section~\ref{sec:exclusion} would occur for any fixed rational denominator at sufficiently large successful scales. More directly, the sum of prime positions relative to $v+h$, with weights $2^{-i-1}$, gives modulo one
+\[
+   2^n S\equiv
+        2\sum_{i<m}e_i2^{-i-1}
+         +2^{-m}(2y_m+G_{n+m})\pmod{1}.
+\]
+The displayed representative is positive and $o(2^{-\lfloor\epsilon s\rfloor})$ by the choice of parameters. This proves Theorem~\ref{th:real}.
+
+\para{Numerical choice.}
+For $a=0.66$, take $\kappa=0.995$, $\nu=0.998$, $\rho=0.999$, $\eta=0.2498$, $c=1.0005$, $u=0.313$, $\epsilon'=0.002$. Then
+\[
+  b'>1.00178,\qquad u+2(1+\epsilon')x'<0.65809,\qquad
+             4\eta\kappa/c<0.99371 .
+\]
+One may use $b_*=0.9965$, $1024$ equal early steps and $\epsilon=8\cdot10^{-5}$. The figures describe asymptotic choices. They are not a finite verification of \eqref{eq:real}.
+
+\sect{What is verified}\label{sec:checks}
+These modules compile in Lean 4.33.1 with the pinned revision of \texttt{formal-conjectures}. The accompanying scripts build the dependencies and audit the principal declarations for extra axioms.
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.38\linewidth}>{\raggedright\arraybackslash}p{.58\linewidth}@{}}
+\toprule
+Files & Formal statements\\
+\midrule
+\texttt{GridMinimum}, \texttt{CommonMinimum}, \texttt{GridPrice} &
+Compact interpolation, common minimizer and positivity of the dual price.\\[5pt]
+\texttt{LawExtension}, \texttt{FiniteDual}, \texttt{PriceDual} &
+Positive representation on a permitted row set and the two arrays of charges.\\[5pt]
+\texttt{Upward}, \texttt{Reprice}, \texttt{CappedLaw}, \texttt{JointTable} &
+Insertion, redistribution and a probability law preserving all the observations, given the finite insertion bound.\\[5pt]
+\texttt{LiftHeights}, \texttt{LocalBarrier}, \texttt{LocalPacket} &
+Endpoint spacing, the positive witness for a signed test, and the obstruction from aligned positions.\\[5pt]
+\texttt{BernoulliSquare}, \texttt{SquareTruncation} &
+Orthogonality, the square mean and bounds on the binomial partial sums after conditioning.\\[5pt]
+\texttt{Aggregate251} &
+The finite observation comparison and its implication to the pinned declaration.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\para{The finite input.}
+In \texttt{Aggregate251} a row supplies two forward jumps, actual prime ranks, a pivot, count, weight and loss. The check for rows with loss below one uses canonical nonnegative remainders and the explicit ceiling in Section~\ref{sec:exit}. The comparison requires the reference score to exceed the absolute error budget after multiplying by the coefficients. Theorem~\ref{th:real} explains on paper how \eqref{eq:real} would supply that finite input at arbitrarily high precision.
+
+\para{Remaining work.}
+The asymptotic estimates, the construction of the arithmetic rows and the passage from the independent-bit formula to limiting counts are paper arguments. The estimates for the actual $A_j$ remain conjectural. No unconditional proof of Erd\H os 251 is claimed.
+
+\sect{Reproducible examples and references}\label{sec:refs}
+The test suite uses exact rational arithmetic except for the displayed curve. It performs the following checks.
+\begin{itemize}[itemsep=4pt]
+\item Five labels and two triples of rows produce nine negative entries after raw redistribution. Positive extension repairs them while preserving 64 basis observations of orders zero, one and two.
+\item The endpoint formula is tested on 12,705 paths. For half-offsets
+\[
+            -256,-192,-128,-80,-64,0,1,2,3,4,5
+\]
+the smallest positive terminal value is $1024-31d$ for $1\le d\le32$. The coefficient 31 includes the last half-offset.
+\item Seven independent bits give 24 exact checks of \eqref{eq:partial} with zero, one and two conditioned successes. The signed kernels are checked on 96 entries and 12 costs for extra hits.
+\item Direct and aggregated scores agree on 1,024 weighted rows with eight bits, including four choices of the forced count and the truncation degree.
+\end{itemize}
+
+\para{Relation to the earlier work.}
+The common probability law extends the operator comparison in \cite{marked} and the single-weight result in \cite{hankel}. The intermediate-prime truncation, the centered Bernoulli square and the aggregate comparison give a different derivation of the order threshold suggested by the earlier conditional construction \cite{packets}. The lower and upper tests here refer to the precise data in Section~\ref{sec:model}. They do not exclude a method using additional properties of integers or of the ordered primes.
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{5pt}
+\bibitem{marked} signozian, \emph{Limits of marked sieve estimates and congruent prime runs}. \href{https://github.com/signozian/open-math-agents/tree/781129fa158bb6bdd186b51ce11adfbd3eae5f8c/research/erdos251/marked-moments}{Paper and scalar grid proof}.
+\bibitem{hankel} signozian, \emph{A sharp bound for the first sieve moment}. \href{https://github.com/signozian/open-math-agents/tree/e478ff4d4999705da8ec35ee22a1aadd721b437f/research/erdos251/hankel-sieve}{Column interpolation and derivative bounds}.
+\bibitem{packets} signozian, \emph{Window sieve study}. \href{https://github.com/signozian/open-math-agents/tree/c897e30954886e17282c06917873f99a7a2fed77/research/erdos251/window-sieve}{Conditional packet construction and finite ceilings}.
+\bibitem{mertens} \emph{Infinitely many primes, with analysis}. \href{https://dms.umontreal.ca/~andrew/Courses/Chapter2.pdf}{Elementary prime counting bounds and Mertens' product theorem}.
+\bibitem{source} \href{https://www.erdosproblems.com/251}{Erd\H os problem 251}. \href{https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/251.lean#L34}{Pinned Lean declaration}.
+\end{thebibliography}
+\end{document}
