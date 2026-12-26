@@ -20,6 +20,12 @@ For base two, **$0.772907804780651 < \rho_* < 0.772907804780652$**.
 
 Sections 3–6 prove a bound on how many different initial choices can lie in a short interval. Sections 7–11 combine Fourier estimates on a further group of labels with a reserved position. Sections 12–15 pass intervals backwards through infinitely many blocks and connect a target with three primes. Sections 16–20 prove the dimension formula.
 
+## Supplement on the binary threshold
+
+[Stronger statements for independent selection](paper/bernoulli-endpoint.pdf) · [Supplement source](paper/bernoulli-endpoint.tex)
+
+For binary retention above $(\sqrt{5}-1)/2$, the distribution is purely singular. In particular there is a range of singular laws of dimension one. At the 77.29% boundary the entropy loss in the first $N$ fractional digits is at least a constant times $N/\log\log N$. The supplement also proves a near-grid concentration bound on the actual primes. The bound is sharp for a moving target under rare omissions. A sufficient improvement at the single fixed target zero is still open. The supplement gives paper proofs.
+
 ## The original series
 
 Only the full list attains $S_\beta$. At base two, suppose the original and edited sums are rational and infinitely many primes are omitted. With positive relative density of the retained list, the omission count $m(N)$ must satisfy
@@ -50,4 +56,5 @@ Regenerate tables or rebuild the paper using PDFLaTeX and a Python interpreter w
 python3 -B tests/verify.py --write
 python3 -B tests/pivots.py --write
 ./paper/build.sh
+(cd paper && pdflatex -halt-on-error bernoulli-endpoint.tex && pdflatex -halt-on-error bernoulli-endpoint.tex)
 ~~~
