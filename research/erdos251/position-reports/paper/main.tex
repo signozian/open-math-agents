@@ -1,0 +1,897 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}\usepackage{needspace}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath,microtype,booktabs,array,xcolor,enumitem,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{14273B}
+\definecolor{accent}{HTML}{006862}
+\definecolor{graytext}{HTML}{516478}
+\definecolor{pale}{HTML}{EFF7F5}
+\hypersetup{linkcolor=accent,urlcolor=accent,citecolor=accent,pdftitle={Information in prime positions},pdfauthor={signozian}}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\code}{\mathcal C}
+\newcommand{\wt}{\mathcal W}
+\newcommand{\Zn}{\mathcal Z}
+\newcommand{\Con}{\mathcal F}
+\newcommand{\Lone}{L^1}
+\newcommand{\amp}{\mathcal A}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\lem}[1]{\medskip\noindent{\sffamily\bfseries\color{accent}#1}\enspace}
+\newcommand{\lowV}{\mathcal V}
+\newcommand{\toinf}{\longrightarrow\infty}
+\newcommand{\Jj}{\mathcal J}
+\newcommand{\pmain}{\mathcal T}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{graytext}ERD\H OS 251 \quad / \quad NUMBER THEORY}
+\fancyhead[R]{\small\sffamily\color{graytext}RESEARCH NOTE \quad 26 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{graytext}signozian \quad\textbar\quad Information in prime positions}
+\fancyfoot[R]{\small\sffamily\color{graytext}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\Large}{\thesection}{.65em}{}
+\titleformat{\subsection}{\color{accent}\sffamily\bfseries\large}{\thesubsection}{.7em}{}
+\titlespacing{\section}{0pt}{11pt}{6pt}
+\titlespacing{\subsection}{0pt}{9pt}{5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 1pt}
+\setlist{nosep,leftmargin=1.6em}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\SSS}{\mathfrak S}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\A}{\mathcal A}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\clubpenalty=10000
+\widowpenalty=10000
+\newcommand{\sect}[1]{\Needspace{8\baselineskip}\section{#1}}
+\newtcolorbox{claimbox}{colback=pale,colframe=accent,boxrule=0pt,leftrule=2pt,arc=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,before skip=6pt,after skip=6pt}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\para}[1]{\par\textbf{#1}\quad}
+\linespread{1.26}\raggedbottom
+\emergencystretch=1.4em
+\newcommand{\II}{\mathcal I}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\fr}[1]{\left\{#1\right\}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\eul}{\mathrm e}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\bits}{\operatorname{bits}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\defi}{\operatorname{def}}
+\newcommand{\gam}{\gamma_{\mathrm E}}
+\newcommand{\ps}{\mathcal P}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\spec}{\mathcal S}
+\newcommand{\low}{\mathcal L}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\Ew}{\mathbb E_w}
+\newcommand{\coef}{\mathcal B}
+\newcommand{\EL}{\mathbb E_{\!0}}
+\newcommand{\En}{\mathcal E}
+\newcommand{\rot}[1]{\mathrm e\left(#1\right)}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Cont}{\mathcal C}
+\newcommand{\Pd}{\mathbb P_N}
+\newcommand{\Md}{\mathbb M_N}
+\newcommand{\gapclock}{\mathcal D}
+\newcommand{\rough}{P^{-}}
+\newcommand{\IC}{\mathcal I}
+\newcommand{\detec}{\mathcal H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\bigO}{\mathcal O}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\sqfree}{\mathcal D}
+\newcommand{\gc}{\mathcal M}
+\begin{document}
+\newcommand{\M}{\mathcal M}
+\newcommand{\R}{\mathcal R}
+\newcommand{\ab}[1]{\lvert #1\rvert}
+\newcommand{\dy}{\log_2}
+\newcommand{\sign}{\operatorname{sign}}
+\newcommand{\func}{\mathcal F}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\tv}{\operatorname{TV}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\bino}{\mathsf h_2}
+\newcommand{\probP}{\mathbb P_{\mathrm{pr}}}
+\newcommand{\EP}{\mathbb E_{\mathrm{pr}}}
+\newcommand{\iiB}{\mathsf I}
+\newcommand{\cell}{\mathcal Y}
+\newcommand{\inv}{\mathfrak r}
+\newcommand{\fees}{\mathcal E}
+\newcommand{\give}{\mathcal B}
+\newcommand{\newitem}[1]{\par\noindent{\color{accent}\bfseries #1}\quad}
+{\color{ink}\sffamily\bfseries\fontsize{25}{29}\selectfont
+Information in prime positions\\and exact binary carries\par}
+\smallskip
+{\sffamily\color{graytext}signozian \enspace / \enspace Research on Erd\H os Problem 251\par}
+\medskip
+
+For a window of consecutive primes, disclose the cell occupied by each prime and a function of its address in that cell. Use the same function at every rank. How much does learning the exact positions of a few primes tell us about the existence of an integral binary carry through the window?
+
+\begin{claimbox}
+\textbf{Order of observation.}
+Let $L\sim\dy\log X$ be the number of address bits. Among common reports leaving at least $h$ bits of mean uncertainty per address in the uniform reference, the least possible average order of separation, up to an additive one, has size
+\[
+                  1+\frac{h}{\dy(2L/h)}.
+\]
+The average is over genuine prime windows. We give the lower bound for every common report and attain the upper bound with binary Hamming codes. At $h=0$ the quotient is interpreted as zero.
+\end{claimbox}
+
+\newitem{A second result.}
+A sum of tests reading a bounded number of exact positions per term can separate the reference from every integral path even while each prime retains a growing number of hidden bits. We prove an entropy bound for the actual positions conditional on the entire relative record.
+
+\newitem{What is open.}
+The known candidates in a cell can include composites. We give a one-sided estimate on the actual choices which would imply irrationality of the prime series. Establishing that estimate remains open.
+
+\newitem{Verification.}
+The accompanying Lean code proves the finite product correction theorem, the geometry of a code cell, the score bound and the conditional implication to the pinned problem. The asymptotic arguments are on paper.
+
+\clearpage
+\sect{The carry and the terminal error}\label{sec:start}
+Let $p_0=2,p_1=3,\ldots$ be all the primes in order. Put
+\[
+ S=\sum_{i\ge0} p_i 2^{-i-1},\qquad
+ R_i=\sum_{j\ge0}(p_{i+j+1}-p_{i+j})2^{-j-1}.
+\]
+The prime number theorem gives convergence. Erd\H os Problem 251 asks whether $S$ is irrational. Its pinned Lean declaration \cite{origin} uses $2S$. The identities
+\begin{equation}\label{eq:grid}
+ R_i\equiv2^i S\pmod1,\qquad
+ R_{i+1}=2R_i-(p_{i+1}-p_i)
+\end{equation}
+follow by telescoping. Fix a positive integer $d$, write $d=2^\nu d_0$ with $d_0$ odd, and take
+\[
+ G=\log X,\quad s=\floor{\dy G},\quad
+ k=12+\lceil\dy d\rceil,\qquad m=s+k .
+\]
+Here $\log$ is natural and all information quantities are in bits.
+
+Take $p_i$ uniform among the primes in $(X,2X]$. Our true row is $x_j=p_{i+j-1}$, $1\le j\le m$. Denote probability and expectation for this experiment by $\probP$ and $\EP$. The lengths of these overlapping rows have mean $O(mG)$, since the sum of the gaps in the enlarged interval is $O(X)$.
+
+An increasing row $x_1,\ldots,x_m$ is \emph{compatible} if there are $r_j>0$ with
+\begin{equation}\label{eq:path}
+       d r_j\in\mathbb Z,\qquad
+       2r_j=r_{j+1}+x_{j+1}-x_j\quad(j<m),\qquad r_m\le2G.
+\end{equation}
+We require integrality also at $j=m$. If $dS\in\mathbb Z$, the true heights satisfy the recurrence and integrality, but may exceed the terminal cutoff. For the arithmetic implication we charge all the true terminals by
+\begin{equation}\label{eq:mean}
+                   \EP R_{i+m-1}=(1+o(1))G.
+\end{equation}
+Indeed $R_n=(p_{n+1}+R_{n+1})-(p_n+R_n)$ and $R_n=o(p_n)$ by the prime number theorem and the geometric tail. Shifting the endpoints of the dyad by $m$ ranks changes their prime sizes by $o(X)$. This proves \eqref{eq:mean}.
+
+\clearpage
+\sect{A common report}\label{sec:record}
+Choose an odd stride $K$. We allow $K=1$ and also
+\begin{equation}\label{eq:stride}
+              K=(2^b-1)/d_0,\qquad 1\le b\le s^{1/4},
+\end{equation}
+whenever this is an integer. One can make $K$ divisible by every odd prime through $0.1\log s$. Take $b=\varphi(d_0\prod_{2<p\le0.1\log s}p)$. The prime number theorem gives $b\le s^{.1+o(1)}$. Thus in this version every candidate in the same list passes a growing set of small-prime tests.
+
+Set
+\[
+ L=s-\lceil\dy K\rceil-\lceil 6\dy s\rceil,\quad M=2^L,
+ \qquad W=2KM\asymp G/s^6 .
+\]
+Write each odd position $x$ uniquely as
+\begin{equation}\label{eq:addr}
+    x=1+2(KM a+r+Ku),\qquad 0\le r<K,\quad 0\le u<M .
+\end{equation}
+By $a$ we mean a cell number and by $(r,u)$ the address. For a large prime $(1+2r,K)=1$. Call such $r$ admissible.
+
+\para{The data.}
+The observer gets the differences of successive cell numbers, and at each rank a pair $z=(r,F_r(u))$. Here $F_r$ is an arbitrary finite-valued map, possibly depending on $X$ and $d$, common to all ranks and cells. Only relative cell numbers are needed because changing the common origin does not affect \eqref{eq:path}.
+
+We work first on the event $\mathcal A$ of distinct occupied cells. In a given record the \emph{candidate list} at a rank consists of every position in its cell with the reported address information. The independent reference $\mu$ chooses uniformly from each list. All such choices preserve order.
+
+For a nonnegative integer $q\le m$ a probability law matches order $q$ if its joint marginals on every set of at most $q$ positions agree with $\mu$. This includes every adaptive decision tree of depth $q$ by considering its leaves separately. A sum of tests of order $q$ may involve many more than $q$ positions in total.
+
+\clearpage
+\sect{Two information quantities}\label{sec:quantity}
+Under the uniform distribution of a single admissible address put
+\[
+   H(F)=\Ent(u\mid r,F_r(u))=
+       \EE\dy\#\{u':F_r(u')=F_r(u)\}.
+\]
+Thus $0\le H(F)\le L$. This is a property of the partition. In contrast the true conditional entropy $\Ent_{\rm pr}$ of all hidden positions is taken on windows of consecutive primes. Theorem~\ref{th:true} relates them.
+
+Let $D_F$ be the first order at which no probability law supported on compatible rows matches the reference. If there is no compatible choice take zero. If the reference itself is supported there take $m+1$. For a repeated cell we set $D_F=0$. Define
+\[
+  \inv_L(h)=\frac{h}{\dy(2L/h)}\quad(0<h\le L),\qquad \inv_L(0)=0.
+\]
+\begin{theorem}\label{th:main}
+For the strides and windows of Sections~\ref{sec:start}--\ref{sec:record}, uniformly in $0\le h\le L$,
+\begin{equation}\label{eq:trade}
+             1+\inf_{F:\,H(F)\ge h}\EP D_F
+                    \asymp_d 1+\inv_L(h).
+\end{equation}
+The upper order is achieved on \emph{every} distinct-cell record by one common partition with $H(F)\ge h$. The lower bound holds on average over the actual prime starts for every partition meeting the entropy requirement.
+\end{theorem}
+
+If $H(F)\ge\delta L$ for fixed $\delta>0$, then on a positive proportion of genuine starts a law on compatible replacements matches all joint probabilities up to order $c_{d,\delta}s$. This follows from \eqref{eq:trade} and $D_F\le m+1$. On the other hand, a bounded order suffices in a construction leaving at least $3\dy s$ bits per position. We will also exhibit the difference between a common report and reading different binary digits at different ranks.
+
+\para{Connection to previous work.}
+The rough lists of \cite{threshold} were supplied by a sieve at a fixed scale. Here we optimize over all partitions of an address alphabet and use the entropy left in that alphabet. The estimates depend on how the alternatives are placed in binary, even at the same list size.
+
+\clearpage
+\sect{Information on genuine positions}\label{sec:actual}
+Denote the relative record from Section~\ref{sec:record} by $\mathcal Z$, and the vector of all $m$ internal addresses by $Y$. Given $\mathcal Z$, the addresses determine the whole row up to a translation.
+
+\begin{theorem}\label{th:true}
+For every family of common reports,
+\begin{equation}\label{eq:realinfo}
+ \Ent_{\rm pr}(Y\mid\mathcal Z,\mathcal A)
+   \ \ge\ m\big(H(F)-\dy m-O(\dy\log s)\big).
+\end{equation}
+The entropy is taken after conditioning the prime sample on $\mathcal A$. A further report of $B_0$ bits can decrease this lower bound by at most $B_0$ bits in total.
+\end{theorem}
+
+We will prove a version via a restriction on the total span. This avoids needing precise control of the large gaps between exceptional primes. The theorem concerns genuine ordered sets of consecutive primes. It does not imply that a particular bit stays unbiased once all the other reports have been read.
+
+\newitem{Statistical inputs.}
+Uniform distribution in progressions of modulus $W$ follows from the Siegel--Walfisz theorem \cite{sw}, since $W\le\log X$. At each specified rank in the sample the address distribution differs in total variation from uniform on the $\varphi(W)=\varphi(K)M$ admissible addresses by $O_A(G^{-A})$ for any fixed $A>0$. Indeed the index shift affects only $O(m)$ endpoints in the sample. This statement is uniform over the functions $F_r$.
+
+For two prescribed offsets with difference $u$, the ordinary upper sieve gives at most
+\begin{equation}\label{eq:pair}
+           \ll \frac{X}{G^2}
+                 \prod_{\substack{p\mid u\\p>2}}(1-2/p)^{-1}
+\end{equation}
+prime pairs in $[X/2,3X]$, for the differences used here. The product has bounded mean on initial intervals by expanding over divisors. For a short proof see \cite[Section 6]{threshold}. Therefore $\probP(\mathcal A^c)\ll mW/G=O_d(s^{-5})$ by summing over possible differences below $W$ at each rank.
+
+\clearpage
+\sect{Counting prescribed addresses}\label{sec:count}
+We record an elementary upper sieve in the needed range. For $1\le l\le m$, prescribe $l$ increasing positions relative to the first, with distinct offsets $0=w_1<\cdots<w_l\le Gs^6$. Specify also the first residue modulo $W$. If the first prime occupies a fixed rank of the sample, the probability of all these events is at most
+\begin{equation}\label{eq:tuple}
+        \frac{C G}{W}\left(\frac{C l\log s}{G}\right)^l .
+\end{equation}
+We do not require that every other site in the span be composite for this upper bound.
+
+\begin{proof}
+Fix the first rank. Its value determines the start. Count possible first values in the indicated progression on $[X/2,3X]$, using the primes
+\[
+    2l<p\le X^{1/(100l)},\qquad
+        p\nmid W\prod_{i<j}(w_j-w_i).
+\]
+Each gives $l$ forbidden classes. Use a Selberg square supported through $D_0=X^{1/8}$. Its constant term in the divisor sum before squaring is one, all coefficients have modulus at most one, and its independent mean is
+\[
+ \left(\sum_{a\le D_0}\prod_{p\mid a}\frac{l}{p-l}\right)^{-1}
+\]
+over squarefree $a$ using these primes. These finite claims follow by the diagonalization in \cite[Section 6]{threshold}.
+
+The unrestricted product weights give mean $\log a$ at most $\sum_p(l/p)\log p\le G/100+O(l)$ by Mertens' estimate \cite{mertens}. At least half their mass remains through $D_0$. The mean of the square is consequently at most twice the product of the local factors $1-l/p$ on the displayed set. Rounding progressions costs at most
+\[
+        \left(\sum_{a\le D_0}l^{\omega(a)}\right)^2
+        \le D_0^2(1+\log D_0)^{2l-2}=X^{1/4+o(1)}
+\]
+in the count. For the inequality use the ordered divisor function, summing the reciprocals of all but its last slot. Division by the number of prime starts makes this error negligible compared with \eqref{eq:tuple}.
+
+\clearpage
+Finally $1-l/p\le(1-1/p)^l$ on the selected primes. The product of $(1-1/p)^{-1}$ over omitted primes up to the sieve cutoff is $O(\log s)$. Indeed the logarithm of the integer made from $W$, the differences and the primes through $2l$ is at most a fixed power of $s$. Bound the product up to a larger fixed power of $s$ by Mertens and the remaining sum of reciprocal prime divisors by $O(1)$. The product bound is therefore $\ll(Cl\log s/G)^l$. The progression length is $O(X/W)$ and there are $\sim X/G$ starts. This proves \eqref{eq:tuple}.
+\end{proof}
+
+\sect{Proof of the true entropy bound}\label{sec:entproof}
+Restrict first to $\mathcal A$ and span at most $Gs^5$. The additional loss in probability is $O_d(s^{-4})$ by the mean span. Write $A$ for the vector of $m-1$ successive cell differences and $Z$ for the list of the $m$ tags, with their residues $r$. The exact vector $(A,Y)$ gives the data for \eqref{eq:tuple} at $l=m$. Taking negative logarithms of the largest atom bound gives
+\[
+ \Ent_{\rm pr}(A,Y)
+     \ge m(\dy G-\dy m-O(\dy\log s))-\dy(G/W)-O(1)
+\]
+in this restricted sample.
+
+Each cell difference has mean $O(G/W)$, by summing the individual prime gaps before restriction. A nonnegative integer of mean $u$ has entropy at most $\dy(e(1+u))$, by comparison with the geometric law of that mean. Consequently
+\[
+          \Ent_{\rm pr}(A)\le(m-1)\big(\dy(G/W)+O(1)\big).
+\]
+Under a uniform address the entropy of $(r,F_r(u))$ equals $\dy\varphi(W)-H(F)$. The one-rank distribution after restriction is within $O_d(s^{-4})$ in total variation of uniform. Its tag entropy therefore differs by $o(1)$, uniformly in the rank and partition. For example, couple the two variables with mismatch probability $\eta$ and encode the mismatch flag and, on a mismatch, the new symbol. This costs at most $\bino(\eta)+\eta\dy\varphi(W)$, with $\bino$ the binary entropy.
+
+\clearpage
+Subtract $\Ent_{\rm pr}(A)$ and the upper bound $m(\dy\varphi(W)-H(F)+o(1))$ for $\Ent_{\rm pr}(Z)$. The result implies \eqref{eq:realinfo} on the restricted sample, since $\varphi(W)\le W$. Now condition on the span flag first, keep the contribution of the restricted sample and use nonnegativity on its complement. The loss on multiplying by its probability is $O_d(s^{-4}mL)=o(1)$. Disclosing a further $B_0$ bits costs at most $B_0$ by the chain rule. This proves Theorem~\ref{th:true}.
+
+\sect{A finite correction theorem}\label{sec:noise}
+We next work on a finite product with arbitrary nonempty alphabets and uniform independent coordinates. Write $\EE$ for expectation. For a nonnegative function $h$ suppose the following finite expansion holds,
+\[
+             1-h(x)=\re\sum_{t\in\Gamma}a_t U_t(x),\qquad
+             U_t(x)=\prod_{i=1}^n\xi_{t,i}(x_i),\quad|\xi_{t,i}|=1.
+\]
+The factors need not be additive characters. Define
+\[
+    \Delta_t=\sum_{i=1}^n(1-|\EE\xi_{t,i}|),\qquad
+    \fees=\sum_{t\in\Gamma}|a_t|\exp(-\Delta_t/4).
+\]
+
+\begin{theorem}\label{th:noise}
+If $q\ge1$ is an integer and $\epsilon=2\cdot6^{3q}\fees<1$, there is a probability density $w$ relative to the product law with
+\begin{equation}\label{eq:correction}
+       |w-h|\le\epsilon h,\qquad
+       \EE[w f]=\EE f\quad\text{for every $f$ of order $q$}.
+\end{equation}
+Thus it is positive on the whole positive set of $h$, and zero elsewhere.
+\end{theorem}
+
+Here an order-$q$ test belongs to the linear span $V_q$ of real functions depending on at most $q$ coordinates. The bound does not involve the number of coordinates or the smallest one-site atom. The exact finite assertion is proved in Lean as \texttt{Report251.uniform\_marginals} and \texttt{Report251.Exact.observation}.
+
+\clearpage
+\sect{Interpolation by resampling}\label{sec:cheb}
+For a set $A$ of coordinates let $P_A$ keep the coordinates in $A$ and independently resample all others, taking the expectation of the result. It is a self-adjoint contraction in mean absolute value and in supremum norm. Self-adjointness follows by swapping the coordinates outside $A$ between two independent rows. If $A$ includes each coordinate independently with probability $t$, write $T_t=\EE_A P_A$.
+
+For $f\in V_q$ the function $T_t f(x)$ is a polynomial of degree at most $q$ in $t$. Indeed for a product $f=\prod_i f_i(x_i)$ the factors become $t f_i(x_i)+(1-t)\EE f_i$. At most $q$ factors differ from the constant one for the product tests in question. Indicators of every assignment on $q$ positions have this form, and generate the required tests.
+
+Take the $q+1$ nodes
+\[
+  t_j=\frac{1+\cos(j\pi/q)}4,\quad
+  c_j=\prod_{l\ne j}\frac{1-t_l}{t_j-t_l},\qquad 0\le j\le q.
+\]
+By interpolation $P=\sum_j c_j T_{t_j}$ acts as the identity on $V_q$, since $T_1 f=f$. The nodes are strictly decreasing, so $c_j$ has sign $(-1)^j$. The Chebyshev polynomial $\mathsf T_q(4t-1)$ takes value $(-1)^j$ at $t_j$. Evaluating its interpolant at $t=1$ proves
+\begin{equation}\label{eq:price}
+          C:=\sum_j|c_j|=\mathsf T_q(3)\le 6^q.
+\end{equation}
+The bound follows from $a_0=1$, $a_1=3$, $a_{j+2}=6a_{j+1}-a_j$, which gives a positive increasing sequence.
+
+\newitem{Why use these operators?}
+Each node is at most a half. With two independent masks drawn at any pair of nodes there is probability at least a quarter of omitting a specified coordinate twice. Averaging the resulting decay will control a product involving $P$ on both sides. No factor counting all subsets of $q$ coordinates appears in \eqref{eq:price}.
+
+\clearpage
+\sect{The two-mask estimate}\label{sec:masks}
+For fixed $A,B$, a mode $U_t$ and $|g|\le1$ we have
+\[
+  \left|\EE[U_t(P_Af)(P_Bg)]\right|
+   \le\EE|f|\prod_{i\notin A\cup B}|\EE\xi_{t,i}|.
+\]
+Integrating first outside $A\cup B$ supplies the product. On the remaining coordinates use $|P_Bg|\le1$ and $\EE|P_Af|\le\EE|f|$.
+
+For independent masks with retention probabilities $u,v\le1/2$, the expected product on the right is
+\[
+ \prod_i\left(1-(1-u)(1-v)(1-|\EE\xi_{t,i}|)\right)
+        \le \exp(-\Delta_t/4).
+\]
+Summing over the modes and over both interpolation indices gives, for real $f,g$ with $|g|\le1$,
+\begin{equation}\label{eq:both}
+      |\EE[(1-h)(Pf)(Pg)]|\le D\EE|f|,\qquad D=C^2\fees .
+\end{equation}
+
+\para{Reverse bound.}
+Suppose $f\in V_q$. First use $g=1$ in \eqref{eq:both}. This bounds $|\EE[(1-h)f]|$ by $D\EE|f|$. Then use $g=\sign f$. Since $P$ is self-adjoint, $Pf=f$ and $\norm{Pg}_\infty\le C$,
+\begin{align*}
+        \EE|f| &=\EE[f Pg]\\
+               &=\EE[h f Pg]+\EE[(1-h)f Pg]\\
+               &\le C\EE[h |f|]+D\EE|f|.
+\end{align*}
+In the stated range $D\le1/2$, so
+\[
+          |\EE[(1-h)f]|\le 2CD\,\EE[h|f|]\le\epsilon\,\EE[h|f|].
+\]
+Extend this real linear functional on $V_q$ by Hahn--Banach with the same weighted bound. Evaluation on point masses represents the extension by $\EE[z f]$ with $|z|\le\epsilon h$. Taking $w=h+z$ gives \eqref{eq:correction}, including mass one from the constant function. This proves Theorem~\ref{th:noise}.
+
+\clearpage
+\sect{A deficit at each binary digit}\label{sec:bits}
+Inside one reported list put the uniform law on the address $u$. For $1\le l\le L$ write $u_{<l}$ for the low $l-1$ bits, and $u[l]$ for the bit of value $2^{l-1}$. With $z=(r,F_r(u))$ fixed define
+\[
+ \begin{split}
+ b_l(z)&=\EE\left[\left|\EE[(-1)^{u[l]}\mid u_{<l},z]\right|\mid z\right],\\
+ h_l(z)&=\Ent(u[l]\mid u_{<l},z).
+ \end{split}
+\]
+Here $h_l(z)$ includes the averaging over lower bits in this list. For every odd integer $t$,
+\begin{equation}\label{eq:bit}
+             \left|\EE[e(tu/2^l)\mid z]\right|\le b_l(z),
+                  \qquad e(t)=\exp(2\pi\mathrm i t),
+\end{equation}
+by conditioning on $u_{<l}$. The inequality is simultaneous in $t$.
+
+Let $\bino(v)=-v\dy v-(1-v)\dy(1-v)$ with continuous endpoint values. The chain rule, symmetry and concavity give
+\[
+ H(F)=\sum_l \EE_z h_l(z)
+     \le \sum_l \EE_z \bino((1-b_l(z))/2)
+     \le L\,\bino\left(\frac{\overline D}{2L}\right),
+ \qquad
+ \overline D=\sum_l\EE_z(1-b_l(z)).
+\]
+The outer averages here use the uniform admissible address distribution. Consequently, with an absolute implied constant,
+\begin{equation}\label{eq:bitcost}
+            \overline D\gg\frac{H(F)}{\dy(2L/H(F))}.
+\end{equation}
+For instance use $\bino(v)\le v\dy(e/v)$ for $0<v\le1/2$. If $H(F)>0$, set $a=\dy(2L/H(F))\ge1$. At $v=H(F)/(16La)$ this upper bound is strictly below $H(F)/L$, since $\dy(8e a)+a<16a$. Monotonicity proves the claim. When $H(F)=0$ the right side is zero.
+
+\clearpage
+\sect{One diagonal controls the useful frequencies}\label{sec:diag}
+On a record of distinct cells write $y_j=(x_j-1)/2$ in a common translated system with nonnegative coordinates. Put
+\[
+         P_*=2^m,\quad B_*=2^s,\qquad
+         D_*=\sum_{j=1}^m2^{m-j} y_j\pmod{P_*}.
+\]
+An interval of $B_*$ residues can be chosen so that $D_*$ in that interval guarantees compatibility. Indeed take the negative of the interval of $B_*$ integers starting just above the largest allowed $y_m$. For $A_m$ in this latter interval satisfying $A_m+D_*\equiv0$, run
+\[
+                      A_{j-1}=(A_j+y_j)/2.
+\]
+The congruence makes $A_0$ an integer, hence all $A_j$ are integers by forward iteration. The heights $r_j=A_j-y_j$ are positive even integers and satisfy \eqref{eq:path}, since $r_m\le B_*+KM\le2G$. The finite lift is also verified in \cite{threshold}.
+
+On this interval put the translate of a convolution of two uniform laws on $B_*/2$ consecutive residues. Multiply its probabilities by $P_*$ to give a cyclic density $h$ of mean one. It has Fourier expansion in $e(tD_*/P_*)$. Squaring the coefficient moduli of the shorter interval and using Parseval gives
+\[
+     \sum_t |\widehat h(t)|=2^{k+1}.
+\]
+Every nonzero contributing frequency has $v_2(t)\le k$, by the geometric sum for that interval.
+
+\para{Propagation.}
+For a unit-valued random variable $\xi$,
+\begin{equation}\label{eq:prop}
+         1-|\EE \xi^{2^a}|\le4^a(1-|\EE\xi|)\quad(a\ge0).
+\end{equation}
+For the square, rotate $\xi$ so its mean is nonnegative real and use $1-\re(z^2)\le4(1-\re z)$ on the unit circle. Then iterate. For a contributing $t$ take $v=v_2(t)$ and $j=k+l$. The local phase $e(t y_j/2^j)$ raised to $2^{k-v}$ varies within the cell as $e((t/2^v)Ku/2^l)$ times a constant. The numerator is odd, so \eqref{eq:bit} applies.
+
+\clearpage
+It follows that the total deficit at \emph{every} such frequency is at least
+\begin{equation}\label{eq:dia}
+     4^{-k}D_{\rm row},\qquad D_{\rm row}=\sum_{l=1}^L(1-b_l(z_{k+l})).
+\end{equation}
+Only the indicated diagonal is needed, including for frequencies of smaller valuation. Applying Theorem~\ref{th:noise} to $h(D_*)$ yields an exact matching law on compatible rows whenever $q\ge1$ and
+\[
+       2\cdot 6^{3q}\cdot2^{k+1}
+                      \exp(-4^{-k}D_{\rm row}/4)<1 .
+\]
+
+\sect{The average lower bound}\label{sec:lower}
+Taking integer parts and allowing for the range of tiny deficits gives on distinct cells
+\[
+                 D_F\ge c_d D_{\rm row}-C_d
+\]
+for positive fixed constants. Indeed it suffices to take $q$ below a small constant times $4^{-k}D_{\rm row}$ and above zero once the latter quantity is sufficiently large.
+
+Each term of $D_{\rm row}$ takes values between zero and one. Average it separately over the real starts, allowing repeated cells temporarily. Section~\ref{sec:actual} gives $\EP D_{\rm row}=\overline D+o(1)$, with an error uniform over the partitions. The loss from repeated cells is at most $L\probP(\mathcal A^c)=o(1)$. By \eqref{eq:bitcost},
+\[
+               \EP D_F\ge c'_d\,\inv_L(H(F))-O_d(1).
+\]
+Together with the trivial $1+\EP D_F\ge1$, this proves the lower direction of \eqref{eq:trade}.
+
+\newitem{A useful qualification.}
+The proof uses only marginal distributions of individual actual addresses plus a close-pair bound. It does not suppose that the reports of the primes at different ranks are independent. Independence is imposed on the comparison choices after a record has been given. At small $H(F)$ the average lower bound need not hold separately at every record.
+
+\clearpage
+\sect{A partition by Hamming codewords}\label{sec:hamming}
+For the upper bound we need a common tag with many alternatives, each one a short sum of signed powers of two away from a public center. The Hamming partition \cite{hamming} achieves this exactly.
+
+Choose $t$ disjoint blocks of $n=2^r-1$ bits each in the $L$-bit address. In this section $r$ is a block parameter. The residue modulo $K$ in \eqref{eq:addr} remains public. Index the bits in a block by the nonzero vectors in $\mathbb F_2^r$. Its syndrome is the sum of the indices at its ones. Flip the bit indexed by the syndrome, doing nothing when the syndrome is zero. This produces a codeword of syndrome zero.
+
+The report contains all codewords so obtained and all unused bits. Each codeword has exactly $n+1$ antecedents in its block, namely itself and the words at distance one. Indeed toggling one bit adds its index to the syndrome, and toggling it again restores the codeword. Under uniform replacement in the fiber, the $t$ corrections in the blocks are therefore independent, each with $n+1$ equally likely values.
+\begin{center}
+\includegraphics[width=.98\linewidth]{cells.pdf}
+\end{center}
+
+\para{Choosing the parameters.}
+If $h>L/8$ take $t=L$ and $r=1$. Otherwise put
+\[
+   h'=\max(h,3\dy s),\qquad
+   r=\floor{\dy(L/h')}-1,\qquad t=\lceil h'/r\rceil .
+\]
+For large $X$ we have $h'\le L/8$, $r\ge2$ and $tn\le(h'/r+1)L/(2h')\le3L/4$. In both cases
+\begin{equation}\label{eq:codecost}
+ H(F)=tr\ge\max(h,3\dy s),\qquad t\ll 1+\inv_L(h).
+\end{equation}
+For the last inequality use $r\gg\dy(2L/h')$ when $h'\le L/8$. Raising the minimum to $3\dy s$ costs only a bounded order.
+
+\clearpage
+\sect{Phase variation within a fiber}\label{sec:variation}
+Define the integer fold of the $m-1$ gaps by
+\[
+ W_0=0,\qquad W_j=2W_{j-1}+x_{j+1}-x_j\quad(1\le j<m).
+\]
+The earlier use of $W$ without a subscript refers to the physical cell width. Consider the phase
+\[
+      F_* = e(dW_{m-1}/2^{m-1}).
+\]
+The identity $W_{m-1}+r_m=2^{m-1}r_1$ shows that on every compatible row
+\begin{equation}\label{eq:close}
+       |1-F_*|\le 2\pi d r_m/2^{m-1}\le 16\pi d\,2^{-k}<0.02 .
+\end{equation}
+Here $G<2^{s+1}$ and the displayed bound is deliberately rounded up. The first inequality holds for actual heights under $dS\in\mathbb Z$ whether or not the cutoff holds.
+
+Writing $y_j=(x_j-1)/2$, the exponent has coefficients $-d$ at the first half-position, $d/2^l$ at rank $l+1$ for $1\le l\le m-2$, and the last coefficient is repeated at the endpoint. These follow by expanding the gap sum. Write $F_0$ for the phase evaluated at the codeword centers. Then
+\[
+              F_*=F_0\prod_{j=1}^m \xi_j ,
+\]
+where $\xi_j$ is the phase of the change in that position only. Its modulus is one. A flip at digit $i$ (of value $2^i$) adds $\pm dK2^{i-l}$ to the exponent at rank $l+1$.
+
+\para{Total perturbation.}
+Uniformly in the record,
+\begin{equation}\label{eq:drift}
+       \sum_j \EE_\mu|\xi_j-1|\le C_d t.
+\end{equation}
+For \eqref{eq:stride} we may take $C_d=8\pi$ independently of $b$ and $d$. Write $\|u\|_{\RR/\mathbb Z}$ for distance to the nearest integer. For each fixed digit $i$ and every integer $a\ge0$,
+\[
+           \sum_{l\ge1}\|2^{i+a-l}\|_{\RR/\mathbb Z}\le 1.
+\]
+
+\clearpage
+If $dK=2^\nu(2^b-1)$, the two geometric tails thus cost at most two before allowing for the repeated endpoint and at most four after. For $K=1$ use the bound $2d$ after the repeat. Multiply by $2\pi$ for the chord, sum over the $n$ possible flips and divide by $n+1$ in each block. The triangle inequality for a product of unit factors proves \eqref{eq:drift}, with $C_d=\max(8\pi,4\pi d)$ valid for both strides.
+
+\para{The mean is small.}
+For digit $i$ in a block, consider $l=i+\nu+1$. This is an interior exponent once $X$ is large. At this rank the digit gives phase $-1$ on a flip, because $d_0K$ is odd. The no-flip choice gives $1$. These two choices cancel in the average over that block, leaving modulus at most $1-2/(n+1)$. The other blocks are independent and cannot increase the modulus. There are $tn$ distinct testing ranks, hence
+\begin{equation}\label{eq:prod}
+             |\EE_\mu F_*|\le (1-2/(n+1))^{tn}\le e^{-t}.
+\end{equation}
+This uses every digit of the block, since the no-flip choice is present even at its largest digit.
+
+\sect{A one-sided test of low order}\label{sec:maj}
+Write $u_j=\xi_j-1$. Let
+\[
+      E_l(z)=\sum_{\substack{A\subseteq[1,m]\\|A|=l}}
+                                  \prod_{j\in A} z_j,\qquad E_0(z)=1.
+\]
+For any positive integer $q$, form
+\begin{equation}\label{eq:score}
+     Q=\re\left(F_0\sum_{l<q}E_l(u)\right) + E_q(|u|).
+\end{equation}
+Each summand uses at most $q$ exact positions in addition to the record. This remains true when $q>m$, in which case the last term vanishes. Pointwise we have
+\begin{equation}\label{eq:brackets}
+             \re F_*\ \le Q\ \le \re F_*+2E_q(|u|).
+\end{equation}
+To see this, expand the product in rank order until a term has selected $q$ perturbations. Leave the subsequent factors in that term unexpanded. They have modulus one, so the absolute error is bounded by $E_q(|u|)$.
+
+\clearpage
+Taking expectations using independence and then expanding a power of a nonnegative sum gives
+\[
+ \EE_\mu E_q(|u|)=E_q(\EE_\mu|u|)
+          \le\frac1{q!}\left(\sum_j\EE_\mu|u_j|\right)^q .
+\]
+Each squarefree term in the power occurs $q!$ times. Thus by \eqref{eq:drift} and \eqref{eq:prod},
+\begin{equation}\label{eq:overshoot}
+          \EE_\mu Q\le e^{-t}+\frac{2(C_d t)^q}{q!}.
+\end{equation}
+Take $q=\lceil4e C_d t\rceil$. The inequality $q!\ge(q/e)^q$ gives $\EE_\mu Q<0.5$, while $Q\ge0.98$ throughout the compatible set by \eqref{eq:close}. A law matching all the required marginals would give the same mean to $Q$, which is impossible. If $q>m$ the full inspection gives the same conclusion at order $m$. This proves the upper bound of Theorem~\ref{th:main} by \eqref{eq:codecost}.
+
+\para{How much uncertainty remains?}
+In these partitions every list has size $2^{H(F)}$. By Theorem~\ref{th:true} and \eqref{eq:codecost},
+\begin{equation}\label{eq:remain}
+        \Ent_{\rm pr}(Y\mid\mathcal Z,\mathcal A)
+                              \ge (2/3-o(1))m H(F).
+\end{equation}
+For instance one can take $h=3\dy s$. Then $t$ stays bounded, $q$ is bounded independently of $X$, and each list has at least $s^3$ candidates, all passing the small congruences in \eqref{eq:stride}. The hidden true joint entropy is at least $(2-o(1))m\dy s$ bits. This is a statement about the entire vector. A particular test of a few coordinates can remain highly predictable even when this much joint information is unavailable.
+
+\newitem{Size of the statistic.}
+The upper envelope in \eqref{eq:score} need not be uniformly bounded as $s$ grows. Its independent mean is controlled and it is pointwise bounded below by $-1$. The separation is in expectation of a sum of low-order tests. It need not yield a constant difference for a single bounded cylinder.
+
+\clearpage
+\sect{A concrete open prime estimate}\label{sec:arithmetic}
+For each positive $d$ use the stride \eqref{eq:stride}, the construction with $h=3\dy s$, and $q=\lceil 32\pi \mathrm e t\rceil$, where $\mathrm e=\exp(1)$. Use the lowest $tn$ address bits in successive blocks, numbering the bits within a block by the nonzero $r$-bit indices $1,\ldots,n$ in order. Use the Hamming center with syndrome zero.
+
+Compute the real statistic $Q$ from \eqref{eq:score} on the true rows with distinct cells. All its arguments are finite. For definiteness the totient choice in Section~\ref{sec:record} may be used for $b$.
+
+\begin{theorem}\label{th:open}
+If $dS$ is an integer, then
+\begin{equation}\label{eq:forced}
+     \liminf_{X\to\infty}\EP[Q\mid\mathcal A]
+                 \ \ge\ 1-8\pi d\,2^{-k}\ >0.99 .
+\end{equation}
+In particular, the following estimate for actual primes would imply irrationality of $S$,
+\begin{equation}\label{eq:open}
+          \text{for every } d\ge1,\qquad
+          \liminf_{X\to\infty}\EP[Q\mid\mathcal A]<0.9 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Use the first inequality in \eqref{eq:close} and \eqref{eq:brackets} on the actual primes under \eqref{eq:grid}. The conditional mean of the positive terminal term is bounded by $(1+o(1))G$ by \eqref{eq:mean} and $\probP(\mathcal A)=1-o(1)$. Thus
+\[
+ \EP[Q\mid\mathcal A]\ge
+  1-2\pi d(1+o(1))G\,2^{-(m-1)}
+  \ge 1-(8\pi+o(1))d\,2^{-k}.
+\]
+No term has been removed due to a large terminal.
+\end{proof}
+
+The independent mean is below $0.5$ on every such record, by \eqref{eq:overshoot}. This leaves a fixed tolerance in \eqref{eq:open}. Obtaining the upper estimate for the real ordered positions remains open.
+
+\clearpage
+\sect{A finite price instead of a limit}\label{sec:finiteprice}
+There is a simple form of the remaining test at any finite set $I$ of starting ranks. Allow any $d\ge1$, $m\ge2$, $q\ge1$ and any factorization $F_*=F_0\prod(1+u_j)$ of the gap phase on each of these rows, with $|F_0|=|1+u_j|=1$. Write
+\[
+     B(N)=p_{2N}+100(p_{2N}+8)^2/2^N
+\]
+and take $N>\max_{i\in I}(i+m-1)$. Then $dS\in\mathbb Z$ implies
+\begin{equation}\label{eq:finite}
+          |I|\le\sum_{i\in I} Q_i +2\pi d B(N)/2^{m-1}.
+\end{equation}
+Indeed the last ranks are distinct, and $\sum_{j<N}R_j\le B(N)$ by telescoping, propagating $R_N$ from $2N$ and using $R_{2N}\le100(p_{2N}+8)^2$ as in \cite[Section 20]{threshold} and \cite{remote}. Now apply \eqref{eq:brackets}.
+
+The statement \texttt{Report251.ReportBound} asks for a strict violation of \eqref{eq:finite} for each positive $d$. Theorem~\ref{th:open}'s proposed estimate \eqref{eq:open} would imply it. Use all the distinct-cell starts on a suitable dyad and take $N=\pi(2X)+m+1$. Then $B(N)\sim4X$ and $|I|\sim X/G$. The terminal charge divided by $|I|$ is bounded by $(32\pi+o(1))d2^{-k}<0.03$.
+
+\newitem{The role of the factorization.}
+A full phase calculation by itself could be supplied as $F_0$ in the abstract finite inequality. The point of the construction above is that $F_0$ comes from the reported centers, and each other factor needs just one hidden position. The bound on their total variation in the product law makes the order independent of $X$ at $h=3\dy s$. The Lean statement verifies the implication to the original series without imposing a particular rule for supplying the factors.
+
+\clearpage
+\sect{Predicting one fixed bit}\label{sec:predict}
+The common-report restriction is substantive. We give a contrasting rule which can use a different field of the address at each rank. Keep the revealed cell differences and residues modulo $K$. Hide the entire internal address at rank $j_*=\nu+2$, and ask only for its low bit. Because $K$ is odd and $M$ even, this is equivalent, given $r$, to the residue of that prime modulo four.
+
+For a general interior rank $j=l+1$ the variable part of the exponent of $F_*$ in the address is $d K u_j/2^l$. At the last rank use $l=m-2$. The first rank contributes only an integer. At $j_*$ this phase is exactly $(-1)^{u_{j_*}}$. At every other rank with a variable part report the first
+$b_0=\lceil 2\dy s\rceil$ binary digits of
+\[
+                          \fr{dK u_j/2^l}.
+\]
+Use the lower truncation, including at dyadic endpoints. The remaining public part of the phase uses the cell differences and $r$ alone. This follows either by common translation invariance of the fold or by subtracting the first cell origin from all half-positions before computing it.
+
+Let $\zeta$ be the product of these known phases with the target sign omitted. For every replacement consistent with the reports,
+\begin{equation}\label{eq:predict}
+        |F_*-(-1)^{u_{j_*}}\zeta|\le 2\pi m\,2^{-b_0}=o(1).
+\end{equation}
+If the row is compatible, \eqref{eq:close} forces this sign to be the unique nearer sign to $\bar\zeta$ for large $X$. On a record admitting no compatible row the claim is vacuous. Under independent replacement the target sign is exactly balanced. On the true primes under $dS$ integral the mean absolute prediction error is at most $8\pi d2^{-k}+o(1)$ by \eqref{eq:mean}.
+
+\para{Entropy of the addresses.}
+The proof of Theorem~\ref{th:true} permits a different report at each rank by subtracting the corresponding individual entropies. These reports cost at most $b_0$ bits per internal address. Thus even here the conditional joint entropy on $\mathcal A$ is at least $m(L-O(\log s))$ bits. The argument gives no independence of the one tested bit.
+
+\clearpage
+\sect{How many different reports are necessary?}\label{sec:menu}
+Suppose that the rules of Section~\ref{sec:predict} are chosen from a common menu of functions of the address. Allow any entry of the menu at any nontarget position, even every entry at once. No entry may be read at the target itself. Residues modulo $K$ and relative cell indices are still available.
+
+Call a prediction robust on a record if it is correct for every compatible row consistent with that record. This is stronger than accuracy for the one prime vector which produced the record.
+
+\begin{corollary}\label{cor:menu}
+Suppose a prediction of the specified sign is robust on a proportion $1-o(1)$ of the true records. Let $F_r$ be the joint output of the whole menu at an address of admissible residue $r$. Then
+\[
+           \Ent(F_r(u)\mid r)=L-o(s)
+\]
+for the uniform admissible address. In particular if there are $D$ possible reports of at most $b_1$ bits each, then $D b_1\ge(1-o(1))s$.
+\end{corollary}
+
+\begin{proof}
+Give all reports at all nontarget ranks. A robust prediction stays robust under this refinement. If $H(F)\ge\delta s$ along some sequence, the proof of Section~\ref{sec:lower} still gives matching of at least one coordinate on a positive proportion of true records. The missing report at the target changes at most one summand of $D_{\rm row}$, and \eqref{eq:bit} still applies to the full target list. Thus there are compatible replacements of both signs on each of these refined records, contradicting robustness. The identity $\Ent(F_r(u)\mid r)=L-H(F)$ finishes the proof.
+\end{proof}
+
+The bit-count lower bound is asymptotically attainable when $\log s=o(b_1)$ and $b_1=o(s)$. Write the $m$ low bits of $dK u$ as a word, padding on the left by zeros if necessary. Each report of Section~\ref{sec:predict} takes a consecutive piece of at most $b_0$ bits, followed by any required lower padding. Cover the word by length-$b_1$ pieces with consecutive starts $b_1-b_0+1$ places apart, padding the final one. This needs $(1+o(1))s/b_1$ common functions. Only one such piece is needed at any given nontarget rank.
+
+\clearpage
+\sect{Short common reports force almost full order}\label{sec:short}
+Theorem~\ref{th:main} gives the right order up to constants. When the amount revealed is sublinear by a power, the leading constant can be found.
+
+\begin{theorem}\label{th:strong}
+Fix $0<\delta<1$ and suppose $L-H(F)\le s^{1-\delta}$. For every $\epsilon>0$, on a proportion $1-o(1)$ of the prime starts there is a law on compatible replacements matching all marginals of order at most $(1-\epsilon)s$. Consequently $D_F/s\to1$ in probability in the experiment of Section~\ref{sec:record}.
+\end{theorem}
+
+\para{Rare large biases.}
+For an individual conditional bit with absolute bias $b$,
+\[
+        b^2\le2(\log 2)\big(1-\bino((1-b)/2)\big).
+\]
+This follows by differentiating twice, since the second derivative of the bit deficit is $1/((1-b^2)\log 2)$. Conditioning on the lower bits and using the square of an average bounded by the average square shows
+\[
+       \sum_l\EE_z b_l(z)^2\le2(\log 2)(L-H(F)).
+\]
+Call a list bad at level $l$ if $b_l(z)>s^{-\delta/8}$. Let $p_l$ be its probability for a uniform admissible address. Then $\sum_l p_l\ll s^{1-3\delta/4}$. Omit the $O(s^{1-\delta/4})$ heavy levels where $p_l\ge s^{-\delta/2}$.
+
+We claim that, with probability $1-o(1)$ over the genuine starts, for every $0\le v\le m-L$ at most $o(s)$ ranks $v+l$ are bad at level $l$, $1\le l\le L$. For the stated $m=s+k$ this already follows from Markov's inequality and a union bound over $O_d(\log K+\log s)$ starts when this quantity is small enough relative to $s^\delta$. We give a stronger argument to cover the whole stride range and longer rows.
+
+\clearpage
+\para{Several nearby exceptional ranks.}
+The claim holds also for $s\le m\le C s\log s$. With probability $1-o(1)$ the span of all $m$ prime positions is at most $Gs^{1+\delta/32}$ by the mean span bound. For a fixed $v$, divide $1,\ldots,L$ into groups of length $\lceil s^{\delta/8}\rceil$ with a possibly shorter final group. Those with physical span above $Y_0=Gs^{\delta/4}$ contain altogether $O(s^{1-3\delta/32})$ positions by summing disjoint spans. Thus, if there are at least $s^{1-\delta/16}$ bad positions, some group of span at most $Y_0$ must contain any prescribed fixed number $l_0$ of nonheavy bad positions, for sufficiently large $s$.
+
+Fix these $l_0$ levels, in order of their ranks. Each required prime lies in a set of at most $Ws^{-\delta/2}$ residue classes modulo $W$. Once the first residue is specified, each further distance has at most
+$O(Y_0 s^{-\delta/2})$ possible values, by counting over periods of length $W$. Apply \eqref{eq:tuple} to each choice of the first class and the distance pattern. The probability is at most
+\[
+         s^{-l_0\delta/2+o(1)}(Y_0/G)^{l_0-1}.
+\]
+There are $O(m)$ possible $v$, at most $s$ choices for the first level, and $O_{l_0}(s^{(l_0-1)\delta/8})$ choices for the remaining levels. The total probability is at most
+\[
+               s^{\,2-l_0\delta/8-3\delta/8+o(1)}=o(1)
+                    \quad\text{if }l_0>20/\delta .
+\]
+This proves the claim. It uses a fixed number of prime positions depending on $\delta$, even when the windows grow.
+
+\para{Using the claim.}
+For any nonzero $t$ with $v=v_2(t)\le m-L$, at ranks $j=v+l$ the phase $e(t y_j/2^j)$ has odd local numerator at denominator $2^l$. By \eqref{eq:bit}, its mean has modulus $\le s^{-\delta/8}$ in all but $o(s)$ of these $L$ ranks. To preserve almost all $s$ positions, we now use the repeated-projection comparison from \cite{threshold}.
+
+\clearpage
+\sect{The final projection step}\label{sec:repeat}
+We spell out the use of \cite[Sections 12--16]{threshold}. Take $L'=L-\lceil\sqrt s\rceil$ and group the ranks by their residue modulo $L'$. For every nonzero difference $t$ with $v_2(t)+L'\le m$ we need a bound on all but $o(s)$ group overlaps. The preceding argument with levels $1,\ldots,L'$ and $0\le v\le m-L'$ applies verbatim. The relevant $L'$ consecutive ranks use every group once. A group mean is a product, so the modulus bound at that one rank suffices.
+
+For clarity, let $h_0=2^{m-s}$ on the interval of Section~\ref{sec:diag} and zero outside, as a function of the position fold. Let $\Pi$ now denote projection onto sums of functions of at most $q=\floor{(1-\epsilon)s}$ whole groups. Its expansion in products of group averages and identities has coefficient mass at most $3^{L'}$. For each nonconstant mode of $h_0$ the valuation is below $m-s$. Each term of the projection thus contributes at most
+\[
+              (s^{-\delta/8})^{L'-q-o(s)}
+\]
+to its projected supremum norm, since it averages at least $L'-q$ groups. In particular for $m=s+k$ we obtain $\norm{\Pi h_0-1}_\infty\le\exp(-\Omega(s\log s))$.
+
+For the reverse inequality, conjugate $\Pi$ by each of a fixed number $K_0$ of distinct modulations linked by jumps at most $2^{m-s}s^8$. Their diameter is below $2^{m-L'}$, so every pairwise difference has the required bound on the overlaps. In a tensor summand at least $K_0(L'-q)-L'$ averaging operations repeat a previously averaged group. Each repeated operation supplies the overlap of the two successive frequency factors on that group. Choosing $K_0>4/\epsilon$ and discarding $o(s)$ exceptions over finitely many pairs leaves a product with $L^1$ norm at most $\exp(-\Omega(s\log s))$, even after the coefficient cost.
+
+The filter identity of \cite[Section 15]{threshold} isolates the last node in each such product by shifts of a smooth function supported inside the interval. Its estimates only use $2^{m-L'}>K_0\,2^{m-s}s^8$ and the group overlap bound.
+
+\clearpage
+For $m=s+k$ the total prefix and coefficient costs of this identity through the fixed depth $K_0$ are $\exp(O_{d,\epsilon}(s))$. The far jumps cost $\exp(-\Omega(s^2))$. Consequently \cite[equations (16)--(19)]{threshold} gives
+\[
+             \EE_\mu |f|\le\exp(O_{d,\epsilon}(s))\,\EE_\mu[h_0 |f|]
+\]
+on the range of $\Pi$. The terminal product just bounded is absorbed into the left side. Thus
+\[
+ \ab{\EE_\mu[(h_0-1)f]}\le
+       \norm{\Pi h_0-1}_\infty\,\EE_\mu|f|
+       \le\exp(-\Omega(s\log s))\,\EE_\mu[h_0|f|].
+\]
+The weighted extension of Section~\ref{sec:masks} gives a law on the required interval. Every test reading $q$ individual positions reads at most $q$ whole groups. This proves Theorem~\ref{th:strong}. The endpoint interval gives last height at most $2G$ for all these rows.
+
+\sect{What the two regimes say}\label{sec:scope}
+Consider, for example, common reports with the following two very different sizes.
+\begin{itemize}[itemsep=5pt]
+\item If $s^{1/3}$ reports of $O(\log s)$ bits are all published at each position, their combined cost is at most $s^{1/2}$ bits for sufficiently large $s$. Theorem~\ref{th:strong} gives matching of almost $s$ exact positions, simultaneously on a set of actual starts of probability tending to one.
+\item A Hamming report with a bounded number of blocks can leave more than $3\dy s$ bits hidden per address. On every distinct-cell record a sum of tests, each reading a bounded number of positions, separates the reference from every compatible choice. The number of terms may grow.
+\end{itemize}
+
+The estimates do not conflict with prediction by a single bit in Section~\ref{sec:predict}. That predictor uses different fields at the different ranks. Giving the full menu at every address could reveal essentially the whole address. A probability law after one disclosure is not required to reproduce the conditional probabilities after a different disclosure.
+
+\clearpage
+\sect{Nearly independent labels on actual primes}\label{sec:syndrome}
+Even the full vector of Hamming corrections on the original primes can have a distribution close to independent. This statement requires care about what is supplied to the observer. It uses a choice of code centers made before sampling a prime row.
+
+\begin{theorem}\label{th:label}
+Take the construction for $h=3\dy s$, so $H=tr=O(\log s)$, and put the $tn$ active bits first, in the lowest positions. Fix any message $Z$ on the true rows taking at most $G^{1/2}$ different values. There is a common partition, allowed to depend on the message rule, with the same bounds \eqref{eq:drift} and \eqref{eq:prod} for which the following holds.
+
+On a restriction of probability $1-o(1)$, write $I$ for the full vector of correction indices, including the zero choices, at the $m$ primes. Its joint law with $Z$ has total variation distance $o(1)$ from the law of $Z$ times the uniform distribution on $2^{mH}$ labels, and
+\[
+                           \Ent_{\rm pr}(I\mid Z)\ge mH-o(1).
+\]
+The message rule must be fixed independently of the choice of centers. The assertion does not give independence after disclosure of the resulting center report.
+\end{theorem}
+
+\para{A common table.}
+Put $a_*=tn$, which is $O(s/\log s)$ in this range and thus at most $L/4$ eventually. A region is the pair
+\[
+                     g=(r_{\rm addr},\floor{u/2^{a_*}}),
+\]
+where $r_{\rm addr}$ denotes the residue in \eqref{eq:addr}. In each region choose a vector $\tau_g$ of $t$ prescribed syndromes, each of $r$ bits. The correction index in a block is its syndrome plus the prescribed one, in the binary vector space. The center now has that prescribed syndrome. The region stays unchanged by any flip. Every center has exactly the same number of antecedents as before, and none of the phase estimates used the signs of the flips.
+
+Restrict to distinct cells, span $\le Gs^5$ and distinct regions within the row. These conditions refer only to the inputs. The first two have already been justified.
+
+\clearpage
+\para{Coincidence estimates.}
+Two addresses in a common region have differences modulo $W$ among at most $2^{a_*+1}+1$ choices. Within the allowed span this gives at most $2^{a_*}s^{O(1)}$ actual positive differences. The pair bound \eqref{eq:pair} makes the probability for a fixed difference at most $G^{-1}s^{O(1)}$ for specified ranks. Summing over rank pairs shows that repeated regions also cost $o(1)$.
+
+Fix one retained row and draw a second independently from this restricted sample. Let $J$ be the number of common regions. For $l$ specified ranks of the second to have their regions among those of the first, their primes must lie in a set of at most $m 2^{a_*}$ classes modulo $W$. Prescribing the first residue and then the distances as in Section~\ref{sec:short} gives at most
+\[
+           (m 2^{a_*})\left(\frac{C G s^5 m 2^{a_*}}{W}\right)^{l-1}
+\]
+possibilities. Applying \eqref{eq:tuple} and summing over $\binom ml$ rank sets, we get the uniform bound
+\begin{equation}\label{eq:coinc}
+                  \probP(J\ge l)\le (G^{-3/4+o(1)})^l
+                       \qquad(1\le l\le m).
+\end{equation}
+The restriction to retained rows costs a factor $1+o(1)$. In particular $\EE[2^{HJ}-1]\le G^{-3/4+o(1)}$ uniformly in the first row, since $2^H$ is polynomial in $s$.
+
+\para{Choosing the table.}
+Choose the $\tau_g$ independently and uniformly, once for the entire alphabet. Conditional on both rows and the entries used in the first, the correction labels in the $m-J$ new regions of the second row are independent and uniform. Thus the probability over tables that both label vectors are equal is at most $2^{-H(m-J)}$.
+
+Write $p_z=\probP(Z=z)$ on the restricted sample. For a fixed table let $\pi_z$ be the conditional law of the vector given $Z=z$. Averaging over tables and independent rows $x,x'$ gives
+\[
+ \EE_\tau\left[2^{mH}\sum_{z:p_z>0}p_z\sum_I\pi_z(I)^2\right]
+        \le \EE_{x,x'}\frac{\1_{Z(x)=Z(x')}}{p_{Z(x)}}\,2^{HJ}.
+\]
+
+\clearpage
+Replacing $2^{HJ}$ by one on the right gives exactly one. For the excess use the uniform estimate after \eqref{eq:coinc} conditional on $x$ and drop the indicator. Averaging $1/p_{Z(x)}$ costs at most $G^{1/2}$. Hence the displayed collision ratio for some fixed table is at most $1+G^{-1/4+o(1)}$.
+
+Subtracting one gives the mean squared relative deviation from uniform, averaged under the product reference. Cauchy--Schwarz proves the total variation assertion. The entropy bound follows from $\Ent(\pi)\ge-\dy\sum_x\pi(x)^2$ and Jensen's inequality. This proves Theorem~\ref{th:label}.
+
+\para{Which dependence is missing?}
+One can fix $Z$ in advance to contain a coarse measurement of the true phase, for example. The theorem still applies. The center phase $F_0$ in \eqref{eq:score}, however, depends on the chosen table. Even a small number of additional bits can report a dependence that is invisible in the separate label distribution.
+
+In fact suppose the center phase is rounded to a point $z$ on the unit circle with $|z-F_0|\le\alpha$ for a fixed $0<\alpha<1/100$. Then
+\[
+        Q_z=\re\left(z\sum_{l<q} E_l(u)\right)+E_q(|u|)+\alpha
+\]
+still bounds $\re F_*$ from above, by first using \eqref{eq:brackets} with $z$ and then applying the phase error to the exact product. Its independent mean is at most $e^{-t}+2(C_d t)^q/q!+\alpha$. The whole statistic can thus use a public phase message of bounded length and its inspected addresses. Each inspected address includes the direction of its bit flip, which is not encoded in the index alone.
+
+Conditioning on the rounded center message reduces the true joint entropy of the correction indices in Theorem~\ref{th:label} by at most its length in bits. This leaves $mH-O(1)$ bits on the same restriction. In contrast to the preassigned message result, the argument does not imply that the conditional distribution stays close to uniform. The missing comparison \eqref{eq:open} depends precisely on the joint behavior of the phase and the inspections.
+
+\clearpage
+\sect{Finite correction examples}\label{sec:models}
+To give an exact illustration of Theorem~\ref{th:noise}, use $m$ uniform independent letters with three possible values. Assign two values sign $+1$ and the third sign $-1$. Let $J$ count the negative letters. The weight
+\[
+                         h=1-(-1)^J
+\]
+is positive only at odd $J$. There is one product mode, with mean modulus $1/3$ at each position, so $\Delta=2m/3$. A conservative rational upper bound for the relative correction is $2\cdot6^{3q}(6/7)^m$, since $\exp(-1/6)\le6/7$.
+
+\texttt{tests/model.py} constructs an exact rational correction by assigning mass
+\[
+   2\binom mj 2^{m-j}3^{-m}\left(1+\sum_{l=0}^q c_l\binom jl\right)
+\]
+to each odd value $J=j$, then taking equal probabilities on the strings for that value. The coefficients solve the $q+1$ equations matching the binomial moments through degree $q$. The verifier uses rational elimination, checks positivity on all odd layers, and checks all joint probabilities by exchangeability, including the distinction of the two positive colors. In particular an exact assignment on $r\le q$ letters, with $k$ specified negatives, has conditional probability at $J=j$ equal to
+\[
+                \frac{\binom jk\binom{m-j}{r-k}}
+                     {\binom mr\binom rk\,2^{r-k}}.
+\]
+
+\begin{center}
+\small
+\begin{tabular}{rrr rr}
+\toprule
+$m$ & $q$ & $\mathsf T_q(3)$ & Guaranteed bits & Verified bits\\
+\midrule
+48&1&3&1&68\\
+96&2&17&4&136\\
+160&4&577&3&221\\
+256&6&19\,601&9&355\\
+384&9&3\,880\,899&14&532\\
+512&12&768\,398\,401&19&708\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last columns give $\floor{-\dy\epsilon}$ for the conservative bound and for the largest absolute relative correction actually used, respectively. The table concerns this specific product measure.
+
+\clearpage
+\sect{A test on consecutive primes}\label{sec:examples}
+We also verify the finite criterion \eqref{eq:finite} by integer arithmetic. Use every starting rank
+\[
+              32\,768\le i\le65\,535,\qquad p_0=2,
+\]
+and $28$ gaps per row. The physical width is $16$, $K=1$, and the internal coordinate has three bits. If a cell has more than one prime, keep the positions there fixed. In every singleton cell take the Hamming center, either $000$ or $111$. These finite parameters illustrate the statistic at a small scale. The asymptotic construction used distinct cells throughout.
+
+Write $P_0=2^{28}$, $W_{28}$ for the gap fold, $x_j$ for the true position and $z_j$ for its center. Here the positions are indexed by $0\le j\le28$. Their integer coefficients are $a_0=-P_0/2$ and $a_j=\max(1,2^{27-j})$ for $j\ge1$. Let $[r]$ denote the distance from $r$ to $P_0\mathbb Z$. Use
+\[
+     b_j=\min(2P_0,7[d a_j(x_j-z_j)]),\qquad |u_j|\le b_j/P_0 .
+\]
+The chord inequality and $1-\cos(2\pi x)\ge8x^2$ for $|x|\le1/2$ give
+\[
+             1-Q_i\ge 8[dW_{28}]^2/P_0^2 -2 E_q(b)/P_0^q .
+\]
+Thus a positive value of
+\begin{equation}\label{eq:integer}
+   P_0^{q-2}\left(\sum_i 8[dW_{28}(i)]^2-7dP_0(p_{2N}+1)\right)
+                        -2\sum_i E_q(b(i))
+\end{equation}
+excludes $dS\in\mathbb Z$. We take $N=65\,564$, so $p_{2N}=1\,743\,433$. The integer verifier confirms $B(N)<p_{2N}+1$, checks the fold from its gap recurrence and also from the code centers, and computes $E_q$ by the insertion recursion for elementary symmetric functions.
+
+Of $32\,768\cdot29$ position occurrences, $332\,672$ have a free code choice. All rows are included. These trials were made for a particular collection of multipliers and orders and give finite exclusions only.
+
+\clearpage
+\begin{center}
+\includegraphics[width=.99\linewidth]{margins.pdf}
+\end{center}
+
+The first positive orders tested for $d=1,2,3,5,7,19,127,255$ are $4,4,5,6,6,7,7,7$, respectively. There are 58 strict and 30 inconclusive comparisons. The file \texttt{tests/scores.csv} retains all components of the unrounded integer margins. Direct truncation of the original series can exclude these small denominators far more cheaply. This experiment checks how to evaluate a sum of sparse tests and its terminal price.
+
+\sect{What Lean verifies}\label{sec:formal}
+The 24 modules have three main uses.
+\begin{enumerate}[itemsep=4pt]
+\item The finite correction theorem is checked from the mask averages, including the sign of each Lagrange coefficient, the absolute coefficient sum, the two-mask bound and the extension to exact marginals.
+\item The Hamming fiber bijection, the mean deficit under repeated squaring, the subset remainder, its factorial estimate, the independent cost and exclusion of matching on a set of large real phase are formalized.
+\item The finite bound \eqref{eq:finite} is proved in \texttt{Report251.RecordTest.necessary}. The implication to the pinned statement is \texttt{Report251.reports\_pinned}. It requires a strict violation for each positive multiplier.
+\end{enumerate}
+The paper gives the number theory, entropy estimates and asymptotic applications of the filters and partitions. The missing estimate \eqref{eq:open} is a hypothesis.
+
+\clearpage
+\sect{Conclusion}
+A common partition with large hidden entropy permits exact imitation of many position marginals by rows that admit a binary carry. The converse uses a sparse binary change at each address and yields a low-order separating statistic. One rank-dependent field at each prime can expose the relevant phase digits individually. Both the placement and the amount of hidden information matter.
+
+\begin{claimbox}
+\textbf{Unresolved step.} Estimate the signed score on the genuine ordered primes using the interaction between the reported centers and the hidden choices. Neither the true conditional entropy bound nor the uniform label calculation establishes \eqref{eq:open}. The irrationality of the series at ratio two remains open.
+\end{claimbox}
+
+\begin{thebibliography}{9}
+\small
+\raggedright\setlength{\itemsep}{7pt}
+\bibitem{origin}
+\href{https://www.erdosproblems.com/251}{Erd\H os Problem 251} and the \href{https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/251.lean#L34}{pinned Lean declaration}.
+\bibitem{sw}
+\href{https://mathworld.wolfram.com/Siegel-WalfiszTheorem.html}{Siegel--Walfisz theorem}. We use the uniform form of the prime number theorem in reduced classes for moduli at most a fixed power of the logarithm.
+\bibitem{mertens}
+\href{https://dms.umontreal.ca/~andrew/Courses/Chapter2.pdf}{Infinitely many primes, with analysis}, Section 2.13, for the prime harmonic sums.
+\bibitem{hamming}
+\href{https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec21-22.pdf}{Linear error-correcting codes}, MIT 18.200, Lectures 21--22. The partition into distance-one cells uses the binary Hamming code.
+\bibitem{threshold}
+signozian, \href{https://github.com/signozian/open-math-agents/tree/2d6694a84d41f1295a6aedf1165962d0bec03b10/research/erdos251/position-thresholds}{How many exact prime positions can a binary carry conceal?} The finite support correction and prime terminal budget are also used in the Lean code.
+\bibitem{remote}
+\href{https://github.com/lefttosolve2/open-math-agents/blob/37962a97cef7fa3fdce9d231af3486aebd2bb08e/reductions/Erdos251.erdos_251.R1.lean}{Reduction R1 of the prime series}. The earlier prime growth estimate enters the finite budget through \texttt{Remote.lean}.
+\end{thebibliography}
+\end{document}

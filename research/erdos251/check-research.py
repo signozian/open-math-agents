@@ -16,7 +16,7 @@ REV = '9097e2f90e66d2f6244209cb1c07f7120d17ec53'
 TARGET = 'FormalConjectures.ErdosProblems.251'
 STUDIES = ('window-sieve', 'marked-moments', 'one-gap', 'paired-positions',
            'weighted-tails', 'finite-transfer', 'divisor-spectrum', 'one-bit',
-           'divisor-weights', 'stable-words', 'hankel-sieve', 'joint-sieve', 'cluster-density', 'short-history', 'semiprime-words', 'prime-cantor', 'position-thresholds')
+           'divisor-weights', 'stable-words', 'hankel-sieve', 'joint-sieve', 'cluster-density', 'short-history', 'semiprime-words', 'prime-cantor', 'position-thresholds', 'position-reports')
 PRINCIPAL = (
     'Dichotomy251.single_trial_iff', 'OneGap251.pinned_iff', 'RankClass251.pinned',
     'Cell251.target_frequency', 'Cell251.fixed_rule', 'Spectrum251.online_pinned',
@@ -25,6 +25,13 @@ PRINCIPAL = (
     'Divisor251.survivor_bound', 'Window251.weighted_code',
     'Window251.weighted_stability', 'Window251.true_word', 'Window251.pivot_pinned',
     'Hankel251.zero_free', 'Hankel251.coeff_eq', 'Hankel251.no_pole',
+    'Report251.keep_pair', 'Report251.Scheme.corrected', 'Report251.Scheme.matching',
+    'Report251.overlap_decay', 'Report251.degree_test', 'Report251.point_recovery',
+    'Report251.mask_loss', 'Report251.product_correction', 'Report251.price_exact',
+    'Report251.uniform_marginals', 'Report251.Exact.cylinder', 'Report251.Exact.observation',
+    'Report251.unit_remainder', 'Report251.factorial_layer', 'Report251.upper_mean',
+    'Report251.excludes_support', 'Report251.Code.choices', 'Report251.dyadic_deficit',
+    'Report251.RecordTest.necessary', 'Report251.reports_pinned',
     'Bridge251.weighted_extension', 'Bridge251.exact_marginal',
     'Bridge251.positive_lift', 'Bridge251.repeated', 'Bridge251.phase_factors',
     'Bridge251.step_filter', 'Bridge251.weighted_branches', 'Bridge251.trim_bound',
