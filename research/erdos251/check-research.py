@@ -16,7 +16,7 @@ REV = '9097e2f90e66d2f6244209cb1c07f7120d17ec53'
 TARGET = 'FormalConjectures.ErdosProblems.251'
 STUDIES = ('window-sieve', 'marked-moments', 'one-gap', 'paired-positions',
            'weighted-tails', 'finite-transfer', 'divisor-spectrum', 'one-bit',
-           'divisor-weights', 'stable-words', 'hankel-sieve', 'joint-sieve', 'cluster-density', 'short-history', 'semiprime-words')
+           'divisor-weights', 'stable-words', 'hankel-sieve', 'joint-sieve', 'cluster-density', 'short-history', 'semiprime-words', 'prime-cantor')
 PRINCIPAL = (
     'Dichotomy251.single_trial_iff', 'OneGap251.pinned_iff', 'RankClass251.pinned',
     'Cell251.target_frequency', 'Cell251.fixed_rule', 'Spectrum251.online_pinned',
@@ -25,6 +25,9 @@ PRINCIPAL = (
     'Divisor251.survivor_bound', 'Window251.weighted_code',
     'Window251.weighted_stability', 'Window251.true_word', 'Window251.pivot_pinned',
     'Hankel251.zero_free', 'Hankel251.coeff_eq', 'Hankel251.no_pole',
+    'Exit251.finite_code', 'Exit251.pinned', 'Exit251.gap_unique',
+    'Exit251.excess_to_count', 'Exit251.trials_pinned', 'Exit251.end_test',
+    'Exit251.rational_case', 'Exit251.settles', 'Exit251.carry_integral',
     'Semi251.Bands.bound', 'Semi251.Layout.read', 'Semi251.criterion',
     'Semi251.prime_pinned', 'Semi251.Sample.word', 'Semi251.folded_read',
     'Semi251.signed_risk', 'Semi251.residue_required', 'Semi251.ten_groups',
