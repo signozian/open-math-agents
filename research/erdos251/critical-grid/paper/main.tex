@@ -1,0 +1,828 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}\usepackage{needspace}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath,microtype,booktabs,array,xcolor,enumitem,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{14273B}
+\definecolor{accent}{HTML}{006862}
+\definecolor{graytext}{HTML}{516478}
+\definecolor{pale}{HTML}{EFF7F5}
+\hypersetup{linkcolor=accent,urlcolor=accent,citecolor=accent,pdftitle={Prime tails on dyadic grids},pdfauthor={signozian}}
+\newcommand{\EE}{\mathbb E}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{graytext}ERD\H OS 251 \quad / \quad NUMBER THEORY}
+\fancyhead[R]{\small\sffamily\color{graytext}RESEARCH NOTE \quad 26 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{graytext}signozian \quad\textbar\quad Prime tails on dyadic grids}
+\fancyfoot[R]{\small\sffamily\color{graytext}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\Large}{\thesection}{.65em}{}
+\titleformat{\subsection}{\color{accent}\sffamily\bfseries\large}{\thesubsection}{.7em}{}
+\titlespacing{\section}{0pt}{11pt}{6pt}
+\titlespacing{\subsection}{0pt}{9pt}{5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 1pt}
+\setlist{nosep,leftmargin=1.6em}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\A}{\mathcal A}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\clubpenalty=10000
+\widowpenalty=10000
+\newtcolorbox{claimbox}{colback=pale,colframe=accent,boxrule=0pt,leftrule=2pt,arc=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,before skip=6pt,after skip=6pt}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\para}[1]{\par\textbf{#1}\quad}
+\linespread{1.31}\raggedbottom
+\emergencystretch=1.4em
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\pg}[1]{\clearpage\section{#1}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\Proof}{\textbf{Proof.}\enspace}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\End}{\hfill$\square$}
+\begin{document}
+{\color{ink}\sffamily\bfseries\fontsize{25}{29}\selectfont
+Prime tails on dyadic grids\par}
+\smallskip
+{\sffamily\color{graytext}signozian \enspace / \enspace Research on Erd\H os Problem 251\par}
+\medskip
+
+For the complete sequence of primes $p_0=2,p_1=3,\ldots$, put
+\[
+              S=\sum_{i\ge0}p_i2^{-i-1}.
+\]
+The irrationality of $S$ remains open. This paper investigates the missing upper bound at zero in the fixed-grid method of \hyperref[refs]{[2]}. We allow every omission order at once and give a stronger result for odd denominators.
+
+\begin{claimbox}
+\textbf{Denominator dependence.}
+For $D=2^v d$ with $d$ odd, the total weight of hits at any translated grid is
+\[
+        O_\varepsilon\!\left(2^{v(\sigma+\varepsilon)}
+                 \log(2D)^{41/59+\varepsilon}\right),\qquad
+        0<\sigma<\log_2(4/3).
+\]
+The exponent $\sigma$ is sharp for arbitrary shifts. Rationality of $S$ would force this same exponent at shift zero on a family of dyadic multiples. We give a finite comparison that is equivalent to the problem, with a choice of five consecutive cuts at each scale.
+\end{claimbox}
+
+\includegraphics[width=\linewidth]{pressure.pdf}
+
+We also classify the limiting mass at each fixed denominator. A construction on genuine prime sublists determines exactly how small a local tail ratio must be to force two sparse rational representations to agree eventually. It reaches the retention threshold of \hyperref[refs]{[3]}. The full list in Problem 251 has retention one.
+
+\pg{Input, weights and the target}
+
+Throughout, $[n]=\{0,\ldots,n-1\}$ and all denominators are positive integers. At each cut $i$ use the ordinary tail, excess and prime gap
+\[
+ T_i=\sum_{j\ge0}p_{i+j}2^{-j-1},\qquad G_i=T_i-p_i,\qquad g_i=p_{i+1}-p_i.
+\]
+Then $T_{i+1}=2T_i-p_i$, $T_{i+1}-T_i=G_i$ and $2G_i=g_i+G_{i+1}$. Write
+\[
+       r_i=\frac{G_{i+1}}{2G_i},\qquad
+       w(r)=\frac{1-r}{1+2r},\qquad
+       w_i=w(r_i)=\frac{g_i}{g_i+3G_{i+1}} .
+\]
+All ratios belong to $(0,1)$. We use $G_i\ge1$ by monotonicity of integer labels, $T_i\le100(i+2)^2$ from \hyperref[refs]{[2]}, and $T_i\ll(i+2)\log(i+2)$ by the prime number theorem.
+
+Given $A\subseteq[n]$, omit precisely those ranks in the first $2n$ primes. Keep the last $n$ and close ranks. Write $X_A$ for the finite sum with first weight $1/2$. The dependence on $n$ is implicit. Put
+\[
+ B_i=G_i-2^{i-2n}T_{2n},\quad r_{i,n}=\frac{B_{i+1}}{2B_i},
+ \quad w_{i,n}=w(r_{i,n}),\qquad w_n(A)=\prod_{i\in A}w_{i,n}.
+\]
+The heights $B_i$ are the finite excesses from labels through $p_{2n-1}$. Always require $B_n\ge1/4$. This holds eventually, for instance when $4C_n\le2^n$ with $C_n=100(2n+2)^2$. Since $2B_i=g_i+B_{i+1}$, all required heights are positive.
+
+For $\theta\in\RR$, $\eta_n=2^{-n-3}$ and $\|x\|=\min_{a\in\ZZ}|x-a|$, let
+\[
+       Z_n(D,\theta)=
+          \sum_{\substack{\varnothing\ne A\subseteq[n]\\
+                          \|DX_A-\theta\|\le\eta_n}} w_n(A).
+\]
+Write $Z_n^+$ when the empty mask is allowed as well. Logs are natural unless indicated. The Lean target in \hyperref[refs]{[1]} scales $S$ by two, which preserves rationality in both directions.
+\pg{A locally stronger weight}
+
+Consider an upper endpoint $t$. At a prefix ending before rank $i$, let $j$ be the number retained and let $W$ be their integer Horner numerator, updated by $W\mapsto 2W+p_i$ on a keep. Set
+\[
+           x=\frac{2^j t-W-p_i-B_i}{B_i}.
+\]
+Keeping or omitting the next label sends $x$, respectively, to
+\[
+                    x/r,\qquad (x-1)/(2r),\qquad r=r_{i,n}.
+\]
+At cut $n$ the coordinate is $2^{n-|A|}(t-X_A)/B_n$.
+
+The previous estimate \hyperref[refs]{[2]} used $\min(1,1/x)$ for positive $x$. Use instead
+\[
+ \psi(x)=
+  \begin{cases}0&x<0,\\1&0\le x\le1,\\9/(x+2)^2&x>1,\end{cases}
+ \qquad b(r)=9\left(\frac1{(3+2r)^2}-\frac{r^2}{(1+4r)^2}\right).
+\]
+\begin{lemma}\label{square}
+For every $0<r<1$ the largest coefficient $b$ for which
+\begin{equation}\label{local}
+              \psi(x/r)+b\psi((x-1)/(2r))\le\psi(x)
+                  \qquad(x\in\RR)
+\end{equation}
+is $b(r)$. Moreover $b(r)\ge(1+r/4)w(r)$.
+\end{lemma}
+
+\includegraphics[width=\linewidth]{boost.pdf}
+
+The improvement per step has two uses. The faster decay allows summation over a full grid. The extra factor suppresses masks that use many positions with appreciable ratios.
+
+\pg{Checking the local optimum}
+
+If $x<1$, monotonicity on the positive axis suffices. For $x\ge1$ write
+\[
+       D_r(x)=\psi(x)-\psi(x/r)
+               =9\left(\frac1{(x+2)^2}-\frac{r^2}{(x+2r)^2}\right).
+\]
+This function is decreasing. Indeed
+\[
+ (x+2r)^3-r^2(x+2)^3
+       =(1-r)((1+r)x^3+6r x^2-8r^2)\ge0
+\]
+because the bracket is at least $(1-r)(1+8r)$. Up to $x=1+2r$ the omission potential is one, so the tightest bound here is $D_r(1+2r)=b(r)$.
+
+For $x\ge1+2r$ the ratio $D_r(x)/\psi((x-1)/(2r))$ is
+\[
+       \frac{(x+4r-1)^2}{4r^2}
+         \left(\frac1{(x+2)^2}-\frac{r^2}{(x+2r)^2}\right).
+\]
+After removing positive factors, its derivative has the sign of
+\begin{align*}
+ &(3-4r)(x+2r)^3-r^2(1-2r)(x+2)^3\\
+ &=(1-r)\big((1-r)(3+2r)x^3+6r(3-2r)x^2
+                           +8r^2(3x+4r-1)\big)>0 .
+\end{align*}
+The two minima thus agree, and equality at the joining point proves sharpness.
+
+For the gain, direct subtraction gives
+\[
+ \frac{b(r)}{w(r)}-1=
+ \frac{r(8r^3+100r^2+62r+15)}{(2r+3)^2(4r+1)^2}.
+\]
+Four times the numerator in parentheses minus the denominator is
+\[
+     51+64r+(1-r)(64r^3+256r^2+100r)\ge0 .
+\]
+This proves Lemma \ref{square}.\End
+
+The coefficient is optimal for this particular $\psi$. A separate local optimization over functions appears in Section \ref{optimal}.
+
+\pg{A summable bound at every denominator}
+
+Let $b_n(A)=\prod_{i\in A} b(r_{i,n})$ and $L_n(A)=\sum_{i\in A}r_{i,n}$. At every hit at numerator $a$ choose $t=(a+\theta+\eta_n)/D$. At the final cut
+\[
+       0\le 2^{n-|A|}(t-X_A)\le1/4\le B_n.
+\]
+Hence the terminal potential is one. Giving the two children their respective weights $1,b(r_{i,n})$ in \eqref{local} and telescoping down the tree gives
+\[
+    \sum_{A\text{ hitting }a} b_n(A)\le
+      \psi\left(\frac{t-X_\varnothing}{B_0}\right).
+\]
+The nonnegative arguments on the right form a progression of spacing $1/(DB_0)$. Charge at most one for its first term. Integrating over the preceding gap bounds every later term because $\psi$ decreases there. As $\int_0^\infty\psi=1+9/3=4$ and $\exp(r/5)\le1+r/4$ on $[0,1]$, we have
+\begin{equation}\label{all}
+ \sum_{A\text{ hitting the grid}} e^{L_n(A)/5}w_n(A)
+       \le\sum_{A\text{ hitting the grid}} b_n(A)
+       \le1+4D B_0 .
+\end{equation}
+The exponential comparison also follows by multiplying $1-r/5\le e^{-r/5}$ by $1+r/4$. Empty masks may participate in \eqref{all}.
+
+\para{After a prefix.} Fix the omissions $E$ through the first $i$ positions with $j=i-|E|$ labels retained. Applying the same argument from that vertex gives
+\begin{equation}\label{branch}
+       \sum_{\substack{A\text{ hitting the grid}\\A\cap[i]=E}}
+       w_n(A) \le w_n(E)(1+4D B_i 2^{-j}).
+\end{equation}
+Indeed $\psi$ works with either weight. The new grid spacing is $2^j/(D B_i)$. For a single prescribed numerator the bound is just $w_n(E)$. Either conclusion holds also with $b_n$ on both sides. These estimates can be used on separate branches at different cuts.
+\pg{The exponent determined by the gaps}
+
+Write $w(E)=\prod_{i\in E}w_i$ for infinite-tail weights on a finite set. For every $s\ge0$ put
+\[
+ P_m(s)=\sum_{E\subseteq[m]} w(E)\,2^{-s(m-|E|)}
+       =\prod_{i<m}(w_i+2^{-s}),\qquad
+ \Lambda(s)=\limsup_{m\to\infty}\frac{\log P_m(s)}m .
+\]
+Write $P_{m,n}$ for the finite-weight version when $m\le n$. In this range $B_i=G_i+O(C_n2^{-n})$ and each weight ratio $w_{i,n}/w_i$ is $1+O(C_n2^{-n})$ by the common numerator $g_i$. Thus the products differ by a factor $1+O(nC_n2^{-n})$ uniformly as $n$ grows.
+
+\begin{theorem}\label{pressure}
+The function $\Lambda$ has a unique zero $\sigma$ with
+$0<\sigma<s_0=\log_2(4/3)$. For every $\epsilon>0$,
+\[
+          Z_n^+(D,\theta)\ll_\epsilon D^{\sigma+\epsilon}
+\]
+uniformly in $D,\theta,n$. For each $s<\sigma$ there are arbitrarily large $k$ and a shift $\theta_k$ with $Z_n(2^k,\theta_k)>2^{sk}$ simultaneously for every $n\ge4k$.
+\end{theorem}
+
+Each logarithmic summand has derivative between $-\log 2$ and $-(\log2)/(1+2^s)$. The same slope bounds, using the largest $s$ on a fixed compact interval, hold for differences of $\Lambda$. It remains to prove opposite strict signs at zero and $s_0$.
+
+At $s_0$, writing $x=G_{i+1}/G_i$, the single factor is $(7+x)/(4+4x)$. For $0<x<2$ we use
+\begin{equation}\label{loss}
+ \left(\frac{7+x}{4+4x}\right)^8 x^3
+                  \le 1-\frac{(x-1)^2}{6561}.
+\end{equation}
+The left side is one at $x=1$. For the actual primes a positive proportion of these ratios are bounded away from one.
+
+\pg{An explicit loss and its arithmetic input}
+
+Subtract $(7+x)^8x^3$ from $(4+4x)^8$. The result is $(x-1)^2$ times
+\begin{align*}
+  &65536+655360x+3080192x^2+3410239x^3\\
+  &\quad+1739462x^4+444529x^5+(43412-1487x-58x^2-x^3)x^6 .
+\end{align*}
+The polynomial is at least $65536$ on $[0,2]$. Since $12^8=65536\cdot6561$, this proves \eqref{loss}. Multiplication gives
+\[
+         P_m(s_0)^8\le(G_0/G_m)^3
+            \prod_{i<m}\left(1-\frac{(G_{i+1}/G_i-1)^2}{6561}\right).
+\]
+
+Use ranks $N\le i<2N$ and $L=\log N$. All but $O(N/C)$ have $G_i\le CL$, by telescoping $T_{i+1}-T_i$. If $|r_i-1/2|$ and $|r_{i+1}-1/2|$ are at most $\delta$ there, then
+\[
+       g_i,g_{i+1}\le4CL,\qquad |g_i-g_{i+1}|\le 10\delta CL .
+\]
+This follows from $g_i=2(1-r_i)G_i$ and $g_{i+1}=4r_i(1-r_{i+1})G_i$.
+
+\para{The needed tuple bound.} For fixed positive $a,b\le4CL$, the number of prime triples $p,p+a,p+a+b$ starting below $X\asymp NL$ is
+\begin{equation}\label{sieve}
+        \ll X(\log X)^{-3} H(a)H(b)H(a+b),\qquad
+        H(t)=\prod_{\ell\mid t,\ \ell\ {\rm prime}}(1-1/\ell)^{-3}.
+\end{equation}
+One may use the fixed-order upper sieve in \hyperref[refs]{[3]}. We give the argument for uniformity. For the pair estimate replace the exponent of $\log X$ by $-2$ and use only $H(a)$.
+
+\pg{The strict saving for the actual primes}
+
+For $k=2,3$, sieve the $k$ shifts with squarefree divisors $d\le Z=X^{1/8}$ avoiding the prime factors of $k!$ and all nonzero differences. On this support take multiplicative factors $a_\ell=k/\ell$, $b_\ell=k/(\ell-k)$. Set $J=\sum_{d\le Z}b_d$ on the support. By inversion choose weights satisfying
+\[
+               \sum_{r\mid d}\lambda_d a_d=\mu(r)b_r/J
+\]
+where the summation is over the supported $d$. This gives $\lambda_1=1$, $|\lambda_d|a_d\le1$. Squaring the sum of $\lambda_d$ on divisors of the product of the shifts majorizes the desired indicator except for $O(Z)$ small cases. The main coefficient is
+\[
+   \sum_{d,e}\lambda_d\lambda_e a_{\operatorname{lcm}(d,e)}
+        =\sum_r b_r^{-1}\left(\sum_{r\mid d}\lambda_d a_d\right)^2
+        =1/J.
+\]
+The error is $O((\sum_d|\lambda_d|k^{\omega(d)})^2)=O(Z^4)$, where $\omega$ counts distinct prime divisors. Include allowed primes $\ell\le Z^{1/(4k)}$ independently with probabilities $k/\ell$. Their expected log product is at most $\frac12\log Z$ by the factorial bound $\sum_{\ell\le y}\log\ell/\ell\le2\log y$. At least half the Euler product lies on the allowed support. Using $1-k/\ell\le(1-1/\ell)^k$ and the harmonic sum bound for the full product proves \eqref{sieve}.
+
+Each fixed power of $H$ has bounded mean by divisor expansion and convergence of $\prod_\ell(1+O(\ell^{-2}))$. By H\"older, the sum of the squares of $H(a)H(b)H(a+b)$ on the whole box is $O_C(L^2)$. Its thin band has $O_C(\delta L^2+L)$ points. Cauchy--Schwarz gives $O_C(N\sqrt{\delta+1/L})$ triples there. Choose $C$ large and then $\delta$ small. A fixed fraction of indices on each large dyad have $|r_i-1/2|>\delta$, proving $\Lambda(s_0)<0$.
+
+The pair estimate removes $g_i<c L$ at cost $O(cN)$ for a small fixed $c$. Thus on a fixed positive fraction $w_i\gg1$, proving $\Lambda(0)>0$.
+\pg{Stopping at a prescribed number of keeps}\label{stopping}
+
+Fix $s>\sigma$. Then $P_{i,n}(s)\ll_s e^{-\delta_s i}$ for $i\le n$. Put $k=\lceil\log_2 D\rceil$ for $D>1$ and stop each path that reaches $k$ retained labels the first time it does so. In \eqref{branch}, $D2^{-k}\le1$. At input length $i$ the total weight of stopping prefixes is at most $2^{sk}P_{i,n}(s)$. Unfinished paths at $n$ contribute at most $2^{sk}P_{n,n}(s)$. Consequently
+\[
+ Z_n^+(D,\theta)\le 2^{sk}\left(
+          P_{n,n}(s)+\sum_{i=1}^n(1+4B_i)P_{i,n}(s)\right)\ll_s D^s.
+\]
+The case $D=1$ follows from \eqref{all}.
+
+\para{Sharpness.} Define $a_{i,k}$ as the sum of $w(E)$ over histories $E\subseteq[i]$ with $k$ keeps and $i-1\notin E$, so the last label is kept. For $k\ge1$ put
+\[
+       F(k)=\sum_{i=k}^{3k} a_{i,k}.
+\]
+The generating polynomial of these histories at a fixed $i$ is $z\prod_{j<i-1}(z+w_j)$. Also
+\begin{equation}\label{cheap}
+       P_i(1)\le(3/4)^i\sqrt{G_0/G_i},
+\end{equation}
+since $w(r)+1/2=3/(2(1+2r))\le(3/4)/\sqrt{2r}$. The finite version holds with $B$ in place of $G$.
+
+For $0<s<s'<\sigma$, arbitrarily large $m$ have $P_m(s')\ge e^{\gamma m}$ for some $\gamma>0$. Hence some $k$ has $a_{m+1,k}\ge 2^{s'(k-1)}e^{\gamma m}/(m+1)$. By \eqref{cheap}, $a_{i,k}\le 2^k P_i(1)$, so such $k$ must grow and $i=m+1\le3k$. Thus
+\[
+                    \limsup_{k\to\infty}\frac{\log F(k)}{k\log 2}=\sigma .
+\]
+The upper estimate follows by summing $2^{sk}P_i(s)$ for each $s>\sigma$.
+
+\pg{One common shift for a whole family}\label{common}
+
+Fix $d\ge1$, $D=d2^k$ and $n\ge4k$. Take any stopping prefix $E$ contributing to $a_{i,k}$ with $k\le i\le3k$, and make no further omissions. Then
+\begin{equation}\label{prefix}
+                  D X_E=d(W_E+T_i)-d\,2^{i-2n}T_{2n}.
+\end{equation}
+Here $W_E$ is the integer numerator at input length $i$. The last term is bounded by $\eta_n$ whenever $16d C_n\le2^k$ at $n=4k,\ldots,4k+4$. More generally for $n\ge4k$ it suffices that $8dC_n\le2^{n-3k}$, which holds uniformly for fixed $d$ and all large $k$.
+
+Choose $i$ maximizing the nonempty contribution. All its words hit the same shift $\theta=dT_i$, simultaneously for every $n\ge4k$ once $k$ is sufficiently large. The finite weights are at least the infinite ones. Therefore
+\begin{equation}\label{uniform}
+ \frac{F(k)-1}{2k+1}
+       \le Z_n(d2^k,\theta)
+       \ll_d (k+2)^2 F(k).
+\end{equation}
+The lower estimate with $d=1$ completes the proof of Theorem \ref{pressure}. For the upper bound, which holds at \emph{every} shift, stop at $k$ keeps through rank $3k$. Stopping branches give at most $(1+o(1))(1+4d\max_{i\le3k}G_i)F(k)$ by \eqref{branch}. Unfinished prefixes with $j<k$ keeps at $3k$ have continuation factor at most $(1+4d B_{3k})2^{k-j}$. Their total contribution is
+\[
+  \le (1+4d B_{3k})2^k P_{3k,n}(1)
+        \ll_d(k+2)^2(27/32)^k
+\]
+by the finite version of \eqref{cheap} and $B_{3k}\ge1/4$.
+
+In fact $F(k)$ grows at least exponentially. A positive fraction of the first $k-1$ sites have $w_i\ge c$ for some fixed $c>0$ by Section 7. Every subset of these sites is a valid stopping history upon appending keeps up to $k$ of them. Summing gives a lower bound $(1+c)^{\Omega(k)}$.
+
+\pg{Five consecutive tests at zero}\label{five}
+
+Let $F_n(k)$ use the finite weights of length $2n$ in $F(k)$, and set $L_n(k)=F_n(k)-1$ to remove the empty history. This number is positive for $k\ge1$ and $n\ge4k$ since the omission of rank zero alone is allowed. The sets counted in $F_n(k)$ are distinct. The input stopping length of $E$ is determined by $k+|E|$.
+
+\begin{theorem}\label{criterion}
+The complete sum $S$ is irrational if and only if for every $d\ge1$ there are integers $k\ge1$, $0\le j<5$, with $n=4k+j$ such that
+\begin{equation}\label{five-test}
+       16d C_n\le2^k,\qquad
+       Z_n(d2^k,0)<L_n(k).
+\end{equation}
+If $S$ is irrational, one can demand arbitrarily large $k$ and replace the strict comparison by $Z_n^+(d2^k,0)=0$.
+\end{theorem}
+
+If $dS$ is integral then so is $dT_i$ for every $i$. Every nonempty history contributing to $L_n(k)$ hits at zero by \eqref{prefix}. This rules out \eqref{five-test} at that $d$.
+
+Conversely any hit at zero with denominator $D$ gives
+\begin{equation}\label{digit}
+        \|2^n D S\|=\|D T_n\|
+          \le 2^{-|A|-3}+D C_n2^{-n}.
+\end{equation}
+Indeed $2^{n-|A|}X_A$ equals the prefix numerator at cut $n$ plus $T_n-2^{-n}T_{2n}$. For irrational $S$ the distances $\|2^m dS\|$ are at least $1/4$ infinitely often, at switches between consecutive binary digits. Write such an $m$ as $5k+j$. Then $n=4k+j$ and $D=d2^k$ make \eqref{digit} impossible for large $k$. This proves both statements.\End
+
+For a single $d$, the arbitrarily late version distinguishes whether $dS$ is dyadic. In the dyadic case $dT_i$ is integral for every sufficiently large $i$. Irrationality requires the quantifier over all $d$.
+\pg{What an odd factor cannot do}\label{odd}
+
+Write $D=2^v d$ where $d$ is odd. At one order $e=|A|$, all hits, even for an arbitrary common shift $\theta$, lie on a single translated grid of denominator $2^v$. Indeed put $j=n-e$. If $A,A'$ hit with numerators $a,a'$ then
+\[
+       2^j(a-a')=D(W_A-W_{A'}).
+\]
+Both sides are integers and the discrepancy is at most $2^{j+1}\eta_n<1$. Here both words stop at input cut $n$, so the same finite continuation cancels. The odd factor is invertible modulo $2^j$. Thus $2^j\mid 2^v(W_A-W_{A'})$, or $2^v(X_A-X_{A'})\in\ZZ$.
+
+\begin{theorem}\label{odd-thm}
+For every $\varepsilon>0$, uniformly in $n,D,\theta$,
+\[
+    Z_n^+(D,\theta)\ll_\varepsilon
+                  2^{v(\sigma+\varepsilon)}
+                  \big(\log(2D)\big)^{41/59+\varepsilon}.
+\]
+In particular the bound for odd denominators grows more slowly than $\log D$.
+\end{theorem}
+
+The difficulty is to sum the comparison over all orders with no length loss. Let $L(A)=\sum_{i\in A} r_i$. The indices with small ratio are necessarily associated with large gaps, since
+\[
+          r_i=\frac{G_{i+1}}{g_i+G_{i+1}}\ge\frac1{2g_i}.
+\]
+For $L(A)<P$ and $M\ge2$, H\"older's inequality gives
+\begin{equation}\label{sparse}
+  |A\cap[3M]|^3\le
+     \left(\sum_{i\in A\cap[3M]}\frac1{g_i}\right)^2
+                   \sum_{i<3M} g_i^2\ll_\delta P^2 M^{1.23+\delta}.
+\end{equation}
+We used the mean-square prime gap estimate \hyperref[refs]{[4]}, Theorem 1, at $p_{3M}\ll M\log M$, absorbing log factors by a small change in $\delta$. The weaker exponent $5/4+\delta$ from \hyperref[refs]{[5]} would give $5/7+\varepsilon$ in Theorem \ref{odd-thm}.
+
+\pg{Finding a common clean stretch}
+
+Fix one layer $P-1\le L(A)<P$ with $P$ a positive integer. Let
+\[
+ \alpha=41/100+\delta<1/2,\quad
+ l=\ceil{C_1(P+\log(2D))},\qquad
+ M=\ceil{C_2(lP^{2/3})^{1/(1-\alpha)}} .
+\]
+Choose $C_2$ first using \eqref{sparse}, then $C_1$ large enough for the bounds below. The number of omissions through $3M$ is at most
+\[
+             H\ll_\delta P^{2/3} M^\alpha,\qquad H\le M/(10l).
+\]
+Use a uniform integer upper bound $H$ for the layer, decreasing $\delta$ in \eqref{sparse} if necessary. When $n<3M$ apply the order argument of Section \ref{odd} directly at $n$, with at most $H+1$ orders.
+
+Assume $n\ge3M$. Each mask has at least $M/2$ cuts $M\le m<2M$ with $[m,m+l)$ unedited, by a union bound. At one such cut with $j$ kept, write $U_m(A)=2^j X_A-W_A$ for the remaining normalized finite value. We claim
+\[
+    0\le U_m(A)-(p_m+B_m)\le
+               2^{-l}e^{4P}B_{m+l}.
+\]
+Indeed the normalized excess $x_i=(U_i(A)-p_i-B_i)/B_i$ satisfies backwards
+\[
+  x_i=\begin{cases}
+          r_{i,n} x_{i+1}&i\notin A,\\
+          1+2r_{i,n}x_{i+1}&i\in A .
+       \end{cases}
+\]
+At $n$ it is zero. Through an omission, $1+x_i\le2+2r_{i,n}x_{i+1}$, but we need a bound that costs little at small ratios. Expanding the recursion gives
+\[
+ x_i\le 1+\sum_{h\ge1}\frac{(2\sum_{j\in A}r_{j,n})^h}{h!}\le e^{4P}.
+\]
+For each $h$ there is at most one term from the $(h+1)$st remaining omission. Each intervening keep factor is at most one and $r_{j,n}\le 2r_j$ for large $n$. The first $l$ keeps give the stated estimate.
+
+\pg{Summing the layers}
+
+By increasing $C_1$, the last excess in unnormalized units is $<1/(8D)$ since $B_{m+l}\ll(M+2)^2$. At each fixed cut $m$ and fixed retained count $j$, a hit yields the integer
+\[
+                2^j a-D W_A
+\]
+within $1/8+2^j\eta_n\le1/4$ of $D(p_m+B_m)-2^j\theta$. All these integers are identical. Consequently the prefixes at this cut, continued with no more omissions through $2n$, lie exactly on one translated grid of denominator $2^v$, as in Section \ref{odd}. For each prefix there is only one possible $a$ in the family, because its integer marker is fixed.
+
+For this part of the layer let $Y$ denote the original weight sum. At the fixed prefix, \eqref{branch} with a single numerator bounds the total by the prefix weight. Apply Theorem \ref{pressure} to the distinct prefixes with unedited continuation. This gives
+\[
+                         Y\ll_\delta 2^{v(\sigma+\delta)}.
+\]
+Applying the same single-numerator argument for the stronger weights, then \eqref{all}, bounds the stronger sum by $O(2^v)$. For large $n$ we have $r_{i,n}\ge r_i/2$ uniformly, so
+\[
+                      Y\ll 2^v\exp(-(P-1)/10).
+\]
+The same estimates hold in the short case $n<3M$, since then no projection is needed. The finitely many $n$ before the ratios are comparable are absorbed by a fixed constant using the total number of masks.
+
+Take the geometric mean with exponents $1-\delta,\delta$ on the two bounds. Sum over at most $H+1$ retained counts. In the long case average over the $M$ choices of cut and multiply by two. The total for this layer is
+\[
+ \ll_\delta (1+P^{2/3}M^\alpha)
+                2^{v(\sigma+2\delta)}e^{-\delta(P-1)/10}.
+\]
+Summing over $P$ costs at most a constant times $(\log(2D))^{\alpha/(1-\alpha)}$ besides the power of two. Choosing $\delta$ small in terms of $\varepsilon$ proves Theorem \ref{odd-thm}.\End
+\pg{Exact maximization over all odd denominators}
+
+The fixed-order observation has a finite converse at shift zero. Let $V$ be the integer Horner word of the final $n$ unedited labels and suppose $V$ is odd. For each mask, $W_A$ denotes the word of the first $n$ labels after closing ranks, with $j=n-|A|$ retained. For $n\ge3$,
+\begin{equation}\label{oddfinite}
+ \max_{\substack{D\ge1\\D\ {\rm odd}}} Z_n^+(D,0)=
+ \max_{0\le u<2^n}
+  \sum_{\substack{A\subseteq[n],\ j\ge3\\ W_A\equiv u\pmod {2^j}}} w_n(A).
+\end{equation}
+The formula also holds after removal of the empty mask on both sides.
+
+\Proof The hit condition is
+\[
+            |D(2^n W_A+V)-2^{n+j}a|\le2^{j-3}.
+\]
+The integer inside the absolute value is odd, so $j\ge3$. It must equal the representative $b$ of $DV$ modulo $2^n$ of least absolute value. Thus $D W_A\equiv(b-DV)/2^n\bmod 2^j$ for every hit. Inversion of $D$ modulo $2^n$ gives one $u$ for all orders. Conversely, given $u$, take a positive inverse $D$ of $2^n u+V$ modulo $2^{2n}$. Each word in the corresponding sum has error exactly one before dividing by $2^{n+j}$, so it hits.\End
+
+A recurrence verifies the right side without scanning denominators. At length $i$, let $H_i(u)$ sum weights of all prefix masks with $W\equiv u\bmod 2^j$, where $j$ varies with the prefix. Starting from $H_0=1$,
+\[
+ H_{i+1}(u)=w_{i,n}H_i(u)+
+       \one_{\,u\equiv p_i\bmod 2}\ H_i((u-p_i)/2).
+\]
+The second term is evaluated only when the parity condition holds. At the final row subtract the contributions with fewer than three retained labels. The earlier rows are periodic in $u$ modulo $2^i$. This gives $O(2^n)$ arithmetic operations.
+
+\pg{The limit at the undamped endpoint}\label{critical}
+
+The paper \hyperref[refs]{[2]} included an extra factor $z^{|A|}$, $0<z<1$. Removing it allows arbitrarily late omissions to retain substantial weight. We now describe their contribution at zero.
+
+For a set $R\subseteq\NN$, finite or infinite, let $m_R(i)=|R\cap[i]|$. When $L(R)=\sum_{i\in R}r_i<\infty$, call $R$ admissible here. This is equivalent to $w(R)=\prod_{i\in R} w_i>0$ since $1-w(r)=3r/(1+2r)$. By \eqref{sparse}, $m_R(i)=O_R((i+2)^{0.42})$, so the infinite sum $S_R$ on closing ranks converges.
+
+For fixed $d$ let $\mathcal A_d$ be the nonempty admissible $R$ with $dS_R\in\ZZ$. Put
+\[
+   C(d)=\sum_{R\in\mathcal A_d} w(R),
+   \qquad
+   C_f(d)=\sum_{\substack{R\in\mathcal A_d\\ |R|<\infty}} w(R).
+\]
+\begin{theorem}\label{atoms}
+Any two members of the union of all $\mathcal A_d$ agree from some rank on. Each family is at most countable and $C(d)\le1+4dG_0$. We have
+\begin{align}
+ Z_n(d,0)&=\sum_{R\in\mathcal A_d} w(R)
+    \one_{\{|dX_{R\cap[n]}-dS_R|\le\eta_n\}}+o_d(1),\label{masslaw}\\
+ \liminf_{n\to\infty}Z_n(d,0)&=C_f(d),\qquad
+ \limsup_{n\to\infty}Z_n(d,0)=C(d).\label{ends}
+\end{align}
+The values tend to $C(d)$ in natural density and in arithmetic mean. When $\mathcal A_d$ contains an infinite set, the cluster set is countably infinite and $S$ is irrational.
+\end{theorem}
+
+No existence of an infinite member is assumed. For rational $S$, all these families consist only of finite sets. The full sum is irrational if and only if $C_f(d)=0$ for every $d$. A finite deletion changes $2^{|R|}S$ by a dyadic rational, and deleting rank zero suffices in the converse.
+
+\pg{Agreement of rational tails}\label{third}
+
+We prove a more general statement, with a sharp ratio threshold. Here the ambient list may consist of any strictly increasing positive integers of polynomial growth. Retain the definitions of $T_i,G_i,r_i$ for this list.
+
+\begin{theorem}\label{agree}
+Let two omission sets each have $m_R(N)=o(N/\log N)$ and produce rational sums. Suppose that for each set, every sufficiently late omitted index has $r_i\le1/3$. The two sets differ at only finitely many sites.
+\end{theorem}
+
+For a set $R$ let $E_i$ be the excess of its remaining infinite value at input rank $i$ over $T_i$. This remaining value restarts with first weight $1/2$. By monotonicity $E_i\ge0$. Put $F_i=E_i/G_i$. The backwards relations are
+\[
+             F_i=r_i F_{i+1}\quad(i\notin R),\qquad
+             F_i=1+2r_i F_{i+1}\quad(i\in R).
+\]
+Both maps take $[0,3]$ into itself on the indicated tail. Products of the multipliers over $[i,j)$ equal $2^{-k}G_j/G_i$, where $k$ labels are retained there. For fixed $i$ this times the terminal $F_j$ tends to zero by polynomial growth and sparsity. Hence $F_i\le3$ eventually. The inequality is strict because a later keep exists and has $r_j<1$, and strictness propagates backwards.
+
+Clear both denominators by $d$. At each input cut, both remaining values belong to $d^{-1}\ZZ$ by the prefix formula. There are arbitrarily late common clean intervals of length at least $C\log N$ in $[N,2N)$ for any fixed $C$, by the combined omission bound. At their start the two values differ by at most $2^{-\floor{C\log N}}$ times a polynomial in $N$. Choose $C$ large. The values must agree exactly.
+
+After this cut equality persists until a first discrepancy. At that index $i$, one normalized excess is at least one by omission. The other is strictly less than $3r_i\le1$ by retention. This is impossible.\End
+
+Apply the theorem to admissible paths at a common denominator. Their omission ratios tend to zero and \eqref{sparse} gives the required sparsity. This proves eventual agreement, hence countability. The empty set can be used as one of the paths if $S$ is rational.
+\pg{No residual mass outside the exact paths}
+
+We prove \eqref{masslaw}. For a fixed numerator $a$ put mass $w_n(A)$ on each nonempty finite hit at $a$, extending the indicator of $A$ by zeros on the rest of $\NN$. This gives a measure on the compact space $\{0,1\}^{\NN}$. The masses at all numerators together are bounded by \eqref{all}. They are uniformly small in total outside $|a|\le M$ as $M\to\infty$, since the bound by translates of $\psi$ has a summable tail for fixed $d$, bounded $X_\varnothing$ and bounded $B_0$.
+
+For $P>0$ let $K_P=\{R:L(R)\le P\}$. It is closed by the finite partial sums. The weight of finite hits outside it is $O_d(e^{-P/10})$ for sufficiently large $n$, by \eqref{all} and $r_{i,n}\ge r_i/2$. On $K_P$, estimate \eqref{sparse} gives a uniform polynomial envelope on the retained labels at each output rank. Thus $S_R$ is continuous there. At a convergent sequence of masks from $K_P$ with lengths tending to infinity the finite values converge to that same infinite value. The discarded tail is $O_P(C_n2^{-2n+O_P(n^{0.42})})$.
+
+The empty set cannot be a limit of nonempty hits in $K_P$. Otherwise $a=dS$, whereas the first changed label already raises the infinite value by at least $2^{-n}$ and the tail error is $o_P(2^{-n})$. Nor can it be a limit of nonempty exact paths at $a$, which have strictly larger sum than $S$.
+
+Take a weakly converging subsequence at numerator $a$. The exact nonempty paths in $K_P$ at $a$ form a compact set. Every neighborhood of it contains all sufficiently late hits within $K_P$, by the preceding argument. For any positive distance from that set the open exterior therefore has limiting measure at most $O_d(e^{-P/10})$ by the open-set inequality for weak convergence. Sending the distance to zero gives this bound on the entire complement of the exact set. If the set is empty, the whole measure has that bound. Send $P\to\infty$. The limiting measure is concentrated on a countable set of exact paths.
+
+\pg{Identifying the atoms without a continuity assumption}
+
+Fix an exact $R\in\mathcal A_d$ at numerator $a$. Track $A_n=R\cap[n]$ through the finite tree at $t_n=(a+\eta_n)/d$, even on a miss. The normalized coordinate of this particular leaf is
+\[
+   z_n=\frac{2^{n-m_R(n)}(t_n-X_{A_n})}{B_n}
+      =\frac{E_n+2^{-n}T_{2n}+2^{-m_R(n)-3}/d}{B_n}.
+\]
+For finite $R$, eventually $E_n=0$ and $\psi(z_n)=1$. For infinite $R$, the recursion of Section \ref{third} gives $F_n\le1+o(1)$ by geometric summation over later omissions with $\sup_{i\ge n,\ i\in R}r_i=o(1)$. Thus $0\le z_n\le1+o(1)$ and $\psi(z_n)\to1$. Also $w_n(A_n)\to w(R)$.
+
+For any finite list of distinct exact paths, sufficiently long prefixes distinguish them. Sum their weighted terminal potentials by numerator and apply the root bound in Section 4. Taking limits, then the supremum over finite families, gives $C(d)\le1+4dG_0$.
+
+Fix an earlier cut $m$. Among the paths sharing $R\cap[m]$, all other hits at this numerator together cost at most
+\[
+              w_n(R\cap[m])-w_n(A_n)\psi(z_n).
+\]
+This follows from the same subtree inequality, reserving the contribution of $A_n$ whether it hits or misses. The upper limit is at most $w(R\cap[m])-w(R)$, tending to zero as $m$ grows.
+
+Along any subsequence where each exact path's hit indicator stabilizes and the measures converge, the mass of the atom at $R$ is therefore precisely $w(R)$ times that stabilized indicator. The finite-prefix sets used here are both open and closed. Such a further subsequence exists by countability, compactness and a diagonal choice over the numerators. The summable bound on $w(R)$ permits dominated convergence on the right of \eqref{masslaw}, and the uniform numerator bound permits summation on the left. This proves \eqref{masslaw} for the full sequence.
+
+\pg{Every possible limiting level}
+
+Every fixed finite exact set eventually hits. If $dS$ is not dyadic, there are infinitely many $n$ with $\|2^ndS\|\ge1/4$. At these cuts \eqref{digit} excludes every hit for large $n$. If $dS$ is dyadic, a finite exact path exists by omitting a sufficiently long prefix and all exact paths are finite by Theorem \ref{agree}. This proves the lower limit in \eqref{ends}.
+
+At all but $o(N)$ cuts $n\le N$, the next omission of a fixed infinite admissible $R$ is at distance at least $m_R(n)+10\log_2(n+2)$. Indeed $m_R(2N)\ll_R N^{0.42}$ and each omission can spoil at most $O_R(N^{0.42}+\log N)$ such cuts. At the other cuts $S_R-X_{R\cap[n]}=o_R(2^{-n})$ by the common prefix and polynomial tail bound. Hence \eqref{masslaw} gives convergence in natural density to $C(d)$, and boundedness gives convergence in mean. This proves the upper limit as well.
+
+Suppose $R\in\mathcal A_d$ is infinite. For every other $Q$ in this family let $c_Q$ be the eventual integer $m_Q(n)-m_R(n)$. Put
+\[
+     u_n=8d\,2^{m_R(n)}(E_n+2^{-n}T_{2n}),\quad
+     K_n=\floor{-\log_2 u_n},\quad
+     H(k)=\sum_{Q\in\mathcal A_d,\ c_Q\le k} w(Q).
+\]
+Here $c_R=0$. For any fixed $Q$ the two tails eventually agree. Its hit test at its own numerator then becomes $c_Q\le K_n$. Thus $Z_n(d,0)=H(K_n)+o(1)$ by summability.
+
+At the clean cuts above, $u_n\to0$. At the next omission $i$, $u_i\ge8d\,2^{m_R(i)}$. On each intervening keep,
+\[
+         u_{n+1}=2u_n-8d\,2^{m_R(n)-n}(p_{2n}+p_{2n+1}/2)<2u_n .
+\]
+So every integer cutoff occurs infinitely often. Every $c_Q=e\ge0$ is attained by also omitting the first $e$ retained labels of $R$. The cluster set is exactly $\{0,C(d)\}\cup\{H(k):k\in\ZZ\}$, with infinitely many distinct interior values. This completes Theorem \ref{atoms}.\End
+\pg{Sharpness of the ratio threshold}\label{switch-thm}
+
+Let $\rho_*$ be the unique interior solution of
+\[
+     -\rho\log\rho-(1-\rho)\log(1-\rho)=\rho\log 2,
+\]
+approximately $0.7729078$. Relative prime density means the limiting fraction of the first $N$ primes that occur in the list.
+
+\begin{theorem}\label{switch}
+For every rational $x>S$, $0<\rho\le\rho_*$, $c>1/3$ and positive function $f(N)\to\infty$, there is an increasing list $P$ of actual primes, of relative prime density $\rho$, with the following properties.
+\begin{enumerate}
+\item The binary sum on $P$ is irrational.
+\item Continuum many infinite sets of omissions from $P$, pairwise different even after deleting any finite prefix of decisions, all give exactly $x$.
+\item Each such set has at most $f(N)$ omissions among the first $N$ ambient ranks for all sufficiently large $N$. At every omission its ratio for the list $P$ satisfies $r_i<c$, and the ratios have upper limit at most $1/3$ along the omissions.
+\end{enumerate}
+The ambient list can start with any prescribed finite initial segment of the complete list.
+\end{theorem}
+
+This proves that the local restriction in Theorem \ref{agree} cannot be relaxed to any constant above $1/3$ even on positive-density lists of primes. The construction uses additional space between selected primes. It does not provide a rational sparse deletion path on the complete input list.
+
+\includegraphics[width=\linewidth]{blocks.pdf}
+
+We first analyze the two interchangeable choices, then explain how to prepare the intervals for inserting them.
+
+\pg{Two lists with a common terminal state}
+
+Use $p$ for a selected prime and $V$ for the value of the selected suffix beginning at its next label $p'$. We shall insert $h$ primes $a_1<\cdots<a_h$ in $(p,p')$. One choice uses $p$ only. The other uses all the insertions and omits $p$. Equality of the two initial values at this $V$ is precisely
+\begin{equation}\label{switch-eq}
+        \sum_{j=1}^h 2^{h-j}a_j
+         =2^{h-1}p+(2^{h-1}-1)V .
+\end{equation}
+Indeed the two values are $(p+V)/2$ and $2^{-h}(\sum_j2^{h-j}a_j+V)$.
+
+Set $D=(V-p)/2$ and $Y=V-D$. Here $D$ denotes a physical distance only within the switch construction. Choose the positive real numbers $u_j$ in the proportions $(2/3)^{j-1}$ with $\sum_{j=1}^h u_j=D$. The ideal positions are
+\[
+       a_j^*=Y+\sum_{s<j}u_s-u_j .
+\]
+They satisfy \eqref{switch-eq}, since the state before $a_j^*$ increases by $u_j$ when it is processed and ends at $V$. These positions strictly increase from above $p$ to $V-2u_h$.
+
+With the terminal value exactly $V$ and the ideal positions, the full list of $h+1$ labels has excesses $D/2,u_1,\ldots,u_h$. If the next label were $V$, the ratios at these $h+1$ sites would be
+\[
+          \frac{1}{3(1-(2/3)^h)},\quad
+          \underbrace{\frac13,\ldots,\frac13}_{h-1},\quad 0 .
+\]
+Choose $h$ large enough that the first ratio is below $c$. By continuity, sufficiently small fixed perturbations of the positions and the terminal data, measured in units of $D$, preserve all the desired strict upper bounds and the order. The actual ambient tail at $p'$ is between $p'$ and $V$, since later insertions can only decrease it. Thus requiring $V-p'\le\epsilon_h D$ suffices for the terminal error, with $\epsilon_h>0$ chosen after fixing $h$ and the ratio margins.
+
+\pg{Solving the switch equation in primes}\label{circle}
+
+Write the denominator of $x$ as $2^v d$ with $d$ odd. At every sufficiently late selected pair $p,p'$ in a realization of $x$, the value $dV$ is an odd integer. This follows from $V=2^k x-W$ after $k>v$ retained labels, since the last label $p$ is odd. Choose $h\ge4$ with $2^{h-1}\equiv1\bmod d$. This permits arbitrarily large $h$, also when $d=1$. The right side of \eqref{switch-eq} is then an odd integer.
+
+Assume $D\ge V/\log V$ and $D=o(V)$. For fixed $h$ and fixed small tolerances choose $a_1,\ldots,a_{h-3}$ in sufficiently narrow intervals about their targets by the prime number theorem with logarithmic savings. Choose their margins so the remaining plane
+\[
+                           4a_{h-2}+2a_{h-1}+a_h=M
+\]
+at the prescribed odd integer $M$ meets the remaining three boxes with a fixed relative margin. Their lengths are fixed positive multiples of $D$, and they are ordered and disjoint. We give details of the uniform ternary argument.
+
+Use $e(t)=e^{2\pi\mathrm i t}$ and the sums $\sum_{m\in I}\Lambda_{\rm vM}(m)e(\alpha m)$ with the von Mangoldt weight on each box. Integrate the product at frequencies $4\alpha,2\alpha,\alpha$ against $e(-M\alpha)$ over the circle. Take arcs $|\alpha-a/q|\le Q/V$, $q\le Q$, reduced, with $Q=(\log V)^B$ for a sufficiently large fixed $B$. They are disjoint for large $V$.
+
+On the complement, Proposition 18 of \hyperref[refs]{[6]} bounds the linear-frequency sum by $O(V/\log^{10}V)$ after increasing $B$. Parseval and Cauchy--Schwarz on the other two sums give a contribution $O(V^2/\log^8 V)=o(D^2)$. Integer dilations preserve the needed $L^2$ norms. On the arcs, Proposition 24 of \hyperref[refs]{[6]} replaces each sum, for $k=4,2,1$, by
+\[
+       \frac{\mu(q_k)}{\varphi(q_k)}\int_I e(k(\alpha-a/q)t)\dd t,
+                  \qquad q_k=q/\gcd(q,k).
+\]
+The error is $O_A(V/\log^A V)$ for any fixed $A$, adjusting the exponent of that proposition for $B$.
+
+\pg{Local factors and the required room}
+
+The arcs have total length $O(Q^3/V)$, so these errors are negligible for sufficiently large $A$. Their main terms contain the singular series
+\[
+   \sum_{q\ge1}c_q(-M)
+       \prod_{k\in\{4,2,1\}}\frac{\mu(q_k)}{\varphi(q_k)},
+\]
+where $c_q$ is the Ramanujan sum. Terms with nonsquarefree $q$ vanish because of the linear frequency. Otherwise the absolute value is at most $q/\varphi(q)^3$. This gives an absolutely convergent series with a power saving in the tail. At two the local factor is $1-c_2(M)=2$, and at each odd prime $\ell$ it is
+\[
+                 1-\frac{c_\ell(M)}{(\ell-1)^3}
+                   \ge 1-\frac1{(\ell-1)^2}.
+\]
+The full product is bounded away from zero uniformly in odd $M$.
+
+The corresponding real integral has order $D^2$, by integration over the first two variables with the third prescribed by the plane and by the interior margins. Extending each arc integral to the line costs $O(V^2/Q^2)$ before the absolutely summable factors, using decay $O(1/|\alpha-a/q|)$ for each of the three box transforms. Proper prime powers cost $O(V^{3/2}\log^4 V)$. The resulting positive count proves the required existence of three genuine primes.
+
+\includegraphics[width=\linewidth]{limitcase.pdf}
+
+\textbf{Finite check.} Each point uses a different exact prime switch at the same odd terminal. The maximum is taken over all switch labels and all terminal perturbations between $p'$ and $V$. Fixed-scale rounding can increase the excess for larger $h$. The proof chooses the physical scale after $h$.
+\pg{Preparing the prime sublist}\label{prepare}
+
+We use the finite-block construction of \hyperref[refs]{[3]}, Sections 11--15, at base two. We record the precise flexibility required here. On dyadic bands $[N,2N)$ of prime ranks one can discard $o(N)$ positions in exceptional blocks, select a fixed number of labels on each remaining block of length $m=o(N)$, and pass a continuation interval of length
+\[
+                      W_N=G\exp(-(c\log G)^{9/10}),
+                     \qquad G=\log N,
+\]
+backwards through any good block. The output contains an interval of at least this same length. The input interval can have arbitrary location. In this application the block lengths are $O(\log G)$, with parameters fixed on each subcritical stage. A diagonal choice of stages reaches $\rho_*$ because the comparison length can be chosen in common. The connector in that paper makes the final value exactly $x>S$.
+
+\para{Additional skipped blocks.} We may discard any further family of whole blocks of total length $o(N)$ on each band. They consume no output positions and hence pass the continuation interval unchanged. The original density error on any band prefix changes by at most $o(N)$. The uniform lower bound on selected counts in complete bands, the polynomial bound on the later labels used in compactness and the first selected rank after the initial cutoff all persist. The first $\ceil{(\log Z)^2}$ selected labels after a large physical cutoff $Z$ are still $(1+o(1))Z$ uniformly. Thus the initial connector remains available. To keep a prescribed finite prefix of the original primes, start with a sufficiently long prefix extending it. The remaining target after closing that prefix exceeds its unedited minimum by $2^k(x-S)$ at prefix length $k$, leaving ample room for the connector.
+
+For the $j$th exceptional band, leave a hole near $3N/2$ of length $\lambda_j N$, rounding outwards to whole blocks, where $\lambda_j=1/(j+1)$. Use a sparse subsequence of dyadic bands. The last selected label before the hole and the first after it will form the prescribed pair $p,p'$. The bounds below hold uniformly in the choices made by the interval construction.
+
+\pg{Passing from the finite switches to infinitely many}
+
+Before choosing the $j$th band choose $c_j\downarrow1/3$ with $1/3<c_j<c$, an admissible $h_j$ for $c_j$, and the tolerance $\epsilon_{h_j}$ for that switch. Then take $N$ sufficiently large for all the following requirements.
+
+The original discarded ranks outside the hole, the cost of $O(\log N)$ additional blocks and the uniform relative prime number theorem error times $N$ are each as small a multiple of $\epsilon_{h_j}\lambda_j N$ as needed. This is possible on every sufficiently late band of a fixed stage. On approaching $\rho_*$ we can adjust the stage boundaries as well. Every good block used supplies at least one retained prime. The ranks of $p,p'$ are thus close to the two endpoints and the next $10\log_2 N$ selected labels after $p'$ are also close to its rank on this scale. The remaining geometric contribution to $V$ is negligible by the polynomial label envelope.
+
+Consequently $p'-p\sim\lambda_j N\log N$, $V-p'\le\epsilon_{h_j}D$ and $D\ge V/\log V$ by taking $\lambda_j\log N$ sufficiently large. Here the relative errors in the first relation are also required to tend to zero. All circle method thresholds are imposed at fixed $j$. Finally take the bands far enough apart for $f(M)\ge\sum_{l\le j}h_l$ at every $M$ above the earliest possible ambient starting rank of this switch. Require the cumulative insertion count through that band to be at most $\sqrt N$.
+
+This produces a source list of value $x$ and density $\rho$. Insert the $h_j$ new primes at each designated gap to form the ambient list $P$, still of density $\rho$. With the original label alone retained in every switch one recovers the source. Any finite set of changed choices preserves the value by \eqref{switch-eq}, working from the last change backwards. Uniform geometric convergence gives the same value for arbitrary infinite choices. Encoding every free binary digit at infinitely many switches yields a continuum of decision records, any two differing infinitely often as in Theorem \ref{switch}.
+
+The ambient and edited lists have arbitrarily long common clean stretches of length much larger than the logarithm of the rank. Were both sums rational, clearing denominators there would force equal remaining values as in Theorem \ref{agree}. A later omission strictly increases the remaining sum. This proves irrationality of the ambient value and completes Theorem \ref{switch}.\End
+\pg{The best coefficient near a small gap}\label{optimal}
+
+We finish the analytic part by determining the best possible first-order gain as $r\uparrow1$. This limit means that the prime gap itself is small relative to the following height. The lattice results above require only the elementary profile of Lemma \ref{square}.
+
+Consider any finite nonnegative function $f$ on $\RR$ equal to zero below zero and one on $[0,1]$, and any nonnegative $b$ satisfying
+\begin{equation}\label{general}
+ f(x/r)+b(r)f((x-1)/(2r))\le f(x)\qquad(0<r<1,\ x\in\RR).
+\end{equation}
+In particular $f$ is nonincreasing on the positive axis.
+
+\begin{theorem}\label{opt}
+The maximum possible $\liminf_{r\uparrow1}b(r)/(1-r)$ is $1/2$. Equality determines $f$ uniquely. For this function the largest coefficient at every ratio is
+\[
+                 b_*(r)=f(1+2r)-f(2+1/r).
+\]
+It strictly exceeds $w(r)$ on $(0,1)$.
+\end{theorem}
+
+Suppose the lower limit is at least $1/2$. At every differentiability point $x>1$ with $(x-1)/2$ a continuity point, \eqref{general} implies
+\[
+                   -x f'(x)\ge\tfrac12 f((x-1)/2).
+\]
+This holds almost everywhere. It forces $f$ to tend to zero, since a positive limit would force divergent logarithmic decrease. Integration against the nonnegative measure $-df$ gives for $R>1$
+\begin{equation}\label{criticalineq}
+          \int_0^R f(t)\dd t -R f(R)
+                 \ge \int_0^{(R-1)/2} f(t)\dd t .
+\end{equation}
+Indeed the integral of $x$ against $-df$ on $(0,R)$ equals the left side with $f(R-)$ in place of $f(R)$. This accounts for any jump just after the plateau, including one at $1$.
+
+\pg{Why equality determines a probability law}
+
+Any nonzero singular variation at a positive point or on a positive interval, or strict excess in the derivative inequality on a set of positive measure, supplies a fixed extra amount $c>0$ in \eqref{criticalineq} for all sufficiently large $R$. Put $u=(R-1)/2$. By monotonicity,
+\[
+          (R+1)f(R)\le (u+1)f(u)-c+f(R).
+\]
+Iteration along $R=2u+1$ then forces negativity. Thus $f$ is locally absolutely continuous on $(0,\infty)$, including across $1$, and
+\begin{equation}\label{delay}
+                 -xf'(x)=\tfrac12 f((x-1)/2)\qquad (x>1).
+\end{equation}
+Initially this holds almost everywhere. Continuity of the right side upgrades it to the displayed pointwise equation. Integration on successive intervals with endpoints $2^j-1$ proves uniqueness. A lower limit above $1/2$ gives a strict excess already on $(1,3)$ and is impossible.
+
+For existence let $U_j$ be independent uniforms on $(0,1)$ and set
+\[
+            Z=\sum_{j\ge1}2^{j-1}U_1\cdots U_j .
+\]
+The strong law gives convergence almost surely since $\EE\log(2U_1)=\log2-1<0$. The support is unbounded by taking enough initial $U_j$ close to one. We have $Z\overset{\rm law}=U(1+2Z')$ for independent $U,Z'$ with $Z'$ a copy of $Z$. Conditioning on $Z'$ gives the density at $x\ge0$
+\[
+              \EE\!\left[\frac{\one_{\{x\le 1+2Z'\}}}{1+2Z'}\right].
+\]
+It is positive, constant up to one and continuous there by absolute continuity of $Z$. Divide by its value at zero to get $f$. Writing the expectation as an integral and differentiating gives \eqref{delay}. This representation is a particular random affine recursion. The remaining work is to check the inequality for all discrete ratios $r$.
+
+\pg{The logarithmic slope}
+
+Integration of \eqref{delay} gives $xf(x)=\int_{(x-1)/2}^x f(u)\dd u$ for $x\ge1$. Write $a=\log2$, $g(t)=f(e^t-1)$ and $q(t)=-g'(t)/g(t)$ for $t\ge0$, taking right derivatives at the corner. Then $q=0$ before $a$, $q(a)=1$, and for $t>a$
+\begin{align*}
+ q(t)&=\frac{g(t-a)}{2(1-e^{-t})g(t)},\\
+ (1-e^{-t})g(t)&=\int_0^a e^{-s}g(t-s)\dd s.
+\end{align*}
+Differentiate the second identity. Then $q(t)-1/(e^t-1)$ is the average of $q(t-s)$ with density proportional to $e^{-s}g(t-s)$. The first identity gives
+\[
+       q'(t)/q(t)=q(t)-q(t-a)-1/(e^t-1)
+\]
+away from $2a$, with one-sided versions there.
+
+Thus $q$ is strictly increasing after $a$. On $(a,2a)$ the average is positive and $q(t-a)=0$. At $2a$ the right derivative is positive by strict increase on the preceding interval. A first later zero of $q'$ is impossible because the average would strictly exceed the left-end value $q(t-a)$.
+
+Define $J(z)=\int_0^a e^{(z-1)s}\dd s$. The second identity and monotonicity give
+\[
+             J(q(t-a))\le1-e^{-t}\le J(q(t)).
+\]
+Since $J(2)=1$ we have $q<2$ and $q\to2$. Also $2-q(t)=O(e^{-t})$ by $J'(2)>0$. Integrating gives $f(x)\sim C(1+x)^{-2}$ for some $C>0$.
+
+We shall use $q'/q\le3/2$ after $a$. For $t>2a$ this follows from $q<2$ and $q(t-a)\ge1$. Before $2a$ use $q(t)\le q(2a)=2/(3(1-(\log3)/2))<3/2$, from the explicit formula $f(x)=1-(\log x)/2$ on $[1,3]$.
+\pg{Minimizing the discrete ratio}
+
+Fix $r\in(0,1)$. The range $x<1$ is immediate. On $1\le x\le1+2r$, the omission child has potential one. The difference $f(x)-f(x/r)$ is decreasing by \eqref{delay}. It remains to minimize the ratio to the omission potential on $x\ge1+2r$.
+
+Set $c=(x-1)/(2r)\ge1$ and $k=(1-r)/(2r)$. By \eqref{delay} the numerator is
+\[
+          I(c)=\int_{rc}^{c+k}\frac{f(u)}{1+2u}\dd u .
+\]
+Write $h(u)=-f'(u)/f(u)=q(\log(1+u))/(1+u)$. Differentiation at the endpoints gives $-I'(c)/I(c)$ as $r/(1+2rc)$ times the average of $(1+2u)h(u)$ with weight $f(u)/(1+2u)$ on $[rc,c+k]$. Thus $I(c)/f(c)$ is nondecreasing if this average is at most $(1+2c+2k)h(c)$.
+
+Divide by $h(c)>0$. For $u\le c$ the ratio is at most $1+2c$ by monotonicity of $q$ and $(1+2u)/(1+u)$. For $u=c+v\ge c$, the bound $q'/q\le3/2$ gives
+\[
+ \frac{(1+2u)h(u)}{h(c)}
+ \le (1+2c+2v)\sqrt{1+v/(1+c)}
+ \le 1+2c+3v+\frac{v^2}{1+c}.
+\]
+The weight decreases. The extra contribution is at most the ordinary mean of the last two terms on $[0,k]$, namely
+\[
+             \frac{3k}{2}+\frac{k^2}{3(1+c)}.
+\]
+It is at most $2k$ for $k\le3(1+c)/2$. For larger $k$, the bounds $q<2$ and $q(\log(1+c))\ge1$ give a pointwise upper bound $4(1+c)\le1+2c+2k$ on the ratio. This proves that the optimum is at $x=1+2r$. There $f(c)=1$ and the value is exactly $b_*(r)$.
+
+\pg{Strict gain and comparison with the old weight}
+
+By \eqref{delay}, $f'(3)=-1/6$. The derivatives of $1+2r$ and $2+1/r$ differ by three at $r=1$. Thus $b_*(r)/(1-r)\to1/2$. In particular equality in the infinitesimal optimization is achieved. No valid family can increase $b_*$ at even one point while keeping all its other coefficients at least as large. The lower limit at one would force the same $f$, for which every coefficient already attains its local maximum.
+
+To compare with $w$, put $x=2+1/r>3$. Substitution of the formula for $f$ up to $3$ gives
+\[
+ H(x)=b_*(r)-w(r)=\frac3x-\frac12\log\!\left(\frac{x}{x-2}\right)-f(x).
+\]
+At both $3$ and infinity the limiting value of $H$ is zero. By the delay equation
+\[
+        x^2H'(x)=-3+\frac{x}{x-2}+\frac x2 f((x-1)/2).
+\]
+This last expression decreases strictly from $3/2$ to $-2$. Indeed $q\ge1$ for $t\ge\log2$ implies
+\[
+           f(z)\le2/(1+z),\qquad f'(z)\le-f(z)/(1+z)
+                \qquad(z>1).
+\]
+At $z=(x-1)/2$ the derivative of $x f(z)/2$ is at most $f(z)/(2(x+1))\le 2/(x+1)^2$. This is strictly below $2/(x-2)^2$. Thus $H$ first increases and then decreases. It is positive throughout $(3,\infty)$. This proves Theorem \ref{opt}.\End
+
+\begin{claimbox}
+Optimality here concerns a single normalized potential valid at all positive height ratios. The best possible estimate at the fixed arithmetic center zero may use additional information about the complete ordered prime list.
+\end{claimbox}
+\pg{Exact computations and controls}
+
+\para{Finite exponents.} For a positive integer $m$, let $z_m$ solve $\prod_{i<m}(z_m+w_i)=1$. The table brackets the roots using the \emph{infinite} ordinary heights, with a finite tail enclosure. Each displayed integer $a$ certifies $a/10^9<z_m<(a+1)/10^9$.
+
+\begin{center}
+\begin{tabular}{@{}rr@{\qquad\qquad}rr@{}}
+\toprule
+$m$ & $a$ & $m$ & $a$\\
+\midrule
+64&765592057&8192&762188410\\
+128&760489470&16384&762635881\\
+256&760869615&32768&762938976\\
+512&760787281&65536&763150248\\
+1024&761101870&131072&763607882\\
+2048&761656656&262144&763838462\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At $m=262144$, $-\log_2 z_m$ is about $0.38866053$. These are finite observations. The proof uses a limsup and does not assume convergence of these roots. The checker starts at $2^{19}$ with $0\le G_i\le100(i+2)^2$, rounds outwards at each dyadic step and checks the products with directed integer rounding. Floating point only suggests endpoints to test.
+
+\para{Odd denominators.} In \eqref{oddfinite} on the first $2n$ primes, the unedited prefix residue maximizes the total for $5\le n\le20$. At $n=20$, one attaining odd denominator is $130057856575$, and the maximum rounded down at six decimals is $1.615515$. This pattern can fail on prime sublists. At $n=8$ take
+\[
+ 7,11,61,83,193,197,241,257,263,269,307,311,317,337,373,397.
+\]
+Class $111$ gives mass $1.915880\ldots$, exceeding $1.770734\ldots$ at the unedited residue $15$. Denominator $12283$ attains the maximum.
+
+\para{Switches.} For $h=26$ insertions the maximum local ratio in the finite check is exactly $166671067021/500000000003$. All prime checks there use trial division. At both extremes of the allowed terminal interval the program checks every ratio. Clearing the positive denominators leaves affine inequalities, so the checks cover the entire interval.
+
+\pg{Formal scope and sources}\label{refs}
+
+The companion directory has 21 Lean modules. They check the following parts against the same revision as the preceding fixed-grid paper.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Declarations in \texttt{Limit251} & Scope\\
+\midrule
+\texttt{psi\_rule}, \texttt{psi\_sharp} & Square potential and local optimum\\
+\texttt{lattice\_bound}, \texttt{cutoff} & Global grid and exponential factors\\
+\texttt{cut\_bound}, \texttt{loss\_product} & Stopping prefix and eighth-power loss\\
+\texttt{one\_order}, \texttt{shift\_family} & Odd multiplier cancellation\\
+\texttt{repeated\_zero}, \texttt{amplified\_iff} & Five-cut criterion\\
+\texttt{coalesce}, \texttt{witness\_target} & Deterministic tail implications\\
+\texttt{switch\_prefix}, \texttt{two\_choices} & Switch identity and ideal positions\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The infinite-product asymptotics, prime estimates, limiting measures, sharpness construction, delay equation and numerical examples are separate from the Lean verification. The two conditional implications to the pinned problem retain their hypotheses. The unshifted saving in \eqref{five-test} for every $d$, or a suitable infinite sparse witness on the full sequence, remains to be proved.
+
+\begin{enumerate}[label={[\arabic*]},itemsep=5pt]
+\item \href{https://www.erdosproblems.com/251}{Erd\H os Problems 251} and the \href{https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/251.lean}{pinned Formal Conjectures statement}, revision \texttt{9097e2f90e66}.
+\item \href{https://github.com/signozian/open-math-agents/tree/afa319859657e99656983880bb87ef3f14d7e0a8/research/erdos251/fixed-zero}{Weighted prime sums at a fixed grid}, revision \texttt{afa31985965}. Finite tail bounds, original weights and weighted interval test.
+\item \href{https://github.com/signozian/open-math-agents/tree/e1ade5d2378724801173b5ba7bb02de6eb4cb686/research/erdos251/prime-erasures}{Values of ordered prime subsequences}, revision \texttt{e1ade5d23787}. See Sections 11--15 of the main paper for the finite covering, compactness and connector used here.
+\item \href{https://arxiv.org/abs/2212.10867}{On the mean square gap between primes}, arXiv:2212.10867, Theorem 1.
+\item \href{https://arxiv.org/abs/1201.1787}{On the difference between consecutive primes}, arXiv:1201.1787.
+\item \href{https://terrytao.wordpress.com/2015/03/30/254a-notes-8-the-hardy-littlewood-circle-method-and-vinogradovs-theorem/}{254A, Notes 8, The Hardy--Littlewood circle method and Vinogradov's theorem}, Propositions 18 and 24.
+\end{enumerate}
+\end{document}
