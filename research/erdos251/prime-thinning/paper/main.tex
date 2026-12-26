@@ -1,0 +1,1040 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}\usepackage{needspace}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath,microtype,booktabs,array,xcolor,enumitem,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{14273B}
+\definecolor{accent}{HTML}{006862}
+\definecolor{graytext}{HTML}{516478}
+\definecolor{pale}{HTML}{EFF7F5}
+\hypersetup{linkcolor=accent,urlcolor=accent,citecolor=accent,pdftitle={Normality after sparse prime deletions},pdfauthor={signozian}}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\code}{\mathcal C}
+\newcommand{\wt}{\mathcal W}
+\newcommand{\Zn}{\mathcal Z}
+\newcommand{\Con}{\mathcal F}
+\newcommand{\Lone}{L^1}
+\newcommand{\amp}{\mathcal A}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\lem}[1]{\medskip\noindent{\sffamily\bfseries\color{accent}#1}\enspace}
+\newcommand{\lowV}{\mathcal V}
+\newcommand{\toinf}{\longrightarrow\infty}
+\newcommand{\Jj}{\mathcal J}
+\newcommand{\pmain}{\mathcal T}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{graytext}ERD\H OS 251 \quad / \quad NUMBER THEORY}
+\fancyhead[R]{\small\sffamily\color{graytext}RESEARCH NOTE \quad 26 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{graytext}signozian \quad\textbar\quad Normality after sparse prime deletions}
+\fancyfoot[R]{\small\sffamily\color{graytext}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\Large}{\thesection}{.65em}{}
+\titleformat{\subsection}{\color{accent}\sffamily\bfseries\large}{\thesubsection}{.7em}{}
+\titlespacing{\section}{0pt}{11pt}{6pt}
+\titlespacing{\subsection}{0pt}{9pt}{5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 1pt}
+\setlist{nosep,leftmargin=1.6em}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\SSS}{\mathfrak S}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\A}{\mathcal A}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\clubpenalty=10000
+\widowpenalty=10000
+\newcommand{\sect}[1]{\Needspace{8\baselineskip}\section{#1}}
+\newtcolorbox{claimbox}{colback=pale,colframe=accent,boxrule=0pt,leftrule=2pt,arc=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,before skip=6pt,after skip=6pt}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\para}[1]{\par\textbf{#1}\quad}
+\linespread{1.25}\raggedbottom
+\emergencystretch=1.4em
+\newcommand{\II}{\mathcal I}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\fr}[1]{\left\{#1\right\}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\eul}{\mathrm e}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\bits}{\operatorname{bits}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\defi}{\operatorname{def}}
+\newcommand{\gam}{\gamma_{\mathrm E}}
+\newcommand{\ps}{\mathcal P}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\spec}{\mathcal S}
+\newcommand{\low}{\mathcal L}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\Ew}{\mathbb E_w}
+\newcommand{\coef}{\mathcal B}
+\newcommand{\EL}{\mathbb E_{\!0}}
+\newcommand{\En}{\mathcal E}
+\newcommand{\rot}[1]{\mathrm e\left(#1\right)}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Cont}{\mathcal C}
+\newcommand{\Pd}{\mathbb P_N}
+\newcommand{\Md}{\mathbb M_N}
+\newcommand{\gapclock}{\mathcal D}
+\newcommand{\rough}{P^{-}}
+\newcommand{\IC}{\mathcal I}
+\newcommand{\detec}{\mathcal H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\bigO}{\mathcal O}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\sqfree}{\mathcal D}
+\newcommand{\gc}{\mathcal M}
+\begin{document}
+\newcommand{\logtwo}{\log_2}
+\newcommand{\circG}{\mathbb T}
+\newcommand{\Bset}{\mathcal B}
+\newcommand{\Haar}{\mathsf m}
+\newcommand{\oc}{\mathcal O}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Del}{\mathcal D}
+\newcommand{\Chi}{\mathcal X}
+\newcommand{\Am}{\mathcal A}
+\newcommand{\ph}{\mathcal P}
+\newcommand{\Eo}{\mathbb E}
+\newcommand{\Reals}{\mathbb R}
+\newcommand{\sharpbit}{\mathsf L}
+\newcommand{\limN}{\lim_{N\to\infty}}
+\newcommand{\note}[1]{\par\noindent{\color{accent}\bfseries #1}\quad}
+
+{\color{ink}\sffamily\bfseries\fontsize{24}{28}\selectfont
+Absolute normality after sparse\\deletions from the ordered primes\par}
+\smallskip
+{\sffamily\color{graytext}signozian \enspace / \enspace Research on Erd\H os Problem 251\par}
+\medskip
+
+Write $p_0=2,p_1=3,\ldots$ for the primes. Let $q_0<q_1<\cdots$ be the list obtained by deleting some primes, closing the ranks after each omission. Define
+\[
+             S=\sum_{i\ge0}\frac{p_i}{2^{i+1}},\qquad
+             X=\sum_{i\ge0}\frac{q_i}{2^{i+1}} .
+\]
+Let $D(N)$ count deletions among $p_0,\ldots,p_{N-1}$. All logarithms are natural unless a base is displayed.
+
+\begin{claimbox}
+\textbf{Main result.} There is a computable increasing prime subsequence with
+\[
+                    D(N)=(1+o(1))\frac{N}{\logtwo\log N}
+\]
+for which $X$ is absolutely normal. The list has relative density one in the primes. Its first $N$ terms can be generated in time polynomial in $N$.
+
+One can achieve uniform distribution even for the difference between the two binary orbits at matched prime positions. For this stronger conclusion the leading constant one is necessary.
+\end{claimbox}
+
+If $S$ is rational, even binary normality of $X$ alone requires at least this many deletions among density-one prime subsequences. The proof also constructs a continuum of lists with joint normality and algebraic independence over a prescribed countable field, which may contain $S$ itself.
+
+\para{Scope.}
+Section~\ref{sec:rational-start} gives an increasing list of primes of positive relative density whose sum is an integer, showing the importance of completeness. The series in Erd\H os Problem 251 uses every prime. Its irrationality remains open. Section~\ref{sec:missing} states a precise sufficient improvement at a smaller deletion count.
+
+\clearpage
+\sect{The effect of closing the ranks}
+For an integer $B\ge2$ and an increasing list $a$ put
+\[
+       X_B(a)=\sum_{i\ge0}\frac{a_i}{B^{i+1}},\qquad
+       T_{B,i}(a)=\sum_{r\ge0}\frac{a_{i+r}}{B^{r+1}}.
+\]
+For the original list write $S_B=X_B(p)$. We use $\circG=\RR/\mathbb Z$ and normalized Haar measure $\Haar$ on this circle. A real $x$ is normal in an integer base $b\ge2$ if $\{b^n x\}$ is uniformly distributed, equivalently if each word of length $r$ has limiting frequency $b^{-r}$ in its expansion. Absolute normality requires this for every integer $b\ge2$.
+
+If $a$ has integer entries and the sum converges, then $B^iX_B(a)\equiv T_{B,i}(a)\bmod1$. A deleted entry affects the preceding digits through this tail. Its effect need not be confined to the digit carrying its old index.
+
+\para{One deletion in a block.}
+Take $L$ consecutive primes beginning at original rank $A$, with first retained rank $t$. Compare two lists equal outside the block, one omitting the prime at local index $u$ and the other omitting the one at $v$, where $0\le u<v<L$. Both keep $L-1$ primes. With $g_i=p_{i+1}-p_i$, their difference in series values is
+\begin{equation}\label{eq:word}
+ \sum_{l=u}^{v-1}\frac{g_{A+l}}{B^{t+l+1}}
+     =B^{-t-v}W_B(A;u,v),\quad
+ W_B(A;u,v)=\sum_{l=u}^{v-1}B^{v-1-l}g_{A+l}.
+\end{equation}
+Indeed the two choices shift just these coefficients by one rank. In particular the final gap in the sum has coefficient one in $W_B$, for every $B$.
+
+\begin{center}
+\includegraphics[width=.99\linewidth]{block.pdf}
+\end{center}
+
+\clearpage
+\sect{A sharp cost for matched orbits}\label{sec:coststatement}
+For an increasing subsequence $q$ of the primes write $i(n)$ for its new rank at the retained prime $p_n$, with both lists indexed from zero. Equidistribution at matched prime positions refers to the evaluations $2^n S$ and $2^{i(n)} X$ at the \emph{same prime}.
+
+\begin{theorem}\label{th:binary}
+There is a polynomial-time enumerable prime list with the deletion count on page one for which $X$ is absolutely normal and
+\begin{equation}\label{eq:matched}
+ \frac1N\sum_{\substack{n<N\\p_n\ {\rm retained}}}
+       f(2^nS)\,g(2^{i(n)}X)
+    -\left(\frac1N\sum_{n<N}f(2^nS)\right)\int_{\circG}g\,d\Haar
+                      \longrightarrow0
+\end{equation}
+for all continuous $f,g$ on the circle. No limiting law of the original orbit is assumed. The same factorization can simultaneously be imposed using $2^{i(n)} S$ for the first argument and the original average.
+
+For any density-one increasing subsequence, if $2^{i(n)}X-2^n S$ is uniformly distributed at the retained positions, then
+\begin{equation}\label{eq:cost}
+             \liminf_{N\to\infty}\frac{D(N)\logtwo\log N}{N}\ge1 .
+\end{equation}
+If $S$ is rational and $X$ is binary normal, \eqref{eq:cost} also follows.
+\end{theorem}
+
+The distinction between the coefficient base and the observation base is important. Absolute normality here concerns the \emph{same} number $X$ with denominator powers of two, observed in bases $2,3,4,\ldots$.
+
+\para{First consequence.}
+The character choices $f(x)=\exp(-2\pi\mathrm i h x)$ and $g=\bar f$ in \eqref{eq:matched}, for $h\in\mathbb Z\setminus\{0\}$, give uniform distribution of the matched difference by Weyl's criterion. In particular the construction certifies optimality of the leading constant without assuming anything about $S$. The two parts of the proof are a stability estimate for arbitrary deletions and a selection argument for a specific family of deletions.
+
+\clearpage
+\sect{A family of absolutely normal values}\label{sec:field}
+Let $\Bset$ be a nonempty finite set of integer coefficient bases, and put $B_*=\max\Bset$. Fix any countable subfield $K$ of the reals, and a countable collection of prescribed complex sequences $\omega=(\omega_n)_{n\ge0}$ of modulus at most one, including the constant one.
+
+\begin{theorem}\label{th:field}
+There is a family of increasing prime lists $q^\lambda$, indexed by infinite binary paths $\lambda$, with
+\[
+         D_\lambda(N)=(1+o(1))\frac{N}{\log_{B_*}\log N}.
+\]
+All the numbers $X_{\lambda,B}=X_B(q^\lambda)$, with $B\in\Bset$, are jointly algebraically independent over $K$. Every element of the field they generate over $K$ that is outside $K$ is absolutely normal.
+
+More precisely, write $\mathbf X$ for any tuple of distinct coordinates. For distinct integer observation bases $b_1,\ldots,b_l\ge2$ and rational functions $F_1,\ldots,F_l$ over $K$ of this tuple, at least one nonconstant, and any of the prescribed weights,
+\begin{equation}\label{eq:weyl}
+      \frac1M\sum_{n<M}\omega_n\,
+      e\left(\sum_{j=1}^l b_j^n F_j(\mathbf X)\right)
+                         \longrightarrow 0,\qquad e(x)=\exp(2\pi\mathrm i x).
+\end{equation}
+The tree can be made effective as specified in Section~\ref{sec:algorithm}. In particular this holds with $K$ generated over $\mathbb Q$ by all unedited sums $S_B$, with the first $N$ terms on the all-zero path computable in polynomial time in $N$.
+\end{theorem}
+
+For the polynomial-time assertion the prescribed weights can be taken to be the constant one. We will also allow elementary weights from the original orbit and the rank alignment of Theorem~\ref{th:binary}. The quantifier is over a list fixed before constructing the tree. A weight chosen after seeing the new number could cancel its phase.
+
+\para{All coefficient bases.}
+One can take all integer coefficient bases at once at the expense of any prescribed divergent factor in the binary deletion count. Precise growth and effectivity conventions are in Section~\ref{sec:all}.
+
+\clearpage
+\sect{What smaller deletion counts do}\label{sec:mixture}
+For $0\le c\le1$ we give a separate interpolation result. Write
+\[
+        \mu_N=\frac1N\sum_{n<N}\delta_{2^n S},
+       \qquad \Delta(x)=(x,x)
+\]
+on the circle and its square. Write $\Delta_*$ for pushforward along this map. All differences of measures below are tested against any fixed continuous function.
+
+\begin{theorem}\label{th:mix}
+For each $c\in[0,1]$ one can retain an increasing list of primes with deletion count
+\[
+                   D(N)=(c+o(1))N/\logtwo\log N
+\]
+such that the binary series value $Y$ of the retained list satisfies
+\begin{equation}\label{eq:interpolate}
+ \frac1N\sum_{\substack{n<N\\p_n\ {\rm retained}}}
+     \delta_{(2^nS,\,2^{i(n)}Y)}
+       =(1-c)\Delta_*\mu_N+c\,\mu_N\times\Haar+o(1).
+\end{equation}
+This same $Y$ is normal to every integer base that is not a power of two. For $c=0$ we can take $D(N)\sim N/(\logtwo\log N)^2$. The construction can be made polynomial-time for every fixed rational $c$.
+\end{theorem}
+
+\begin{center}
+\includegraphics[width=.98\linewidth]{mix.pdf}
+\end{center}
+
+Testing only the second coordinate gives
+\begin{equation}\label{eq:marginal}
+      \frac1N\sum_{j<N}\delta_{2^jY}=(1-c)\mu_N+c\Haar+o(1).
+\end{equation}
+The $o(N)$ rank discrepancy at the end of a prefix does not affect this statement. At $c>0$ the Haar component implies irrationality. At $c<1$, binary normality of this $Y$ is equivalent to binary normality of $S$. Formula \eqref{eq:interpolate} also gives the difference law $(1-c)\delta_0+c\Haar+o(1)$.
+
+\clearpage
+\sect{Background and plan}\label{sec:plan}
+The open problem and its Lean formulation are in \cite{origin}. The conventional series uses $p_0/2$ as its first term. The pinned sum is twice this value. A conditional normality theorem for the complete sequence appears in \cite{conditional}. Earlier work on sparse changes of coefficients includes \cite{changes}. The test here concerns omissions of actual prime labels followed by consecutive reindexing. The construction never inserts, repeats or permutes an entry.
+
+The classical prime concatenation theorem \cite{concat} is about writing successive digit strings side by side. Here each next prime moves down just one place, so carries overlap. Results on normal numbers in very sparse Cantor sets \cite{cantor} illustrate a separate distinction between the construction base and other observation bases. In \cite{semi}, sparse additions of products of two primes give digit recurrence for another ordered list. The present argument uses only primes and proves uniform distribution.
+
+\para{Road map.}
+\begin{enumerate}[itemsep=5pt]
+\item A common stretch before the next deletion makes the two tail values exponentially close. Summing that estimate over all retained primes gives the lower bound \eqref{eq:cost}.
+\item When the observation and coefficient bases have a rational logarithmic ratio, a short prime-tuple upper sieve makes the alternative omission phases almost orthogonal. The length of the block matters in this argument.
+\item For irrational logarithmic ratios a moving window of earlier output positions gives many useful pairs of alternatives. A discrepancy estimate for the logarithmic rotation and a lacunary product estimate give the needed separation. This part only uses upper growth and the aggregate sum of the prime gaps.
+\item Subtract the conditional means on the moving windows. The centered errors are small for almost every choice. A deterministic procedure can also control them using conditional expectations of a sum of squares. This procedure never needs to decide equality of two logarithmic ratios.
+\item Polynomial induction gives the field statement, and a distribution of active blocks gives Theorem~\ref{th:mix}.
+\end{enumerate}
+
+The asymptotic arguments are given on paper. The Lean modules check finite and limiting implications listed in Section~\ref{sec:check}. In particular they prove a stability criterion involving the full infinite tails.
+
+\clearpage
+\sect{Stability under arbitrary omissions}\label{sec:stability}
+For this section use the binary base. For any increasing list $a_i=O((i+2)^2)$ write $T_i=T_{2,i}(a)$ and $R_i=T_i-a_i$. Then
+\begin{equation}\label{eq:R}
+  R_i\ge0,\qquad T_{i+1}=2T_i-a_i,\qquad R_i=T_{i+1}-T_i.
+\end{equation}
+If $a_i\ll (i+2)\log(i+2)$ then $T_i$ has the same upper order by summation of the geometric series. Hence
+\[
+                 \sum_{i<M}R_i=T_M-T_0\ll (M+2)\log(M+2).
+\]
+The prime number theorem supplies this growth for the unmodified primes and any density-one subsequence.
+
+Suppose $q_i=p_{f(i)}$, with $f$ a strictly increasing map of nonnegative integers. Set $E(i)=f(i)-i$. It counts the omissions before $q_i$ and is nondecreasing. Call a retained rank $i$ interrupted at length $r$ if $E(i+r)>E(i)$. When $i$ is uninterrupted,
+\[
+    f(i+j)=f(i)+j\quad(0\le j\le r).
+\]
+Termwise monotonicity and the shared coefficients give
+\begin{equation}\label{eq:stable}
+ 0\le T_{2,i}(q)-T_{2,f(i)}(p)
+  =2^{-r}\big(T_{2,i+r}(q)-T_{2,f(i+r)}(p)\big)
+  \le 2^{-r} R_{i+r}(q).
+\end{equation}
+There are at most
+\begin{equation}\label{eq:interrupt}
+       \sum_{i<M}(E(i+r)-E(i))\le r E(M+r)
+\end{equation}
+interrupted ranks before $M$, by telescoping the two shifted sums. Equivalently, a single deletion can affect at most $r$ such continuations.
+
+Choose $r=\lceil\logtwo\log M+2\logtwo\logtwo\log M\rceil$ for large $M$. Then $r\sim\logtwo\log M$ and $\log M/2^r\to0$. The sum of the errors in \eqref{eq:stable} over uninterrupted positions before $M$ is $o(M)$.
+
+\clearpage
+\para{The constant one.}
+In a prefix of $N$ original ranks, only the last $r$ retained positions may need a continuation beyond the prefix. Among the others at most $rD(N)$ are interrupted. Suppose along a subsequence $D(N)\le (1-\eta)N/\logtwo\log N$ for fixed $\eta>0$. Taking $M=N-D(N)\sim N$ and the preceding $r$ leaves at least $(\eta-o(1))N$ agreements, up to a phase error tending to zero except on $o(N)$ positions.
+
+This precludes uniform distribution of the matched difference. Indeed an arbitrarily small fixed neighborhood of zero gets mass at least $\eta-o(1)$. If $S$ is rational then its orbit is finite, and arbitrarily short neighborhoods of that finite set receive the same lower mass on the retained orbit. This precludes binary normality of $X$ and proves the two lower assertions in Theorem~\ref{th:binary}.
+
+For $D(N)=o(N/\logtwo\log N)$ the argument gives more. The joint empirical law on matched positions is $\Delta_*\mu_N+o(1)$, by uniform continuity. In particular a full limiting orbit measure need not exist to compare the two lists.
+
+\sect{An explicit sufficient gain for Problem 251}\label{sec:missing}
+For the finite version assume $f(i)\le2i+2$ for all $i$. For a density-one list one can restore finitely many initial primes to obtain this bound, preserving normality. Put
+\begin{align*}
+ C(i)&=68\big((i+2)^2+2(i+2)+3\big),\\
+ A(M)&=336(M+2)\log(M+2)+C(3M)2^{-M}.
+\end{align*}
+If $r\le M$, the height sum used above is at most $A(M)$. The Lean proof uses $p_j\le17(j+2)^2$ from \cite{remote}, the elementary Chebyshev estimate $p_j\le14(j+2)\log(j+2)$ derived from it, and
+\[
+      T_{2,2M}(q)\le q_{3M}+2^{-M}T_{2,3M}(q).
+\]
+Here $T_{2,3M}(q)\le C(3M)$ by geometric summation and $q_{3M}\le336(M+2)\log(M+2)$. Telescoping \eqref{eq:R} from $r$ to $M+r$ gives the bound.
+
+\clearpage
+Let $d$ be a positive integer and $\delta>0$. Write $F(M,d,\delta)$ for the number of retained ranks $i<M$ with
+\[
+            \dist\big(T_{2,i}(q),d^{-1}\mathbb Z\big)\ge\delta .
+\]
+If $dS\in\mathbb Z$, every $T_{2,n}(p)$ lies on that grid. Equations \eqref{eq:stable}--\eqref{eq:interrupt} give
+\begin{equation}\label{eq:price}
+         F(M,d,\delta)\ \le\ rE(M+r)+\frac{A(M)}{2^r\delta}.
+\end{equation}
+One strict violation for each $d$ would suffice. The retained list can vary with $d$. It is enough to count a verified subset of the separated ranks.
+
+\begin{claimbox}
+\textbf{Remaining estimate.}
+Suppose for every $d>0$ one could find a schedule with $f(i)\le 2i+2$ and a fixed $\eta>0$ with both properties below.
+\begin{itemize}[itemsep=3pt]
+\item For every $\epsilon>0$ some $\delta>0$ gives $F(M,d,\delta)\ge (1-\epsilon)M$ for all large $M$.
+\item Along arbitrarily large $M$ one has $r E(M+r)\le (1-\eta)M$ for a window $r=r(M)\le M$ with $\log(M+2)/2^r\to0$.
+\end{itemize}
+Then $S$ is irrational. The implication is checked by \texttt{Thin251.critical\_pinned}. The construction of a normal list at the boundary gives no fixed $\eta$.
+\end{claimbox}
+
+The rank cutoff in this formulation is on the retained list. The use of $E(M+r)$ includes the extra $r$ ranks. The sharp necessity statement above uses $D(N)$ at the original rank, discarding the last $r$ continuations to make the conversion.
+
+\para{A caution about normality.}
+A single normal edited list cannot establish irrationality of the original value without a sufficiently low edit count or a separate arithmetic estimate. Theorem~\ref{th:mix} will give an explicit description of how a uniform component can arise solely from omissions.
+
+\clearpage
+\sect{The block schedules}\label{sec:schedules}
+Work in original rank bands $[N,2N)$ with $N=2^j$, for integers $j$ sufficiently large, and put
+\[
+     G=\log N,\qquad s=\floor{\logtwo j},\qquad
+     L=\floor{\log_{B_*} j},\qquad w=\floor{L^{1/4}} .
+\]
+These are integer decisions using powers. Start the construction only once $L\ge16$. Keep all earlier primes. Split the band into consecutive full blocks of $L$ primes and a final incomplete block. Keep the latter in full. In each full block omit one prime, chosen among the last $w$ positions. For the probabilistic proof the choices are independent and uniform.
+
+Let $R_N$ be the number of retained ranks below original rank $N$. It is independent of the choice inside each block. For every prefix in this band of length $Z\le N$, the number of deletions inside that prefix is $Z/L+O(1)$. Consequently $R_N\sim N$, and for fixed $B_*$ the total number through any original prefix of length $M$ is
+\[
+                 (1+o(1))M/\log_{B_*}\log M.
+\]
+For example, the ranks below $M^{1/2}$ contribute $O(M^{1/2})$. On all the remaining bands $\log_{B_*}j$ differs from $\log_{B_*}\log M$ by $O_{B_*}(1)$, and the accumulated endpoint errors are $O(\log M)$.
+
+\para{A tree of schedules.}
+In band $j$ use one independent set of choices for each binary label of length $\floor{\logtwo j}$. There are at most $j$ labels. An infinite binary path uses the choices of its current prefix in each band. Every finite collection of distinct paths has distinct labels in all sufficiently late bands. Shared earlier choices cause no problem because the later estimates are uniform given the past.
+
+The first $L-w$ output ranks in a full block, called its core, are identical for all the choices within that block. Only $w-1$ additional output ranks remain. A rank on the core has a deterministic original index, since every preceding full block loses exactly one prime.
+
+\clearpage
+\sect{Which terms are visible at a given time?}\label{sec:speed}
+Fix a test in \eqref{eq:weyl}, a tuple of distinct current labels and the finite sets of coefficient and observation bases involved. Combine repeated observations at the same base first. Regard each $F_j$ as a function only of variables on which it genuinely depends. For now assume every denominator and every partial derivative in a genuine variable is nonzero at the tuple. Section~\ref{sec:ind} will supply this condition.
+
+Define the speed
+\begin{equation}\label{eq:slope}
+        \sigma=\max_{(B,b)}\frac{\log b}{\log B},
+\end{equation}
+where a pair occurs if the function observed at base $b$ uses some path variable of coefficient base $B$. Select a path that occurs in a maximizing pair. On this path write $\mathcal P$ for the set of maximizing coefficient bases. For each $B\in\mathcal P$ we have an observation base $b_B=B^\sigma$. Ties are allowed.
+
+The band of observation times consists of $n$ with $R_N\le\floor{\sigma n}<R_{2N}$. There are $\asymp_\sigma N$ such times. Put
+\[
+                  R=100(j+1),\qquad t_n=\floor{\sigma n}.
+\]
+Omit times within $R$ of either end in exponent coordinates. At the remaining times round $t_n+R/2$ down to the preceding complete output block boundary, denoted by $J_n$. The truncation keeps the terms with denominator exponents at most $J_n$. Use all fresh blocks whose output exponent intervals lie inside $[t_n-R/2,t_n+R/2]$. Use this same interval for each label in the test.
+
+\para{Tail accuracy.}
+A retained coefficient of rank $r$ is at most $p_{2r+2}\ll(r+2)^2$. Indeed, under the block rule at most one prime in each block of at least $16$ is removed, and only among its last positions. This gives $f(r)\le2r+2$. The error in a truncated series coordinate is $O(N^2 B^{-J_n})$. Since $b^n\le B^{\sigma n}$ for every active pair and $J_n\ge t_n+R/2-O(L)$, the error in the exponent of the whole test is
+\[
+                       O_F(N^2 2^{-R/2+O(L)})=o(1).
+\]
+
+\clearpage
+\sect{Clipping and linearizing only changes}\label{sec:linearize}
+It is useful to have a bounded test at every input, including those where a formal denominator vanishes. For an integer $M_0>0$ replace a fraction $A/Q$ by
+\begin{equation}\label{eq:clip}
+                  \frac{A Q}{\max(Q^2,M_0^{-2})}.
+\end{equation}
+For any limiting tuple with $Q\ne0$ we can take $M_0$ so large that $|Q|>2/M_0$ there. The clipped fraction then agrees with the original in an open neighborhood. We include all integer thresholds in the test family.
+
+Write $\widehat{\mathbf X}$ for the values of the coordinates stopped just before the current band. Every completion differs from this tuple by $O(N^2 2^{-R_N})$ coordinatewise. All the estimates in this section hold once the prefixes stay in a fixed compact neighborhood with valid denominators and nonzero active derivatives. Such a neighborhood exists for each tuple under consideration. There are no growth assumptions on derivatives across different tests.
+
+Fix the choices outside the fresh window, and fix for the moment every path except the selected one. A change of the selected choices in the window satisfies
+\[
+                    |\Delta X_B|\ll N^{C_1}B^{-\sigma n}
+\]
+for some constant $C_1$ depending on the fixed bases, since even the earliest such choice is within $O(\log N)$ exponents of $\sigma n$. For $B\in\mathcal P$ let $\gamma_B$ be the partial derivative of the corresponding function in this path variable evaluated at $\widehat{\mathbf X}$. Its absolute value is between fixed positive constants. The change of the test exponent is
+\begin{equation}\label{eq:linearize}
+            \sum_{B\in\mathcal P}\gamma_B b_B^n\Delta X_B
+                               +O_F(\exp(-c_F N)).
+\end{equation}
+Indeed the variation of the derivative over possible completions is $O_F(N^2 2^{-R_N})$ by local second derivative bounds. After multiplying the coordinate change by $b^n$ only a polynomial cost remains. A strictly smaller speed contributes a polynomial times an exponentially small factor because $n\asymp_\sigma N$.
+
+Crucially the $\gamma_B$ are fixed throughout the band. We have estimated a difference of exponents, so a large phase coming from earlier terms is harmless.
+
+\clearpage
+\sect{Centering the finite observations}\label{sec:center}
+Let $f_n$ denote the finite weighted summand after clipping and truncation. Define $g_n$ by averaging $f_n$ over the independent choices in the fresh window of every path in the test while holding the earlier choices fixed. Put
+\[
+                            Z_n=f_n-g_n.
+\]
+These definitions make sense even for an incorrect guess of the speed. The truncation makes $f_n$ a function only of the choices through the end of the window. We have $|Z_n|\le2$ and the mean of $Z_n$ given the earlier choices is zero.
+
+If $t_{n'}-t_n>2R$ with $n'>n$, then $Z_n$ is measurable before the window of $n'$ begins. Thus $\EE[Z_n\overline{Z_{n'}}]=0$ even conditionally on the choices before the band. For any initial segment $I$ of the remaining times,
+\begin{equation}\label{eq:variance}
+           \EE\left|\sum_{n\in I} Z_n\right|^2\ll_\sigma NR.
+\end{equation}
+Expand the square and bound the $O_\sigma(R)$ potentially nonzero terms in each row by four. The unit-modulus version is verified in \texttt{Thin251.centered\_energy}.
+
+\para{Two separate tasks.}
+We will bound the conditional means by
+\begin{equation}\label{eq:drift}
+                       \frac1N\sum_n |g_n|=o(1)
+\end{equation}
+on every valid limiting tuple, where the sum is over all tested times in the band. In this estimate the past used to define $g_n$ may change along the selected path. Only the constants of \eqref{eq:linearize} are held fixed. We first bound the absolute value of the average over certain choices on one path, uniformly in the choices held fixed. Averaging over the other choices preserves these bounds.
+
+Once \eqref{eq:drift} is proved, it remains to arrange that all the centered sums divided by $N$ tend to zero. Equation \eqref{eq:variance} suffices for the probabilistic argument. Section~\ref{sec:algorithm} constructs a tree deterministically using the centered sums alone. Its computations need no asymptotic error threshold for \eqref{eq:drift}.
+
+\clearpage
+\sect{A short prime-tuple bound}\label{sec:tuple}
+We will use the following elementary estimate only in the rational-speed case. Fix $k\le w$ and $k$ prescribed positive integer gaps of size at most $Y=G s^4$. The number of starting prime ranks in $[N,2N)$ with precisely those successive gaps is at most
+\begin{equation}\label{eq:sieve}
+                         N G^{-k}\exp(O(k\log s))
+                         \qquad(k\ge1).
+\end{equation}
+The same upper bound holds if we require only the $k+1$ indicated primes and ignore whether other primes occur between them.
+
+\begin{proof}
+Put $r=k+1$. The starting prime is at most $CNG$ by the prime number theorem. Use all primes
+\[
+         2r<p\le N^{1/(100r)}
+\]
+except those dividing the nonzero differences of the $r$ offsets. Each included prime has exactly $r$ forbidden classes. Use a Selberg square through $N^{1/8}$ as in \cite[Section 6]{position}. Its value is one at simultaneous primes, its unsquared coefficients have absolute value at most one, and its complete mean is
+\[
+     \left(\sum_{d\le N^{1/8}}\prod_{p\mid d}\frac{r}{p-r}\right)^{-1}
+\]
+over squarefree products of the selected primes. With no product cutoff these weights, normalized to mass one, give mean $\log d$ at most $G/100+O(r)$ by Mertens' estimates \cite{mertens}. Thus at least half the mass lies below the cutoff.
+
+The square mean is at most twice the product of $1-r/p$ over the selected primes. The omitted prime factors and the primes through $2r$ have product of logarithm $O(s^{O(1)})$, since all differences are at most $wY$. Their loss in the product for one site is at most $O(\log s)$ by Mertens, splitting at a sufficiently large power of $s$. Since $1-r/p\le(1-1/p)^r$, the main term is
+\[
+                   \ll NG\left(\frac{Cr\log s}{G}\right)^r.
+\]
+The residue-counting error is at most $(\sum_{d\le N^{1/8}}r^{\omega(d)})^2\le N^{1/4}(1+\log N)^{2r-2}$ by the ordered divisor bound. It is negligible here, proving \eqref{eq:sieve}.
+\end{proof}
+
+\clearpage
+\sect{An exponential estimate for separated frequencies}\label{sec:riesz}
+Suppose $\lambda_1,\ldots,\lambda_l$ have increasing absolute values with consecutive ratio at least four and
+\[
+               c_0/G\le|\lambda_1|,\qquad |\lambda_l|\le1/8 .
+\]
+Let $\psi_i$ be arbitrary real numbers. For uniform integers $1\le u\le Y$ and fixed $\epsilon>0$,
+\begin{equation}\label{eq:tail}
+  \prob\left(\left|\sum_{i=1}^l e(\lambda_i u+\psi_i)\right|>\epsilon l\right)
+                          \ll_{c_0,\epsilon} \exp(-c_\epsilon l).
+\end{equation}
+We give the proof since the frequencies may vary with the prime band, and no rationality of the $\psi_i$ or $\lambda_i$ is assumed.
+
+Take the real part or the imaginary part of each summand, with either common sign, and call these real variables $V_i$. For $0<t<1/2$,
+\[
+    \exp\left(t\sum_i V_i-2t^2 l\right)
+                        \le\prod_i(1+tV_i).
+\]
+This follows from $e^{z-2z^2}\le1+z$ for $z\ge-1/2$. Multiply $(1+z)$ by $1-z+2z^2$ to get a quantity at least one.
+
+Expand the product on the right into complex exponentials. In each nonconstant term let $i$ be the largest index present. The signed sum of the frequencies then has distance at least $|\lambda_i|/2$ from an integer, by the ratio and size bounds. The average of that exponential over the integers has modulus $O(1/(Y|\lambda_i|))$ by geometric summation. The total coefficient mass at this largest index is at most $t(1+t)^{i-1}$. Therefore the mean product is at most
+\[
+             1+C\sum_i\frac{t(1+t)^{i-1}}{Y|\lambda_i|}
+                       \ll_{c_0}1.
+\]
+Apply Markov's inequality with a fixed small $t$ in terms of $\epsilon$. If the complex modulus exceeds $\epsilon l$, one of the four real sums exceeds $\epsilon l/2$. This proves \eqref{eq:tail}. The same conclusion holds for a sequence which splits into a bounded number of comparable progressions with these properties.
+
+\clearpage
+\sect{Rational speed and pairwise separation}\label{sec:rational}
+Suppose $\sigma=P/Q>0$ in lowest terms. In a full block starting at retained rank $t$ and old rank $A$, consider those times with
+\[
+                     t\le \sigma n<t+L-w .
+\]
+There are $\asymp_\sigma L$ of them. We can omit entire end blocks so all these times are inside the band margins, at cost $O_\sigma(R+L)$ observations. The block is fresh at every one of these times.
+
+Take any two alternative local omissions $u<v$ in the last $w$ places. The linearized phase difference in \eqref{eq:linearize} at time $n$ is
+\begin{equation}\label{eq:linearword}
+              \sum_{B\in\mathcal P}
+                 \gamma_B B^{\sigma n-t-v}\,W_B(A;u,v).
+\end{equation}
+After the first $v-u-1$ gaps of the word are fixed, the coefficient of the last gap $g_{A+v-1}$ is
+\[
+                     \lambda_n=\sum_{B\in\mathcal P}
+                                    \gamma_B B^{\sigma n-t-v}.
+\]
+The data $\sigma n-t$ for this block depend only on $t\bmod P$ as an ordered list. Thus after splitting the blocks into finitely many types these coefficients are the same for the whole type. This uses that $\gamma_B$ was frozen at the band prefix.
+
+\para{Why the smallest base dominates.}
+Let $B_1$ be the least member of $\mathcal P$. Discard the last bounded number of times in each core so $t+v-\sigma n$ is at least a sufficiently large fixed constant. The contribution at $B_1$ then dominates the others by geometric decay, uniformly for the allowed $\gamma_B$. We have
+\[
+             c_1/G\le|\lambda_n|\le1/8 ,
+\]
+because $B_1^L\le j\asymp G$. The ratio of the leading terms at consecutive times is $B_1^\sigma=b_{B_1}\ge2$. Splitting into a fixed number of residue classes of $n$, we get the ratios required by Section~\ref{sec:riesz}. This argument permits arbitrary real derivatives in \eqref{eq:linearword} and any number of tied speeds.
+
+\clearpage
+\para{The exceptional blocks.}
+The sum of all gaps in the band is $O(NG)$. Discard blocks with a candidate gap exceeding $Y=G s^4$, at a cost of $O(N/s^4)=o(N/L)$ blocks. For a fixed type and fixed $u<v$, put $k=v-u$. There are at most $Y^{k-1}$ choices for the earlier gaps. By \eqref{eq:tail}, for each such choice at most $O_\epsilon(Y\exp(-c_\epsilon L))$ values of the last gap give a normalized correlation of modulus above a fixed $\epsilon$ in the core. Adjusting the threshold by a constant factor absorbs the discarded bounded number of times.
+
+Every exact word of gaps has the multiplicity bound \eqref{eq:sieve}. Thus the fraction of full blocks failing for some pair is at most
+\begin{equation}\label{eq:rare}
+             O_\epsilon\left(Lw^2
+                 \exp(O(w\log s)-c_\epsilon L)\right)+o(1)=o(1).
+\end{equation}
+All estimates hold uniformly for a common vector of coefficients in the indicated compact range. We do not claim that the exceptional blocks can be chosen independently of that vector.
+
+\sect{Averaging over omissions}\label{sec:gram}
+On a remaining block write $z_j(n)$ for the unit exponential of the contribution of omission $j$ in the linearized phase. For each time, the absolute conditional mean is at most
+\[
+                   \left|w^{-1}\sum_j z_j(n)\right|+o(1)
+\]
+uniformly in the other choices. Indeed after fixing them one can compare each alternative with a fixed reference alternative by \eqref{eq:linearize}. The common unit factor disappears in absolute value, and an external weight costs at most one. The bound is independent of all these fixed choices, so it survives averaging them out.
+
+Let $J$ be the set of core times. By \eqref{eq:linearword} and \eqref{eq:rare}, distinct alternatives have pairwise scalar products of modulus at most $\epsilon |J|$. Expanding a square gives
+\begin{equation}\label{eq:gram}
+       \frac1{|J|}\sum_{n\in J}
+             \left|w^{-1}\sum_j z_j(n)\right|^2\le w^{-1}+\epsilon .
+\end{equation}
+Thus even the mean of the moduli tends to zero, by Cauchy--Schwarz and then $\epsilon\downarrow0$. The lost times are $o(N)$ since $w=o(L)$ and the band remainder is shorter than $L$. This proves \eqref{eq:drift} at rational speed.
+
+\clearpage
+\sect{Irrational speed and rotation discrepancy}\label{sec:irrclock}
+Suppose now $\sigma$ is irrational. This includes the observations at every integer base other than powers of two when the sole coefficient base is two. The preceding argument used finitely many types of offsets $\sigma n-t$. Here we use multiple full blocks lying before the current scale, and average over this fractional offset.
+
+We need a fixed positive $\zeta$ such that over any interval of $\asymp_\sigma N$ consecutive integers,
+\begin{equation}\label{eq:rotation}
+       \sup_{I\subseteq\circG}
+       \left|\frac{\#\{n:\{\sigma n\}\in I\}}{\#\{n\}}-|I|\right|
+                       \ll_\sigma N^{-\zeta}
+\end{equation}
+for circular intervals $I$. The denominator counts indices in the given time interval. Write $\sigma=\log b/\log B$ at a maximizing pair. Since the ratio is irrational, the nonzero form $h\log b-a\log B$ with $a$ nearest to $h\sigma$ has absolute value $\gg h^{-C}$ for a fixed $C$, by the linear forms theorem \cite{logs}. Geometric summation bounds the normalized $h$-th exponential sum by $O(h^C/N)$. The Erd\H os--Tur\'an inequality \cite{et} at cutoff $\floor{N^{1/(2C+2)}}$ proves \eqref{eq:rotation}. The proof only needs the existence of $\zeta$.
+
+\para{Stretches.}
+Fix a small $\eta>0$ depending on the slopes and $\zeta$. Put
+\[
+             H=\floor{\eta\log N},\qquad D=\floor{c_1 H}
+\]
+with $c_1>0$ sufficiently small, in particular $c_1\sigma<1/4$. Split the times into consecutive stretches $n=n_0+r$ for $0\le r<D$, omitting a final remainder. Set $a=\floor{\sigma n_0}$ and $x=\{\sigma n_0\}$.
+
+Choose the last two possible omissions of each full block whose last output exponent lies in $[a-2H,a-H]$. There are $\gg H/L$ such blocks. They stay in the fresh window throughout the stretch, since $L=o(H)$ and we take $\eta$ small. The incomplete end blocks are immaterial.
+
+\clearpage
+If an exponent is $a-k$ then the last two choices differ by $gB^{-a+k}$ in that coefficient base, where $g$ is the corresponding original prime gap. Thus their difference in the linearized phase is
+\begin{equation}\label{eq:move}
+                 f_r(x)=g\sum_{B\in\mathcal P}
+                           \gamma_B B^{k+x} b_B^r,
+             \qquad H\le k\le2H .
+\end{equation}
+All but $o(1)$ of the stretches retain at least a constant times $H/L$ gaps with $1\le g\le(\log N)^4$. Indeed there are $O(N/(\log N)^3)$ larger gaps in total and each fixed pair belongs to $O_\sigma(1)$ stretches, since consecutive left endpoints of the selected intervals move by $\sigma D+O(1)$.
+
+\sect{Separating many pairs at once}\label{sec:many}
+Fix $0<\epsilon<1/4$. We claim that outside $o(N/D)$ of the stretch starts, for \emph{every} choice of the two integers $k,g$ in the displayed ranges, at most $\epsilon D$ values of $r$ have
+\begin{equation}\label{eq:close}
+                         \dist(f_r(x),\mathbb Z)<\rho_\epsilon
+\end{equation}
+for a suitable fixed $\rho_\epsilon>0$. We first consider uniform real $x\in[0,1]$.
+
+Choose an integer $m_0$ large enough that the mean $\mu$ of
+\[
+                 P(y)=\cos^{2m_0}(\pi y)
+\]
+on the circle is below $\epsilon/16$. Such a choice follows by bounded convergence. This trigonometric polynomial has nonnegative coefficients summing to one and degree $m_0$. Take $\rho_\epsilon$ small enough that $P(y)\ge1/2$ within distance $2\rho_\epsilon$ of an integer.
+
+Write $B_0$ for the largest member of $\mathcal P$. Partition $r$ into a fixed number of progressions of step $a_0$ with $b_{B_0}^{a_0}>10m_0$. On any one of the progressions $J$ expand
+\begin{equation}\label{eq:riesz}
+                 \prod_{r\in J}\big(1+t(P(f_r(x))-\mu)\big),
+                      \qquad 0<t<1/2.
+\end{equation}
+
+\clearpage
+For any nonconstant term its phase is $\sum_r d_r f_r(x)$ with $|d_r|\le m_0$ integers, not all zero. Let $r_*$ be the largest index with nonzero coefficient. At $B_0$ the smaller terms cost at most $m_0/(b_{B_0}^{a_0}-1)$ of the leading one, for both the first and second derivatives in $x$. For $B<B_0$ the corresponding total relative cost is $O((B/B_0)^H)$, by the geometric sum at $b_B$ and the fixed bounds on the derivatives $\gamma_B$. These arguments apply equally when several pairs have the same speed.
+
+Thus the phase derivative is monotone and has absolute value at least a constant times $B_0^H$, uniformly in $k,g$. Integration by parts bounds the modulus of the integral of the exponential by $O(B_0^{-H})$. The total absolute coefficient sum in \eqref{eq:riesz} is at most $(1+t)^D$. Taking $c_1$ sufficiently small, the integral of the product is at most two for large $N$.
+
+If more than an $\epsilon$ proportion of indices in $J$ meet \eqref{eq:close} with tolerance $2\rho_\epsilon$, then
+\[
+          \sum_{r\in J}(P(f_r(x))-\mu)\ge(\epsilon/2-\mu)|J|.
+\]
+The exponential inequality of Section~\ref{sec:riesz} bounds the measure of such $x$ by $O(\exp(-c_\epsilon D))$. If the full stretch is exceptional, some progression is exceptional. This proves the real-variable estimate.
+
+\para{Returning to actual times.}
+Take $\eta$ so small that every single derivative in \eqref{eq:move} is at most $N^{\zeta/4}$ for large $N$. This follows from
+\[
+                 |f_r'(x)|\ll(\log N)^4 B_0^{2H} b_{B_0}^{D}.
+\]
+Divide the unit interval into $\lceil N^{\zeta/2}\rceil$ equal pieces. Any piece meeting the exceptional set at tolerance $\rho_\epsilon$ lies in the exceptional set at doubled tolerance. By \eqref{eq:rotation}, the fraction of all consecutive candidate start times in these pieces is
+\[
+                       O(\exp(-c_\epsilon D)+N^{-\zeta/2}).
+\]
+Restriction to the partitioned stretch starts costs $O(D)$. The union over $O((\log N)^5)$ choices of $k,g$ is still negligible. This proves the claim, uniformly for the common derivative vector.
+
+\clearpage
+\sect{The product of the contractions}\label{sec:contraction}
+On a remaining stretch with $M_1\gg H/L$ pairs of bounded gap, the number of close incidences is at most $\epsilon D M_1$. Except at $2\epsilon D$ times, at least half of these pairs have phase difference at distance $\ge\rho_\epsilon$ from the integers.
+
+A block containing such a pair has mean phase of modulus at most
+\[
+               1-\frac{2}{w}\big(1-\cos(\pi\rho_\epsilon)\big).
+\]
+Group the two terms together and bound the other $w-2$ terms by one each. In the linearized exponent the different block contributions add. Given all other choices, averaging over these blocks therefore bounds the absolute conditional mean by
+\begin{equation}\label{eq:power}
+              \exp(-c_\epsilon H/(Lw))+O_F(\exp(-c_F N))=o(1).
+\end{equation}
+To justify the error for the whole product, compare all assignments with one reference assignment via \eqref{eq:linearize} applied to the simultaneous change. There is one uniform error before averaging. The bound is unchanged upon averaging over the remaining variables of the window.
+
+Every summand has modulus at most one. The exceptional stretches have proportion $o(1)$, and $\epsilon$ is arbitrary. This proves \eqref{eq:drift} at irrational speed.
+
+\para{The different roles of the bases.}
+At rational speed one full block provided cancellation, after averaging across its core. The sieve cost in \eqref{eq:rare} limits the block length in that argument through $B_1^L\ll G$. At irrational speed we used many earlier blocks and a rotation on the real circle. The last argument remains valid if only one block in each group of $L$ consecutive blocks is active. There are then $\gg H/L^2$ selected pairs, which still gives decay in \eqref{eq:power} with $L$ replaced by $L^2$. This observation will be used for Theorem~\ref{th:mix}.
+
+\clearpage
+\sect{A single tree for uncountably many paths}\label{sec:one}
+For now take all the letters independent. Here a letter specifies the omitted local position for one label in one full block. The branch prefixes used in different bands are compatible, but all their letters can be chosen independently by band.
+
+Take a fixed finite test description, including the guessed pair for $\sigma$, a clipping parameter, the weight and a rational number $\theta$ in $[0,1]$. Use an initial segment comprising a fraction $\theta$ of the band times, rounded down, with boundary losses as in Section~\ref{sec:speed}. Given any assignments of $m$ distinct paths to distinct current labels, \eqref{eq:variance} and Chebyshev's inequality give
+\[
+        \prob\left(\left|\sum_{n\in I} Z_n\right|>\epsilon N\right)
+                     \ll_{\sigma,\epsilon} (j+1)2^{-j}.
+\]
+The bound also holds for assignments whose prefixes in earlier bands overlap. The centering is conditional on all these earlier choices.
+
+The number of assignments is at most $j^m$. Multiplication by $j^m$ leaves a summable sequence. The first Borel--Cantelli lemma and a countable intersection over the finite descriptions and rational thresholds now give, with probability one,
+\begin{equation}\label{eq:centered}
+                 \max_{\rm assignments}\left|\sum_{n\in I}Z_n\right|
+                                  =o(N)
+\end{equation}
+for each fixed description. A finite description can refer to a member of the countable field or weight list by its index. No countability of the set of infinite paths has been used.
+
+\para{Prefixes.}
+For any fixed test, using the fractions $i/J$ for $0\le i\le J$ estimates every prefix with an additional error $O_\sigma(N/J+1)$ since the summands are bounded by two. Sending $J$ to infinity makes \eqref{eq:centered} valid uniformly over all prefixes. In particular it applies along the actual labels of any finite tuple of distinct paths, since those labels are eventually distinct.
+
+\clearpage
+\sect{From finite tests to algebraic independence}\label{sec:ind}
+Fix a tree satisfying \eqref{eq:centered}. For a tuple where the denominator and derivative hypotheses hold, choose a correct speed and a clipping threshold large enough to be inactive in a neighborhood of the tuple. Equations \eqref{eq:drift} and \eqref{eq:centered} give cancellation with error $o(N)$ for the finite observations on every band prefix. Tail errors give $o(N)$ more. At most $O_\sigma(R+L)$ times per band were lost at the ends.
+
+For the fixed speed, the intervals of times defined using the retained boundaries $R_N,R_{2N}$ are consecutive. An error $o(2^j)$ on each band and on every partial last band sums to $o(M)$ up to time $M$, by the geometric series. This proves \eqref{eq:weyl} under the provisional nonvanishing hypotheses.
+
+\para{Removing the hypotheses.}
+We first prove by induction on total degree that no nonzero polynomial over $K$ vanishes at a tuple of distinct coordinates. For degree zero this is immediate. For positive degree use only variables genuinely occurring in the polynomial. Each corresponding partial derivative is a nonzero polynomial of smaller degree, hence is nonzero at the tuple. The preceding result applies to the polynomial with observation base two and weight one. At a zero all the summands would equal one, a contradiction.
+
+Now take rational functions over $K$ with at least one nonconstant. Represent each using only its genuine variables. A nonzero denominator stays nonzero by independence. Each active partial derivative is itself a nonzero rational function by characteristic zero. Its numerator stays nonzero as well. This proves \eqref{eq:weyl} in full.
+
+\begin{claimbox}
+In particular, every field element outside $K$ has a nonconstant rational representation. Test each nonzero integer multiple at any integer base, with weight one. Weyl's criterion \cite{weyl} gives absolute normality. This proves the existence assertion of Theorem~\ref{th:field}.
+\end{claimbox}
+
+\clearpage
+\sect{Choosing the letters deterministically}\label{sec:algorithm}
+We give a deterministic alternative to the second moment argument. For concreteness take $K=\mathbb Q(S_2,S_3,\ldots)$, with weight one and the additional original-orbit weights described below. All time bounds count bit operations as a function of the length of an output prefix.
+
+Use a finite set of tests in each band. Every fixed description must eventually be included, with all assignments to distinct current labels. A description includes a guess $(B,b)$ for the speed, which determines the time set and the fresh windows. Include incorrect guesses also. The algorithm works only with the centered tests. In particular it never tests whether a polynomial in the original sums is zero.
+
+Expose letters in chronological block order, in a fixed order of labels within a block. For each test $t$ with its time prefix $I_t$ and each partial assignment $P$, put
+\begin{equation}\label{eq:mart}
+       M_t(P)=\EE\left[\sum_{n\in I_t}Z_{t,n}\,\middle|\,P\right],
+             \qquad \Phi(P)=\sum_t|M_t(P)|^2 .
+\end{equation}
+Expectations here refer to the finite product of uniform choices in the current band. Earlier bands have already been fixed. At the empty prefix every $M_t$ vanishes. For the next letter,
+\[
+             \EE[\Phi(P')\mid P]-\Phi(P)
+                  =\sum_t\EE[|M_t(P')-M_t(P)|^2\mid P]
+\]
+by expansion and the conditional expectation identity.
+
+\para{Why the increments are small.}
+If a window has yet to start, its centered term has conditional mean zero by successive averaging, even when earlier inputs remain undecided. If the window has finished, the term is final. Thus only times whose windows contain the current block can contribute to an increment. Their number is $O((R+L+1)(1+1/\sigma))=O(BR)$ for guessed slope $\sigma=\log_B b$. Each difference costs at most four. These facts require no bounds on the variation of the rational functions.
+
+\clearpage
+\sect{The cost of the finite search}\label{sec:complexity}
+Use ordinary binary descriptions of length at most $\floor{\logtwo L}$. Use integer polynomials given as formula trees with no compressed exponentiation, and fractions of such polynomials in the original generators and the selected coordinates. Clearing denominators in $K$ suffices. All integer parameters and bases are bounded by $L$ under this coding. Longer fixed descriptions enter once $L$ is large enough.
+
+There are $O(L)$ descriptions and at most $O(\log L)$ paths per test. With assignments the number of tests is at most
+\[
+                       O(L)j^{O(\log L)}=N^{o(1)}.
+\]
+There are $N^{1+o(1)}$ letters. At each step compute each child's potential to absolute error at most $1/4$ and choose a child of smallest computed value, breaking ties by position. Its true value is at most the average plus $1/2$. By the increment bound the total cost per step in the potential is at most
+\[
+                         1+\sum_t O((B_t R)^2)=N^{o(1)},
+\]
+where $B_t$ is the guessed coefficient base. Thus the final potential is at most $N^{1+o(1)}$. Every centered sum is at most $N^{1/2+o(1)}$ in modulus. This gives \eqref{eq:centered} for the selected tree without using a rate of convergence for \eqref{eq:drift}.
+
+\para{Enumerating only partial windows.}
+For a partial window, all earlier inputs are decided. For a completed window one may still need to recompute the average defining $g_n$ with those earlier inputs. In either case a window contains $O(j/L)$ blocks per path. The number of alternatives to be enumerated per term, even if the whole window is used, is at most
+\[
+                    w^{O(j\log L/L)}
+                      =\exp\big(O(j(\log L)^2/L)\big)=N^{o(1)}.
+\]
+Windows that have yet to start contribute zero. Even recomputing \eqref{eq:mart} from scratch for every prospective child costs only polynomially many term evaluations.
+
+\clearpage
+\sect{Bit complexity and exact decisions}\label{sec:bits}
+The integer $t_n=\floor{n\log_B b}$ is obtained by comparing integer powers $B^k$ and $b^n$, including equality. Since $n=O(BN)$ throughout each test, these integers have polynomial bit length. We do not have to decide which of two ratios of logarithms is larger, or whether a guessed ratio is rational.
+
+By the polynomial bound on $p_i$, sieving through $17(i+2)^2$ supplies any required prime in polynomial time in $i+2$. Geometric tails with a quadratic bound give rational approximations to every $S_B$ in the band with error below $2^{-N^4}$ at polynomial cost. This does not require deciding the exact digits of any $S_B$. The finite path series can be evaluated exactly as rationals.
+
+All original and path coordinates have bounded modulus. The formula tree size and integer bounds above give at most $\exp(O((\log L)^2))$ for the values and derivative costs of the polynomial parts on a fixed larger box. The map $Q\mapsto Q/\max(Q^2,M_0^{-2})$ has Lipschitz constant at most $M_0^2$. The scaling by $b^n$ costs at most $\exp(O(NL\log L))$. Thus $N^4$ places suffice for errors below $N^{-10}$ per summand for large $N$.
+
+Reduce rational phases modulo one before computing the exponential. For instance, the two arctangent series in Machin's formula for $\pi$ and the Taylor series on a bounded interval give certified approximations in polynomial time. Polynomially many additions of rationals of polynomial bit size still require only polynomial bit size by taking common products. Errors $O(N^{-10})$ per summand give $o(1)$ total error in the potential, whose unexpanded absolute bound is $N^{2+o(1)}$. One may double precision until the stated tolerance is certified. A finite initial range does not affect polynomial cost.
+
+This generates the whole finite tree up to the requested band. Any path with efficiently available prefixes, in particular the zero path, gives the stated list. To obtain the first $m$ binary digits of its binary sum, refine a rational enclosure until these digits are fixed. Normality rules out all zeros or all ones from position $m+1$ through $2m$ for large $m$, by comparing digit counts at $m$ and $2m$. Thus $2m+O(1)$ places eventually suffice, and irrationality guarantees termination at smaller $m$.
+
+
+\clearpage
+\sect{Recovering both rank conventions}\label{sec:matched}
+Specialize Theorem~\ref{th:field} to $\Bset=\{2\}$. For $h,k\in\mathbb Z$, $k\ne0$, take the observation $kX$ at base two and include the weight
+\[
+                    \omega_i=e(h2^i S).
+\]
+It is independent of the choices. The conclusions so far give
+\[
+                \sum_{i<M} e(h2^iS+k2^iX)=o(M).
+\]
+The same is true with $i$ replaced in the first factor by the old rank $n$ of the corresponding prime. Indeed on the common cores the old rank $n=n(i)$ is deterministic. Set $\omega_i=e(h2^{n(i)}S)$ there, and zero elsewhere. The discarded ranks have density zero by $w/L\to0$. Both weights can be included with the bit complexity proved in Section~\ref{sec:bits}, since their exponents use ranks $O(N)$.
+
+Take $M=N-D(N)$ in these cancellations. If $k=0$, the sum over retained original positions differs from the original sum by at most $D(N)=o(N)$, and the same upper bound applies to the missing end of the compressed prefix. Thus both versions of \eqref{eq:matched} hold for characters. Uniform approximation by trigonometric polynomials proves them for continuous $f,g$. Together with Section~\ref{sec:stability} this completes Theorem~\ref{th:binary}.
+
+\para{Why this does not remove the deletions.}
+On a full block, changing the omitted prime leaves the earlier output terms unchanged and can substantially change the following binary digits of their tails. The comparison in \eqref{eq:price} counts all interrupted continuations, including those preceding the alternatives. At the density of Theorem~\ref{th:binary}, the fraction so counted can tend to one. The next argument separates the two types of continuation explicitly.
+
+\clearpage
+\sect{An intermediate number of deletions}\label{sec:active}
+Use $B_*=2$, so $L=s$. Group $L$ consecutive full blocks into groups of $L^2$ original ranks, leaving the incomplete final group unchanged. In each group mark exactly $a_L$ of the blocks active, where
+\[
+                1\le a_L\le L,\qquad a_L/L\longrightarrow c.
+\]
+Take $a_L=\max(1,\floor{cL})$, for instance. In an active block omit one prime among its last $w$ positions as before. Inactive blocks stay intact. For a band prefix of length $Z$ the number of deletions is $Za_L/L^2+O(L)$, which gives the count in Theorem~\ref{th:mix}. For $c=0$ take $a_L=1$ to obtain the stated asymptotic at scale $N/L^2$.
+
+First select the active sets to be representative of every weight $v_n=e(h2^n S)$ for integer $h$. Use uniform subsets of the given size independently in the different groups. For any deterministic band prefix $I$,
+\begin{equation}\label{eq:active}
+            \sum_{n\in I\ {\rm active}}v_n
+                      =\frac{a_L}{L}\sum_{n\in I}v_n+o(N)
+\end{equation}
+almost surely, simultaneously for all prefixes and fixed $h$. To see this, each complete group contributes a mean-zero difference of modulus at most $2L^2$, and the incomplete groups cost $O(L^2)$. The variance for the complete groups is $O(NL^2)$. Apply Chebyshev and summability at every fixed rational prefix fraction, and then use the bounded mesh argument of Section~\ref{sec:one}.
+
+For rational $c$ we can again work deterministically. Use the squared potential of the deviations from the means for the finitely many frequencies and prefix fractions encoded as before. A step exposes a group, and the squared increment for each test is $O(L^4)$. There are at most $2^L\le j$ possibilities per step. The proof in Section~\ref{sec:complexity} gives final potential $N^{1+o(1)}$ and polynomial time. This first selection is independent of which prime will be omitted in each active block.
+
+\clearpage
+\sect{The contribution of each part}\label{sec:parts}
+Condition on these active sets. The conversion of a position on an active core into its retained rank is now deterministic. Include weights $e(h2^nS)$ on active cores and zero elsewhere for the speed-one observation $kY$, $k\ne0$. The proof of \eqref{eq:rare} discarded $o(N/L)$ blocks from \emph{all} the original blocks. Its estimates, split by the finitely many possible types, therefore remain sufficient on any active subfamily when normalized by $N$. Equations \eqref{eq:gram} and \eqref{eq:centered} give
+\[
+          \sum_{\substack{n\in I\ {\rm active}\\p_n\ {\rm retained}}}
+                    e(h2^n S+k2^{i(n)}Y)=o(N)
+\]
+uniformly for band prefixes $I$. At $k=0$ use \eqref{eq:active} and the $o(N)$ omissions. This supplies the product component in \eqref{eq:interpolate}.
+
+On inactive blocks set $r=L+\lceil3\logtwo L\rceil$. Each deletion has at least $L-w$ positions before it in its own active block. Thus the last $r$ positions preceding each deletion include only $O(w+\log L)$ inactive positions. Discard these and the last $r$ positions of the band. This costs $o(N)$ positions. At every remaining inactive position the continuation of length $r$ is intact. By \eqref{eq:stable} the sum of the phase errors is at most
+\[
+                 O(N\log N)\,2^{-r}=o(N).
+\]
+The remaining character on these positions is therefore $e((h+k)2^n S)$ up to a total $o(N)$ error. Subtract \eqref{eq:active} from the original sum to obtain the diagonal component.
+
+Summing over bands and approximating continuous functions proves \eqref{eq:interpolate}. For every other integer observation base, apart from powers of two, the argument in Section~\ref{sec:contraction} still gives cancellation because every group contains an active block. The centered tests and polynomial procedure apply conditionally on the full active set of this band. This proves all of Theorem~\ref{th:mix}.
+
+\clearpage
+\sect{Allowing all coefficient bases}\label{sec:all}
+The conclusions of Theorem~\ref{th:field} about the field and the observations can be imposed for \emph{all} integer coefficient bases at once. Let $u(M)>0$ tend to infinity arbitrarily slowly. There is a choice with
+\begin{equation}\label{eq:allow}
+                       D(M)\le\frac{u(M)M}{\logtwo\log M}
+                         \qquad\text{for all sufficiently large }M .
+\end{equation}
+To see this take a nondecreasing integer cutoff $B_*(N)$ tending to infinity on the bands, with
+\[
+          B_*(N)\le s,\qquad
+          \logtwo B_*(N)\le\tfrac14\inf_{x\ge\sqrt N}u(x)
+\]
+eventually, with the infimum over integer arguments. Use $L=\floor{\log_{B_*(N)}j}$ and $w=\floor{L^{1/4}}$. Now $s\ge L\gg s/\log s$. For every fixed test all bases eventually lie below the cutoff. In particular $B_1^L\le j$ in Section~\ref{sec:rational}. The losses $O(w\log s)$ in \eqref{eq:rare} are $o(L)$. All irrational-speed bounds also continue to hold.
+
+For a prefix ending at $M$, ignore the first $O(\sqrt M)$ ranks. On the remaining bands that meet the prefix, $\logtwo j=\logtwo\log M+O(1)$ and $\logtwo B_*(N)\le u(M)/4$. The deletion fraction on each of these bands, up to its bounded endpoint error, is at most
+\[
+               (1+o(1))\frac{\logtwo B_*(N)}{\logtwo\log M}.
+\]
+The bounded endpoint errors sum to $O(\log M)$, proving \eqref{eq:allow}. Density one follows also from $L\to\infty$.
+
+For an efficient cutoff schedule, such as $B_*(N)=s$ in all sufficiently late bands, the polynomial-time construction works with parameter caps $\min(B_*(N),L)$. No effectivity is asserted for the choice of a minorant of an arbitrary divergent function.
+
+
+\clearpage
+\sect{How many tests can a random list handle?}\label{sec:entropy}
+For one fixed coefficient base $B$ the random construction has a sharp quantitative property. Here use $B_*=B$ and let
+\[
+                  m=\floor{N/L},\qquad U=R_{2N}-R_N .
+\]
+The $m$ letters of the band have $w^m$ possible assignments. For every band prescribe a nonempty finite family $\Tt_N$ of tests $(h,\omega)$ with $h$ any integer satisfying $B\nmid h$, and $\omega$ a vector of complex weights of modulus at most one on the retained band. The family must be fixed independently of the random choices. Define
+\[
+       A(h,\omega)=\frac1U\max_{0\le k\le U}
+                \left|\sum_{i=R_N}^{R_N+k-1}
+                               \omega_i e(h B^iX_B(q))\right|.
+\]
+
+\begin{theorem}\label{th:entropy}
+If $0\le\alpha\le1$ and
+\[
+               \limsup_{j\to\infty}\frac{\log|\Tt_N|}{m\log w}\le\alpha ,
+\]
+then almost surely
+\[
+                \limsup_{j\to\infty}\ \max_{(h,\omega)\in\Tt_N}
+                               A(h,\omega)\le\alpha .
+\]
+For each $\alpha$ this bound is attained by a prescribed family with $h=1$ throughout.
+\end{theorem}
+
+There is no size restriction on $h$ in the upper bound. The common distribution of the letters is important here. The deterministic construction earlier only needed to control fixed descriptions that eventually entered the test list.
+
+\para{Uniformity in the multiplier.}
+For the core of a block and two local omissions $u<v$, the phase differences have the form
+\[
+                 e(h W/B^{v-i}),\qquad 0\le i<L-w
+\]
+by \eqref{eq:word}, where $i$ is the local position and $W=W_B(A;u,v)$. All denominators are positive powers of $B$. We need small pairwise correlations now with a tolerance tending to zero.
+
+\clearpage
+For uniform $W\bmod B^v$ reveal its digits from least to most significant. Each such character has conditional expectation zero at the step revealing the last digit it uses, since
+\[
+                        \sum_{a=0}^{B-1} e(ha/B)=0 .
+\]
+The real and imaginary parts in this order are bounded martingale differences. For a real part $V$ of either sign, convexity gives
+$\EE[\exp(tV)\mid\text{earlier digits}]\le\cosh t\le\exp(t^2/2)$.
+The same holds for the imaginary part. Iteration and exponential Markov give a fraction at most $4\exp(-c L/w^2)$ with normalized correlation greater than $1/w$ in modulus. The bound is uniform in $h$.
+
+Fix the other gaps. The last gap enters $W$ with coefficient one, and $B^v\le j=O(Y)$. The fraction of last gaps through $Y$ giving an exception is therefore at most a constant times this bound, by covering with complete periods. In \eqref{eq:rare}, replace $c_\epsilon L$ by $c L/w^2$. This still dominates $O(w\log s)$ and the logarithms of the prefactors. Thus for each $h$ all but $o(m)$ blocks have every off-diagonal normalized scalar product of modulus at most $1/w$. The number of exceptions is uniform in $h$ but their locations can vary.
+
+\para{Large correlations with a fixed weight.}
+On a good block of core length $J=L-w$ condition on the choices in every later block. The phase vector on the core is independent of all earlier choices modulo one. Suppose $a$ alternatives give a weighted sum of modulus at least $\epsilon J$. Rotate each of these vectors by a constant unit complex number making its sum nonnegative real. Cauchy--Schwarz and the Gram bound give
+\[
+              (a\epsilon J)^2\le J(aJ+a^2J/w).
+\]
+Thus $a(\epsilon^2-1/w)\le1$ if $a>0$. For large $N$ the conditional probability of such a correlation is at most $2/(w\epsilon^2)$. This is the finite estimate \texttt{Thin251.few\_choices}.
+
+\clearpage
+\sect{The exact loss from choosing the test}\label{sec:entropyproof}
+For any specified collection of good blocks, the probability that all have a large weighted sum is bounded by the corresponding power of $2/(w\epsilon^2)$. To see this, integrate first over the earliest specified letter with all later letters fixed. None of the later events depends on this letter. Repeat in chronological order.
+
+Suppose $A(h,\omega)>a>\alpha$ and $0<2\epsilon<a-\alpha$. Then for large bands at least $(a-2\epsilon)m$ good blocks must give these large sums. Indeed the end remainder, a partial block, the exceptional blocks and the parts outside the cores together contribute $o(U)$, while all other small sums cost at most $\epsilon U$. Taking a union over sets of blocks and over tests gives probability at most
+\[
+               |\Tt_N|\,2^m
+                     \left(\frac{2}{w\epsilon^2}\right)^{(a-2\epsilon)m}.
+\]
+Its logarithm is at most $-(a-2\epsilon-\alpha+o(1))m\log w$. This is summable in $j$ after exponentiation. Taking countably many $a$ decreasing to $\alpha$ proves the upper bound, the case $\alpha=1$ being immediate.
+
+\para{Sharpness.}
+Take $l=\floor{\alpha m}$ and all $w^l$ assignments on the first $l$ blocks. For each assignment choose a fixed admissible completion. Use the conjugate phases of its series at $h=1$ as weights on the first $l$ blocks, and zero elsewhere. These weights are independent of the realized choices. The earlier bands have no effect at the tested times, because their scaled contributions are integers.
+
+For every realization one assignment matches. Except in the last $O(\log N)$ positions of the matched interval, exponential discount and the quadratic coefficient bound make the phase error $o(1)$ uniformly. This gives $A\ge\alpha-o(1)$ and proves Theorem~\ref{th:entropy}.
+
+The result quantifies the cost of trying to undo the omissions by choosing among predetermined phase corrections. An almost complete correlation on typical lists requires almost the full logarithm of the number of assignments.
+
+
+\clearpage
+\sect{Why completeness of the primes matters}\label{sec:rational-start}
+The normality construction used growth and upper bounds on tuples. To see what these assumptions leave open, we construct a strictly increasing list $a$ of genuine primes, of positive relative asymptotic density, with
+\[
+                        X_2(a)\in\mathbb Z .
+\]
+The existence and lower bound in Theorem~\ref{th:binary} still hold with this list as input and deletions counted relative to it. Here we make no algorithmic assertion for this initial list. Indeed its $i$-th prime is $O((i+2)\log(i+2))$, and the argument for \eqref{eq:sieve} bounded a tuple of primes without requiring consecutiveness. Thus having many normal edited lists is compatible even with an integral starting value.
+
+Consider an interval $[z,z+H)$ with $G_0=\log z$ and $H=z/G_0$. Pair successive primes in its first half disjointly in order. By the prime number theorem with logarithmic savings \cite{progressions} there are $(1+o(1))H/(4G_0)$ pairs. At most $H/(16G_0)$ have gap above $16G_0$, by the sum of their lengths.
+
+For even $1\le t\le16G_0$ the count $P(t)$ of prime pairs of difference $t$ in this interval satisfies
+\begin{equation}\label{eq:pairs}
+              P(t) \ll \frac{H}{G_0^2}
+                      \prod_{\substack{\ell\mid t\\\ell>2\ \rm prime}}
+                          \left(1-\frac2\ell\right)^{-1}.
+\end{equation}
+Use the square argument of Section~\ref{sec:tuple} at $r=2$, taking primes $2<\ell\le H^{1/200}$ not dividing $t$ and cutoff $H^{1/8}$. The square main term has the stated size by Mertens, since $\log H\sim G_0$. The residue error $O(H^{1/4}(1+\log H)^2)$ is absorbed.
+
+The product in \eqref{eq:pairs} has bounded mean even on the multiples of any $2^D$. In fact for $t=2^D u$ it depends only on the odd divisors of $u$. Expand into squarefree terms and average over $u$ through any bound. The resulting upper bound is
+\[
+                  \prod_{\ell>2\ \rm prime}\left(1+\frac{2}{\ell(\ell-2)}\right)<\infty .
+\]
+
+\clearpage
+\sect{Selecting an integer sum backwards}\label{sec:back}
+The total number of short pairs just considered with gap divisible by $2^D$ is $O(H/(2^D G_0))$. Fix $D$ sufficiently large. At least a constant times $H/G_0$ disjoint pairs therefore have gap of 2-adic valuation $d$ in $[1,D)$. By pigeonholing $d$ and the common odd residue $b$ modulo $2^d$, some single type occurs $\gg_D H/G_0$ times. Each such pair supplies both lifts of $b$ modulo $2^{d+1}$. In the second half of the interval every odd residue modulo $2^D$ has a prime, again by \cite{progressions}.
+
+Partition the tail of the positive axis into successive intervals of this form, starting sufficiently far out. In each interval with $P$ primes plan to keep $\floor{\delta P}$, for a sufficiently small fixed $\delta>0$. Reserve $\floor{\delta P}-1$ of the pairs of its chosen type, in order, and one final selection from the second half. All choices have increasing order, and the type may change at every new interval.
+
+For any finite initial collection of these intervals, let $m$ be the planned number of retained primes. Work from right to left, starting with $y_m=1$. At each step set
+\[
+                         y_i=(y_{i+1}+a_i)/2 .
+\]
+On entering an interval choose its last prime $a_i\equiv 2b-y_{i+1}\pmod{2^{d+1}}$. This is an odd class because the incoming $y_{i+1}$ is an odd integer. Then $y_i\equiv b\pmod{2^d}$. At every remaining step in that interval the required residue $2b-y_{i+1}$ is one of the two lifts in the next pair. This maintains the same invariant and keeps all the $y_i$ odd integers.
+
+The counts imply density $\delta$ for any infinite selection. Rounding errors are negligible since $P\to\infty$, and a partial last interval contains $o(\pi(z))$ primes. Each coordinate has finitely many choices, so a diagonal subsequence of finite selections stabilizes coordinatewise. The uniform growth bound makes the tails uniformly small. Since
+\[
+                y_0=\sum_{i<m}a_i2^{-i-1}+2^{-m}\in\mathbb Z ,
+\]
+the limit is integral. This proves the example.
+
+\clearpage
+\sect{A finite selector on the first 4,096 primes}\label{sec:toy}
+The files in \texttt{tests/} are reproducible integer checks. The first compares every pair of possible single omissions in short blocks at seven starting ranks for lengths two through fourteen and bases $2,3,6,10$. All 12,740 comparisons satisfy \eqref{eq:word}.
+
+To illustrate \eqref{eq:mart} at a manageable scale, take 512 consecutive blocks of eight primes. Omit the last or the penultimate prime in each. Use the four possibilities $1,\mathrm i,-1,-\mathrm i$ for the quadrants of the phase, and use windows of four consecutive blocks. Assign a test with multiplier $m=hb^n$ to block $\floor{(\logtwo m)/7}$ and truncate at the end of its window. Include only windows that fit. For each $b=2,3,6,10$ and $h=1,3,5$ center the sum by averaging over the 16 completions.
+
+Each row in \texttt{choices.csv} gives the original omission rank and the three potential values for the parent and its children, in units of $1/256$. The code verifies the conditional mean and squared increment identity at each of the 512 steps and takes a minimizing child. It then reconstructs the entire retained prefix from the omission indices.
+
+\begin{claimbox}
+For every continuation with $f(i)\le 2i+2$ the first 60 decimal places of the resulting sum are fixed. The consecutive lines give the expansion without a rounding step.
+\[
+\begin{array}{l}
+\texttt{3.708954611979482134875629527219}\\[-2pt]
+\texttt{\phantom{3.}816408240921966396518409607037}
+\end{array}
+\]
+\end{claimbox}
+
+Indeed, with $J=3584$ and retained prefix numerator $W=\sum_{i<J}2^{J-1-i}q_i$, the interval $[W,W+C(J)]2^{-J}$ fixes these digits. This finite selector illustrates the potential calculation. The proof for an infinite list uses an expanding test family and growing windows.
+
+\clearpage
+\sect{Certified phases and finite grid exclusions}\label{sec:finite}
+For each $m=hb^n$ of bit length at most $J-64$, the program locates $mX\bmod1$ in a quadrant from the same interval enclosure, using the full selected prefix. The certificate uses the condition
+\[
+            (mW\bmod 2^J)+mC(J)<(k+1)2^{J-2}
+\]
+where $k=\floor{(mW\bmod 2^J)/2^{J-2}}$. All 24,482 phases are resolved. The following rows are the $h=1$ part of \texttt{orbit.csv}.
+
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+Base & $[0,\tfrac14)$ & $[\tfrac14,\tfrac12)$ & $[\tfrac12,\tfrac34)$ & $[\tfrac34,1)$ \\
+\midrule
+2 &830&872&873&945\\
+3 &543&563&543&572\\
+6 &340&333&344&345\\
+10&279&244&280&257\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A separate test evaluates \eqref{eq:price} for $f(i)=i+\floor{i/127}$, which skips original ranks $127,255,\ldots$. Use $M=2^j$ for $j=10,13,16,18$ and
+\[
+     d\in\{1,2,3,5,7,19,127,255,4093,65537\}.
+\]
+Set $\delta=1/(8d)$ and $r=23+\floor{\logtwo d}$. Truncate each retained tail at $2j+56$ coefficients and require distance from the grid strictly larger than $\delta$ plus the full remaining error bound. The resulting count $F_0$ is a lower bound on $F(M,d,\delta)$. Use $A_0=336(M+2)(j+1)+1\ge A(M)$. Each of the 40 rows in \texttt{prices.csv} gives
+\[
+                     2^r(F_0-rE(M+r))-8dA_0>0.
+\]
+For example, at $j=18$ and $d=65537$, the certified count is $196555$, against $39\cdot2064=80496$ for the interruption term. These checks exclude the indicated denominators only. A direct enclosure of $S$ would also suffice for a fixed finite list of denominators.
+
+\clearpage
+\sect{Formal verification and its scope}\label{sec:check}
+The accompanying twenty Lean modules use the pinned Formal Conjectures statement in \cite{origin}. They are independently reproducible with the supplied verification script and the earlier research modules. The following table identifies the main conclusions. Names refer to files in \texttt{lean/} with the extension omitted.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.39\linewidth}>{\raggedright\arraybackslash}p{.56\linewidth}@{}}
+\toprule
+Files & Checked conclusion\\
+\midrule
+\texttt{EditCount}, \texttt{SparseSeries}, \texttt{MatchedTails} &
+Interruption bound, convergence of the infinite edited sum, finite enclosures and the matched tail inequality.\\[5pt]
+\texttt{LabelGrowth}, \texttt{StabilityBudget}, \texttt{EditStability}, \texttt{CriticalRate} &
+Logarithmic growth, telescoping height cost, \eqref{eq:price} and the limiting implication to the pinned goal assuming \texttt{Subcritical}.\\[5pt]
+\texttt{DeletionWord}, \texttt{FiniteGram}, \texttt{WeightedBlocks}, \texttt{GramThreshold} &
+Single omission identity, last-gap coefficient, finite Gram and weighted large correlation estimates.\\[5pt]
+\texttt{BandedVariance}, \texttt{WindowCenter}, \texttt{CommonChoice} &
+Finite conditional centering, orthogonality under the window hypothesis, the variance bound for unit phases and common selection.\\[5pt]
+\texttt{PairAttenuation}, \texttt{FreshProduct}, \texttt{RieszEstimate}, \texttt{StretchCount} &
+Contraction from a pair, product averaging, an exponential counting estimate and control of exceptional times.\\[5pt]
+\texttt{BandAssembly}, \texttt{GreedyTree} &
+Assembly of bounds, the conditional increment formula and the cost of selecting an approximate minimum.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The asymptotic sieve, rotation estimates, normality theorems and polynomial bit complexity are mathematical proofs in this note. The finite computations are Python checks. The formal implication \texttt{Thin251.critical\_pinned} still requires the hypothesis in Section~\ref{sec:missing}. No unconditional Lean proof of Problem 251 is claimed.
+
+\clearpage
+\begin{thebibliography}{12}
+\setlength{\itemsep}{6pt}
+\bibitem{origin}
+\href{https://www.erdosproblems.com/251}{Erd\H os Problems, Problem 251}.
+See also the \href{https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/251.lean#L34}{pinned Formal Conjectures statement}.
+
+\bibitem{conditional}
+\href{https://raw.githubusercontent.com/StefanRinger/erdos-251/d2c92e2795154b5410f6f534fb9037baed6bc6d5/paper/prime_gap_normality.tex}{Conditional prime-gap normality argument},
+Theorem 1.1 and Corollary 1.2.
+
+\bibitem{changes}
+\href{https://wcook04.github.io/practical-formal-verification/maths/papers/optimal-sparse-perturbations--complete.html}{Optimal sparse perturbations}, related work on changing coefficients.
+
+\bibitem{concat}
+\href{https://users.renyi.hu/~p_erdos/1946-01.pdf}{Note on normal numbers}, 1946. The construction by concatenation.
+
+\bibitem{cantor}
+\href{https://arxiv.org/abs/2607.06773}{Normal numbers in sparse Cantor sets}, arXiv:2607.06773.
+
+\bibitem{semi}
+\href{https://github.com/signozian/open-math-agents/tree/9178477d2150af1d29853acfd359733de453aea1/research/erdos251/semiprime-words}{Digit recurrence using semiprimes}, earlier research note in this series.
+
+\bibitem{remote}
+\href{https://github.com/lefttosolve2/open-math-agents/blob/37962a97cef7fa3fdce9d231af3486aebd2bb08e/reductions/Erdos251.erdos_251.R1.lean}{Problem 251, first reduction}, quadratic prime growth and tail estimates.
+
+\bibitem{position}
+\href{https://github.com/signozian/open-math-agents/tree/2d6694a84d41f1295a6aedf1165962d0bec03b10/research/erdos251/position-thresholds}{Position thresholds in prime windows}, earlier research note in this series.
+
+\bibitem{mertens}
+\href{https://dms.umontreal.ca/~andrew/Courses/Chapter2.pdf}{Elementary prime estimates}, Section 2.13, Mertens' theorems.
+
+\bibitem{logs}
+\href{https://webspace.science.uu.nl/~beuke106/diophantine/LinearForms.pdf#page=2}{Linear forms in logarithms}, Theorems 5.2.2--5.2.3 on linear forms in logarithms of algebraic numbers.
+
+\bibitem{et}
+\href{https://personal.science.psu.edu/rcv4/677C05.pdf#page=4}{Uniform distribution}, Chapter 5, Theorem 5.1, the Erd\H os--Tur\'an inequality.
+
+\bibitem{weyl}
+\href{https://www.renyi.hu/~p_erdos/1963-13.pdf}{On Weyl's criterion for uniform distribution}, opening criterion.
+
+\bibitem{progressions}
+\href{https://www.rnta.eu/Nesin2017/PV-lecture1.pdf#page=19}{Introduction to Dirichlet $L$-functions}, prime number theorem for arithmetic progressions with logarithmic savings.
+
+\end{thebibliography}
+\end{document}

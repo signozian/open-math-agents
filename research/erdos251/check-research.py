@@ -16,7 +16,7 @@ REV = '9097e2f90e66d2f6244209cb1c07f7120d17ec53'
 TARGET = 'FormalConjectures.ErdosProblems.251'
 STUDIES = ('window-sieve', 'marked-moments', 'one-gap', 'paired-positions',
            'weighted-tails', 'finite-transfer', 'divisor-spectrum', 'one-bit',
-           'divisor-weights', 'stable-words', 'hankel-sieve', 'joint-sieve', 'cluster-density', 'short-history', 'semiprime-words', 'prime-cantor', 'position-thresholds', 'position-reports')
+           'divisor-weights', 'stable-words', 'hankel-sieve', 'joint-sieve', 'cluster-density', 'short-history', 'semiprime-words', 'prime-cantor', 'position-thresholds', 'position-reports', 'prime-thinning')
 PRINCIPAL = (
     'Dichotomy251.single_trial_iff', 'OneGap251.pinned_iff', 'RankClass251.pinned',
     'Cell251.target_frequency', 'Cell251.fixed_rule', 'Spectrum251.online_pinned',
@@ -25,6 +25,14 @@ PRINCIPAL = (
     'Divisor251.survivor_bound', 'Window251.weighted_code',
     'Window251.weighted_stability', 'Window251.true_word', 'Window251.pivot_pinned',
     'Hankel251.zero_free', 'Hankel251.coeff_eq', 'Hankel251.no_pole',
+    'Thin251.interruption_bound', 'Thin251.Schedule.advance', 'Thin251.Schedule.near',
+    'Thin251.Schedule.label_log', 'Thin251.Schedule.sum_cost', 'Thin251.allowance_le',
+    'Thin251.Schedule.stability', 'Thin251.Schedule.grid_stability', 'Thin251.critical',
+    'Thin251.critical_pinned', 'Thin251.change', 'Thin251.adjacent',
+    'Thin251.total_energy', 'Thin251.weighted_blocks', 'Thin251.few_choices',
+    'Thin251.banded_energy', 'Thin251.centered_energy', 'Thin251.choose_centered',
+    'Thin251.fresh_product', 'Thin251.riesz_count', 'Thin251.bad_times',
+    'Thin251.assemble', 'Thin251.greedy_step', 'Thin251.accumulate',
     'Report251.keep_pair', 'Report251.Scheme.corrected', 'Report251.Scheme.matching',
     'Report251.overlap_decay', 'Report251.degree_test', 'Report251.point_recovery',
     'Report251.mask_loss', 'Report251.product_correction', 'Report251.price_exact',
