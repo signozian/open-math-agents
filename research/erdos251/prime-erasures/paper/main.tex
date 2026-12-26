@@ -1,0 +1,746 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}\usepackage{needspace}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath,microtype,booktabs,array,xcolor,enumitem,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{14273B}
+\definecolor{accent}{HTML}{006862}
+\definecolor{graytext}{HTML}{516478}
+\definecolor{pale}{HTML}{EFF7F5}
+\hypersetup{linkcolor=accent,urlcolor=accent,citecolor=accent,pdftitle={Values of ordered prime subsequences},pdfauthor={signozian}}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\code}{\mathcal C}
+\newcommand{\wt}{\mathcal W}
+\newcommand{\Zn}{\mathcal Z}
+\newcommand{\Con}{\mathcal F}
+\newcommand{\Lone}{L^1}
+\newcommand{\amp}{\mathcal A}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\lem}[1]{\medskip\noindent{\sffamily\bfseries\color{accent}#1}\enspace}
+\newcommand{\lowV}{\mathcal V}
+\newcommand{\toinf}{\longrightarrow\infty}
+\newcommand{\Jj}{\mathcal J}
+\newcommand{\pmain}{\mathcal T}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{graytext}ERD\H OS 251 \quad / \quad NUMBER THEORY}
+\fancyhead[R]{\small\sffamily\color{graytext}RESEARCH NOTE \quad 26 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{graytext}signozian \quad\textbar\quad Values of ordered prime subsequences}
+\fancyfoot[R]{\small\sffamily\color{graytext}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\Large}{\thesection}{.65em}{}
+\titleformat{\subsection}{\color{accent}\sffamily\bfseries\large}{\thesubsection}{.7em}{}
+\titlespacing{\section}{0pt}{11pt}{6pt}
+\titlespacing{\subsection}{0pt}{9pt}{5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 1pt}
+\setlist{nosep,leftmargin=1.6em}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\SSS}{\mathfrak S}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\A}{\mathcal A}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\clubpenalty=10000
+\widowpenalty=10000
+\newcommand{\sect}[1]{\Needspace{8\baselineskip}\section{#1}}
+\newtcolorbox{claimbox}{colback=pale,colframe=accent,boxrule=0pt,leftrule=2pt,arc=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,before skip=6pt,after skip=6pt}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\para}[1]{\par\textbf{#1}\quad}
+\linespread{1.25}\raggedbottom
+\emergencystretch=1.4em
+\newcommand{\II}{\mathcal I}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\fr}[1]{\left\{#1\right\}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\eul}{\mathrm e}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\bits}{\operatorname{bits}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\defi}{\operatorname{def}}
+\newcommand{\gam}{\gamma_{\mathrm E}}
+\newcommand{\ps}{\mathcal P}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\spec}{\mathcal S}
+\newcommand{\low}{\mathcal L}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\Ew}{\mathbb E_w}
+\newcommand{\coef}{\mathcal B}
+\newcommand{\EL}{\mathbb E_{\!0}}
+\newcommand{\En}{\mathcal E}
+\newcommand{\rot}[1]{\mathrm e\left(#1\right)}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Cont}{\mathcal C}
+\newcommand{\Pd}{\mathbb P_N}
+\newcommand{\Md}{\mathbb M_N}
+\newcommand{\gapclock}{\mathcal D}
+\newcommand{\rough}{P^{-}}
+\newcommand{\IC}{\mathcal I}
+\newcommand{\detec}{\mathcal H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\bigO}{\mathcal O}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\sqfree}{\mathcal D}
+\newcommand{\gc}{\mathcal M}
+\begin{document}
+\newcommand{\logtwo}{\log_2}
+\newcommand{\circG}{\mathbb T}
+\newcommand{\Bset}{\mathcal B}
+\newcommand{\Haar}{\mathsf m}
+\newcommand{\oc}{\mathcal O}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Del}{\mathcal D}
+\newcommand{\Chi}{\mathcal X}
+\newcommand{\Am}{\mathcal A}
+\newcommand{\ph}{\mathcal P}
+\newcommand{\Eo}{\mathbb E}
+\newcommand{\Reals}{\mathbb R}
+\newcommand{\sharpbit}{\mathsf L}
+\newcommand{\limN}{\lim_{N\to\infty}}
+\newcommand{\note}[1]{\par\noindent{\color{accent}\bfseries #1}\quad}
+
+{\color{ink}\sffamily\bfseries\fontsize{24}{28}\selectfont
+Which values can ordered prime\\subsequences attain?\par}
+\smallskip
+{\sffamily\color{graytext}signozian \enspace / \enspace Research on Erd\H os Problem 251\par}
+\medskip
+
+Write $p_0=2,p_1=3,\ldots$ for the primes. Retain some primes in increasing order and give them consecutive ranks $q_0,q_1,\ldots$. For a real base $\beta>1$ put
+\[
+      S_\beta=\sum_{i\ge0}p_i\beta^{-i-1},\qquad
+      X_\beta(q)=\sum_{i\ge0}q_i\beta^{-i-1}.
+\]
+Let $\mathcal V_\rho$ consist of the convergent values $X_\beta(q)$ at relative prime density $\rho$, the limiting fraction retained among the first $N$ primes. Write $h(t)=-t\log t-(1-t)\log(1-t)$, with $0\log0=0$. Use natural logarithms unless a base is shown.
+
+\begin{claimbox}
+\textbf{The threshold.} Let $\rho_*$ be the unique root in $(0,1)$ of
+\[
+                       h(\rho_*)=\rho_*\log\beta .
+\]
+For $0<\rho\le\rho_*$ every real value strictly above $S_\beta$ occurs. For $\rho>\rho_*$ the set of values has Lebesgue measure zero. At base two the boundary lies between $0.772907804780651$ and $0.772907804780652$.
+\end{claimbox}
+
+\begin{center}
+\includegraphics[width=.95\linewidth]{binary.pdf}
+\end{center}
+
+The least possible value is attained only by retaining every prime. The arithmetic nature of this endpoint at $\beta=2$ is precisely the open problem \cite{origin}. The results here do not decide it.
+
+\clearpage
+\sect{Statements and conventions}
+If $q_j=p_{f(j)}$ then $f$ is strictly increasing. Positive density means $f(j)\sim j/\rho$. In this case convergence follows from the prime number theorem. All bases are fixed, and constants may depend on the base and on fixed densities.
+
+\begin{theorem}\label{ray}
+For every real $\beta>1$ and $0<\rho\le\rho_*$,
+\[
+                   \mathcal V_\rho=(S_\beta,\infty).
+\]
+Every value in this interval has continuum many representations at that density. The same conclusion holds for convergent lists of density zero.
+\end{theorem}
+
+\begin{theorem}\label{dimension}
+For $0<\rho\le 1$,
+\[
+       \dim_{\rm H}\mathcal V_\rho
+                    =\min\left(1,\frac{h(\rho)}{\rho\log\beta}\right).
+\]
+Independently retaining each prime with probability $\rho$ induces a probability measure on the values. Its local dimension exists almost everywhere for that measure and equals the same expression. In particular, for $0<\rho\le\rho_*$ almost every such list has an absolutely normal value.
+\end{theorem}
+
+The local dimension of a measure $\mu$ at $x$ is the limit of $\log\mu([x-t,x+t])/\log t$ as $t\downarrow0$. The interval assertion concerns the whole set of values. It makes no claim about absolute continuity of the probability measure.
+
+The function $h(t)/t$ is strictly decreasing since its derivative is $\log(1-t)/t^2$. Its limits are infinity and zero. This proves uniqueness of the threshold and the measure-zero assertion above it, given Theorem~\ref{dimension}. At $\rho=1$, dimension zero allows many exceptional values, including the original one. Uniqueness of the minimum follows from $q_i\ge p_i$ at every rank and strict inequality somewhere whenever a prime is omitted.
+
+\clearpage
+\sect{What a finite block must supply}
+A block of $m$ input primes with $L$ retained positions has $\binom mL$ choices. An output value in the next block is discounted by $\beta^{-L}$. The comparison between $m h(L/m)$ and $L\log\beta$ suggests the boundary, but a counting argument alone cannot force pointwise coverage. Many choices could have almost identical values.
+
+We prove a local covering assertion for all but a vanishing fraction of disjoint blocks, then discard the exceptional blocks completely. The proof has four steps.
+
+\begin{enumerate}[itemsep=6pt]
+\item A bound on the number of prime tuples transfers tiny exceptional probabilities from a box of independent integers to genuine prime positions. The transfer costs $\exp(O(m\log m))$ in a block of length $m$.
+\item A determinant estimate controls the number of different beginnings of a block whose values fit in a small interval. It uses one fixed reference word. The resulting loss is small enough to keep the exact entropy constant.
+\item Within a later part of the block, varying which member of an adjacent pair survives produces Fourier cancellation. The rank at which the pair acts varies too. Both effects are needed to control all frequencies in a long interval.
+\item One reserved output position fills the remaining gaps. We then pass intervals backwards along consecutive good blocks. Three extra primes link a target to a late interval.
+\end{enumerate}
+
+Parts of the determinant and counting arguments are checked in Lean. The estimates on the primes, Fourier analysis and infinite constructions are given here on paper. The final sections also give a binary criterion for the original question and explain the scope of the formal files.
+
+\para{Relation to earlier work.}
+The construction in \cite{thin} makes a density-one list by omitting one prime per growing block. Here we allow arbitrary choices in much shorter groups at a fixed retention density. The binary weights move with the retained rank. They differ from sums in which the exponent of each retained prime stays fixed.
+
+\clearpage
+\sect{An upper bound for prescribed prime positions}\label{sieve}
+On a dyadic input band $[N,2N)$ set $G=\log N$ and
+\[
+ m=\lfloor c_\beta\log G\rfloor,\quad
+ c_\beta=\frac{1}{100(1+\log\beta)},\qquad
+ M=m^{12},\quad H=\lceil GM\rceil .
+\]
+For a start $A$ in this band use the offsets $y_i=p_{A+i}-p_{A-1}$, $0\le i<m$. All but $O(Nm^{-11})$ starts have all offsets at most $H$, by summing the spans. For any $l$ specified coordinates, $1\le l\le m$, consider an event of probability $P$ for independent uniform integers from $1$ through $H$. The number of actual starts with these coordinates in the box and satisfying the event is
+\begin{equation}\label{transfer}
+                         \le N\exp(O(l\log m))P .
+\end{equation}
+Only distinct positive offsets contribute to the actual count. For one such tuple we claim multiplicity at most $N G^{-l}\exp(O(l\log m))$. Multiplying this by $P H^l$ proves \eqref{transfer}.
+
+\para{Proof of the tuple bound.}
+Write $a=l+1$, including offset zero. Count possible initial primes through $CNG$ by the prime number theorem. Use primes $2a<p\le N^{1/(100a)}$ excluding all prime divisors of nonzero differences. Each such prime excludes $a$ classes. With $Y_p$ their indicator and $\alpha_p=a/p$, put
+\[
+ F_d=\prod_{p\mid d}\frac{\alpha_p-Y_p}{1-\alpha_p},
+ \qquad v_d=\prod_{p\mid d}\frac{\alpha_p}{1-\alpha_p}
+\]
+for squarefree products of these primes. On the complete residue system the $F_d$ are orthogonal with mean squares $v_d$ by the Chinese remainder theorem. On the tuples being counted $F_d=v_d$ because the primes in question exceed the sieving range. Hence a nonnegative majorant is
+\[
+        \left(\sum_{d\le N^{1/8}}F_d\right)^2
+                    \bigg/\left(\sum_{d\le N^{1/8}}v_d\right)^2 .
+\]
+
+\clearpage
+For unrestricted $d$, normalize the weights $v_d$ to mass one. Their mean $\log d$ is $\sum_p(a/p)\log p\le G/100+O(a)$ by Mertens' estimates \cite{mertens}. At least half the mass lies below the cutoff. The majorant therefore has complete mean at most $2\prod_p(1-a/p)$ on the chosen primes.
+
+The product of the nonzero differences has logarithm $O(m^2\log H)=O_\beta(m^3)$. Omitting its prime factors and primes through $2a$ costs at most $O_\beta(\log m)$ for one factor of the inverse Mertens product. Indeed split at $m^4$, use Mertens below the split and the bound on the number of larger prime factors above it. Since $1-a/p\le(1-1/p)^a$, the main term is at most
+\[
+                   CNG\left(\frac{C_\beta a\log m}{G}\right)^a .
+\]
+Every pair $F_dF_e$ has modulus at most one and period at most $de$. The sum of the period errors is $O(N^{1/2})$, negligible even at $a=m+1$. This proves the claim.
+
+\sect{Extracting a determinant}\label{pivot}
+For any collection of masks on the same input positions, write $z_i$ for zero at an omission and $\beta^{-j}$ at the $j$-th retained prime, starting with $j=1$. A reserved slot carrying coefficient zero may advance the exponent once, at a fixed place. On the first $u$ ordinary positions the nonzero coefficients are at least $\Delta=\beta^{-u-1}$. Each position takes at most $m+2$ values.
+
+\begin{lemma}\label{det}
+If the collection has more than $(m+2)^{d-1}$ distinct initial patterns of length $u$, then for any fixed reference row in the collection one can choose $d$ rows whose differences from the reference have a $d$ by $d$ minor on the first $u$ columns of absolute determinant at least $(\Delta/2)^d$.
+\end{lemma}
+
+\clearpage
+\begin{proof}
+Start with the empty determinant, of value one. After selecting $k<d$ columns, two different initial patterns agree there. Some new position is retained in just one of them. Appending their difference and that position multiplies the absolute determinant by at least $\Delta$, by expansion along the appended row. Expressing the appended difference as the difference of two rows relative to the same reference shows that at least one of them gives half this bound. Iterate.
+\end{proof}
+
+\para{A count valid for real coefficients.}
+Suppose $d$ scalar products with the difference rows have prescribed centers and errors at most $w$. Freeze all integer coordinates outside the selected columns. Let $D$ be the pivot determinant. Around each feasible integer point of the remaining $d$ coordinates put a half-open unit cube. Each row has sum of absolute values at most $2/(\beta-1)$. The cubes are disjoint, and their images lie in a box of side $2(w+2/(\beta-1))$. Linear change of variables gives
+\begin{equation}\label{box}
+         \#\{\text{feasible points}\}\,|D|
+                     \le (2w+4/(\beta-1))^d .
+\end{equation}
+The same proof works for any common upper bound on the row norms. The files \texttt{SeparatedMinor}, \texttt{CubeVolume} and \texttt{CubeCount} verify the finite arguments. \texttt{PivotCount} combines them for ordinary masks, using $d$ as a simple row bound for the $d$ pivot entries.
+
+\para{Why one reference matters.}
+If $K$ words are possible, the lemma requires a union over at most $K^{d+1}$ tuples of words. Every tuple comparison uses the same offsets. The centers of the original value intervals need no discretization, since differences remove their common location. This is what keeps the leading coefficient in the entropy calculation below.
+
+The sieve in Section~\ref{sieve} does not rely on consecutiveness between specified labels. It applies unchanged to a fixed increasing list $P_i$ of primes with $P_i\ll (i+2)\log(i+2)$ in place of $p_i$, with constants depending on the growth bound.
+
+
+\clearpage
+\sect{Fixed counts and a reserved position}\label{construction}
+First assume $0<\rho<\rho_*$. Keep the scales of Section~\ref{sieve}. Set
+\[
+ b=\lceil m^{1/3}\rceil,\quad a=\lfloor\rho b\rfloor,\quad v=a/b,\quad
+ h_0=h(v)/\log\beta,\quad k_0=\lceil m^{4/5}\rceil,\quad K=\lceil m^{2/5}\rceil.
+\]
+In particular $h_0-v$ tends to a strictly positive constant. Take $n_b=\lfloor(m-K)/b\rfloor$ ordinary groups of $b$ labels, in order, with exactly $a$ selected from each group. Reserve $K$ consecutive positions between groups $d$ and $d+1$, where $d=\lceil5k_0/a\rceil$. Take just one prime there. Ignore any leftover positions. Eventually $d<n_b$. The output length and the exponent of the reserve are
+\[
+                    L=n_ba+1,\qquad r=da+1=5k_0+O(b).
+\]
+
+Choose each ordinary subset independently and uniformly. For now set the reserved contribution to zero, keeping its exponent occupied. In normalized coordinates the random value has law $\mu$ given by
+\[
+            Z=\sum_{\substack{1\le j\le L\\j\ne r}}
+                    \beta^{-j} y_{i_j}/G,\qquad
+            \phi(t)=\EE e(tZ),\quad e(t)=\exp(2\pi\mathrm i t).
+\]
+Here $i_j$ is the local input position selected for exponent $j$. This law depends only on the ordinary offsets. Its support is in $[0,C_\beta M]$. The law using the first $n$ ordinary labels, for a multiple $n$ of $b$, is denoted by $\mu_n$ with transform $\phi_n$. Exponents keep the same numbering, including the reserved place if passed.
+
+\para{Precision.}
+We will first resolve about $h_0 n$ digits using a prefix of $n$ ordinary labels. This exceeds its approximately $vn$ output places. The surplus leaves enough independent choices to bound the remaining Fourier factors. The proof concerns finite words at this step, so there is no unknown infinite tail.
+
+\clearpage
+\sect{Fourier energy of a prefix}\label{energy}
+Except for $o(N/m)$ starts, simultaneously for all allowed $n$ and integers $1\le k\le h_0n$,
+\begin{equation}\label{fourieren}
+          \int_{-\beta^k}^{\beta^k}|\phi_n(t)|^2\,dt
+                  \le\exp(O(m^{2/3}(\log m)^2)).
+\end{equation}
+Put $u=b\lceil m^{1/3}\rceil$. Fix any interval of length $\beta^{-h_0 n-3u-10}$ in normalized coordinates. Expose the prefix in steps of $u$ ordinary positions with a shorter final remainder. For a given past, let $n'$ be the remaining ordinary length. Rescale the sum by $G$ and remove the fixed starting powers. The permissible interval for its contribution has length at most
+\[
+                          w=G\beta^{-h_0 n'-3u}.
+\]
+Indeed the number of exponents used is at most $v(n-n')+1$. The extra ten in the chosen precision more than covers the reserve. We have $w\ge1$ for large $N$ since $h_0\log\beta\le\log 2$ and $u=o(m)$.
+
+Suppose $n'\ge u$. Put $D=\lceil C_1 m\log m/u\rceil$ with $C_1$ large. More than $(m+2)^{D-1}$ distinct next $u$ patterns in the interval give $D$ differences by Lemma~\ref{det}. Their scalar products with the offset vector are at most $w$ in absolute value. By \eqref{box}, the fraction of the integer box allowing a specified such system is at most
+\[
+              \left(C_\beta\beta^{-h_0 n'-2u}\right)^D .
+\]
+Fixing the other coordinates before applying \eqref{box} is legitimate in the independent box. The sieve then bounds the number of actual starts for the entire event.
+
+Each suffix has at most $\exp(n'h(v))$ masks, by the binomial bound in each group. By \eqref{transfer} the resulting exceptional proportion is at most
+\[
+ \exp\big(O_\beta(m\log m)+(D+1)n'h(v)-Dn'h(v)-2Du\log\beta\big)
+                \le \exp(-c m\log m).
+\]
+This is sufficient even after summing over all endpoints of prefixes and steps.
+
+\clearpage
+On every remaining start, the number of choices in the fine interval has logarithm bounded by
+\[
+               O((m/u)D\log m+u)=O(m^{2/3}(\log m)^2).
+\]
+The last $u$ covers a raw final part. Each choice has mass $\binom ba^{-n/b}\le\exp(-nh(v)+O((m/b)\log m))$. Indeed $a$ is a mode of the binomial law with parameter $a/b$, so its probability is at least $1/(b+1)$. Subdividing into fine intervals now shows that each interval of length $\beta^{-k}$ for $k\le h_0n$ has mass at most
+\[
+                        \beta^{-k}\exp(O(m^{2/3}(\log m)^2)).
+\]
+The cost of the extra $3u+10$ powers is included in the exponential loss.
+
+Majorize the indicator of $[-T,T]$ by $2(1-|t|/(2T))_+$, where $T=\beta^k$ and $x_+=\max(x,0)$. The inverse Fourier transform of this triangular majorant is a nonnegative squared sinc kernel bounded by $O(T/(1+(Tx)^2))$. Expand $|\phi_n|^2$ using two independent samples. Integrating the kernel in successive intervals of length $1/T$ around the first sample and summing the convergent inverse-square bound proves \eqref{fourieren}.
+
+\sect{Which choices remain independent?}\label{spare}
+Fix a small $\kappa>0$ less than $\min(1,h(\rho)/\log\beta-\rho)/16$. For an integer $k_0\le k\le L+\kappa m$ put $n=b\lceil k/(b h_0)\rceil$. There exists $\tau>0$ depending only on the fixed parameters such that
+\[
+             n+\tau k\le n_b b,\qquad vn+1\le(1-3\tau)k.
+\]
+This follows from $n\le k/h_0+b$, $b=o(k_0)$ and the fixed positive slack. After the prefix, consider the next $b\lfloor\tau k/b\rfloor$ ordinary positions. All their possible exponents lie below $(1-\tau)k$, even when allowing an arbitrary count inside any one group, keeping previous counts nominal. Reduce $\tau$ if necessary. Passing the reserve costs just one exponent.
+
+\clearpage
+\sect{Separation for adjacent pairs}\label{pairs}
+Let $\phi_{\rm rem}$ be the product of the Fourier factors of these extra groups. For all but $o(N/m)$ starts, uniformly in the preceding $k$ and $\beta^{k-1}\le |t|\le\beta^k$, we will prove
+\begin{equation}\label{damp}
+                   |\phi_{\rm rem}(t)|\le \exp(-c k/(\log m)^4).
+\end{equation}
+Pair positions consecutively and disjointly from the left within each group. Ignore one leftover if necessary. Write $g$ for the difference of the two offsets. Let $\ell=\lceil(\log m)^2\rceil$. Call a pair good at $t$ if in every interval of $\ell$ consecutive exponents $j$ inside $[1,\lfloor(1-\tau)k\rfloor]$ at most $\ell/10$ satisfy
+\[
+                         \dist(tg/(G\beta^j),\mathbb Z)\le\delta ,
+\]
+with a sufficiently small absolute $\delta>0$.
+
+\para{An independent box calculation.}
+For two independent uniform offsets in $[1,H]$, failure even with $2\delta$ in place of $\delta$ has probability at most $\exp(-c_\beta\ell)$. Indeed their difference has mass at most $1/H$ at each integer of $[-H,H]$. On this range its law is bounded by a constant times the probability on $\mathbb Z$ with weights
+\[
+                4H\left|\int_{-1/(8H)}^{1/(8H)} e(qx)\,dx\right|^2 .
+\]
+The integral is bounded below in modulus by a constant times $1/H$ there. Parseval gives total mass one, and convolution of the two intervals on the circle gives characteristic function $(1-4H\dist(x,\mathbb Z))_+$.
+
+Take $P(x)=200^{-2}|\sum_{j=0}^{199} e(jx)|^2$. It is nonnegative, has mean $1/200$, and is at least $1/2$ within $2\delta$ of an integer. Split an interval of exponents into residue classes of fixed step $R$ with $\beta^R>800$. On a class $J$ expand
+\[
+                  \prod_{j\in J}\left(1+P(tg/(G\beta^j))\right).
+\]
+
+\clearpage
+Every nonconstant frequency in $g$ has magnitude between
+\[
+                    \frac{\beta^{\tau k-1}}{2G}
+                       \quad\text{and}\quad \frac{400\beta^k}{G}.
+\]
+In fact the largest nonzero term dominates the rest by geometric separation. The lower bound exceeds $1/(4H)$ and the upper bound tends to zero by $k\le 2m$ and the choice of $c_\beta$. In the dominating law only the constant term survives. The expected product equals $(1+1/200)^{|J|}$. At least $|J|/10$ visits force a value at least $(3/2)^{|J|/10}$. The ratio is exponentially small. A union over the fixed classes and $O(m)$ intervals proves the claimed bound since $\log m=o(\ell)$.
+
+In the box the disjoint pairs are independent. At fixed $t$, the probability that a fixed fraction $\eta>0$ or more fail is at most $\exp(-c_{\beta,\rho,\eta} k\ell)$ by summing the binomial bound over the $\asymp k$ pairs. A mesh of step at most $\delta/(4M)$ within the frequency range costs $\exp(O_\beta(k+\log m))$ points. Since $|g|\le H$, failure at any $t$ implies failure with tolerance $2\delta$ at a nearby mesh point.
+
+Apply \eqref{transfer} to just the $O(k)$ offsets of these pairs. Its cost $\exp(O(k\log m))$ is absorbed by the preceding estimate. Taking the union over $k$ proves that on all but $o(N/m)$ starts the fraction of bad pairs is below $\eta$ at each frequency. Their identities may depend on that frequency.
+
+\sect{Randomizing the exponent of a pair}\label{slices}
+Temporarily select slots independently with probability $v=a/b$ within each of the extra groups. Use the prescribed initial exponent of each group, computed with the nominal counts of all preceding groups. Conditional on all pair counts and leftover decisions, a pair with exactly one selection has a fair independent orientation. Its exponent $j$ is determined by the counts, and its conditional Fourier factor has modulus
+\[
+                              |\cos(\pi t g/(G\beta^j))|.
+\]
+The contribution from a pair of count zero or two has modulus one.
+
+\clearpage
+Split each group into slices of $Q=\lceil C_\rho\ell^2\rceil$ pairs, omitting a final incomplete slice. Since $Q=o(b)$, there are $\gg k/Q$ complete slices. Take $\eta$ sufficiently small. A fixed positive fraction of slices contain a good pair in the second half, since each failing slice would account for at least $Q/2$ bad pairs. Choose one such good pair in each of these slices.
+
+Condition on choices in earlier slices. The prospective exponent of the chosen singleton is a fixed integer plus a binomial variable with between $Q-2$ and $2Q$ trials of success probability $v$. Its largest atom is $O_\rho(1/\sqrt Q)$ by Stirling's formula. The distribution is unimodal. The probability of encountering the bad exponents for this pair is at most
+\[
+                      1/10+O_\rho(\ell/\sqrt Q)\le 1/3
+\]
+for sufficiently large $C_\rho$. To see this, divide the support into lengths $\ell$. Replacing the probabilities on each length by their average costs at most $\ell$ times the sum of the adjacent absolute differences. That sum is at most twice the maximum atom. An incomplete piece costs at most $\ell$ further atoms. All possible exponents are within the range of Section~\ref{spare}.
+
+The singleton event has probability $2v(1-v)$ independently of the preceding count. On a good exponent its modulus is at most $\cos(\pi\delta)<1$. Hence the conditional expected modulus, counting nonsingletons as one, is $\le1-c_{\rho,\delta}$. Iteration over the slices bounds the expectation of the product by $\exp(-c k/\ell^2)$. All unused factors have modulus at most one.
+
+Now condition every extra group to have exactly $a$ selections. The event is determined by the pair counts and leftovers. First bound the expectation of the nonnegative product restricted to this event by its unrestricted expectation. Dividing by the probability of the event costs at most $(b+1)^{O(k/b)}=\exp(o(k/\ell^2))$. This proves \eqref{damp}, since the conditioning gives precisely the original distribution within these groups.
+
+The prefix and extra groups remain independent in the original construction. Equations \eqref{fourieren} and \eqref{damp} give
+\begin{equation}\label{annuli}
+     \int_{\beta^{k-1}\le|t|\le\beta^k}|\phi(t)|^2\,dt
+                       \le \exp(-c' k/(\log m)^4),
+\end{equation}
+because $m^{2/3}(\log m)^2=o(k_0/(\log m)^4)$.
+
+
+\clearpage
+\sect{Two smoothing scales}\label{smooth}
+Take a smooth probability density $\psi$ supported on $[-1,1]$. Write $\psi_\delta(x)=\delta^{-1}\psi(x/\delta)$ and set
+\[
+ \delta_f=\beta^{-L-\kappa m/2},\quad \delta_c=\beta^{-2k_0},
+ \qquad f=\mu*\psi_{\delta_f},\quad F=\mu*\psi_{\delta_c}.
+\]
+We have
+\begin{align}
+ \int |f-F|^2&\le \exp(-c k_0/(\log m)^4),\label{fine}\\
+ \int |F|^2&\le \exp(O(m^{2/3}(\log m)^2)).\label{coarse}
+\end{align}
+Use Plancherel. On $|t|\le\beta^{k_0}$ the multipliers differ by $O(\delta_c|t|)$, so the integral of their squared difference is $O(\beta^{-k_0})$. For $F$ alone use \eqref{fourieren} for the whole ordinary word. On the intermediate annuli sum \eqref{annuli}. Above $\beta^{\lfloor L+\kappa m\rfloor}$ use $|\widehat\psi(y)|\ll_A(1+|y|)^{-A}$. Even using $|\phi|\le1$, the tail cost at the finer scale is
+\[
+ \ll_A \delta_f^{-1}
+       (\delta_f\beta^{\lfloor L+\kappa m\rfloor})^{1-2A},
+\]
+exponentially small for sufficiently large fixed $A$.
+
+The support of $F$ fits in an interval of length $C_\beta M$ for a fixed large $C_\beta$. The set where $F\ge 1/(2C_\beta M)$ has mass at least half under $F$. By Cauchy--Schwarz and \eqref{coarse} its length is at least $\exp(-O(m^{2/3}(\log m)^2))$.
+
+Partition the line into intervals of length $\Lambda=16 M\beta^{-r}$. Every interval meeting this high set has $F\ge1/(4 C_\beta M)$ throughout, because $\|F'\|_\infty\ll\delta_c^{-2}=\beta^{4k_0}$ and $r\ge 5k_0$. On their union, the length where $f=0$ is at most $16 C_\beta^2 M^2\int|f-F|^2$.
+
+\clearpage
+By \eqref{fine} and the lower bound on the union's length, one interval $J$ of length $\Lambda$ satisfies
+\begin{equation}\label{holes}
+             |\{x\in J:f(x)=0\}|
+                       \le \Lambda\exp(-c' k_0/(\log m)^4).
+\end{equation}
+Choose the leftmost qualifying interval meeting the high set. The choice uses only ordinary coordinates.
+
+\sect{Using the reserved position}\label{reserve}
+The complete set of possible normalized values on this block is
+\[
+             \mathcal A=\bigcup_{i\ {\rm reserved}}
+                       \left(\operatorname{supp}\mu+\beta^{-r}y_i/G\right).
+\]
+We show that, outside $o(N/m)$ starts, its closed $3\delta_f$ neighborhood covers the middle half of $J$.
+
+In the independent integer box first fix all ordinary coordinates for which the preceding conclusion holds. Cover the central half of $J$ by a $\delta_f$-net with centers inside that half. Its cardinality is $O(1+\Lambda/\delta_f)=\exp(O_\beta(m))$. For a fixed center $x$ the translates $x-\beta^{-r}q/G$, $q=1,\ldots,H$, lie in $J$ with margin at least $\Lambda/8$ for large $m$. Their spacing $d_0=\beta^{-r}/G$ is $o(\delta_f)$ by the choice of $c_\beta$. If a translate lies more than $2\delta_f$ from $\operatorname{supp}\mu$, its entire mesh cell of length $d_0$ has $f=0$. Since $H d_0\ge\Lambda/16$, the probability a single reserve position misses $x$ by more than $2\delta_f$ is at most $16\exp(-c' k_0/(\log m)^4)$.
+
+Raise this bound to the $K$-th power by independence in the box, then take a union over the net. Applying \eqref{transfer} to the full event bounds the number of further exceptional starts by
+\[
+         N\exp\left(O_{\beta,\rho}(m\log m)
+                      -c''Kk_0/(\log m)^4\right)=o(N/m).
+\]
+Indeed $K k_0\ge m^{6/5}$. This uses no independence hypothesis on actual primes. The one reserve is chosen separately for each target.
+
+\clearpage
+\sect{Passing an interval backwards}\label{pass}
+At a good start $A$ the actual block values are
+\[
+             p_{A-1}\sum_{j=1}^{L}\beta^{-j}+G\mathcal A .
+\]
+The number of output terms is always $L$. Any interval of available continuation values of length at least $6G\beta^{-\kappa m/2}$ adds one common translated interval of length at least $6G\delta_f$ to every block value. Centering this translated interval about its midpoint and using Section~\ref{reserve} supplies an interval of length at least $G\Lambda/2$ at the beginning of the block. The location of the incoming interval is arbitrary.
+
+Use a common comparison length
+\[
+                  W_N=G\exp\big(-(c_\beta\log G)^{9/10}\big).
+\]
+It tends to infinity and is eventually increasing. For fixed $0<\rho<\rho_*$, eventually
+\[
+                     6G\beta^{-\kappa m/2}\le W_N\le G\Lambda/2 .
+\]
+This uses $r=5m^{4/5}+O(m^{1/3}+1)$. Thus the backward step works across consecutive bands as well as within them.
+
+Partition each dyadic band into successive length-$m$ blocks. Discard any final remainder and every exceptional block. The omitted exceptional blocks cost $o(N)$ ranks per band because there are only $o(N/m)$ bad starts even among \emph{all} starts. On each good block use the construction above. The retained proportion tends to $\rho$ uniformly over all prefixes ending in the band, in the sense that the count on a band prefix of length $t$ is $\rho t+o(N)$. Summing over dyadic bands gives density $\rho$.
+
+\para{Approaching the boundary.}
+Take a sequence of fixed densities increasing to $\rho_*$. Use its $j$-th member for a sufficiently late range of complete bands where the error in the density and fraction of discarded ranks are each below $1/j$ and both width inequalities hold. Choose increasing transition points inductively. Since $W_N$ is independent of the chosen density, the intervals still pass from one stage to the next. This gives density exactly $\rho_*$.
+
+\clearpage
+\sect{An infinite suffix at every large cutoff}\label{suffix}
+For density zero one can instead take positive densities $\rho_j\downarrow0$ strictly below the threshold. At stage $j$ ensure that the density errors on each band are at most $\rho_j/4$, and start sufficiently late that $\rho_j\ge1/\log N$ throughout the stage. For any of the density constructions the cumulative number of retained positions through a sufficiently large original rank $n$ is at least $c n/\log n$, by the previous complete dyadic band. This bound is uniform in all the block choices.
+
+Start at any sufficiently late good block. For a finite string of successive good blocks attach an artificial interval $[0,W_N]$ at the right boundary, using the last band's $N$. Applying Section~\ref{pass} backwards supplies an interval at the beginning of length at least the initial band's comparison length. Skipped blocks consume no output positions. Pass to increasingly long strings.
+
+For clarity, the space of infinite choices is a product of finite sets. Its image under the series is compact because the tails converge uniformly. Indeed the preceding rank count and the prime number theorem bound the $j$-th retained label by a polynomial in $j+2$ for a fixed starting point. The artificially attached interval contributes at most $W_N$ times an exponentially decreasing discount, tending to zero. Every finite choice can be extended by arbitrary allowed choices, with uniformly negligible remaining terms. Take subintervals of the guaranteed initial length. Their endpoints stay bounded, and any convergent subsequence of left endpoints gives a whole limiting interval in the compact image.
+
+Start specifically at the first good block with initial prime above $Z$. Its original rank is $(1+o(1))\pi(Z)$ because only $o(N)$ positions are in skipped blocks. All the first $\lceil(\log Z)^2\rceil$ retained labels are $(1+o(1))Z$ uniformly. Indeed the unskipped blocks provide at least one retained position each, and the ranks consumed by this many blocks and the intervening discarded blocks are $o(\pi(Z))$. The remaining labels are $O((Z+j+2)^3)$ at additional rank $j$ by the uniform count bound. Consequently all values in this interval are
+\[
+                     (1+o(1))Z/(\beta-1),
+\]
+and its length tends to infinity. These estimates also hold at the zero-density endpoint.
+
+\clearpage
+\sect{Approximating a target with three primes}\label{link}
+We record the short analytic argument needed to connect the intervals to every larger value. It works without a Diophantine condition on $\beta$.
+
+\begin{lemma}\label{connector}
+Let $c_0,c_1,c_2>0$ be fixed and $I_i$ bounded positive-length intervals with closures in $(0,\infty)$. Suppose $M/A\to m_0$ as $A\to\infty$ and the plane $\sum_i c_i t_i=m_0$ passes through the interior of $\prod_i I_i$. For any $W\to\infty$ with $W=o(A)$ there are primes $r_i\in A I_i$ satisfying
+\[
+                         \left|\sum_i c_i r_i-M\right|<W .
+\]
+\end{lemma}
+
+\begin{proof}
+Write $P_i(t)=\sum_{p\in AI_i}(\log p)e(pt)$. For each fixed $D>0$ we use
+\begin{equation}\label{cubic}
+ \lim_{T\to\infty}\limsup_{A\to\infty}
+ A^{-2}\int_{T/A<|t|\le D/W}|P_i(t)|^3\,dt=0.
+\end{equation}
+Here are details from the classical major and minor arc estimates \cite[Propositions 18 and 24]{circle}. The prime powers in the von Mangoldt sum cost $O(\sqrt A\log^2 A)$. For sufficiently large fixed $C$ take arcs $|t-a/q|\le(\log A)^C/A$ about reduced fractions with $q\le(\log A)^C$, on the circle. Off these arcs the supremum is $O(A/\log^3 A)$ by the minor arc estimate. Parseval gives mean square $O(A\log A)$, so the cubic integral off the arcs is $o(A^2)$.
+
+On an arc, with $z=t-a/q$, the principal term is bounded by
+\[
+                    O\big(\varphi(q)^{-1}\min(A,1/|z|)\big),
+\]
+with the limiting convention at $z=0$. This follows from the arithmetic progression estimate by partial summation. The error is $O_B(A/\log^B A)$ for any fixed $B$ by taking enough logarithmic savings, so its cubic integral over these arcs is negligible.
+
+\clearpage
+The zero arc in \eqref{cubic} contributes $O(A^2/T^2)$. The sum of the other arcs of denominator $q$ costs $O(A^2/\varphi(q)^2)$ by integration and counting numerators. Every nonzero denominator occurring in the shrinking frequency range tends to infinity. Since $\sum_q1/\varphi(q)^2<\infty$ (also immediate from the Euler product), this proves \eqref{cubic}.
+
+Use the continuous function
+\[
+                   \Psi(u)=(1-u^2)
+                         \left(\frac{\sin(\pi u)}{\pi u}\right)^4
+\]
+with its limiting value at zero. It is nonpositive for $|u|\ge1$, its Fourier transform is supported in $[-2,2]$, and $\widehat\Psi(0)=2/3-1/(2\pi^2)>0$. Indeed the transform of the squared sinc is the tent $(1-|t|)_+$. Its squared integral is $2/3$, and the squared integral of its derivative is two. Plancherel gives the two terms of the displayed mean. Differentiation of the convolution of two tents preserves the support.
+
+The weighted sum of $\Psi((\sum_i c_i r_i-M)/W)$ over primes in these intervals with product log weights is
+\[
+          W\int_{-2/W}^{2/W}\widehat\Psi(Wt)e(-Mt)
+                          \prod_{i=0}^2 P_i(c_i t)\,dt .
+\]
+Use $\widehat\Psi(t)=\int\Psi(u)e(-ut)\,du$. By H\"older and \eqref{cubic}, the contribution outside $|t|\le T/A$ divided by $WA^2$ tends to zero in the successive limits. Inside substitute $t=v/A$. The prime number theorem gives $A^{-1}P_i(c_i v/A)\to\int_{I_i} e(c_i v u)\,du$ for fixed $v$. Dominated convergence on bounded intervals and then Fourier inversion give the normalized limit
+\[
+  \widehat\Psi(0)
+  \int_{\mathbb R}e(-m_0v)
+       \prod_{i=0}^2\left(\int_{I_i}e(c_i v u)\,du\right)dv .
+\]
+The integral converges absolutely and is the convolution density of the three dilated interval measures at $m_0$. It is positive by the interior assumption. Thus at least one term in the prime sum is positive.
+\end{proof}
+
+\clearpage
+\sect{Every value above the minimum}\label{allvalues}
+Let $x>S_\beta$. Keep the first $l$ primes. The remaining target in its own normalization is
+\[
+       A=\beta^l\left(x-\sum_{i<l}p_i\beta^{-i-1}\right)
+                  \ge\beta^l(x-S_\beta).
+\]
+Thus $A\to\infty$ and $p_{l-1}=o(A)$. Set $C=(1+\beta^3)/2$ and $Z=C(\beta-1)A$. By Section~\ref{suffix} there is an attainable suffix interval above $Z$ with center $Y=(C+o(1))A$ and length tending to infinity. Choose $W$ less than half its length, tending to infinity and $o(A)$.
+
+With $M=\beta^3A-Y$ one has
+\[
+  \frac{M}{A}\longrightarrow \beta^3-C>0,\qquad
+   0<\frac{\beta^3-C}{\beta^2+\beta+1}<\beta-1<C(\beta-1).
+\]
+Choose three fixed disjoint ordered intervals inside $(0,C(\beta-1))$ near the middle ratio. Their product can be made to contain a point of the plane $\beta^2 t_0+\beta t_1+t_2=\beta^3-C$ in its interior. For example perturb the first coordinate slightly downwards and the last upwards by $\beta^2$ times that amount. Apply Lemma~\ref{connector} to find
+\[
+       p_{l-1}<r_0<r_1<r_2<Z,\quad
+                    |\beta^2r_0+\beta r_1+r_2-M|<W .
+\]
+Append these primes and take the suffix with value exactly $\beta^3A-\beta^2r_0-\beta r_1-r_2$. The resulting sum is $x$.
+
+For continuum many lists, in every sufficiently late band designate two good blocks and independently discard exactly one of the two, using the other. There are enough good blocks, and the extra loss of $O(m)$ positions per band does not affect the uniform bounds in Section~\ref{suffix}. Fix a common sufficiently large $l$, and make these binary decisions in later bands only. Every choice sequence allows the construction, even if the three connecting primes differ. Lists from different decisions differ on a block beyond $Z$. This proves Theorem~\ref{ray}.
+
+\clearpage
+\sect{The upper dimension bound}\label{upperdim}
+An input word of length $N$ with $k$ retained entries has at most $\exp(N h(k/N))$ possibilities. For positive limiting density $\rho$, partition the space of lists into countably many pieces with a common bound $q_j\le C(j+2)^2$ and $|k/N-\rho|\le\epsilon$ for all $N$ past a common threshold. Such a cover exists by the prime number theorem. Take $0<\epsilon<\rho$. On each piece the tail beyond the $k$ retained labels has size $O_C((N+2)^2\beta^{-k})$. The resulting interval covers give
+\[
+            \dim_{\rm H}\mathcal V_\rho
+           \le \frac{\sup_{|v-\rho|\le\epsilon,\ 0\le v\le1}h(v)}
+                         {(\rho-\epsilon)\log\beta}.
+\]
+Let $\epsilon$ decrease to zero. Together with the dimension of the line this proves the upper bound in Theorem~\ref{dimension}. The mass argument below gives its matching lower bound and the more precise conclusion for random lists.
+
+\sect{An estimate for overlapping windows}\label{windows}
+For the lower bound allow any fixed increasing list $P_i$ of primes with $P_i\ll(i+2)\log(i+2)$ as input. First suppose $0<\rho<1$ and $h(\rho)<\rho\log\beta$. Choose constants $\eta,\gamma>0$ so small that for $|v-\rho|\le\eta$,
+\[
+                      h(v)<(v-\gamma)\log\beta .
+\]
+In the dyadic band of Section~\ref{sieve} take windows of length $m$ with stride $u=\lfloor\gamma m\rfloor$, omitting the final incomplete part. There is no reserved position. For each $l$ with $|l/m-\rho|\le\eta$, put $w=Gm^8\beta^{-l}$.
+
+Except at $o(N/m)$ starts, each interval of length $w$ contains sums $\sum z_i y_i$ from at most $\exp(O((\log m)^2))$ different first-$u$ patterns among the masks retaining $l$ entries. To see this, use Lemma~\ref{det} with $d=\lceil D\log m\rceil$. The coefficient bound is now $\Delta=\beta^{-u}$, and $w\ge1$ by the choice of $m$.
+
+
+\clearpage
+Under failure, \eqref{box} bounds the fraction of the independent box for a specified tuple of words by $(C_\beta m^8\beta^{u-l})^d$. With $v=l/m$, the logarithm of the exceptional proportion after taking the union and applying \eqref{transfer} is at most
+\[
+        O_\beta(m\log m)+(d+1)mh(v)-d(l-u)\log\beta .
+\]
+Choose $D$ large, using the strict uniform slack. Summing over $l$ proves the estimate for every interval at once. The number of allowed beginnings is bounded by $(m+2)^d$. All counts of bad starts are over the full dyadic band, so they also bound the counts along the stride.
+
+\sect{Typical masks and the tail estimate}\label{random}
+Retain positions independently at rate $\rho$. Among the tested windows, the proportion failing the count tolerance tends to zero almost surely. The expected proportion tends to zero by binomial concentration. The variance of the proportion is $O(m/N)$, since the overlap degree is bounded. Chebyshev and summability over dyadic bands suffice.
+
+For a cut $i$ just after a window, let $K_i(k)$ count retained positions among the next $k$ inputs starting at $i$. The normalized continuation begins at exponent one. Subtracting $P_{i-1}/(\beta-1)$ from its value leaves
+\begin{equation}\label{tail}
+             \frac1{\beta-1}\sum_{k\ge0}
+                  (P_{i+k}-P_{i+k-1})\beta^{-K_i(k)}.
+\end{equation}
+Indeed exactly $K_i(k)$ retained terms precede the indicated gap. Nonnegativity permits the interchange of sums.
+
+Discard cuts where $K_i(k)<\rho k/2$ for some $k\ge m$. For $m\le k\le C_1\log N$ the failure probability at any given cut tends to zero by summing exponentially small binomial bounds. The variance of the proportion of such cuts is $O(\log N/N)$ by the dependence range, again summable. Beyond $C_1\log N$ the union bound over all $N$ cuts and all such $k$ is summable for sufficiently large $C_1$. Thus almost surely these exclusions cost $o(N/m)$ tested starts.
+
+\clearpage
+On the remaining cuts, bound the exponential in \eqref{tail} by one up to $m$, and by $\beta^{-\rho k/2}$ thereafter. Summing this deterministic upper bound over the whole band costs $O(NmG)$ by telescoping each shifted sum of gaps, using polynomial growth for $k>N$. Thus only $o(N/m)$ cuts need to be discarded to bound \eqref{tail} by $Gm^6$.
+
+\sect{Local dimension below saturation}\label{locdim}
+Let $\mu$ now denote the distribution of the infinite sum. Almost surely the count through position $n-1$ is $\rho n+o(n)$ by the strong law. The probability of that particular decision prefix is $\exp(-h(\rho)n+o(n))$. Restrict first to any of countably many sets of masks on which these two estimates and the exceptional proportions above converge uniformly. Egorov's theorem gives such sets with union of full measure.
+
+Fix a ball of radius $\beta^{-(\rho+\epsilon)n}$ for any fixed $\epsilon>0$. For masks in one such set mapping into this ball, expose the positions through $n-1$ in successive steps of length $u$ in each band, using the window of length $m$ at each step. Read the last incomplete windows directly. Once the past is specified, its contribution and its retained rank count are known. At a regular step at $A$, specify the window count $l$ too. Rescale the ball by the power of $\beta$ given by the past count. Its resulting diameter is at most $2\beta^{-\epsilon n/2}$ for large $n$, uniformly even in the last band.
+
+After subtracting the known contribution of $P_{A-1}$ on the window and the following term
+\[
+                         \beta^{-l}P_{A+m-1}/(\beta-1),
+\]
+the remaining uncertainty from \eqref{tail} is at most $\beta^{-l}Gm^6$. The short-window sum therefore lies in an interval of length at most $w$. Section~\ref{windows} bounds the number of possible next $u$ decisions by $\exp(O((\log m)^2))$. Sending $l$ costs at most a further factor $m+1$. Use one flag per step for an exception and raw choices at exceptional steps. The total logarithmic cost through $n$ is $o(n)$ by geometric summation, including partial bands. Thus only $\exp(o(n))$ prefixes on this set enter the ball.
+
+\clearpage
+The restricted image measure of the ball is at most $\exp(-h(\rho)n+o(n))$. Consecutive radii have fixed ratio. By covers and then $\epsilon\downarrow0$, the full measure $\mu$ assigns zero mass to every Borel set of dimension below $h(\rho)/(\rho\log\beta)$.
+
+This implies the same lower bound on local dimension almost everywhere. Indeed for any $a$ below that bound, points admitting arbitrarily small balls with mass at least the radius to power $a$ form a set of dimension at most $a$. Apply the fivefold covering lemma to those balls, using disjointness to bound the sum of powers. One can use rational radii and a slightly larger exponent for measurability. Take a countable sequence of such exponents.
+
+For the reverse local bound fix a typical mask. Its own continuation after $n$ has normalized size $O((n+2)^2)$ by the strong law and growth. Conditional on its prefix, at least half of all independent completions have normalized tail $O_\rho((n+2)^2)$ by Markov's inequality. Here the location of the $j$-th next retained term beyond $n$ has second moment $O_\rho((j+1)^2)$ relative to $n$, by summing geometric waiting times. Thus a ball of radius $\beta^{-\rho n+o(n)}$ about the value has mass at least $\frac12\exp(-h(\rho)n+o(n))$. For a bound at all intermediate radii use $\beta^{-(\rho-\epsilon)n}$ eventually, then let $\epsilon$ decrease to zero. This proves the upper local bound.
+
+\sect{The saturated range}\label{saturation}
+If $h(\rho)\ge\rho\log\beta$, take $\rho'>\rho_*$ approaching $\rho_*$ from above. Factor Bernoulli selection into independent consecutive selections at rates $\rho/\rho'$ and $\rho'$. Almost surely the preliminary list satisfies the same growth bound by the strong law. Conditional on that list, the preceding result assigns mass zero to any fixed Borel set of dimension smaller than $h(\rho')/(\rho'\log\beta)$. Integrate and take the limit in $\rho'$. This gives lower local dimension at least one. Upper local dimension at most one holds almost everywhere for any finite measure on the line. On each bounded interval the dyadic cells at level $n$ of mass below $2^{-(1+\epsilon)n}$ have total mass $O(2^{-\epsilon n})$. Sum in $n$ and use the cell containing the point.
+
+\clearpage
+The strong law gives density $\rho$ almost surely. The lower dimension for the set of values follows since a set of strictly smaller Hausdorff dimension lies in a Borel set of strictly smaller dimension. At $\rho=1$ the random law is a point mass and Section~\ref{upperdim} applies to the full set. This proves the dimension claims.
+
+To obtain absolute normality, fix a base, a word length, a word and a positive frequency tolerance. The set failing that tolerance infinitely often has dimension strictly less than one. Indeed some residue class of starting positions modulo the word length has a deviation at least half as large infinitely often. On that class the digit blocks are disjoint. The elementary binomial deviation bound gives an exponentially small fraction of all prefixes of each length. Cover by their base intervals and sum the corresponding powers of the lengths. A countable union over bases, words and rational tolerances proves the last assertion of Theorem~\ref{dimension} because the saturated measure vanishes on each of these sets individually.
+
+\sect{What remains at density one}\label{grid}
+Write $S=S_2$. For any infinite list of retained primes let $X=X_2(q)$. Let $T_i$ be the original tail starting at $p_i$ in its own normalization. Write $Y_i$ for the edited tail after processing the first $i$ original positions, again starting at exponent one. Then
+\[
+   T_{i+1}=2T_i-p_i,\qquad
+   Y_{i+1}=\begin{cases}Y_i&i\text{ omitted},\\2Y_i-p_i&i\text{ retained}.\end{cases}
+\]
+At every cut $Y_i\ge T_i$ by monotonicity. The difference $H_i=Y_i-T_i$ doubles at each retained position and decreases by $G_i=T_i-p_i>0$ at each omission. If there are infinitely many omissions it is everywhere strictly positive.
+
+\begin{claimbox}
+If $dX$ and $dS$ are integers for some positive integer $d$, and the omissions are infinite, then for $m$ omissions among the first $N$ positions, at every integer $r\ge0$,
+\[
+              (N+1)2^r\le (m+1)r\,2^r + m+3dY_N.
+\]
+\end{claimbox}
+
+\clearpage
+Let $k_i$ be the number of consecutive retained positions immediately before $i$. The recurrences give $dH_i\in\mathbb Z_{>0}$ and $2^{k_i}\le dH_i$. For omitted $i$ with $k_i>0$,
+\[
+          H_i=2H_{i-1}\le 2(Y_i-Y_{i-1}).
+\]
+The $Y_i$ are nondecreasing. Thus the sum of $2^{k_i}$ over omissions is at most $m+2dY_N$, counting cost one for $k_i=0$. Include the final run $k_N$ at additional cost at most $dY_N$. The sum of $k_i+1$ over omissions and the final cut is $N+1$. Apply $(k+1)2^r\le r2^r+2^k$ to each of these terms. This proves the displayed inequality.
+
+If the retained list has positive density, $Y_N=O(N\log(N+2))$. Taking $r=\lceil\log_2\log N+2\log_2\log_2\log N\rceil$ shows that simultaneous rationality requires
+\[
+                 \liminf_{N\to\infty}m(N)\frac{\log_2\log N}{N}\ge1.
+\]
+Thus an infinite-omission rational list with a strict saving along an unbounded sequence of prefixes would prove that $S$ is irrational. Theorem~\ref{ray} supplies rational values with a fixed positive fraction of omissions. It does not give this saving.
+
+\sect{Counting exact coincidences}\label{fibers}
+The formal files also quantify how many finite masks can have the same value. Let $A\subset[0,N)$ be the omitted positions, $|A|=m$, and $W$ the integer obtained by starting at zero and updating $w\mapsto 2w+p_i$ only at retained positions. Appending every prime after the cut at $N$ gives $X=(W+T_N)2^{m-N}$. Thus a family with the same $W$ and $m$ shares its initial target $X$.
+
+More generally fix $Y_0=x$ and evolve by the preceding rule for a finite mask. Require $T_N\le Y_N\le U$. This implies $H_i\ge0$ by backward induction. At an omitted position $H_i\ge G_i\ge(p_{i+1}-p_i)/2$. The last inequality follows from $G_{i+1}=2G_i-(p_{i+1}-p_i)$.
+
+\clearpage
+\para{Recovering a mask.}
+Choose a scale $B>0$. Use one symbol per omitted position, in order. Send zero for a continuation of a run of omissions. At each start send the signed integer $z=\lfloor\log_2(H_i/B)\rfloor$ encoded as $2|z|$ if negative and $2z+1$ otherwise. These symbols are positive.
+
+Given $x$, $m$ and the symbols, the mask is unique. At the first difference between two masks let $i$ be omitted in the first and retained in the second. The next omission $j$ of the second mask must exist, must start a run, and has the same ordinal number as $i$. If $i$ continued a run, the symbols already differ. Otherwise compare the two starting excesses. The second is $2^{j-i}$ times the first by the common past. They cannot lie in the same dyadic band.
+
+For $b\in\mathbb N$ set
+\[
+ L_i=\max\left(0,-\left\lfloor\log_2\frac{p_{i+1}-p_i}{2B}\right\rfloor-b\right).
+\]
+The sum of the symbols is at most
+\begin{equation}\label{cost}
+                m(2b+1)+2\sum_{i<N}L_i+\frac{4U}{2^bB}.
+\end{equation}
+Indeed each negative part beyond $b$ costs at most $L_i$. The positive part beyond $b$ is at most $H_i/(2^bB)$. The sum of the starting excesses is at most $2Y_N$, by the preceding telescoping argument with a possible initial term $H_0\le Y_0$.
+
+If \eqref{cost} is bounded by $mL$ for an integer $L>0$, there are at most $(4L)^m$ masks. Send each remainder modulo $L$ and encode the quotients by strings of zeros followed by delimiters. Their delimiter positions lie among $2m$ slots. This is \texttt{Erase251.shared\_target} and its specialization \texttt{Erase251.closed\_bound}. For $B=1/2$ there are no $L_i$ costs. The bound also applies to infinite completions with a common upper bound $U$.
+
+\clearpage
+\sect{How sharp is the finite count?}
+For binary numerators, with $1\le m\le N$, write $T=N/m$ here and put $G=\log(2N)$. Choose $U=T_N\ll NG$, $B=G$ and $b=\lceil\log_2(2T)\rceil$. Then $\sum_{i<N} L_i=O(m)$. For completeness, the pair upper sieve gives
+\[
+              \#\{i<N:p_{i+1}-p_i\le y\}\ll Ny/G
+              \qquad(1\le y\le 2G).
+\]
+Indeed in Section~\ref{sieve} use two offsets $0,t$, retaining the factor $\prod_{p\mid t,\,p>2}(1-2/p)^{-1}$ for lost primes and taking the sieving bound $N^{1/200}$. The first $\lceil\sqrt N\rceil$ starts are negligible. The factor has bounded mean by expanding the product and using $\prod_{p>2}(1+2/(p(p-2)))<\infty$. Summing the pair estimate at $y=2G\,2^{-b-j+1}$ for $j\ge1$ proves the cost claim. Hence for any one numerator the logarithm of its multiplicity is at most
+\[
+                          m\log\log(3T)+O(m).
+\]
+For a complementary lower bound take $2m\le N$ and omit $m$ among the first $2m$, retaining all subsequent primes. The first $m$ outputs give at most $2^m p_{2m}$ possible numerators. By the central binomial bound some output therefore occurs at least
+\[
+                      \frac{2^m}{2m p_{2m}}
+\]
+times, and equalities persist on appending the shared suffix. This bound is proved by \texttt{Erase251.large\_class}.
+
+The two estimates concern finite coincidences. Recovering the actual prime set from a larger set of candidate labels would require additional arithmetic information. In particular an upper bound on a family of masks does not exclude its most exceptional member.
+
+
+\clearpage
+\sect{Verification and reproducibility}
+The accompanying code uses Lean 4.33.1 and the pinned Formal Conjectures statement in \cite{origin}. Its convention is $2S_2$. The checker prints axiom dependencies and the joint driver imports the research modules together. Here are the scopes of the 24 new modules.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.44\linewidth}>{\raggedright\arraybackslash}p{.51\linewidth}@{}}
+\toprule
+Files & Checked conclusion\\
+\midrule
+\texttt{PivotExpansion}, \texttt{SeparatedMinor}, \texttt{MaskMinor}, \texttt{CubeVolume}, \texttt{CubeCount}, \texttt{PivotCount} &
+The common-reference determinant argument, unit-cube volume and the bound for translated boxes.\\[6pt]
+\texttt{TailWalk}, \texttt{RunIndex}, \texttt{RunTokens}, \texttt{RunCharge}, \texttt{RunDecode}, \texttt{MessageCost}, \texttt{UnaryVector}, \texttt{FiberBound} &
+The first-disagreement argument, the message budget and the number of masks sharing a target under the terminal bound.\\[6pt]
+\texttt{ClosedNumerator}, \texttt{InfinitePrefix}, \texttt{ActualFiber}, \texttt{TargetCount}, \texttt{PeakFamily}, \texttt{SingletonCount} &
+Finite numerators, actual tails under the index bound $f(i)\le2i+2$, counts for sets of targets and a lower bound on peak multiplicity.\\[6pt]
+\texttt{TwinGrid}, \texttt{RunInequality}, \texttt{CommonDenominator}, \texttt{SparseRational} &
+The two-grid obstruction and a conditional implication to the pinned statement, with the witness still required.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The interval theorem, asymptotic sieve, Fourier estimates and dimension arguments have not been formalized in full. The Lean criterion does not assert existence of the required rational subsequence. For a density-one witness finitely many initial omissions may be restored to obtain the index bound. Finite additions preserve rationality at integer base two.
+
+The independent numerical checks use integer and rational arithmetic. For the threshold enclosure use $z=(x-1)/(x+1)$ after reducing logarithms to $1\le x\le 2$. Summing $2z^{2j+1}/(2j+1)$ for $0\le j<26$ leaves error at most $2z^{53}/(53(1-z^2))$.
+
+\clearpage
+\sect{Finite examples and references}
+The threshold brackets in \texttt{tests/separation.csv} include the following values. The exact root at base four is $1/2$.
+\begin{center}
+\begin{tabular}{crr}
+\toprule
+Base & Lower bound & Upper bound\\
+\midrule
+$3/2$ &0.884183658604178&0.884183658604179\\
+2 &0.772907804780651&0.772907804780652\\
+3 &0.609089767923818&0.609089767923819\\
+10&0.238656018335389&0.238656018335390\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The finite decoder uses a common artificial terminal value $p_{N-1}+2$ at the cut, and scale $B=1$. All 279,549 nonempty omission masks on the first 10, 14 and 18 primes have distinct numerator-message pairs within each size. With two omissions among 18 primes, 153 masks yield 147 numerators. With nine omissions, 48,620 masks yield just 3,516 numerators, the largest class having 71 members. The pivot test checks 204 determinant steps on 36 finite families at four bases. These examples illustrate finite parts of the argument only.
+
+\begingroup
+\renewcommand{\refname}{Sources}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{6pt}
+\bibitem{origin}
+\href{https://www.erdosproblems.com/251}{Erd\H os Problems, Problem 251} and the
+\href{https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/251.lean#L34}{pinned Lean statement}.
+
+\bibitem{thin}
+\href{https://github.com/signozian/open-math-agents/tree/c4c5ac397aef72586d87fc6defde72879d5b6467/research/erdos251/prime-thinning}{Absolute normality after sparse deletions from the ordered primes}, preceding research note and Lean dependencies.
+
+\bibitem{mertens}
+\href{https://dms.umontreal.ca/~andrew/Courses/Chapter2.pdf}{Elementary estimates on primes}, Section 2.13 on Mertens' estimates.
+
+\bibitem{circle}
+\href{https://terrytao.wordpress.com/2015/03/30/254a-notes-8-the-hardy-littlewood-circle-method-and-vinogradovs-theorem/}{254A, Notes 8, The Hardy--Littlewood circle method and Vinogradov's theorem}, Propositions 18 and 24.
+\end{thebibliography}
+\endgroup
+\end{document}
