@@ -1,0 +1,8 @@
+family,left,right,drop_limit,multiplier,H,cases,center_mask_pairs,separation_w,min_slot_difference
+literal,5,6,2,1,23,1536,30158,,
+literal,6,5,1,3,19,1536,4310,,
+literal,7,5,2,2,23,1536,40812,,
+literal,5,7,0,5,25,1536,414,,
+spacing,25,19,0,1,300,1763,24,12,68
+spacing,29,23,0,3,300,1755,24,15,68
+spacing,32,24,0,7,300,1751,24,16,68
