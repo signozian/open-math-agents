@@ -16,7 +16,7 @@ REV = '9097e2f90e66d2f6244209cb1c07f7120d17ec53'
 TARGET = 'FormalConjectures.ErdosProblems.251'
 STUDIES = ('window-sieve', 'marked-moments', 'one-gap', 'paired-positions',
            'weighted-tails', 'finite-transfer', 'divisor-spectrum', 'one-bit',
-           'divisor-weights', 'stable-words', 'hankel-sieve', 'joint-sieve', 'cluster-density', 'short-history', 'semiprime-words', 'prime-cantor', 'position-thresholds', 'position-reports', 'prime-thinning')
+           'divisor-weights', 'stable-words', 'hankel-sieve', 'joint-sieve', 'cluster-density', 'short-history', 'semiprime-words', 'prime-cantor', 'position-thresholds', 'position-reports', 'prime-thinning', 'prime-erasures')
 PRINCIPAL = (
     'Dichotomy251.single_trial_iff', 'OneGap251.pinned_iff', 'RankClass251.pinned',
     'Cell251.target_frequency', 'Cell251.fixed_rule', 'Spectrum251.online_pinned',
@@ -25,6 +25,16 @@ PRINCIPAL = (
     'Divisor251.survivor_bound', 'Window251.weighted_code',
     'Window251.weighted_stability', 'Window251.true_word', 'Window251.pivot_pinned',
     'Hankel251.zero_free', 'Hankel251.coeff_eq', 'Hankel251.no_pole',
+    'Erase251.Valid.ge_gap', 'Erase251.clean_run', 'Erase251.order_inj',
+    'Erase251.separate', 'Erase251.signed_price', 'Erase251.Valid.charge_le',
+    'Erase251.recover', 'Erase251.Valid.message_cost', 'Erase251.unary_unique',
+    'Erase251.shared_target', 'Erase251.closed_bound', 'Erase251.actual_walk',
+    'Erase251.unconditional_closed', 'Erase251.unconditional_actual', 'Erase251.outputs',
+    'Erase251.large_class', 'Erase251.unique_masks', 'Erase251.run_power',
+    'Erase251.joint_cost', 'Erase251.dual_finite', 'Erase251.dual_rate',
+    'Erase251.sparse_pinned', 'Erase251.append_pivot', 'Erase251.separated_minor',
+    'Erase251.mask_minor', 'Erase251.image_vol', 'Erase251.boxes',
+    'Erase251.pivot_count',
     'Thin251.interruption_bound', 'Thin251.Schedule.advance', 'Thin251.Schedule.near',
     'Thin251.Schedule.label_log', 'Thin251.Schedule.sum_cost', 'Thin251.allowance_le',
     'Thin251.Schedule.stability', 'Thin251.Schedule.grid_stability', 'Thin251.critical',

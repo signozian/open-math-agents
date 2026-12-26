@@ -1,0 +1,464 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}\usepackage{needspace}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath,microtype,booktabs,array,xcolor,enumitem,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{14273B}
+\definecolor{accent}{HTML}{006862}
+\definecolor{graytext}{HTML}{516478}
+\definecolor{pale}{HTML}{EFF7F5}
+\hypersetup{linkcolor=accent,urlcolor=accent,citecolor=accent,pdftitle={Bernoulli selection and the prime endpoint},pdfauthor={signozian}}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\code}{\mathcal C}
+\newcommand{\wt}{\mathcal W}
+\newcommand{\Zn}{\mathcal Z}
+\newcommand{\Con}{\mathcal F}
+\newcommand{\Lone}{L^1}
+\newcommand{\amp}{\mathcal A}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\lem}[1]{\medskip\noindent{\sffamily\bfseries\color{accent}#1}\enspace}
+\newcommand{\lowV}{\mathcal V}
+\newcommand{\toinf}{\longrightarrow\infty}
+\newcommand{\Jj}{\mathcal J}
+\newcommand{\pmain}{\mathcal T}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{graytext}ERD\H OS 251 \quad / \quad NUMBER THEORY}
+\fancyhead[R]{\small\sffamily\color{graytext}RESEARCH NOTE \quad 26 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{graytext}signozian \quad\textbar\quad Bernoulli selection and the prime endpoint}
+\fancyfoot[R]{\small\sffamily\color{graytext}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\Large}{\thesection}{.65em}{}
+\titleformat{\subsection}{\color{accent}\sffamily\bfseries\large}{\thesubsection}{.7em}{}
+\titlespacing{\section}{0pt}{11pt}{6pt}
+\titlespacing{\subsection}{0pt}{9pt}{5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 1pt}
+\setlist{nosep,leftmargin=1.6em}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\SSS}{\mathfrak S}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\A}{\mathcal A}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\clubpenalty=10000
+\widowpenalty=10000
+\newcommand{\sect}[1]{\Needspace{8\baselineskip}\section{#1}}
+\newtcolorbox{claimbox}{colback=pale,colframe=accent,boxrule=0pt,leftrule=2pt,arc=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,before skip=6pt,after skip=6pt}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\para}[1]{\par\textbf{#1}\quad}
+\linespread{1.25}\raggedbottom
+\emergencystretch=1.4em
+\newcommand{\II}{\mathcal I}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\fr}[1]{\left\{#1\right\}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\eul}{\mathrm e}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\bits}{\operatorname{bits}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\defi}{\operatorname{def}}
+\newcommand{\gam}{\gamma_{\mathrm E}}
+\newcommand{\ps}{\mathcal P}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\spec}{\mathcal S}
+\newcommand{\low}{\mathcal L}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\Ew}{\mathbb E_w}
+\newcommand{\coef}{\mathcal B}
+\newcommand{\EL}{\mathbb E_{\!0}}
+\newcommand{\En}{\mathcal E}
+\newcommand{\rot}[1]{\mathrm e\left(#1\right)}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Cont}{\mathcal C}
+\newcommand{\Pd}{\mathbb P_N}
+\newcommand{\Md}{\mathbb M_N}
+\newcommand{\gapclock}{\mathcal D}
+\newcommand{\rough}{P^{-}}
+\newcommand{\IC}{\mathcal I}
+\newcommand{\detec}{\mathcal H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\bigO}{\mathcal O}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\sqfree}{\mathcal D}
+\newcommand{\gc}{\mathcal M}
+\begin{document}
+\newcommand{\logtwo}{\log_2}
+\newcommand{\circG}{\mathbb T}
+\newcommand{\Bset}{\mathcal B}
+\newcommand{\Haar}{\mathsf m}
+\newcommand{\oc}{\mathcal O}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Del}{\mathcal D}
+\newcommand{\Chi}{\mathcal X}
+\newcommand{\Am}{\mathcal A}
+\newcommand{\ph}{\mathcal P}
+\newcommand{\Eo}{\mathbb E}
+\newcommand{\Reals}{\mathbb R}
+\newcommand{\sharpbit}{\mathsf L}
+\newcommand{\limN}{\lim_{N\to\infty}}
+\newcommand{\note}[1]{\par\noindent{\color{accent}\bfseries #1}\quad}
+
+{\color{ink}\sffamily\bfseries\fontsize{24}{28}\selectfont
+Bernoulli selection and the\\prime-series endpoint\par}
+\smallskip
+{\sffamily\color{graytext}signozian \enspace / \enspace Research supplement to \href{https://github.com/signozian/open-math-agents/pull/13}{PR 13}\par}
+\medskip
+
+For an integer $B\ge2$, write $p_0=2,p_1=3,\ldots$ for the primes. Independently retain each prime with probability $0<\rho<1$ and give the selected list $q_0<q_1<\cdots$ consecutive indices from zero. Put
+\[
+       S_B=\sum_{i\ge0}p_i B^{-i-1},\qquad
+       X=\sum_{j\ge0}q_j B^{-j-1},\qquad \mu_\rho=\operatorname{Law}(X).
+\]
+The event $X=S_B$ has probability zero. Yet a regularity property of this probability measure would resolve the arithmetic question at the minimum.
+
+\begin{claimbox}
+\textbf{Conditional implication.} If $\rho>1/B$ and $\mu_\rho$ has any nonzero absolutely continuous part, then $S_B$ is irrational.
+
+\smallskip
+\textbf{Unconditional obstruction.} If $B^2\rho^3+(1-\rho)^3>1$, then $\mu_\rho$ is purely singular, regardless of the arithmetic nature of $S_B$.
+\end{claimbox}
+
+At $B=2$, these results restrict the search for an absolutely continuous component for this purpose to
+\[
+                 1/2<\rho\le (\sqrt5-1)/2=0.6180339887\ldots .
+\]
+Existence of such a component in this range is open in this work. So is the irrationality of $S_2$, the question in \href{https://www.erdosproblems.com/251}{Erd\H os Problem 251}.
+
+The \href{https://github.com/signozian/open-math-agents/blob/12b712e39af4a788efd81c1f2e356d4bf1395126/research/erdos251/prime-erasures/paper/prime-erasures.pdf}{retention threshold paper} gives almost sure local dimension one through $\rho_*=0.772907804780651\ldots$ in base two. In particular there is a whole interval of rates with a measure of dimension one carried by a set of Lebesgue measure zero. The arguments here are paper proofs.
+
+\clearpage
+\sect{A common tail estimate}
+Both assertions hold for any strictly increasing positive integers $a_i\ll(i+2)\log(i+2)$ in place of the primes. Write $G=\log N$ and let $J_i$ count the retained positions strictly before $i$. Convergence holds almost surely by the strong law. Let $U_i$ denote the normalized selected tail at or after $i$, starting at exponent one. Write $V_i=U_i-a_i/(B-1)\ge0$, and $\theta=1-\rho+\rho/B<1$. Then
+\[
+        \EE V_i=\frac1{B-1}\sum_{h\ge0}\theta^{h+1}(a_{i+h+1}-a_{i+h}).
+\]
+Each gap contributes with weight $B^{-(J_{i+h+1}-J_i)}/(B-1)$, by summing the later weights. Use the binomial theorem and nonnegativity. Summing the shifted gaps by telescoping gives, for $0\le L=O(\log N)$,
+\begin{equation}\label{total}
+                     \sum_{i<N}\EE V_{i+L}\ll NG .
+\end{equation}
+For $h\le N$ the shifted total is $O(NG)$, and the rest is negligible by exponential decay. If all $L$ positions starting at $i$ are retained, the difference of the selected and original tails at this cut is between zero and $B^{-L}V_{i+L}$. Modulo one these tails are $B^{J_i}X$ and $B^i S_B$ because all earlier scaled terms are integers.
+
+\sect{Visits near a denominator grid}
+Assume $dS_B\in\mathbb Z$ for some positive integer $d$. Set
+\[
+     \lambda=-\log_B\rho,\quad r=\lceil\log_B(C_0G)\rceil,\quad
+     L=k+r,\qquad p=\rho^L
+\]
+where $1\le k=O(\log N)$ and $C_0$ is a large constant. The number of starts $i<N$ with all $L$ positions retained has mean $Np$ and variance at most $2LNp$ by independence at separation at least $L$. The expected number of these starts with $V_{i+L}\ge B^r$ is at most $pB^{-r}\sum_{i<N}\EE V_{i+L}\ll Np/C_0$ by independence of the future and \eqref{total}.
+
+\clearpage
+Write $A_k$ for the union of the $d$ forward arcs $[z/d,z/d+B^{-k})$ modulo one for $0\le z<d$. At the remaining retained starts $B^{J_i}X$ belongs to $A_k$ modulo one. The ranks $J_i$ here are distinct and below $N$. By Chebyshev and Markov, for any $c>0$ one can fix $C_0$ sufficiently large that whenever $Np/L\to\infty$, for all large $N$,
+\begin{equation}\label{visits}
+  \prob\left(\#\{j<N:B^j X\bmod1\in A_k\}\ge Np/4\right)\ge1-c .
+\end{equation}
+
+Suppose $\rho>1/B$ and the absolutely continuous component has mass $a>0$. Take $c=a/4$ and $k=\lfloor(\log_B N)/2\rfloor$. Then $\lambda<1$ and
+\[
+     p\gg G^{-\lambda}N^{-\lambda/2},\qquad B^{-k}/p\to0,\qquad Np/L\to\infty .
+\]
+For Lebesgue measure on the circle the expected number of visits is at most $NdB^{-k}$ by invariance. The event in \eqref{visits} thus has Lebesgue measure at most $4dB^{-k}/p=o(1)$. The absolutely continuous component remains absolutely continuous after projection modulo one, giving this event mass $o(1)$. This contradicts \eqref{visits}.
+
+\sect{A weaker sufficient estimate}
+Let $D_N^*(x)$ be the star discrepancy of $\{B^j x\}$ for $0\le j<N$. If $\rho>1/B$ and for some fixed $\alpha>\lambda/(1-\lambda)$ and $C,c>0$,
+\[
+                      \prob(D_N^*(X)\le C G^{-\alpha})\ge c
+\]
+at arbitrarily large $N$, then $S_B$ is irrational. Indeed take $k=\lfloor\alpha\log_B G\rfloor$ in \eqref{visits}, with exceptional probability at most $c/2$. On the overlap, the relative number of visits is at most $d(B^{-k}+2CG^{-\alpha})$ by subtracting endpoint counts. This contradicts the lower bound $p/4\gg G^{-(1+\alpha)\lambda}$ since $(1+\alpha)\lambda<\alpha$.
+
+One only needs a bound on visits to the indicated arcs for each $d$. Qualitative normality supplies no such rate on shrinking arcs.
+
+
+\clearpage
+\sect{An unconditional obstruction}
+We now drop all arithmetic assumptions on the value $S_B$. All logarithms without a base are natural. Write
+\[
+ h(v)=-v\log v-(1-v)\log(1-v),\quad
+ D(v)=v\log(v/\rho)+(1-v)\log((1-v)/(1-\rho)).
+\]
+Suppose $B^2\rho^3+(1-\rho)^3>1$. Choose $\rho<v<1$ with
+\begin{equation}\label{gain}
+                    v\log B>h(v)+\tfrac32D(v).
+\end{equation}
+Indeed the maximum difference of the two sides is $\tfrac12\log(B^2\rho^3+(1-\rho)^3)$ by differentiation, attained at $v=B^2\rho^3/(B^2\rho^3+(1-\rho)^3)$. Here $B\rho>1-\rho$ by the strict hypothesis, so $v>\rho$. In binary the condition reduces to $3\rho(\rho^2+\rho-1)>0$.
+
+Put $L=\lfloor C\log G\rfloor$, $r=\lfloor v L\rfloor$ and $k=r-\lceil3\log_B G\rceil$. Choose $C$ large and fixed, so that $k\log B/L$ still exceeds the right side of \eqref{gain} by a fixed margin. Split $[0,N)$ into disjoint full blocks of $L$ positions and ignore the last remainder. A block retaining exactly $r$ positions has probability
+\[
+              p=\binom Lr\rho^r(1-\rho)^{L-r}
+                     =\exp(-LD(v)+o(L)).
+\]
+With probability tending to one at least $pN/(2L)$ blocks qualify, by the binomial variance. Among qualifying blocks the expected number with $V_{i+L}>G^2$ at the end of a block starting at $i$ is $O(pN/G)$ by \eqref{total}. Thus with probability tending to one we can choose $m=\lfloor pN/(3L)\rfloor$ qualifying blocks with $V_{i+L}\le G^2$.
+
+At input start $i$ and output rank $J_i$, the next $k$ digits of $X$ belong to a prescribed list of size at most $2\binom Lr$ depending on $i$. Fix the $r$ selected labels, and replace $U_{i+L}$ by $a_{i+L}/(B-1)$. The error is at most $G^2 B^{-r}<B^{-k}$, so at most two consecutive digit cells are possible. These digit windows are disjoint.
+
+\clearpage
+\sect{The cost of describing the input positions}
+With probability tending to one the following bound holds simultaneously for all increasing sequences of $m$ input starts $i_1,\ldots,i_m$ before $N$, writing $i_0=0$:
+\begin{equation}\label{lag}
+  \sum_{a=1}^m |J_{i_a}-J_{i_{a-1}}-\rho(i_a-i_{a-1})|
+                         \ll \sqrt{Nm\log G}.
+\end{equation}
+For a fixed interval of length $l>0$ the chance that its retained count deviates from $\rho l$ by more than $C'\sqrt{l\log G}$ is at most $2G^{-2(C')^2}$ by Hoeffding's inequality. For $l\le G^F$ the expected total length of all offending intervals is at most $2NG^{2F-2(C')^2}$. Fix $F>CD(v)+3$ and then $C'$ large, so this is $o(m)$. The offending intervals contribute at most $m$ with high probability. The other short intervals in any partition contribute $O(\sqrt{Nm\log G})$ by Cauchy--Schwarz.
+
+For $l>G^F$ use the bound $C'\sqrt{l\log N}$ simultaneously by a union over at most $N^2$ intervals. Any partition has at most $N/G^F$ such intervals, so the cost is $O(N\sqrt{G/G^F})$ by Cauchy--Schwarz. Since $m=N G^{-CD(v)+o(1)}$ this proves \eqref{lag}.
+
+Record the $m$ output starts $j_a=J_{i_a}$ in at most $\binom Nm$ ways. With $j_0=0$ the input starts are then recovered from the signed integers
+\[
+                i_a-i_{a-1}-\lfloor(j_a-j_{a-1})/\rho\rfloor .
+\]
+By \eqref{lag} their total absolute magnitude is $O(\sqrt{Nm\log G})$. The number of such integer records is at most
+\[
+            2^m\binom{m+\lceil C''\sqrt{Nm\log G}\rceil}{m}.
+\]
+Its logarithm is at most $m(\tfrac12\log(N/m)+o(L))$ by the binomial bound, since $\log\log G=o(L)$. The additional half in \eqref{gain} comes from the fluctuations of the position count.
+
+\clearpage
+\sect{A null set carrying the law}
+We have specified a collection of possible fractional prefixes of length $N$ carrying probability tending to one. Indeed for each record we allow the two-cell lists for the selected blocks and arbitrary digits at every position outside the $m$ disjoint windows. The logarithm of the total number of prefixes is at most
+\[
+    N\log B + m\big(\tfrac32\log(N/m)+Lh(v)-k\log B+o(L)\big)
+                           \le N\log B-c_1 mL ,
+\]
+with fixed $c_1>0$ by \eqref{gain} and $\log(N/m)=LD(v)+o(L)$. Thus the corresponding union of digit cells has Lebesgue measure at most $\exp(-c_1mL)$, tending to zero. Pass to a subsequence along which both lengths and discarded probabilities are summable. By Borel--Cantelli the limsup set has Lebesgue measure zero and full probability. Its lift modulo one is a null carrier on the line. This proves the unconditional singularity assertion.
+
+\para{A quantitative consequence.}
+Let $H_N$ be the entropy in nats of the first $N$ fractional base-$B$ digits of $X$. Conditioning on one flag for membership in this union costs at most $\log 2$. The complementary set has at most $B^N$ prefixes. Hence, for the above choices of $C,v$,
+\[
+                   N\log B-H_N \gg mL
+                         =N(\log N)^{-CD(v)+o(1)} .
+\]
+This is a loss of sublinear size. In the range of full local dimension there is no contradiction with the leading entropy term.
+
+\begin{claimbox}
+\textbf{Remaining question for the complete list.}
+For the binary series one can still seek a nonzero absolutely continuous component at some retention rate in $(1/2,(\sqrt5-1)/2]$. Alternatively, prove an upper bound on the probability of the grid visits in Section 3 along arbitrarily large scales. The counting argument does not supply either assertion.
+\end{claimbox}
+
+The obstruction uses only growth, integrality and order of the coefficients. Deducing irrationality will require information distinguishing the complete prime list from other such sequences.
+
+\clearpage
+\sect{A small-interval estimate for the actual primes}
+Return to the complete list of primes and base two. In this section the starting rank $i$ is fixed before the random selection. Write $G=\log N$, $s=\lfloor\log_2G\rfloor$ and $L=4s$. Let $\|x\|$ denote distance to an integer. Constants below may depend on a fixed positive integer $d$.
+
+\begin{theorem}\label{upper}
+For a fixed retention rate $\rho<1$ sufficiently close to one, at all but $o(N)$ ranks $i$ in $[N,2N)$,
+\[
+       \sup_{\theta\in\mathbb R}\prob\{\|d U_i-\theta\|\le G2^{-L}\}
+                      \le \rho^L\exp(O_d((\log s)^2)).
+\]
+For each fixed $\epsilon>0$, at least $(1-\epsilon)N$ ranks satisfy a lower bound $c_{\epsilon,d,\rho}\rho^L$ at $\theta=dT_i$, with $T_i$ the original normalized tail. If $d S_2$ is an integer this lower bound applies at the single target zero.
+\end{theorem}
+
+The lower estimate follows by retaining the first $L+C$ labels. The conditional mean displacement is bounded by $2^{-L-C}\EE V_{i+L+C}$. Sum over $i$ using \eqref{total} on the larger interval. For sufficiently large fixed $C$ the probability of exceeding $G2^{-L}/d$ conditional on that initial retention is below $1/2$ at all but $\epsilon N$ starts. Thus the lower constant can be taken as $\rho^C/2$.
+
+We give the upper proof in detail. The main input is the prime-tuple bound in Section 3 of the retention threshold paper. For any $l$ prescribed distinct coordinates among
+\[
+                   y_j=p_{i+j}-p_{i-1},\qquad 0\le j\le6s ,
+\]
+the number of starts for which they belong to a specified portion of the integer box $[1,H]^l$, $H=\lceil Gs^{12}\rceil$, is at most
+\begin{equation}\label{box}
+                    N\exp(O((l+1)\log s))P,
+\end{equation}
+where $P$ is the fraction of the box in that portion.
+
+\clearpage
+Indeed count the anchor prime and $l$ shifted primes by the same square sieve. The number of offsets is $O(s)$, the logarithm of their product of nonzero differences is $O(s^3)$, and the uniform multiplicity per tuple is $N G^{-l}\exp(O((l+1)\log s))$. The argument in that paper works for any fixed multiple of $s$ here. In particular the square error $O(N^{1/2})$ is still negligible. Repetitions of offsets contribute nothing to the true count.
+
+\para{A deterministic envelope.}
+Outside a further $o(N)$ starts all offsets are at most $H$, and
+\[
+             p_{i+j+1}-p_{i+j}\le Gs^6(1+j)^2\qquad(j\ge0).
+\]
+For $j\le N$ this follows by summation over starts and Markov, followed by summation in $j$. For $j>N$ use prime growth. Bound the preceding gap by $Gs^6$ in the same way to obtain the offset bound.
+
+Stop at the $L$-th retained position. With $e$ omissions the input length is $M=L+e$ and each such stopping pattern has probability $\rho^L(1-\rho)^e$. For $e\le s$ the normalized continuation starting after the stop, centered by $p_{i-1}$, lies in $[0,H Z]$ for a variable $Z\ge1$ depending only on the future, with every fixed moment bounded uniformly for $\rho\ge1/2$. In fact the $j$-th further label lies within $5s$ plus a sum of $j$ geometric waiting times from the original start. By summing the envelope and using the triangle inequality in each $L^p$ space, the centered $j$-th label divided by $H$ has $L^p$ norm $O_p((j+1)^3)$. Sum against $2^{-j}$ and add one.
+
+Write $z_j=0$ at an omission and $z_j=2^{-k_j-1}$ at a retained site with $k_j$ earlier retained sites. On $2^h\le Z<2^{h+1}$ the event in Theorem~\ref{upper} requires
+\begin{equation}\label{candidate}
+              \left\|d\sum_{j<M}z_j y_j-\theta\right\|
+                         \le C_d H 2^{-L+h}.
+\end{equation}
+The subtracted anchor is integral, since the full geometric mass is one.
+
+\clearpage
+\sect{Counting candidates modulo one}
+We prove, at all but $o(N)$ starts simultaneously for all $0\le e\le s$, $h\ge0$ and $\theta$, that the number of candidate patterns in \eqref{candidate} is at most
+\begin{equation}\label{count}
+                          \exp(C(e+h+(\log s)^2)).
+\end{equation}
+For $e+h\ge\delta s$ this holds by counting all patterns, with $\delta$ a small fixed constant. Henceforth $e+h<\delta s$. We use the following observation about binary decisions.
+
+\para{First differences.}
+On a segment with a fixed retained count before the segment, consider any family of coefficient vectors restricted to it. If their affine dimension is at most $D$, the number of distinct decision patterns there is at most $2^D$. Indeed every index where two patterns first differ gives a vector difference which vanishes on earlier coordinates and is nonzero there. Differences for distinct such indices are linearly independent by triangularity. Only at these indices can a prefix have two possible next decisions. If the earlier count is unknown, allowing all counts costs a factor at most $M+1$.
+
+\para{The middle segment.}
+Put $t=\lfloor s/8\rfloor$. Partition $[t,M-t)$ into a bounded number of strips $[a,a+b)$ of length $b\le s/100$. Suppose there are $D=\lceil C_1\log s\rceil$ independent differences of candidate rows on one strip. Use $D+1$ rows with common reference and multiply differences by $d$. Some $D$ pivot columns have absolute determinant at least $2^{-(a+b)D}$ by clearing the denominators in every row. Every pivot entry has modulus at most $2d\,2^{-a+e}$.
+
+Fix all nonpivot offsets. In each difference test the unknown $\theta$ has canceled. The number of possible integer targets is $O_d(1+DH2^{-a+e})$ since the remaining input coordinates lie in $[1,H]$. Enlarge integer points by disjoint unit cubes. This increases each half-width by at most $2dD2^{-a+e}$. The volume bound of Section 4 of the retention threshold paper bounds the fraction of feasible pivot choices by the $D$-th power of
+\[
+      O_d\left((1+DH2^{-a+e})
+           (H2^{-L+h}+D2^{-a+e}) 2^{a+b}/H\right).
+\]
+
+
+\clearpage
+This base is at most $2^{-s/16}$ for small $\delta$ and large $s$. To check, use $\log_2 H=s+O(\log s)$, $a\ge t$, $a+b\le L+e-t$ and $b\le s/100$. The four terms on expansion, apart from polynomial factors in $s$, are
+\[
+       2^{a+b-L+h},\quad 2^{b+e}/H,\quad
+       H2^{b+e-L+h},\quad 2^{-a+b+2e}.
+\]
+There are at most $\binom Me^{D+1}M^D$ choices of rows and columns. Choose $\delta$ so that $\log_2\binom Me<s/100$ throughout. A sufficiently large $C_1$ absorbs the cost $\exp(O(s\log s))$ of \eqref{box}, leaving an exceptional fraction $\exp(-\Omega(s\log s))$. Thus the first-difference observation bounds the number of middle patterns by $\exp(O(\log s))$. It suffices to establish this for fixed $e,h$ with uniform errors and then sum over their polynomially many choices. The estimate was already uniform in the center.
+
+\sect{The independent roles of the two ends}
+Condition on the middle decisions and on the counts at both ends. The uncertainty is now confined to $[0,t)$ and $[M-t,M)$. We iterate this argument for the successive halvings of $t$. Given two patterns with the same recorded data, the middle contribution to their difference vanishes. The left sum times $d$ differs by a multiple of $2^{-t}$, while the right sums times $d$ differ by $O_d(H2^{-L+t})$. With $t\le s/8$ and $h<\delta s$, even the addition of the tolerance in \eqref{candidate} leaves a bound below $2^{-t}$. Hence the left difference is an \emph{exact integer}, and the right difference is within $O_d(H2^{-L+h})$ of zero over the reals.
+
+For each $t\ge C_0(e+h+\log s)$ let $t'=\lfloor t/2\rfloor$. The goal is to describe the portions $[t',t)$ and $[M-t,M-t')$ at low cost. Crucially, the necessary difference tests now use only the $t$ coordinates on the respective side. Their common residue or center need never be specified.
+
+\clearpage
+\para{Left portion.}
+Split $[t',t)$ into a bounded number of strips of width $b\le t/12+1$. On each strip beginning at $a\ge t'$, repeat the middle argument using the exact left congruence. Its box fraction per independent row is bounded by
+\[
+        O_d((1+DH2^{-a+e})D 2^{-a+e}2^{a+b}/H)
+                         \le 2^{-t/4}.
+\]
+Here $C_0$ must be large so the allowance $e$ and the logarithms of the polynomial factors are small compared with $t$. The possible prefix masks number at most $\sum_{j\le e}\binom tj$, whose base-two logarithm is below $t/100$ for $C_0$ sufficiently large. There is no factor for the masks on the middle section just recorded.
+
+\para{Right portion.}
+Multiply the right differences by $2^L$. On this end the coefficients depend only on the suffix pattern since the final retained count is fixed. In the newly inspected part they are integers bounded by $2^t$ and divisible by $2^{t'-e}$, because at least $t'-e$ retained sites follow. The real scalar products differ by at most $O_d(H2^h)$. The pivot determinant has modulus at least $2^{(t'-e)D}$. The box fraction per independent row is at most
+\[
+                  O_d((H2^h+D2^t)2^{-t'+e}/H)\le 2^{-t/4}.
+\]
+There is just one real target interval. The suffix has the same mask count bound as the prefix.
+
+For either portion the number of ways to select $D$ pivots is at most $t^D$. Apply \eqref{box} on $t$ coordinates only, at cost $\exp(O(t\log s))$. Taking $C_1$ sufficiently large leaves a failure probability at most $\exp(-c t\log s)$. We may increase $C_0$ afterwards. The first-difference bound, allowing all counts preceding any new strip, costs $\exp(O(\log s))$ possibilities per step. All these estimates are simultaneous in the revealed middle choices since the tests did not use them.
+
+\clearpage
+The new central prefix and suffix boundaries have determined counts. Repeat until $t<C_0(e+h+\log s)$, then record the two remaining pieces without compression. Summing the logarithmic costs over $O(\log s)$ stages, including all counts, proves \eqref{count}.
+
+\sect{Summation over the stopping length}
+For $e\le s$, multiply the bound \eqref{count} by $\rho^L(1-\rho)^e$ and by the upper bound $C_K 2^{-Kh}$ for the conditional probability of $2^h\le Z<2^{h+1}$. The moment bound holds uniformly given each prefix. Choose the fixed moment $K$ large enough and then $\rho$ close enough to one. Both resulting geometric sums converge. For $e>s$ there are at most $2^{L+e}\le 2^{5e}$ possible prefixes, so their total cost satisfies the same bound. This completes the proof of Theorem~\ref{upper}.
+
+\para{What the exponent decides.}
+Write $\lambda=-\log_2\rho$. At radius $G2^{-L}$, which is comparable to $G^{-3}$, Theorem~\ref{upper} gives a maximum probability of order $G^{-4\lambda+o(1)}$ in the leading exponent. For the moving center $dT_i$ the lower estimate achieves this exponent. Thus a stronger power upper bound uniform in the target cannot hold on a density-one set of starts.
+
+\begin{claimbox}
+\textbf{A sufficient change.}
+For each positive integer $d$ it would suffice to show that, along arbitrarily large $N$, a fixed positive fraction of the starting ranks satisfy
+\[
+                \prob\{\|dU_i\|\le G2^{-L}\}=o(\rho^L)
+\]
+uniformly on that fraction, at some fixed rate $\rho$ which may depend on $d$. Indeed take $\epsilon$ smaller than that fraction in the lower estimate. Under rationality the moving center for a denominator is identically zero modulo one.
+\end{claimbox}
+
+This last condition concerns the single fixed target zero. The counting proof cannot distinguish it from a target adjusted at each rank. The unconditional singularity argument and the upper estimate therefore leave the arithmetic step open.
+
+\clearpage
+\sect{An exact leading constant for rare omissions}
+There is a sharper result when the omission probability $\tau=1-\rho$ may depend on $N$. Retain the notation of Theorem~\ref{upper}, with $R=G2^{-L}$. For any fixed $d$, whenever $\tau\log s\to0$, outside $o(N)$ starts we have
+\begin{align}
+ \sup_\theta \prob(\|dU_i-\theta\|\le R)
+           &=(1+o(1))\rho^L,\label{sharp}\\
+ \prob(\|dU_i-dT_i\|\le R/s)&\ge(1-o(1))\rho^L .\label{loc}
+\end{align}
+Moreover the probability of hitting a given arc of radius $R$ while making at least one omission before the $L$-th retained label is $o(\rho^L)$, uniformly in the center. Here $s\tau$ can tend to infinity. For example $\tau=c/s$ gives a limiting maximum of $\exp(-4c)$, whereas $\tau=(\log s)/s$ gives maximum $(1+o(1))s^{-4}$.
+
+To see \eqref{loc}, require the first $L+\lceil20\log_2 s\rceil$ labels to remain. The probability is $(1-o(1))\rho^L$. On the typical starts of Section 7, the expected normalized excess at the new cut is $O(Gs^{10})$, uniformly for $\rho\ge1/2$, by the geometric gap weights. Markov's inequality gives \eqref{loc}.
+
+\para{Sharing the cost of the two end tests.}
+Consider a group of $s$ consecutive starting ranks $[u,u+s)$ and the $6s+1$ prime positions beginning at $u$, measured from $p_{u-1}$. The bound \eqref{box} holds also on this slightly enlarged range. The use of these blocks will be by averaging over all $u$, including those just below $N$. Except for $o(N)$ such blocks all offsets are in $[1,H]$, by telescoping. Call a position $j$ in the enlarged row a witness of length $t$ if one of the two tests below holds on a consecutive segment of $t$ inputs containing $j$. Use $C_0\log s\le t\le s/8$, with $C_0$ large. In each test two patterns of equal retained count $a$ omit at most $\eta t$ positions each, for a sufficiently small fixed $\eta>0$.
+
+\clearpage
+Write $F$ for the difference of the two sums on this segment, with exponents numbered locally starting at one. Shifting the anchor leaves the difference unchanged because the two counts agree.
+\begin{itemize}[itemsep=5pt]
+\item In the left test the last disagreement is at $j$ in the right half of the segment, and $d F$ is an integer.
+\item In the right test the first disagreement is at $j$ in the left half, and $|d2^a F|\le 2 C_d H 2^{\eta t}$ with the constant from \eqref{candidate}.
+\end{itemize}
+Allow one position of slack at a midpoint. For the two tests let $t_j^-,t_j^+$ respectively be the greatest qualifying lengths, zero if absent. Except for a fraction $\exp(-\Omega(s\log s))$ of block origins in the box,
+\begin{equation}\label{totalw}
+                         \sum_j(t_j^-+t_j^+)\ll_d s\log s .
+\end{equation}
+
+For a specified left witness, all coefficients after $j$ cancel. The coefficient of the offset at $j$ is $\pm d2^{-v}$ with $v\ge t/2-1-\eta t$. Given earlier offsets, the fraction of integer choices in $[1,H]$ is $O_d(2^{-v}+1/H)\le2^{-t/3}$. For a specified right witness all earlier coefficients cancel, and the coefficient after scaling is $\pm d2^v$ with the same lower bound on $v$. Given later offsets, the fraction is at most $O_d(2^{\eta t-v}+1/H)\le2^{-t/3}$.
+
+Treat the two types separately. For each $j$ with positive maximum specify one witnessing interval and its two patterns. If the total length is $T$, independence in the integer box and the indicated order of exposure give probability at most $2^{-T/3}$ for this specification. Choosing the positions and segment boundaries costs $\exp(O(s\log s))$ possibilities. The pattern choices cost at most $2^{T/12}$ since $\eta$ can be chosen so small that $2h(\eta)/\log 2<1/12$. Transfer the whole event once by \eqref{box} on the enlarged row. For $T$ above a sufficiently large multiple of $s\log s$ the negative exponent dominates both costs. This proves \eqref{totalw}.
+
+\clearpage
+For a start $i$ in this block let $B_i$ be the sum of the following two counts, with $j$ now denoting the absolute rank.
+\[
+ \#\{j:0\le j-i<t_j^-\}
+ +\#\{j:t_j^+>0,\ 0\le i+L-j\le t_j^++1\}.
+\]
+Each term of \eqref{totalw} charges at most a constant times its length in starts. Thus $\sum_{u\le i<u+s}B_i\ll_d s\log s$. Every $i\in[N,2N)$ belongs to $s$ such blocks. Double counting the pairs $(u,i)$ shows that for any $A\ge1$ all but $o(N)+O_d(N/A)$ starts admit a good containing block with $B_i\le A\log s$. Use any such block in what follows.
+
+\para{A weighted count of the candidate masks.}
+For a fixed $e,h$ describe the counts of omissions in the middle strips, the end layers from successive halvings and the remaining two raw end pieces. Given these counts, each middle strip has at most $D$ possible branching indices by Section 8. In an end layer read the left decisions from right to left, and the right decisions from left to right. Two candidates witnessing a branch satisfy the corresponding end test by Section 9, since the counts before and after the exposed part agree. Here the scale cutoff is chosen with $C_0$ sufficiently large that $e,h\le\eta t$ at every tested layer.
+
+Every such branching index is covered by the definition of $B_i$. On the right, the actual end is $i+L+e$ and the new positions are at distance at least $\lfloor t/2\rfloor$ from it, so the same bound with $i+L$ works. The end layers are disjoint. In each piece let $D_j$ bound the number of possible branching indices independently of earlier choices and count specifications. Use the full length on the raw pieces. Thus
+\[
+                  \sum_j(D_j+1)\le B_i+C(e+h+\lceil\log s\rceil).
+\]
+For the end layers use the counts of all covered indices in that layer, and for the middle use the dimension bound with the preceding count fixed. If $e+h\ge\delta s$, the raw whole length works by enlarging $C$.
+
+\clearpage
+With $b$ omissions in a piece, the possible strings inject into the bits on the branching indices. Their number is at most $\sum_{l\le b}\binom{D_j}{l}\le\binom{D_j+b}{b}$ by padding multisets with one extra symbol. The bound also works with no omissions. Summing the products over count vectors of total $e$ by the series for $(1-z)^{-D_j-1}$ therefore bounds the number of candidates by
+\[
+                  \binom{R_0+Ce}{e},\qquad
+           R_0=B_i+C(h+\lceil\log s\rceil)
+\]
+with an enlarged integer $C$. The raw bound covers $e>s$ without a future condition.
+
+Use one common sequence of uniform random numbers to generate the future geometric waiting times for all stopping masks. For $\rho\ge1/2$ the times are dominated by those at rate one half. Thus in Section 7 one can choose the same random $h$ for all $e\le s$, independently of the stopping decisions, with $\EE \exp(Kh)$ bounded for any fixed $K$. Condition on that auxiliary sequence before summing. By Vandermonde's identity,
+\[
+ \sum_{e\ge0}\tau^e\binom{R_0+Ce}{e}
+  =\sum_{j=0}^{R_0}\binom{R_0}j \tau^j
+             \sum_{l\ge0}\tau^l \binom{C(j+l)}l
+ \le \frac{(1+\mathrm e\tau)^{R_0}}{1-\mathrm e C\tau}.
+\]
+For $l\ge1$ use $\binom{C(j+l)}l\le(\mathrm e C)^l(1+j/l)^l\le(\mathrm e C)^l\exp(j)$. The denominator is positive for sufficiently small $\tau$. The term for $e=0$ in this majorant is one. Integrating over $h$ and restoring $\rho^L$ gives an upper bound
+\[
+               \rho^L\exp(O_d(\tau(1+B_i+\log s))).
+\]
+For the contribution of $e\ge1$ subtract $\rho^L$ from this majorant. Choose $A$ tending to infinity sufficiently slowly that $A\tau\log s\to0$. Together with \eqref{loc} this proves \eqref{sharp} and the stated estimate for masks with an omission. The moving center always realizes the leading constant. Distinguishing it from the fixed center zero still requires an arithmetic argument.
+
+\clearpage
+\sect{The entropy loss at the 77.29 percent boundary}
+Here is a quantitative comparison at the exact critical rate, including bases other than two. In this section use natural logarithms, $G=\log N$, $J=\log G$, and write $h$ for binary entropy in nats as in Section 4. For the unique $\rho\in(0,1)$ with $h(\rho)=\rho\log B$, let $H_N$ be the entropy of the first $N$ fractional digits of $X$ in base $B$. Then
+\[
+                        N\log B-H_N\gg_B N/J .
+\]
+The estimate uses only the growth condition from Section 1, with the onset allowed to depend on its constant. It coexists with the exact local dimension one of the random prime series.
+
+Take disjoint input blocks of length $L=\lceil C J^2\rceil$ through original rank $N-1$. By the central limit theorem the probability of retaining a number $r$ in the range
+\[
+                        \rho L+\sqrt L\le r\le\rho L+2\sqrt L
+\]
+is bounded below by a positive constant. By independence the number of such blocks is at least $c_B N/L$ with probability tending to one. As in Section 4, discard those with $V_{i+L}>G^2$. By \eqref{total} their expected number is $O(N/G)=o(N/L)$.
+
+Record every retained count and a flag specifying which blocks are used. This costs $O((N/L)\log L)$ nats and determines all output starts. From a used block specify $k=r-\lceil3\log_B G\rceil$ consecutive output digits using at most $2\binom Lr$ choices as in Section 4. The saving in nats per used block is at least
+\[
+       L\left((r/L)\log B-h(r/L)\right)-3J-O_B(1)
+                           \ge a\sqrt L-3J-O_B(1)
+\]
+where $a=\log(B\rho/(1-\rho))>0$. This follows from the supporting line to the concave function $h$ at $\rho$. Choose $C$ so that the last expression exceeds $J$ for large $N$. The count and flag costs are $o(NJ/L)$. Thus $1-o(1)$ of the law fits into at most $\exp(N\log B-c'_B N/J)$ digit cells. The entropy flag argument of Section 6 proves the claim.
+\end{document}
