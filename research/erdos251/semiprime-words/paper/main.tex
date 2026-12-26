@@ -1,0 +1,875 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}\usepackage{needspace}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath,microtype,booktabs,array,xcolor,enumitem,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{14273B}
+\definecolor{accent}{HTML}{006862}
+\definecolor{graytext}{HTML}{516478}
+\definecolor{pale}{HTML}{EFF7F5}
+\hypersetup{linkcolor=accent,urlcolor=accent,citecolor=accent,pdftitle={Binary words in the prime and semiprime series},pdfauthor={signozian}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{graytext}ERD\H OS 251 \quad / \quad NUMBER THEORY}
+\fancyhead[R]{\small\sffamily\color{graytext}RESEARCH NOTE \quad 26 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{graytext}signozian \quad\textbar\quad Binary words in the prime and semiprime series}
+\fancyfoot[R]{\small\sffamily\color{graytext}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\Large}{\thesection}{.65em}{}
+\titleformat{\subsection}{\color{accent}\sffamily\bfseries\large}{\thesubsection}{.7em}{}
+\titlespacing{\section}{0pt}{11pt}{6pt}
+\titlespacing{\subsection}{0pt}{9pt}{5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 1pt}
+\setlist{nosep,leftmargin=1.6em}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\SSS}{\mathfrak S}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\A}{\mathcal A}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\clubpenalty=10000
+\widowpenalty=10000
+\newcommand{\sect}[1]{\Needspace{8\baselineskip}\section{#1}}
+\newtcolorbox{claimbox}{colback=pale,colframe=accent,boxrule=0pt,leftrule=2pt,arc=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,before skip=6pt,after skip=6pt}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\para}[1]{\par\textbf{#1}\quad}
+\linespread{1.19}\raggedbottom
+\emergencystretch=1.4em
+\newcommand{\II}{\mathcal I}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\fr}[1]{\left\{#1\right\}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\eul}{\mathrm e}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\bits}{\operatorname{bits}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\defi}{\operatorname{def}}
+\newcommand{\gam}{\gamma_{\mathrm E}}
+\newcommand{\ps}{\mathcal P}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\spec}{\mathcal S}
+\newcommand{\low}{\mathcal L}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\Ew}{\mathbb E_w}
+\newcommand{\coef}{\mathcal B}
+\newcommand{\EL}{\mathbb E_{\!0}}
+\newcommand{\En}{\mathcal E}
+\newcommand{\rot}[1]{\mathrm e\left(#1\right)}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Cont}{\mathcal C}
+\newcommand{\Pd}{\mathbb P_N}
+\newcommand{\Md}{\mathbb M_N}
+\newcommand{\gapclock}{\mathcal D}
+\newcommand{\rough}{P^{-}}
+\newcommand{\IC}{\mathcal I}
+\newcommand{\Wm}{\mathscr W}
+\newcommand{\detec}{\mathcal H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\bigO}{\mathcal O}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\sqfree}{\mathcal D}
+\newcommand{\gc}{\mathcal M}
+\begin{document}
+{\color{ink}\sffamily\bfseries\fontsize{24}{28}\selectfont
+Binary words in the prime\\and semiprime series\par}
+\vspace{2pt}
+{\sffamily\color{graytext}signozian \enspace / \enspace Research on Erd\H os Problem 251\par}
+\medskip
+List the integers at least two with at most two prime factors, counted with multiplicity. Start the list at index zero and form
+\[
+ a=(2,3,4,5,6,7,9,10,11,13,14,15,\ldots),\qquad
+ U(a)=\sum_{n\ge0}\frac{a_n}{2^{n+1}}.
+\]
+The list includes the squares of primes. No values are repeated.
+
+\begin{claimbox}
+\textbf{Theorem 1.} Every finite binary word occurs infinitely often in $U(a)$. More generally the conclusion holds for the increasing list with at most $R$ prime factors for each fixed integer $R\ge2$.
+
+Put $G=\log X$, $s=\log_2 G$ and $r=\lfloor .01s\rfloor$. For every sufficiently large $X$ and every $0\le h<2^r$, at least $X\exp(-G^{.99})$ ranks $n$ with $X<a_n\le2X$ satisfy
+\begin{equation}\label{eq:word}
+  h+\tfrac14\ \le\ 2^r\{2^nU(a)\}\ \le\ h+\tfrac34 .
+\end{equation}
+\end{claimbox}
+The braces denote fractional part. The estimate concerns the infinite sum, so later terms have already been taken into account. It proves irrationality. It gives no positive limiting frequency for any word.
+
+\para{What remains open.}
+Erd\H os Problem 251 asks about $R=1$ \cite{origin}. Two-prime products supply both the early concentrations and part of the later count used here. We do not know how to obtain the required configurations for the primes alone.
+
+\para{How few additions can matter?}
+There is a separate result with no growth requirement on the number of additions beyond tending to infinity. For any function $B(x)\to\infty$ one can adjoin at most $B(x)$ semiprimes through $x$ eventually and obtain every finite binary word infinitely often. The proof in Sections~\ref{sec:sparse}--\ref{sec:single} uses one insertion per requested word. This illustrates the distinction between recurrence of a word and its limiting frequency.
+
+\para{Verification.}
+Sections~\ref{sec:examples}--\ref{sec:lean} give numerical certificates and the scope of the Lean verification. The analytic estimates are proved on paper.
+
+\clearpage\sect{Which entries are needed?}\label{sec:sets}
+Write $\Omega(m)$ for the number of prime factors with multiplicity and $\rough(m)$ for the least one. Let
+\[
+ \eta=10^{-7},\qquad \alpha=\exp(-4000/\eta),\qquad
+ D(m)=2^{\lfloor\eps\log_2\log m\rfloor},\qquad 0\le\eps<.005
+\]
+for $m\ge3$. The small constant $\alpha$ allows a short range of divisor weights to be used in the same argument as a much longer one.
+
+\setcounter{theorem}{1}
+\begin{theorem}\label{th:strong}
+Let $a$ list a set $\mathcal B\subset\{2,3,\ldots\}$ in increasing order. Suppose it contains all primes and, for all sufficiently large $m$, every
+\[
+ m=pq,\qquad p<q\text{ primes},\qquad p>m^\alpha,\qquad
+ m\equiv1\pmod{D(m)} .
+\]
+Assume also that there is a fixed integer $R$ such that every sufficiently large $m\in\mathcal B$ satisfies
+\[
+       \Omega(m)\le R\quad\text{or}\quad \rough(m)>(\log m)^{.94}.
+\]
+Then \eqref{eq:word} holds with the frequency in Theorem 1.
+\end{theorem}
+
+The proof needs only an upper restriction at sites that we remove and a lower restriction at sites that we count. This permits the disjunction in the last hypothesis. Taking $\eps=0$ proves Theorem 1. A fixed binary word can be extended to a word of length $r$, so the growing lengths suffice.
+
+For $\eps>0$ we can take just the primes and the indicated products. The added entries then have relative density zero. Section~\ref{sec:edit} shows why this does not transfer the conclusion to the primes. The results concern a different range and a different conclusion from the normality theorem for a moving roughness cutoff in \cite{ringer}.
+
+\sect{The three parts of the argument}\label{sec:map}
+\para{Ten possible starting groups.}
+Choose a pivot in a short interval. Before the pivot we reserve ten groups of sites, at successively smaller distances from it. An entry of the first successful group contributes a prescribed residue. The entries of a later successful group keep the subsequent part of the sum near the pivot for many ranks. The argument only needs two successes. A second moment bound for each group separately supplies them.
+
+\para{Two later intervals.}
+The construction also needs many actual entries shortly after the pivot. For this part a fixed positive probability for each interval need not suffice. We use a signed lower bound and prove that the two sums concentrate. The sieve must reach beyond the usual square-root level for each of two shifted divisibility conditions. We use the trilinear estimate in \cite{bc} and a weighted sieve of Greaves \cite{greaves}.
+
+\begin{center}
+\includegraphics[width=.98\linewidth]{exponents.pdf}
+\end{center}
+{\small The interval shown is sufficient for our choices. The left endpoint comes from the degree condition in Section~\ref{sec:lower}. The right endpoint includes the losses in Section~\ref{sec:bc2}.\par}
+
+\para{The full tail.}
+The last interval supplies more than $\log X$ ranks by a power of $\log X$. Even a quadratic bound on the growth of the list then suffices. This step is needed to pass from congruences of a finite sum to digits of the infinite sum.
+
+\sect{A finite certificate for the infinite sum}\label{sec:layout}
+For any list $a$ let $T_n=\sum_{j\ge0}a_{n+j}2^{-j-1}$. Each list in Theorem~\ref{th:strong} satisfies $a_i\le p_i$, where $p_0=2$. The elementary bound $p_i\le17(i+2)^2$ gives
+\[
+  0\le T_n\le C(n)=17\big((n+2)^2+2(n+2)+3\big).
+\]
+One can sum the geometric series or use $a_n+C(n+1)\le2C(n)$. The proof of the prime bound used by the Lean files is credited in \cite{remote}.
+
+The relations $T_{n+1}=2T_n-a_n$ and $T_n\equiv 2^nU(a)\pmod1$ give an exact rule. If
+\[
+ a_{n+i}\equiv c\pmod{2^{i+1}}\qquad (0\le i<b),
+\]
+then $2^b(2^nU(a)-z)=T_{n+b}-c$ for some $z\in\mathbb Z$. To see this, sum the first $b$ contributions after subtracting $c$. The same rule holds if one merely has
+\begin{equation}\label{eq:fold}
+   2^b\ \bigm|\ c+\sum_{i=0}^{b-1}2^{b-1-i}a_{n+i}.
+\end{equation}
+For a pivot $P_*$ with $2^r(P_*-c)=2^b(h+1/2)$, it suffices that $4\cdot2^r|T_{n+b}-P_*|\le2^b$.
+
+If the next three consecutive groups of $k,l,m$ entries have distances from $P_*$ bounded respectively by $D,E,F$, a sufficient bound on $|T_{n+b}-P_*|$ is
+\[
+ D+2^{-k}\big(E+2^{-l}(F+2^{-m}(C(n+b+k+l+m)+|P_*|))\big).
+\]
+This follows from the recurrence by bounding the displacement in each group by its maximum. All these implications are checked in Lean.
+
+\sect{Distances to a common pivot}\label{sec:place}
+Take an integer translation $X<v\le2X$. Real $X$ is allowed. Throughout the proof, all sites $i$ are offsets, so a hit at $i$ refers to $v+i$. Put
+\[
+ H=\lfloor G^{.93}\rfloor,\quad P=2\lfloor H/4\rfloor,\quad P_*=v+P,\quad
+ D_* = 2^{\max(1,\lfloor\eps\log_2\log(4X)\rfloor)} .
+\]
+We impose $v\equiv1-P\pmod{D_*}$. For $1\le j\le10$ set
+\[
+ \nu_j=\frac{11-j}{11},\qquad
+ b_j=\left\lfloor(\nu_j-.06)s\right\rfloor .
+\]
+Offer the sites in $[P-2G^{\nu_j},P-G^{\nu_j}]$ satisfying
+\begin{equation}\label{eq:offer}
+ i\equiv P-(2h+1)2^{b_j-r-1}\pmod{2^{b_j}}.
+\end{equation}
+The intervals are disjoint, in order, inside $[1,H]$ for large $X$. Each progression has $\gg G^{.06}$ sites. Even in group ten we have $b_j-r-1>\log_2D_*$ eventually. Thus every offered site is $P$ modulo $D_*$, and $D(v+i)\mid D_*$.
+
+We will select $K_0=\lfloor G^{.05}\rfloor$ candidates from each group, excluding every unselected position in $[1,H]$ from $\mathcal B$. Write $A$ for their union, $K=10K_0$. Let $\gamma=.01$. The two continuation intervals are
+\[
+ I_1=(H,\lfloor G^{1+\gamma}\rfloor],\qquad
+ I_2=(\lfloor G^{1+\gamma}\rfloor,\lfloor G^3\rfloor].
+\]
+We only need lower bounds in these intervals. We test positions $i\equiv P\pmod{D_*}$ there, while keeping every actual entry of $\mathcal B$ when reading the sum.
+
+\sect{When a translation works}\label{sec:works}
+Call a group successful if at least $2s$ of its candidates give members of $\mathcal B$. Suppose two groups $j<j'$ succeed, and the two continuation intervals give respectively $\gg G^{\gamma-\eps}$ and $\gg G^{2-\eps}$ members. Take the last $b=b_j$ entries of the earlier successful group. Denote the rank of the first of these by $n$. All $b$ entries satisfy \eqref{eq:offer} with the same modulus $2^b$. Hence the first part of the certificate holds with
+\[
+                    c=P_*-(2h+1)2^{b-r-1}.
+\]
+In particular $c>0$ eventually.
+
+After these entries every remaining site in $[1,H]$ with a member of $\mathcal B$ is in a later group. All are within $2G^{\nu_{j+1}}$ of $P$, and there are at least $2s$ of them. Write $k,l,m$ for the counts in that remainder and in $I_1,I_2$. The error of Section~\ref{sec:layout} after multiplication by $2^{-b}$ is at most
+\begin{align*}
+ &2G^{\nu_{j+1}}2^{-b} + G^{1+\gamma}2^{-k}
+     +G^3 2^{-l}+O(X^2 2^{-m})\\
+ &\hspace{9em}=o(2^{-r}).
+\end{align*}
+Indeed $\nu_{j+1}<\nu_j-.06-\gamma$, $2^{-k}\le G^{-2}$, $l$ dominates $\log G$ and $m$ dominates $G$. The terminal rank is at most $2X+G^3$. This proves \eqref{eq:word}, including $h=0$ and $h=2^r-1$.
+
+The next sections construct a probability distribution on translations. The two successful groups will have probability bounded below, and both continuation counts will pass with probability tending to one. No independence of the groups is used.
+
+\sect{Small primes and excluded sites}\label{sec:small}
+For the one-prime estimates below let $B_0$ be the largest prime factor of the possible exceptional conductor for Gallagher's theorem \cite{gall} with cutoff $\exp(G^{.98})$. If none exists, all instructions to omit $B_0$ are vacuous. When present, $B_0$ tends to infinity. Indeed bounded largest prime factor for a primitive real conductor gives a finite set of conductors, each eventually nonexceptional. In particular we keep 2. Write
+\[
+ V_0(y)=\prod_{\substack{p\le y\\p\ne B_0}}(1-1/p),
+ \qquad z=G^{.94},\qquad W=D_*\!\!\prod_{\substack{2<p\le z\\p\ne B_0}}\!p .
+\]
+Initially choose $v$ at random modulo the odd part of $W$. On a progression of $N$ offered sites, or on the sites $P$ modulo $D_*$ in a continuation interval, the count surviving all these odd primes has mean $2N V_0(z)$ and variance at most the mean.
+
+Indeed for separation $t$ in units of the step, the ratio of joint survival to the product equals
+\[
+  F_0(t)=\prod_p\left(1-\frac1{(p-1)^2}\right)
+          \prod_{p\mid t}\left(1+\frac1{p-2}\right),
+\]
+using just the indicated odd primes. Expand the second product and count multiples of each $d$ up to $y$ by $y/d$. The local factors cancel to give $\sum_{t\le y} F_0(t)\le y$. Summation over the two endpoints gives the claimed variance.
+
+All twelve counts therefore exceed half their expectations simultaneously on some row. They permit the selection of $K_0$ candidates in each group and leave $\gg |I_i|V_0(z)/D_*$ continuation sites for $i=1,2$.
+
+\sect{Selecting the row and its weight}\label{sec:row}
+For all unselected sites $i\in[1,H]$, reset the residue of $v$ modulo $R$ distinct primes in $(z/2,z]$ so those primes divide $v+i$. Use different primes across all sites, avoiding $B_0$. We can increase $R$ to at least two. The prime number theorem supplies enough primes since $RH=o(z/\log z)$.
+
+No selected site is lost because the reset primes exceed $H$. Their assigned product at a removed site is at most $z^R<X$. Thus an additional factor is compulsory and the least prime factor is at most $z$. Both alternatives in Theorem~\ref{th:strong} fail there. For either $I$ the loss is
+\[
+ O_R\left(H\left(\frac{|I|}{zD_*}+1\right)\right)=o(|I|V_0(z)/D_*).
+\]
+Fix this residue $v_0\bmod W$. Write $C_1,C_2$ for the surviving continuation sites in the chosen progression. Henceforth all prime ranges up to $U_0$ in Section~\ref{sec:lower} omit $B_0$ unless otherwise indicated.
+
+Put $\sigma=.96$, $Z=X^{G^{-\sigma}}$, $\chi=(\log G)^{-4}$. In the independent law, use uniform residue coordinates at the relevant primes, with the power of two treated as a single coordinate. Let $E_A$ be avoidance of $A$ at all $z<p\le Z$. Its probability is
+\[
+ P_A=\prod_{z<p\le Z}(1-K/p)\ge \exp(-O(K\log G)).
+\]
+The weight on actual translations will be
+\[
+ w(v)=\1_{\{v\equiv v_0\bmod W\}}\1_{E_A}F(v)^2 ,
+\]
+with a polynomial $F$ on larger primes. We write $\Ew$ for the mean with respect to these weights normalized to total mass one.
+
+\sect{The square on the candidate sites}\label{sec:square}
+We use the centered divisor construction of \cite{density}, recalling the estimates needed here. Set
+\[
+ c_0=1.1,\quad \lambda=\frac{10c_0K_0\log K_0}{\eta},
+ \quad f(t)=\frac1{1+\lambda t},\quad t_d=\frac{\log d}{G}.
+\]
+Let $\sqfree$ consist of squarefree $d\le X^\chi$ supported on $p>Z$ with the omission convention. Include $1$. At each such prime and $i\in A$ let $X_{pi}=p^{-1}-\1_{\{p\mid v+i\}}$. Define
+\[
+ F(v)=\sum_{(d_i)}\prod_{i\in A}
+              \left(f(t_{d_i})\prod_{p\mid d_i}X_{pi}\right).
+\]
+Use $d_i\in\sqfree$, pairwise coprime, with $\sum_i t_{d_i}\le\eta$.
+
+For $|J|\le2$ sites in $[1,G^3]$ let $\E_J$ refer to the independent law on $Z<p\le X^\chi$ conditioned on avoiding $J$. Define $Z_F=\E_\varnothing F^2$ and $M_j=\sum_{d\in\sqfree}f(t_d)^j/d$. We claim, uniformly in $J$,
+\begin{align}
+ M_1&\sim V_0(Z)G\frac{\log\lambda}{\lambda},&
+ M_2&\sim V_0(Z)G/\lambda,\label{eq:M}\\
+ Z_F&\sim M_2^K,&
+ \frac{\E_J F^2}{Z_F}&\sim(M_1^2/M_2)^{|J\cap A|}.
+ \label{eq:profiles}
+\end{align}
+It is important that the second line uses the exact sums $M_j$. We never raise a single-site asymptotic to the growing power $K$. In particular $Z_F\ge1$ eventually.
+
+\sect{The harmonic sums}\label{sec:harm}
+For $0<\omega<\sigma-.05$ fixed and $G^{1-\sigma+\omega}\le w'\le G$, the squarefree harmonic mass with $\log d\le w'$ and all factors above $Z$, omitting $B_0$, is
+\[
+                     (1+o(1))\, V_0(Z) w'.
+\]
+Here we do not restrict $d$ to $X^\chi$. To see this, use the fundamental lemma of the dimension-one sieve \cite{fund} for the count through $Y$, starting at $\log Y=G^{1-\sigma+\omega/2}$. The level $Y^{1/2}$ is available by ordinary counting, with a ratio of logarithms tending to infinity. The same estimate follows by the band argument of Section~\ref{sec:bands} with one label. When $B_0$ is present, avoiding it as well makes the full product differ from $V_0(Z)$ by $1+o(1)$. Removing squares above $Z$ costs $O((1+w')/Z)$ in harmonic mass. Before the starting point the Euler product bounds the mass by $O(1+V_0(Z)G^{1-\sigma+\omega/2})$. Now use partial summation.
+
+For \eqref{eq:M} we integrate $f,f^2$ and $tf^2$ against this mass. The initial part through $G^{1-\sigma+\omega}$ costs $O(G^\omega)$ for the first two integrals and $O(G^{2\omega-\sigma})$ for the third. These are negligible for the chosen $\omega$. Errors on the remaining range are controlled by $t|g'(t)|\le3g(t)$ for each integrand $g$. Since $\lambda\chi\to\infty$ and $\log(\lambda\chi)\sim\log\lambda$, integration gives \eqref{eq:M} and
+\[
+        \frac1{M_2}\sum_{d\in\sqfree}\frac{t_d f(t_d)^2}{d}
+               \sim\frac{\log\lambda}{\lambda}.
+\]
+These estimates are uniform in the omitted prime whenever it is present.
+
+\sect{Conditioning on one or two sites}\label{sec:profiles}
+To prove \eqref{eq:profiles}, use the local array of products of the labels $1,X_{pi}$ from the two copies of $F$. Replace its conditional means by the following entries, setting the rest to zero.
+\[
+\begin{array}{lc}
+\toprule
+\text{pair}&\text{entry}\\
+\midrule
+(1,1)&1\\
+(X_{pi},X_{pi}),\quad i\notin J &1/p\\
+(X_{pi},1),\ (1,X_{pi}),\quad i\in J\cap A&1/p\\
+\bottomrule
+\end{array}
+\]
+For $p>Z$ all sites are distinct modulo $p$. A label outside $J$ has hit probability $1/(p-|J|)$, and a label in $J$ has none. Direct expansion bounds the sum $e_p$ of absolute entry errors by $O(K^2/p^2)$.
+
+Expand the product over primes in reference entries and errors. For fixed error coordinates and fixed labels there, delete their primes in both monomials. This gives an injection into the reference assignments. Deletion only relaxes both size restrictions and increases the factors $f$. Thus the relative error is at most $\prod_p(1+e_p)-1=o(1)$.
+
+In the reference expansion each unconditioned site uses one slot with mass $M_2$, and a conditioned candidate uses two slots with mass $M_1$ each. Before the cross-slot restrictions, choose each slot independently under its normalized mass. A given prime occurs in a slot with probability at most $1/p$ by deletion. The chance of a collision between slots is $O(K^2/Z)$. The sum of all slot sizes $t_d$ has mean $\eta/c_0+o(1)$ and variance $O(\chi)$, since each size is at most $\chi$. With probability $1-o(1)$ even this sum is below $\eta$. This proves the two estimates.
+
+\sect{Truncating avoidance conditions}\label{sec:bands}
+We detail the approximations used both with prime factors in the early groups and with signed sums in the continuations. On $(z,Z]$ require avoidance of $A$ and possibly up to two other sites. Partition this range into
+\[
+   (Z^{2^{-j-1}},Z^{2^{-j}}]\cap(z,Z],\qquad j\ge0 .
+\]
+For the number $n_j$ of primes hitting at least one required site in a band put
+\[
+ U_j=\sum_{i=0}^{d_j}(-1)^i\binom{n_j}i,\quad
+ L_j=\binom{n_j}{d_j+1},\quad
+ d_j=2\left\lceil C_1'(K+j+1)\right\rceil .
+\]
+The constant $C_1'$ is sufficiently large and fixed. By the adjacent Bonferroni inequalities, $0\le U_j-\1_{\{n_j=0\}}\le L_j$. Use $U=\prod U_j$ and $D=\sum_j L_j\prod_{i\ne j}U_i$ on the nonempty bands. The joint indicator lies between $U-D$ and $U$, and both $U,D$ are nonnegative on every residue row.
+
+In each band the sum of hit probabilities is $O(K)$ by Mertens' estimate. The no-hit probability is $\ge e^{-O(K)}$ since $K/z=o(1)$. The mean of $L_j$ is at most $(C K)^{d_j+1}/(d_j+1)!$ by independence, hence at most $e^{-c_1(K+j+1)}$ times the no-hit probability. These bounds persist after conditioning on one required site having no hits, since each remaining hit probability at $p$ is then at most $(K+2)/(p-1)$.
+
+Consequently the relative mean of $D$ compared to exact avoidance is $O(e^{-c_2K})$, by multiplying the band bounds. Every term has modulus of logarithm $O(K\log Z)=o(G)$ by the geometric decrease in band endpoints.
+
+\sect{Actual total mass}\label{sec:mass}
+All polynomial expansions here are into single congruence indicators, intersecting compatible congruences and discarding impossible ones. On $(z,Z]$ a term uses $O((K+\log G)\log G)$ primes and at most $K+2$ possible hit residues per prime. Its squarefree modulus specifies these primes. There are at most $O(\log G)$ choices of the correction band. The sum of absolute coefficients across all moduli is $X^{o(1)}$.
+
+In each copy of $F$ the product of the divisors is $\le X^\eta$, with $O(G^\sigma)$ prime factors. For a given product there are at most $K$ label choices per prime. The constant and indicator terms in a local factor have absolute sum at most two. This gives an absolute coefficient sum $\le X^{\eta+o(1)}$ for $F$. The small congruence involves just one indicator. Counting a residue class on $(X,2X]$ to within one gives an additive error $O(X^{-1+2\eta+o(1)})$ after division by $X$.
+
+Bracket the middle indicator by the nonnegative upper polynomial and the upper polynomial minus its correction. Multiply by the small congruence and $F^2$. The three pieces use disjoint prime ranges. The independent mean calculation and Section~\ref{sec:bands} therefore give
+\begin{equation}\label{eq:mass}
+        \frac1X\sum_{X<v\le2X} w(v)
+        \ \sim\ \frac{P_A Z_F}W
+        \ \ge\ \exp(-O(G^{.94}+K\log G)).
+\end{equation}
+This comparison uses no estimate for primes in arithmetic progressions. The next step does need such an estimate because we require the larger factor of a marked product to be prime.
+
+\sect{A transfer at the prime quotient}\label{sec:transfer}
+Put $\iota=.01$ and fix $p$ prime with $X^{2\alpha}<p\le X^\iota$. For a candidate $x$ let $L(v)$ be nonnegative on its full period, with a signed expansion
+\[
+    \sum_{d\le X^{.48}}\ \sum_{b\bmod d}
+                  c(d,b)\1_{\{v\equiv b\bmod d\}},\qquad
+    \max_d\sum_b|c(d,b)|\le\exp(O(G^{.97})).
+\]
+Only moduli coprime to $p$ and omitting $B_0$ occur. Let $M_x(L)$ be its mean on the complete period conditioned on $v+x$ being a unit. Uniformly in these choices,
+\begin{equation}\label{eq:prime}
+ \frac1X\sum_{\substack{X<v\le2X\\v+x=pq,\ q\ \mathrm{prime}}}L(v)
+ =\frac{(1+o(1))M_x(L)}{p\log(X/p)}
+     +O\left(\frac{\exp(-G^{.98}/3)}p\right).
+\end{equation}
+Indeed, $v=pq-x$ permutes the classes in every modulus. Put $Y=X/p\ge X^{.99}$. The prime quotient lies in an interval of length $Y$ with endpoints shifted by $x/p=o(1)$. It exceeds every modulus.
+
+On units expand $L(pq-x)$ into primitive characters of conductor at most $X^{.48}$. A character of conductor $d$ gets contributions only from moduli divisible by $d$. Its coefficient is bounded by $M_x(L)$ by nonnegativity. It is also bounded by
+\[
+   \exp(O(G^{.97}))\!\sum_{\substack{m\le X^{.48}\\d\mid m}}\frac1{\varphi(m)}
+     \ll \frac{G\exp(O(G^{.97}))}{\varphi(d)}.
+\]
+Here $\varphi(dm)\ge\varphi(d)\varphi(m)$. These two bounds address small and large conductors separately.
+
+\sect{The two character estimates}\label{sec:characters}
+For conductors up to $T=\exp(G^{.98})$, apply Gallagher's theorem in \cite[Chapter 11]{gall} to the log-weighted interval. We have $\exp(\sqrt{\log(2Y)})\le T=Y^{o(1)}$ and length $Y$. Use the common cutoff $T$ for every $p$. The exceptional character is absent by our omitted prime. After the principal term $Y$, the sum of absolute errors over these characters is
+\[
+ O\left(Y\exp(-c G^{.02})+T^2Y^{1/2}G^{O(1)}\right).
+\]
+The second term allows for prime powers and endpoint shifts. Multiply by the first coefficient bound from Section~\ref{sec:transfer}.
+
+For $D<d\le2D$ beyond $T$, use Vaughan's mean-value theorem \cite[Theorem 1.2]{vah}. After dividing each character sum by $\varphi(d)$, the sum of their absolute values over the primitive characters is at most
+\[
+ G^{O(1)}\left(Y/D+Y^{1/2}D+Y^{2/3}D^{1/2}+Y^{5/6}\right).
+\]
+One can first use the theorem with the von Mangoldt function. Removing powers of primes costs $O(Y^{1/2}D G^{O(1)})$. Since $.48/.99<1/2$, the last three terms have a fixed power saving. The first term gains $1/T$. The remaining coefficient cost $G\exp(O(G^{.97}))$ and the dyadic summation give total error $O(Y\exp(-G^{.98}/3))$.
+
+Finally $\log q=\log Y+O(1)$ throughout the interval. Nonnegativity permits this replacement on the original weighted sum. Dividing by $X$ gives \eqref{eq:prime}. In particular the additive error can be summed over $p$ at bounded harmonic cost.
+
+\sect{The count in an early group}\label{sec:marks}
+For $x\in A$ let $S_x$ be the indicator of
+\[
+ v+x=pq,\qquad p,q\text{ prime},\qquad X^{2\alpha}<p\le X^\iota .
+\]
+Then $q>p$ and the representation is unique. We have $p>(v+x)^\alpha$, so a mark implies membership in $\mathcal B$. Set
+\[
+       b_*=\frac{M_1^2}{M_2 G V_0(Z)},\qquad
+       L_0=\int_{2\alpha}^{\iota}\frac{dt}{t(1-t)} .
+\]
+We claim that $\Ew S_x\sim b_* L_0$ uniformly in the candidates.
+
+For fixed $p$ use \eqref{eq:prime} with each of the upper and correction polynomials of Section~\ref{sec:bands} times the small congruence and $F^2$. These are nonnegative. Their moduli omit $p$, since eventually $\chi<2\alpha$. Section~\ref{sec:coeff} checks the size of the expansion. Given avoidance at $x$, the small congruence has probability $1/(W V_0(z))$. Middle avoidance at all candidates includes avoidance at $x$, so the combined conditional probability is $P_A/(W V_0(Z))$. The polynomial comparisons preserve this to relative $o(1)$.
+
+The conditional high mean is $\E_{\{x\}}F^2$. Using \eqref{eq:profiles} and dividing by \eqref{eq:mass} now gives the claim, since
+\[
+   \sum_p\frac{G}{p\log(X/p)}\ \longrightarrow\ L_0
+\]
+by Mertens' estimate and partial summation. Here and in the next three sections sums over $p,p'$ as smaller factors use the same interval. The additive error of \eqref{eq:prime} is negligible even after normalization.
+
+\sect{An upper bound for a second mark}\label{sec:pairs}
+Take distinct $x,y\in A$, fix $p$ at $x$ and put $\xi=.21$. A smaller factor $p'$ at $y$ must differ from $p$ because $0<|x-y|<p$. Require $p'\mid v+y$. For primes $\ell>Z$ through $X^\xi$, excluding $p,p',B_0$, let $J_\ell=\1_{\{\ell\mid v+y\}}$. Under the complete law conditioned on avoidance at $x$, these are independent of one another and have means $1/(\ell-1)$.
+
+Over squarefree $d\le X^\xi$ supported on the indicated primes put
+\[
+ J_0=\sum_d\prod_{\ell\mid d}\frac1{\ell-2},\qquad
+ D_{p,p'}=\frac1{J_0}\sum_d\prod_{\ell\mid d}
+                 \frac{1-(\ell-1)J_\ell}{\ell-2}.
+\]
+The large cofactor at $y$ exceeds $X^{.99}$. On the pair event $D_{p,p'}=1$. Each factor in the second sum has conditional mean zero and second moment $1/(\ell-2)$. Orthogonality gives a conditional mean square $1/J_0$. By Section~\ref{sec:harm},
+\[
+                  J_0\sim \xi G V_0(Z)
+\]
+uniformly. Indeed replacing $1/\ell$ by $1/(\ell-2)$ changes each product by a factor $1+O(G^\sigma/Z)$. Deletion of $p,p'$ costs a relative $O(X^{-2\alpha})$ by removing that prime from a divisor.
+
+The square $F^2$ and this upper bound share primes. We next change $F$ off the pair event to control their product. The same device will be used later in the calculation of signed moments.
+
+\sect{Replacing the hit residues}\label{sec:jensen}
+In every local factor of $F$, replace its value on the $y$-hit residue by its average on residues avoiding both $x$ and $y$. Call the result $F^*$. On the pair event $F^*=F$ because both prime factors at $y$ exceed $X^\chi$.
+
+In the complete law avoiding $x$, condition on the vector $(J_\ell)$. At every hit prime replace the residue by an independent draw avoiding both sites. At an unhit prime the conditional distribution already avoids them. Each monomial uses at most one label per prime, so the expectation of the resampled $F$ given the original residues equals $F^*$. Jensen's inequality gives
+\[
+   \E_{\{x\}}\!\left[(F^*)^2\mid(J_\ell)\right]\le\E_{\{x,y\}}F^2.
+\]
+We use the indicated conditional laws also for the extra primes beyond $X^\chi$, on which $F$ does not depend. The $p'$ coordinate appears in neither $F^*$ nor $D_{p,p'}$. Hence
+\[
+ \E_{\{x\}}\!\left[\1_{\{p'\mid v+y\}}(F^*D_{p,p'})^2\right]
+        \le\frac{\E_{\{x,y\}}F^2}{(p'-1)J_0}.
+\]
+For fixed $p$ sum the expressions inside the expectation over $p'\ne p$. Multiply by the small congruence and the middle upper polynomial. Apply \eqref{eq:prime} to that one nonnegative test. There is just one additive error per $p$, which is important since the number of possible $p'$ grows as a power of $X$.
+
+\sect{The coefficient check}\label{sec:coeff}
+The largest modulus in that test is at most
+\[
+     X^{2\eta+2\xi+\iota+o(1)}<X^{.48}.
+\]
+Every factor in a monomial is a sum of a constant and residue indicators. In the two copies of $F^*$ the constants cost $1/\ell$ apiece, and a change at one hit residue adds at most one bounded indicator coefficient. In $D_{p,p'}$ the constant in a local factor is $1/(\ell-2)$ and the indicator coefficient has absolute value at most two.
+
+For a fixed resulting modulus the condition at $p'$ is compulsory. Thus it allows $O(G)$ choices for $p'$. At each prime dividing the high part, there are at most $O((K+1)^4)$ choices and coefficient cost combined, accounting for both copies of the two polynomials. There are $O(G^\sigma)$ such primes. The constant terms from all other high primes cost at most
+\[
+  \prod_{Z<\ell\le X^\xi}(1+C K/\ell)^2(1+C/\ell)^2
+     \le\exp(O(K\log G)).
+\]
+We may drop all divisor size restrictions for these upper bounds on coefficient sums, and $J_0\ge1$. The low part costs at most $\exp(O((K+\log G)(\log G)^2))$ per modulus as in Section~\ref{sec:mass}. The resulting bound is $\exp(O(G^{.97}))$. Neither $p$ nor $B_0$ occurs.
+
+This proves all expansion requirements for the pair. Omitting the extra square, the divisibility at $p'$ and the local replacements gives the same check for each of the single-mark tests, including the correction polynomial.
+
+\sect{Two of the ten groups}\label{sec:ten}
+Combining \eqref{eq:prime}, \eqref{eq:profiles}, \eqref{eq:mass} and the preceding upper estimate gives
+\begin{align*}
+ \Ew S_x S_y
+   &\le (1+o(1))\frac{(M_1^2/M_2)^2}{V_0(Z)\,\xi G V_0(Z)}
+        \sum_p\frac1{p\log(X/p)}
+        \sum_{p'}\frac1{p'-1}\\
+   &\le (1+o(1)) b_*^2 L_0^2/\xi .
+\end{align*}
+In the last step use $\sum_{p'}1/(p'-1)\to\int_{2\alpha}^\iota dt/t\le L_0$. The exponentially small additive errors are absorbed in the displayed bound.
+
+Let $N_j$ count marks in group $j$. Since $K_0 b_*\sim(\eta/(10c_0))\log K_0$ and $L_0\ge4000/\eta-6$, we have
+\begin{align*}
+ \frac{\Ew N_j}s &\longrightarrow
+       \frac{.05\,\eta\log 2}{10c_0}\,L_0>10,\\
+ \Ew N_j^2 &\le \Ew N_j+(1+o(1))(\Ew N_j)^2/\xi .
+\end{align*}
+By Cauchy--Schwarz the lower limit of the probability of $N_j\ge2s$ is at least $.21\cdot .8^2=.1344$. Thus the expected number of successful groups exceeds $1.3$ eventually. Since there are only ten, the probability of at least two successes exceeds $.03$ eventually.
+
+We now prove that the two continuation counts are large with probability tending to one. We need a different argument for this conclusion. The separate group bounds above alone do not ensure intersections with two more events.
+
+\sect{A signed test for two factors}\label{sec:lower}
+Put
+\[
+ u=\max\{(\log\log G)^{-1/2},(\log(2+B_0))^{-1/2}\},\qquad
+ U_0=X^u ,
+\]
+dropping the second term when there is no exceptional prime. Then $u\to0$, $\chi<u$, and $B_0<U_0$ eventually when present. Fix
+\[
+ \tau=.5149,\quad y=X^\tau,\quad
+ U=.9615,\quad V=.01925,\quad g=2U+V=1.94225 .
+\]
+In this part $U,V$ are the parameters in Greaves' weighted sieve \cite{greaves}. In particular $\tau g=1.000064525$ and $\tau V=.009911825$. Thus $4X<y^g$ eventually.
+
+\begin{lemma}\label{lem:minor}
+For some absolute $\beta>0$ and all sufficiently large $X$ there is a divisor sum
+\[
+ \detec(m)=\sum_{d\mid m}\lambda_d,\qquad
+ \sum_d\lambda_d/d=\beta u,
+\]
+supported on squarefree $d\le y$ with every prime divisor above $U_0$. For squarefree $X<m\le4X$ with $\rough(m)>U_0$ it satisfies
+\[
+ \detec(m)\le\1_{\{\Omega(m)\le2,\ \rough(m)>m^{.009}\}} .
+\]
+For $d>1$, $|\lambda_d|\le3^{\omega(d)}$, where $\omega$ counts distinct prime factors. Also
+\[
+ \sum_d|\lambda_d|/d\ll u^{-3},\qquad
+ \sup_{1\le m\le4X}|\detec(m)|\le\exp(O(1/u)).
+\]
+\end{lemma}
+For our continuation sites, a positive value on this domain therefore implies membership in $\mathcal B$. There is no lower bound for each individual member.
+
+\sect{Using the weighted sieve}\label{sec:weighted}
+Use \cite[Theorem 1, pp.~72--75]{greaves} with $R=2$ and
+\[
+ \mathcal W(t)=\max(0,\min(U-V,t-V,Ct^2)),\quad
+ C=9(U-1/3)=5.6535.
+\]
+Take $\mathcal W$ constant beyond 1, the no-hit value in (2.9) there. With $(1-U)/2=V$, conditions (1.5) and (1.8) hold. For the multiplicative density use $\rho(p)=0$ for $p\le U_0$, and 1 otherwise. Conditions $\Omega_1,\Omega_2$ follow from the ordinary Mertens estimate with absolute upper constants and $L=\log U_0+O(1)$. Indeed the removed initial range can reduce the logarithmic sum by at most $\log U_0+O(1)$. Thus $1\le L\le\log y$ and $(L/\log y)^{1/5}=o(1)$.
+
+Let $D_2(m)$ denote the indicator in Lemma~\ref{lem:minor}. Take an arbitrary probability distribution on the squarefree integers of the lemma. The degree condition is satisfied, since $m<y^g$. On this domain all factors are counted once, and a positive least-factor weight requires $\rough(m)>y^V>m^{.009}$. The weight is bounded by one.
+
+The main product is $\prod_{U_0<p<y}(1-1/p)\sim u/\tau$. In Sections~\ref{sec:base}--\ref{sec:integer} we verify the strict positivity of the integral $\gc(\mathcal W)$ in that theorem. Consequently, for some fixed $\beta>0$,
+\begin{equation}\label{eq:box}
+ \E D_2(m)+\sum_{1<d\le y}3^{\omega(d)}
+                    \left|\Pp(d\mid m)-1/d\right|\ \ge\ \beta u .
+\end{equation}
+Only squarefree moduli supported above $U_0$ occur. The other squarefree remainder terms vanish, and the theorem has a M\"obius factor.
+
+\sect{From averages to a common minorant}\label{sec:dual}
+For clarity about the quantifiers in \eqref{eq:box}, first use rational probabilities. Apply the theorem to a multiset with proportional multiplicities, divide by its size and then pass to real probabilities by continuity. The cited theorem gives the remainder explicitly, with coefficient bounded by $3^{\omega(d)}$. Its main-term error depends only on the fixed sieve parameters and on $L/\log y$ as specified there. It requires no distributional hypothesis on the multiset. The size condition concerns the entries themselves.
+
+The absolute sum in \eqref{eq:box} is a maximum over the box $|\lambda_d|\le3^{\omega(d)}$ of
+\[
+             -\sum_{1<d\le y}\lambda_d\big(\Pp(d\mid m)-1/d\big).
+\]
+Apply finite minimax to the probability simplex and this box, or just to its finitely many vertices and their mixtures. One choice of coefficients then gives, simultaneously for all entries,
+\[
+ \beta u+\sum_{1<d\le y}\lambda_d(\1_{\{d\mid m\}}-1/d)\le D_2(m).
+\]
+With the constant term absorbed in $\lambda_1$, the harmonic mean of the divisor polynomial is exactly $\beta u$.
+
+The absolute harmonic mass of the nonconstant part is at most
+\[
+ \prod_{U_0<p\le y}(1+3/p)\ll u^{-3}.
+\]
+This also bounds $|\lambda_1|$ up to an absolute factor. For any integer $1\le m\le4X$ the nonconstant sum in absolute value is bounded by $4^{2/u}$, since there are at most $2/u$ distinct factors above $U_0$. This proves Lemma~\ref{lem:minor} subject to the integral verification. The last bound applies also to exceptional inputs outside the squarefree domain.
+
+\sect{The weighted sieve constant}\label{sec:base}
+We verify a sufficient strict margin from the defining integrals, without relying on the numerical optimization in \cite{greaves}. Write $h_i(t,s)$ for the functions on page 74 there, and $h(t,s)=\sum_{i\ge2,\ i\ {\rm even}}h_i(t,s)$. The quantity required in Theorem 1 there is
+\begin{align*}
+ \gc(\mathcal W)
+   &=J-\int_0^{1/2}\mathcal W(t)h(t,1)\,\frac{dt}t,\\
+ J&=\int_0^{1/2}\frac{\mathcal W(t)}{t(1-t)}\,dt
+   -\int_{1/2}^1\frac{\mathcal W(1)-\mathcal W(t)}{t(1-t)}\,dt.
+\end{align*}
+Use $a_0=.022$, $b_0=.155$. On $[a_0,b_0]$ the weight is at least $5.65t^2$, since this quadratic lies below $t-V$ at the two endpoints. On $[b_0,U]$ it equals $t-V$, since $Cb_0^2>b_0-V$ and the quadratic grows faster thereafter. The second integral stops at $U$. Hence
+\begin{align*}
+ J\ \ge\ &5.65\left(a_0-b_0+\log\frac{1-a_0}{1-b_0}\right)\\
+   &+V\log(2b_0)+(1-V)\log(2(1-b_0))\\
+   &-U\log(2U)-(1-U)\log(2(1-U))\\
+ >\ &.0365 .
+\end{align*}
+For the deduction involving $h$, we separate the term of order two from all the higher even orders. The latter will only require one-dimensional upper rectangles with integer arithmetic.
+
+\sect{An upper bound at order two}\label{sec:h2}
+For $h_i(t,1)$ the defining region uses $t<x_i<\cdots<x_1$ and $u'=1-t-\sum_jx_j>x_i$, along with conditions on the $x_j$ independent of $t$. Thus $h_i(t,1)=0$ for $t\ge1/(i+2)$. The region is contained in the one at zero and the ratio of the integrands is $(u'+t)/u'\le2$. Write $h_i(0,s)$ for the defining integral of each individual term with $t$ set to zero. We obtain
+\[
+                        h_i(t,1)\le2h_i(0,1).
+\]
+We will only use this coarse estimate for $i\ge4$.
+
+At order two the recursion on page 74 of \cite{greaves} gives
+\[
+ h_2(t,1)=\int_2^3 h_1(t(1+1/s),s)\frac{ds}s .
+\]
+Indeed $h_1(z,s)=0$ if $s\ge3$. For $z\le1/3$ it is bounded above by $h_1(z,1)=\phi(z)=\log(2-3z)/(1-z)$, obtained by integrating from $1/3$ to $(1-z)/2$. Above $1/3$ it vanishes. On $[0,1/3]$ the function $\phi$ is decreasing and concave. With $w=1-z$, its second derivative is
+\[
+ \frac1{w^3}\left(2\log(3w-1)-\frac{6w}{3w-1}
+                           -\frac{9w^2}{(3w-1)^2}\right)<0 .
+\]
+Hence $h_2(t,1)\le\log(3/2)\phi(4t/3)$ on $[0,1/4]$. Use $\mathcal W(t)/t\le Ct$ and Jensen's inequality for the probability density $32t$ on that interval. The deduction of order two is at most
+\[
+                \frac C{32}\log(3/2)\phi(2/9)<.0265.
+\]
+
+\sect{Bounding the later integrals}\label{sec:operator}
+At even orders $i\ge4$, the preceding bound on the support and the ratio of integrands gives a total deduction at most
+\[
+                    C\sum_{i\ge4,\ i\ {\rm even}}\frac{h_i(0,1)}{(i+2)^2}.
+\]
+For $s\ge2$ put $f_i(s)=h_i(0,s)$. The recursion gives $h_i(0,1)=f_i(2)$ for $i\ge2$, and
+\[
+ f_1(s)=\max\left(0,\log\frac2{s-1}\right),\qquad
+ f_{i+1}(s)=\int_{\max(2,s-1)}^\infty f_i(x)\frac{dx}x .
+\]
+The functions are nonincreasing, with $f_i(s)=0$ at $s\ge i+2$.
+
+For $B(s)=\min(1,(3/s)^3)$ the integral operator sends $B$ to at most $.9B$. Indeed for $2\le s\le3$ the ratio is $\log(3/2)+1/3$, and for $s\ge4$ it is at most $(4/3)^3/3$. Between 3 and 4 it is
+\[
+           (s/3)^3\left(\log\frac3{s-1}+\frac13\right).
+\]
+At any interior maximum $\log(3/(s-1))=1/(3(s-1))$, so $s<3.7$ by monotonicity of the difference and evaluation at $3.7$. The ratio there is $s^4/(81(s-1))$, increasing as a function of $s$ on this interval and less than $.9$ at $3.7$. It follows that
+\[
+                      f_i(s)\le .7(.9)^{i-1} B(s).
+\]
+Only finitely many iterates need a more precise estimate.
+
+\sect{An integer calculation}\label{sec:integer}
+Set $n=128$ and $H_*=10^{12}$. At $k/n$ for integers $k\ge2n$ use the following upper bounds on $H_*f_i(k/n)$, with empty sums zero.
+\begin{align*}
+ A_1(k)&=\sum_{k-n\le j<2n}\left\lceil H_*/j\right\rceil,\\
+ A_{i+1}(k)&=\sum_{\max(2n,k-n)\le j<(i+2)n}
+                       \left\lceil A_i(j)/j\right\rceil .
+\end{align*}
+These are the left endpoint bounds on the integrals with each contribution rounded up. Summing gives
+\[
+ \sum_{\substack{4\le i\le32\\ i\ {\rm even}}}
+       \frac{A_i(2n)}{H_*(i+2)^2}
+       +\frac{.7(.9)^{33}}{36^2(1-.9^2)}
+      <.00153.
+\]
+The last term controls the geometric remainder. The file \texttt{tests/constants.py} verifies all rational comparisons and bounds each logarithm of $x>0$ by taking $y=(x-1)/(x+1)$ and summing $2y^j/j$ for odd $j\le499$. The absolute remainder is bounded by $2|y|^{501}/(501(1-y^2))$.
+
+\begin{claimbox}
+The weighted sieve has positive margin
+\[
+       \gc(\mathcal W)>.0365-.0265-5.654\cdot .00153>.0013 .
+\]
+\end{claimbox}
+This finishes the proof of Lemma~\ref{lem:minor}. It leaves the problem of using two copies of this minorant at distinct shifts. Counting the individual congruences with error one would permit a total level below $X$, whereas $y^2=X^{1.0298}$.
+
+\sect{Two shifted divisors}\label{sec:bc1}
+Let $q\le X^{3\eta}$ have all factors $\le U_0$, and let $i,j$ be distinct offsets in $[1,G^3]$. For arbitrary coefficients $a_d,b_e$ bounded by $X^{o(1)}$, supported on $d,e\le X^\tau$ with all factors above $U_0$, we claim, uniformly in $r_0\bmod q$,
+\begin{align}
+ &\sum_{\substack{X<v\le2X\\v\equiv r_0\bmod q}}
+        \sum_{d\mid v+i}a_d\sum_{e\mid v+j}b_e \notag\\
+ &\hspace{12mm}=\frac Xq\sum_{(d,e)=1}\frac{a_d b_e}{de}
+              +O(X^{1-\delta+o(1)}),\qquad \delta=10^{-5}.\label{eq:bc}
+\end{align}
+A common prime factor would divide $i-j$, so coprimality is necessary. Smooth the indicator of $(1,2]$ by convolution with a smooth probability bump at scale $X^{-\delta}$ supported in $[-X^{-\delta},X^{-\delta}]$. Call the result $f_0$. Evaluated at $v/X$, this change costs $O(X^{1-\delta+o(1)})$ by the divisor bound at the endpoints. The integral of $f_0$ is one.
+
+Split $d,e$ into dyadic intervals of scales $D,E$. If $DE\le X^{1-\delta}$ use ordinary counting with the bounded variation of $f_0$. Otherwise write $v+i=dk$, $h'=i-j$. The simultaneous conditions on $k$ are
+\[
+ k\equiv(h'+e c_e)\bar d\pmod{qe},\qquad e c_e\equiv r_0+j\pmod q .
+\]
+Poisson summation in $k$ gives the desired main term at frequency zero. With $\ee(t)=\exp(2\pi\mathrm it)$ and the negative sign in the Fourier transform, a nonzero frequency $l$ contributes the factor
+\[
+ \frac{X}{qde}\widehat f_0\!\left(\frac{lX}{qde}\right)
+ \ee\!\left(\frac{-li}{qde}\right)
+ \ee\!\left(\frac{lh'\bar d}{qe}\right)\ee\!\left(\frac{l c_e\bar d}{q}\right).
+\]
+The last inverse is the reduction modulo $q$ of the inverse modulo $qe$.
+
+\sect{Separating the oscillation}\label{sec:bc2}
+Since $|\widehat f_0(t)|\ll_B(1+X^{-\delta}|t|)^{-B}$ for every fixed $B$, truncate at $|l|\ll qDE X^{-1+2\delta}$ with negligible total error. Fix both residues of $d,e$ modulo $q$ at cost at most $q^2$. The last exponential now depends only on $l$. Fix the sign and dyadic scale $A$ of $l$.
+
+Extract $X/(qDE)$ and the two bounded factors $D/d,E/e$. The smooth part depends only on $(|l|/A)(D/d)(E/e)$. On this compact dyadic range its first two logarithmic derivatives and its value are $O(X^{4\delta})$, using bounded moments of $f_0$. Insert a smooth cutoff equal to one on the range. Fourier inversion in the logarithm separates the variables into imaginary powers with $L^1$ cost $O(X^{4\delta})$.
+
+Apply \cite[Theorem 1]{bc} with variables $d,qe,|l|$ and multiplier $\pm h'$. The factor $(1+|h'|A/(qDE))^{1/2}$ is bounded. The sparse $qe$ coefficients have norm $\le X^{o(1)}\sqrt E$. With $\epsilon_0=10^{-6}$ the total bound per choice of scales is
+\begin{align*}
+ &q^2 X^{4\delta+o(1)}\frac X{qDE}\sqrt{DEA}\\
+ &\quad{}\times\big[(AqDE)^{7/20+\epsilon_0}(D+qE)^{1/4}
+       +(AqDE)^{3/8+\epsilon_0}(A(D+qE))^{1/8}\big] .
+\end{align*}
+Insert $A\ll qDE X^{-1+2\delta}$. The factor $X\sqrt{DEA}/(qDE)$ is $\ll X^{.5+\delta}$. Using $D,E\le 2X^\tau$, the two exponents before $o(1)$ are at most
+\[
+ .15+1.65\tau+\Delta,\qquad 1.875\tau+\Delta,\qquad
+ \Delta=8\delta+12\eta+2\epsilon_0.
+\]
+Both are strictly below $1-\delta$ at $\tau=.5149$. This proves \eqref{eq:bc}.
+
+\sect{The continuation variables}\label{sec:variables}
+For $i\in C_1\cup C_2$ let $R_i$ be avoidance at $v+i$ of all primes through $U_0$ except $B_0$, and put
+\[
+ Y_i=\1_{R_i}\detec(v+i),\qquad p_*=\frac{V_0(U_0)}{V_0(z)} .
+\]
+We prove uniformly, for $i\ne j$ in the indicated set,
+\begin{equation}\label{eq:signed}
+ \Ew Y_i\sim p_* \beta u,\qquad
+ \Ew Y_iY_j\sim(p_*\beta u)^2,\qquad
+ \Ew Y_i^2\le p_* \exp(O(1/u)).
+\end{equation}
+
+First compute under the independent law. The small row has already ensured survival up to $z$. Given avoidance of $A$ on $(z,Z]$, avoidance of a set $J$ of one or two continuation sites has probability
+\[
+       (1+o(1))\big(V_0(Z)/V_0(z)\big)^{|J|}.
+\]
+Indeed at a prime without a collision the ratio to the product prediction is $1+O(K/p^2)$. For distinct sites with difference at most $G^3$, only $O(1)$ primes above $z$ can divide the difference. The total logarithmic cost of all collisions with the extra sites is $O(K/z)$.
+
+On $(Z,U_0]$ the probability is $(1+o(1))(V_0(U_0)/V_0(Z))^{|J|}$. Conditional on this avoidance, the mean of $F^2$ is $(1+o(1))Z_F$ by \eqref{eq:profiles} since $J\cap A=\varnothing$ and $\chi<u$. Together these factors give the ratio $(1+o(1))p_*^{|J|}$ relative to the normalizing mean.
+
+\sect{Transferring the signed products}\label{sec:sign}
+For one site the independent high-divisor mean is $\beta u$. At two distinct sites it is
+\[
+ \sum_{(d,e)=1}\frac{\lambda_d\lambda_e}{de}
+     =(\beta u)^2+O(u^{-6}/U_0).
+\]
+A shared prime $p>U_0$ costs at most $O(u^{-6}/p^2)$ by deleting it in both absolute Euler product bounds. Absolute expansions cost $O(u^{-3})$ at one site and $O(u^{-6})$ at two.
+
+Use Section~\ref{sec:bands} on $(z,Z]$ with the added sites. On $(Z,U_0]$ repeat the same construction downwards from $U_0$ for the one or two sites of $J$ alone. Use even orders $2\lceil C'_1(u^{-1/2}+j+1)\rceil$. The relative mean error is $O(e^{-c_3/\sqrt u})$ and the logarithm of the support is $O(\sqrt u\, G)=o(G)$. Combine the two upper products and bound the excess by either correction times the other upper product.
+
+Replace each local factor of $F$ on residues hitting $J$ by its average on residues avoiding $J$. The result $F^J$ agrees with $F$ on the required event. Given all hit indicators on $J$ in the upper range, the conditional mean of $(F^J)^2$ is at most $\E_J F^2$ by the resampling argument of Section~\ref{sec:jensen}. This permits the same relative errors after multiplication by the square.
+
+Separate each high sum by the signs of its coefficients before bracketing. Errors use the absolute high masses above. Both $e^{-c_2K}$ and $e^{-c_3/\sqrt u}$ beat every fixed power of $u$. Thus these errors are negligible compared with the signed main terms, including the factor $(\beta u)^2$ at a pair.
+
+\sect{From congruences to concentration}\label{sec:concen}
+Each low term now has modulus at most $X^{2\eta+o(1)}$ with factors $\le U_0$. The sum of their absolute coefficients is at most $X^{2\eta+o(1)}$ by Section~\ref{sec:mass}. The upper bands add $X^{o(1)}$ since each prime uses at most two hit residues and there are $O(\log G)$ bands. The changed local factors also have bounded coefficient mass.
+
+For two distinct sites use \eqref{eq:bc} term by term in the low expansion and with the two separated high sums. Each high coefficient has size $X^{o(1)}$. Dividing by $X$ gives an error $O(X^{-\delta+2\eta+o(1)})$, negligible even relative to \eqref{eq:mass} times the required moments. The main term agrees with the independent mean because the low and high moduli are coprime. At one site the ordinary count suffices since $2\eta+\tau<1$.
+
+For a repeated site bound $Y_i^2$ by $\1_{R_i}\exp(O(1/u))$ and transfer just the low event, whose mean is asymptotic to $p_*$. This proves \eqref{eq:signed}.
+
+For either continuation set $C_j$ let $L_j=\sum_{i\in C_j}Y_i$. We have
+\[
+ \Ew L_j\sim |C_j|p_*\beta u
+       \gg \frac{|I_j|}{G D_*}.
+\]
+These lower bounds are $\gg G^{\gamma-\eps},G^{2-\eps}$ respectively. The off-diagonal terms give $(1+o(1))(\Ew L_j)^2$. The diagonal sum divided by the squared mean is at most
+\[
+     O\left(\frac{\exp(O(1/u))}{u\,\Ew L_j}\right)=o(1).
+\]
+Thus each sum exceeds half its mean with probability tending to one.
+
+\sect{The exceptional sites}\label{sec:exceptions}
+If $B_0$ is present, we still have to discard sites divisible by it. We cannot use the pointwise minorization at those sites. Instead the ordinary count with this extra divisibility gives
+\[
+        \Ew \1_{R_i}\1_{\{B_0\mid v+i\}}\sim p_*/B_0 .
+\]
+Indeed none of the other moduli uses this prime, and $B_0\le\exp(G^{.98})=X^{o(1)}$. The supremum bound on $\detec$ gives a relative loss in expectation of
+\[
+ O\left(\frac{\exp(O(1/u))}{u B_0}\right)=o(1).
+\]
+This is the reason for the logarithm of $2+B_0$ in the definition of $u$. Markov's inequality controls the discarded positive contributions.
+
+The number of translations for which any of the first $G^3$ positions has a square divisor $p^2$ with $p>U_0$ is
+\[
+                O(G^3(X/U_0+\sqrt X)).
+\]
+To bound their weight note that each candidate value has at most $O(G)$ prime divisors. In a monomial of $F$ there are $O(G^\sigma)$ primes. On the actual row the nonconstant indicator terms can therefore be chosen in at most $\exp(O(G^\sigma\log G))$ ways. The sum over the constant terms costs at most $\prod_{Z<p\le X^\chi}(1+K/p)\le\exp(O(K\log G))$. Thus
+\[
+                    \sup_v w(v)\le\exp(O(G^\sigma\log G)).
+\]
+Together with \eqref{eq:mass} and $uG\gg G/\sqrt{\log\log G}$, this makes the weight of the square exceptions negligible. All remaining positive contributions satisfy Lemma~\ref{lem:minor} and are at most one each. We have both continuation counts of Section~\ref{sec:works} with probability tending to one.
+
+\sect{How often the word occurs}\label{sec:frequency}
+The event of two successful early groups has probability exceeding $.03$. Its intersection with both continuation requirements has probability exceeding $.02$ eventually. For each translation there, Section~\ref{sec:works} proves \eqref{eq:word} for a starting entry in $(v,v+H]$.
+
+By \eqref{eq:mass} and the bound on the largest weight, the number of such translations is at least
+\[
+                    X\exp(-O(G^{.96}\log G)).
+\]
+Discard the at most $H+1$ translations with $v>2X-H$. An entry can be assigned by at most $H$ remaining translations, so the number of distinct starting ranks with $X<a_n\le2X$ is at least $X\exp(-G^{.99})$ for large $X$. All estimates were uniform in $h$.
+
+This completes the proof of Theorem~\ref{th:strong}. Every word occurs arbitrarily far out, including long strings of zeroes with the strict interior property \eqref{eq:word}. In particular if $dU(a)$ were integral for any positive integer $d$, every nonzero $\{2^nU(a)\}$ would be at least $1/d$. Taking $h=0$ and $2^r\ge d$ contradicts \eqref{eq:word}.
+
+\begin{claimbox}
+\textbf{Where the primes enter.} The late lower bound uses the two-factor test of Section~\ref{sec:lower}. Earlier, the factor $L_0$ in Section~\ref{sec:marks} is what makes a single successful group long enough to control the tail. Requiring each marked entry to be prime loses that factor. Both steps would need to be addressed for the original problem.
+\end{claimbox}
+
+\sect{Adding few semiprimes}\label{sec:edit}
+For $0<\eps<.005$ take just the primes and the required products of Theorem~\ref{th:strong}. In $(X,2X]$ such products lie in one class modulo $D(X)$ and have no prime factor through $X^\alpha$. An ordinary upper sieve in the progression gives $O_\alpha(X/G^{1+\eps})$ products. For example use an upper linear sieve on the odd primes with level $X^{1/3}$ and the single-residue error bound. The primes have relative density one in the resulting list.
+
+Here is a quantitative comparison for general increasing lists $a,b$ satisfying $a_n+b_n\ll(n+2)(\log(n+3))^A$ for fixed $A>0$. Match equal entries in order in their first $N$ terms. Write $e$ for the unmatched count in each list and $k$ for the number of runs of matches consecutive in both lists. Thus $k\le2e+1$. For a test $\psi$ on the circle of oscillation at most one and Lipschitz constant $L\ge1$, put
+\[
+        M_N(a)=\frac1N\sum_{i<N}\psi(2^i U(a)\bmod1).
+\]
+For a constant $C'$ depending only on the growth bound,
+\begin{equation}\label{eq:edits}
+ |M_N(a)-M_N(b)|\le\frac eN+
+   \frac kN\left(3+\log_2\left(1+\frac{C' L N(\log(N+3))^A}k\right)\right),
+\end{equation}
+where the last term vanishes for $k=0$.
+
+In particular, $e=o(N/\log\log N)$ suffices for agreement of every subsequential limiting orbit measure. In the progression example $e=O_\alpha(N/(\log N)^\eps)$, by dyadic summation up to the $N$-th prime. Thus normality of this series is equivalent to normality of the prime series.
+
+\sect{Why density one is insufficient}\label{sec:sparse}
+For \eqref{eq:edits} let $H_i=T_i-a_i\ge0$, and similarly for the second list. The recurrence gives
+\[
+   \sum_{i<N}H_i=T_N-T_0\ll N(\log(N+3))^A .
+\]
+At the end of a matched run with indices $i,j$, the difference between the two tails in absolute value is bounded by $H_i(a)+H_j(b)$. At $t$ steps back in the same run the difference is multiplied by $2^{-t}$. Hence the whole run costs at most
+\[
+ \sum_{t\ge0}\min(1,2^{-t}L(H_i(a)+H_j(b)))
+   \le3+\log_2(1+L(H_i(a)+H_j(b))).
+\]
+Sum over the distinct terminal ranks and use concavity. Pair the unmatched terms arbitrarily at cost at most $e$ to obtain \eqref{eq:edits}.
+
+Such comparisons concern average frequencies. The following observation shows directly how rare occurrences can arise from additions alone, without any assumption about the original digits.
+
+\begin{proposition}\label{prop:insert}
+For every function $B(x)\to\infty$ there is a set of products of two distinct primes with counting function at most $B(x)$ for all sufficiently large $x$, such that adjoining just this set to the primes gives a binary series containing every finite word infinitely often.
+\end{proposition}
+
+We will insert one product at a time. The key is to have many choices, in a single gap, with distinct residues modulo a growing power of two. No lower bound for the number of primes in a short interval is needed.
+
+\sect{Many choices in one gap}\label{sec:options}
+Write $J=\log G$, $l=\lfloor\log_2 J\rfloor$, and $Q=2^{l+1}$. In $(X,2X]$ consider $m=pq$ with $2G<p\le X^{.01}$ and $q$ prime. There are $\asymp XJ/G$ choices by the prime number theorem and Mertens' estimate. Split the dyad into cells of length at most $G$, and cut again at every prime. This gives $O(X/G)$ pieces, each contained in one prime gap.
+
+Count ordered pairs of choices in the same piece and residue modulo $Q$. The diagonal costs $O(XJ/G)$. For fixed difference $0<t\le G$ divisible by $Q$ the smaller factors $p,p'$ must be distinct. In the progression
+\[
+             m\equiv0\pmod p,\qquad m+t\equiv0\pmod{p'},
+\]
+the two quotients are integral linear functions. A dimension-two upper sieve gives at most
+\begin{equation}\label{eq:twosieve}
+  \ll \frac{X}{pp' G^2}\prod_{\substack{\ell\mid t\\\ell>2\ \mathrm{prime}}}
+                         \left(1+\frac1{\ell-2}\right)
+\end{equation}
+pairs. Indeed sieve the progression index using primes $\ell\le X^{.01}$ other than $2,p,p'$. Two residues are forbidden unless $\ell\mid t$, when just one is forbidden. Both quotients exceed the sifting limit. The dimension bound follows by comparison to the product with two residues at every odd prime. At level $X^{1/3}$ the ordinary errors total $\ll X^{1/3+o(1)}$ even with fixed divisor powers, negligible in \eqref{eq:twosieve}. This is the upper-bound sieve or the fundamental lemma with fixed sufficiently large level ratio \cite{fund}.
+
+\sect{Changing one entry}\label{sec:single}
+Summing \eqref{eq:twosieve} over $p,p'$ costs $O(J^2)$ in the reciprocal weights. Over $t=Qd\le G$ the last product sums to $O(G/Q)$ by expanding over odd squarefree divisors and using $\prod_{\ell>2}(1+1/(\ell(\ell-2)))<\infty$. Thus the pair count including the diagonal and both signs is $O(XJ/G)$. By Cauchy--Schwarz the number of occupied piece-residue pairs is $\gg XJ/G$. Some piece contains $\gg J$ distinct odd residues.
+
+Fix any earlier finite insertions and take $X$ sufficiently large beyond them. Vary just the added entry $m$ in this piece, at the same zero-based rank $j$ in each resulting list. We have $j\ge l$. For two choices $m,m'$ the values of $2^{j-l}U$ differ by exactly
+\[
+                             (m-m')/2^{l+1}.
+\]
+Thus the phases lie in a translate of the $2^{-l}$ grid with $\gg 2^l$ distinct points. The half-open binary intervals of length $2^{-l}$ containing these points are all distinct.
+
+Given a fixed word, append the bits $01$ to it and call the new length $d$. Among the $2^l$ strings, at most $2^l(1-2^{-d})^{\lfloor l/d\rfloor}=o(2^l)$ miss this extended word, by examining disjoint $d$-bit blocks. Choose an insertion for which it occurs. The last two bits give a positive margin from the endpoints of the interval for the original word.
+
+List all finite words with infinite repetition. Repeat the construction, taking each new scale so large that the earlier occurrences persist even under any later additions. This is possible because agreement through rank $N-1$ bounds the difference of the sums by $2^{-N}C(N)$ for lists containing the primes. At step $i$ require $B(x)\ge i$ for all $x\ge X$. The starts tend to infinity and the counting bound holds. This proves Proposition~\ref{prop:insert}.
+
+\clearpage\sect{Two finite checks}\label{sec:examples}
+The data in \texttt{tests/witnesses.csv} give 124 certificates using \eqref{eq:fold}, one for each word of lengths one through five on each of two increasing lists. The following two rows certify the word $00000$.
+\[
+\begin{array}{lrrrrrr}
+\toprule
+\text{list}&n&a_n&b&P_*&c&(k,l,m)\\
+\midrule
+\text{primes}&3542&33049&12&33181&33117&(2,5,60)\\
+\Omega\le2&11728&33106&10&33137&33121&(4,6,60)\\
+\bottomrule
+\end{array}
+\]
+The three displacement bounds are $(2,42,628)$ and $(4,26,210)$ respectively. In each case the error bound lies below $2^{b-7}$ as required for $r=5$.
+
+\begin{center}
+\includegraphics[width=\linewidth]{cells.pdf}
+\end{center}
+{\small Each column is a word in binary order. Its dot is the midpoint of the interval for that word. The line gives the certified symmetric uncertainty about that midpoint, with the full column height corresponding to the middle half of the interval.\par}
+
+The checker independently constructs both lists by counting prime power divisors. It tests all hypotheses of the folded criterion and also sums the entries with rational arithmetic through the last checkpoint, retaining a quadratic bound for every remaining term. Finite certificates on primes do not establish an unbounded sequence of lengths.
+
+\clearpage\sect{Formal scope and reproduction}\label{sec:lean}
+The ten Lean modules use Lean 4.33.1 with the pinned formal-conjectures checkout in \cite{origin}. Their only prerequisite from this research collection is \texttt{Remote.lean} in \texttt{window-sieve}. All use the namespace \texttt{Semi251}.
+
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.35\linewidth}>{\raggedright\arraybackslash}p{.60\linewidth}@{}}
+\toprule
+\textbf{Module}&\textbf{Verified implication}\\
+\midrule
+\texttt{DiscountTail} and \texttt{DiscountBlock}&Convergence, quadratic enclosure, recurrence, integer translation and the error of one band.\\[5pt]
+\texttt{ThreeBands} and \texttt{PivotDigit}&The three-band estimate and the interior word for a finite layout, with the full infinite tail.\\[5pt]
+\texttt{LayoutCriterion}&Lists containing all primes obey the growth condition. Unbounded zero layouts imply irrationality, including for the pinned prime statement.\\[5pt]
+\texttt{TenGroups} and \texttt{SignedSpread}&Selection by separate first and second moments, and the variance calculation for signed sums.\\[5pt]
+\texttt{RowSelection}&Selection of one row satisfying both continuation inequalities and two early group tests. A placement hypothesis gives the word.\\[5pt]
+\texttt{SingleInsertion} and \texttt{FoldedLayout}&The one-entry residue constraint and the alternative divisibility test used for examples.\\
+\bottomrule
+\end{tabular}
+
+The arithmetic estimates and their asymptotic application in Theorems 1 and 2 are paper arguments. The Lean file \texttt{LayoutCriterion.lean} takes an explicit hypothesis on the primes. No unconditional Lean proof of Problem 251 is asserted.
+
+In the finite selection lemma the group counts are normalized by their means. The upper second moment is five, the threshold is one fifth of the mean and the admissible expected cost of continuation failures is $1/50$. These constants work because the limit superior for the second moment is at most $1/.21<5$ and the continuation errors tend to zero.
+
+Run \texttt{tests/check-all.sh} for the constants and list examples. Run \texttt{lean/check-lean.sh} with the path to the pinned checkout for the formal implications. The accompanying README gives the complete commands.
+
+\clearpage
+\begin{thebibliography}{10}
+\small
+\setlength{\itemsep}{6pt}
+\bibitem{origin} \href{https://www.erdosproblems.com/251}{Erd\H os Problem 251} and \href{https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/251.lean#L34}{the pinned Lean statement}. The latter uses the sum $2U(p)$.
+\bibitem{ringer} \href{https://raw.githubusercontent.com/StefanRinger/erdos-251/d2c92e2795154b5410f6f534fb9037baed6bc6d5/paper/prime_gap_normality.tex}{Local gap statistics, telescoping, and normality}, Theorem 1.3 and Appendix A. The roughness exponent in that application tends to zero.
+\bibitem{bc} \href{https://arxiv.org/abs/1502.00769}{Trilinear forms with Kloosterman fractions}, Theorem 1. The proof here uses the three independent coefficient sequences in the stated bound.
+\bibitem{greaves} G. Greaves, \href{https://matwbn.icm.edu.pl/ksiazki/aa/aa47/aa4716.pdf}{The weighted linear sieve and Selberg's $\lambda^2$-method}, Acta Arithmetica 47 (1986), 71--96. We use Theorem 1 and the integral recursion on page 74.
+\bibitem{gall} \href{https://ramare-olivier.github.io/Maths/ChennaiLectures2010.pdf}{Local models and pseudo-caracters}, Chapter 11, Theorems 11.1--11.2. We omit the largest prime factor of the possible exceptional conductor.
+\bibitem{vah} \href{https://arxiv.org/abs/1309.2730}{A variant of the Bombieri--Vinogradov theorem with explicit constants and applications}, Theorem 1.2.
+\bibitem{fund} \href{https://terrytao.wordpress.com/2015/01/21/254a-notes-4-some-sieve-theory/}{254A, Notes 4, Some sieve theory}. Fundamental lemma and upper bounds for a fixed number of residue classes.
+\bibitem{remote} \href{https://github.com/lefttosolve2/open-math-agents/blob/37962a97cef7fa3fdce9d231af3486aebd2bb08e/reductions/Erdos251.erdos_251.R1.lean}{Reduction R1 of the prime series}. The reusable prime growth lemma and attribution are preserved in \texttt{Remote.lean}.
+\bibitem{density} signozian, \href{https://github.com/signozian/open-math-agents/tree/8f472a65814b93c1694517ce1ae959356d4894e9/research/erdos251/cluster-density}{Frequency of prescribed words in consecutive prime gaps}. Centered divisor profiles, harmonic sums, a one-prime transfer and an upper square at a second site.
+\end{thebibliography}
+\end{document}
