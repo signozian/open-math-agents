@@ -1,0 +1,891 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}\usepackage{needspace}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath,microtype,booktabs,array,xcolor,enumitem,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{14273B}
+\definecolor{accent}{HTML}{006862}
+\definecolor{graytext}{HTML}{516478}
+\definecolor{pale}{HTML}{EFF7F5}
+\hypersetup{linkcolor=accent,urlcolor=accent,citecolor=accent,pdftitle={Exact positions in prime windows},pdfauthor={signozian}}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\code}{\mathcal C}
+\newcommand{\wt}{\mathcal W}
+\newcommand{\Zn}{\mathcal Z}
+\newcommand{\Con}{\mathcal F}
+\newcommand{\Lone}{L^1}
+\newcommand{\amp}{\mathcal A}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\lem}[1]{\medskip\noindent{\sffamily\bfseries\color{accent}#1}\enspace}
+\newcommand{\lowV}{\mathcal V}
+\newcommand{\toinf}{\longrightarrow\infty}
+\newcommand{\Jj}{\mathcal J}
+\newcommand{\pmain}{\mathcal T}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{graytext}ERD\H OS 251 \quad / \quad NUMBER THEORY}
+\fancyhead[R]{\small\sffamily\color{graytext}RESEARCH NOTE \quad 26 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{graytext}signozian \quad\textbar\quad Exact positions in prime windows}
+\fancyfoot[R]{\small\sffamily\color{graytext}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\Large}{\thesection}{.65em}{}
+\titleformat{\subsection}{\color{accent}\sffamily\bfseries\large}{\thesubsection}{.7em}{}
+\titlespacing{\section}{0pt}{11pt}{6pt}
+\titlespacing{\subsection}{0pt}{9pt}{5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 1pt}
+\setlist{nosep,leftmargin=1.6em}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\SSS}{\mathfrak S}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\A}{\mathcal A}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\clubpenalty=10000
+\widowpenalty=10000
+\newcommand{\sect}[1]{\Needspace{8\baselineskip}\section{#1}}
+\newtcolorbox{claimbox}{colback=pale,colframe=accent,boxrule=0pt,leftrule=2pt,arc=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,before skip=6pt,after skip=6pt}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\para}[1]{\par\textbf{#1}\quad}
+\linespread{1.3}\raggedbottom
+\emergencystretch=1.4em
+\newcommand{\II}{\mathcal I}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\fr}[1]{\left\{#1\right\}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\eul}{\mathrm e}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\bits}{\operatorname{bits}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\defi}{\operatorname{def}}
+\newcommand{\gam}{\gamma_{\mathrm E}}
+\newcommand{\ps}{\mathcal P}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\spec}{\mathcal S}
+\newcommand{\low}{\mathcal L}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\Ew}{\mathbb E_w}
+\newcommand{\coef}{\mathcal B}
+\newcommand{\EL}{\mathbb E_{\!0}}
+\newcommand{\En}{\mathcal E}
+\newcommand{\rot}[1]{\mathrm e\left(#1\right)}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Cont}{\mathcal C}
+\newcommand{\Pd}{\mathbb P_N}
+\newcommand{\Md}{\mathbb M_N}
+\newcommand{\gapclock}{\mathcal D}
+\newcommand{\rough}{P^{-}}
+\newcommand{\IC}{\mathcal I}
+\newcommand{\detec}{\mathcal H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\bigO}{\mathcal O}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\sqfree}{\mathcal D}
+\newcommand{\gc}{\mathcal M}
+\begin{document}
+
+\newcommand{\Grp}{\mathcal J}
+\newcommand{\bhat}{\widehat}
+\newcommand{\mg}{\mathfrak m}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\cardF}{\mathcal L}
+\newcommand{\Lift}{\mathcal B}
+\newcommand{\prm}{\operatorname{Prime}}
+\newcommand{\dy}{\log_2}
+\newcommand{\parity}{\mathfrak a}
+\newcommand{\blk}{\mathcal I}
+\newcommand{\PH}{\mathcal P}
+\newcommand{\filt}{\mathcal W}
+
+{\color{ink}\sffamily\bfseries\fontsize{25}{29}\selectfont
+How many exact prime positions\\can a binary carry conceal?\par}
+\smallskip
+{\sffamily\color{graytext}signozian \enspace / \enspace Research on Erd\H os Problem 251\par}
+\medskip
+
+Let $G=\log X$ and $s=\floor{\dy G}$. In a window near $X$, suppose we know which small cells contain the first $m$ primes. We are also given all the integers in these cells surviving a sieve, about $s^a$ choices per prime. How many of the exact positions must we read together to detect a bounded integral carry through the whole window?
+
+\begin{claimbox}
+\textbf{Main result.} For every fixed $a>0$, the threshold for matching the joint observations of independent uniform choices from the lists is
+\[
+ \frac{q}{s}=\max\left\{\frac12,\,1-\frac{2c}{a}\right\}+o(1),
+ \qquad m=\lceil c s\dy s\rceil,\quad c>0.
+\]
+Below the threshold, a law supported entirely on compatible rows can reproduce all the observations exactly. Above it, a single sum of tests separates the two laws. For $m=6s$ the threshold is $1+o(1)$ in the same units.
+\end{claimbox}
+
+\begin{center}
+\includegraphics[width=.97\linewidth]{threshold.pdf}
+\end{center}
+
+The lists and occupied cells here come from genuine intervals of integers with positive probability. A replacement may be composite. The distribution of the true primes among their candidates remains the central question. We give a sufficient estimate for irrationality in Section~\ref{sec:emp}. Its arithmetic part is open.
+
+\clearpage
+\sect{The integer path}\label{sec:path}
+Index the primes by $p_0=2,p_1=3,\ldots$ and set
+\[
+ S=\sum_{n\ge0}\frac{p_n}{2^{n+1}},\qquad g_n=p_{n+1}-p_n,\qquad
+ R_n=\sum_{h\ge0}\frac{g_{n+h}}{2^{h+1}}.
+\]
+The prime number theorem gives convergence. The question in \cite{origin} is whether $S$ is irrational. The real series in the pinned Lean statement is $2S$. Telescoping gives
+\begin{equation}\label{eq:lift}
+ R_{n+1}=2R_n-g_n,\qquad R_n\equiv 2^n S\pmod 1.
+\end{equation}
+If $dS\in\mathbb Z$, then $dR_n$ is always an integer. A fixed positive integer $d$ need not be odd for the tests below.
+
+\para{Finite compatibility.}
+For an increasing row $x=(x_1,\ldots,x_m)$ of odd integers let $\Lift_d$ be the rows admitting real $r_j>0$ with
+\begin{equation}\label{eq:defB}
+ d r_j\in\mathbb Z,\qquad 2r_j=r_{j+1}+x_{j+1}-x_j\quad (j<m),
+ \qquad r_m\le G^3 .
+\end{equation}
+The integrality condition includes $j=m$. Our constructions below have $d=1$ and $r_m\le 2G$. We will also treat true primes without assuming the terminal bound in \eqref{eq:defB}.
+
+Write $x_j=b+2y_j$ with one common odd anchor $b<x_1$. Let
+\[
+ P=2^m,\quad B=2^s,\quad N=P/B,\qquad
+ D=\sum_{j=1}^m 2^{m-j}y_j \pmod P .
+\]
+Given $A_m=A$, run $A_{j-1}=(A_j+y_j)/2$ for $j=m,\ldots,1$. All $A_j$ are integral exactly when $D+A\equiv0\bmod P$. Indeed this tests the integrality of $A_0$, and $A_j=2A_{j-1}-y_j$. For $A>y_m$ we have positive even heights $r_j=A_j-y_j$. The inverse recursion gives \eqref{eq:defB} apart from the bound, which follows by choosing $A$ just above the largest allowed $y_m$.
+
+\clearpage
+\sect{A precise observation experiment}\label{sec:exp}
+Unless indicated, logarithms are natural. Fix $a>0$, $c\ge0$, and a positive integer $d$. For large integer $X$ take
+\begin{align*}
+ m&=\begin{cases}6s& (c=0),\\ \lceil c s\dy s\rceil &(c>0),\end{cases}
+ &H&=\lceil 8Gm\rceil,\\
+ h&=G/s^5,\quad J=\lceil H/h\rceil,
+ & U&=X^{1/s^{a+5}}.
+\end{align*}
+Take $v$ uniform among integers $X<v\le 2X$. Split the offsets $1,\ldots,H$ into $J$ consecutive cells of sizes $\floor{H/J}$ or $\lceil H/J\rceil$ by a fixed rule. Use the first $m$ primes in $(v,v+H]$. We require that these exist and that each is alone in its cell, including the last one.
+
+\para{The record.}
+Give the observer the ordered indices of these $m$ cells and the complete lists of offsets in them for which $v+i$ has no prime divisor up to $U$. Parity is visible from these lists. One can use actual values $x_j=v+i_j$ and take $b$ to be $v$ or $v-1$, whichever is odd. Every statistic below is computable from offsets, the record and the specified inspections. A common translation leaves all gap folds unchanged.
+
+\para{The reference measure.}
+Given a record, let $\mu$ choose one member from each of the $m$ lists independently and uniformly. Let $V_q$ be the real linear span of functions reading at most $q$ of those positions. The choice of indices and the function may depend on the record. For example, the sum of two functions of disjoint $q$-sets belongs to $V_q$ even if its evaluation reads $2q$ distinct positions.
+
+A law $\nu$ matches $\mu$ on $V_q$ exactly when its full marginals on every set of at most $q$ coordinates agree with those of $\mu$. This also suffices for any adaptive rule making at most $q$ queries, by expanding in the leaves of its decision tree.
+
+The reference measure describes a comparison. The actual primes have a further selection law which we do not assume to be uniform.
+
+\clearpage
+\sect{Sharp threshold on actual lists}\label{sec:main}
+
+\begin{theorem}\label{th:threshold}
+Put $\beta=\max(1/2,1-2c/a)$. Fix $0<\eps<1/4$. There are observable good records occurring with probability bounded below independently of $X$. Among windows meeting the count and singleton requirements of Section~\ref{sec:exp}, all but a set of probability $o(1)$ have good records. On every such record the following conclusions hold for large $X$.
+\begin{enumerate}[label=(\roman*),itemsep=6pt]
+\item If $q\le(\beta-\eps)s$, then for \emph{each} interval $I$ of $B$ consecutive residues modulo $P$ there is a probability law $\nu_I$ matching $\mu$ on $V_q$, with density
+\[
+ \frac{d\nu_I}{d\mu}=(1+O(\exp(-\eta s\log s)))\, N\1_{D\in I}
+\]
+pointwise for some $\eta>0$. One can choose $I$ so that every row in its support has positive even heights and $r_m\le2G$.
+\item If $q\ge(\beta+\eps)s$, no probability law supported on $\Lift_d$ matches $\mu$ on $V_q$. One can use a bounded real function in $V_q$ with a positive difference between its mean under $\mu$ and its supremum on $\Lift_d$. At $c=0$ this difference can be an absolute constant.
+\end{enumerate}
+\end{theorem}
+
+In (i) choose the interval of possible values of $A$ to start one above the maximum allowed $y_m$, and take $I$ to be its negative. Its spread contributes at most $B$ to $r_m$, and the cell contributes $O(h)$.
+
+For $c>0$ a test in (ii) can be made with separation at least
+\[
+ \exp\big(-(a\rho/2+o(1))s\log s\big),
+ \qquad \max(0,1-q/s)<\rho<\min(1/2,2c/a),
+\]
+where $\rho$ is any fixed choice separated from both endpoints. The test is a sum of terms whose supremum norms have bounded total. Section~\ref{sec:emp} states the missing empirical comparison with the true primes.
+
+\clearpage
+\sect{How the change of threshold arises}
+
+The scale $s$ appears because a terminal interval of length comparable with $G$ covers about $2^s$ consecutive residues of the fold. A nontrivial character contributing to that interval has at least $s-o(s)$ consecutive ranks at which its frequency is far from a small odd rational. Each of these ranks typically costs a factor $s^{-a/2+o(1)}$ in its average.
+
+\para{Why half is always available.}
+If we prescribe $2q$ coordinates and $2q$ stays below $s$ by a fixed fraction, enough cancellation survives for a marginal argument. Section~\ref{sec:half} turns this into an exact probability law. The number of characters that need consideration can be bounded in terms of their minor frequencies.
+
+\para{Why short rows allow more.}
+For the higher orders, group the positions by rank modulo $s-o(s)$. Project onto sums of functions of $q$ groups, and modulate the projection at successive frequencies. Whenever one group is averaged twice a character overlap is paid. A sequence of filters will isolate one frequency at a time with total cost about $N$ per new node. The net gain per step on the dual error is governed by
+\[
+                N\,s^{-a(s-q)/2+o(s)} .
+\]
+Its logarithm divided by $s\log s$ differs from $c-(a/2)(1-q/s)$ by $o(1)$. Its sign changes on the sloping part of the graph.
+
+\para{Why more observations suffice.}
+The entire phase of the row is close to one on any bounded integral lift. Split its factors into two products. A large mean for the shorter product supplies a signal. On a lift the products nearly agree after conjugating one of them. A weighted subset expansion makes the remote tail inexpensive in the number of positions per summand.
+
+\para{Scope.}
+An observation count depends on the information given freely. For a test using only counts and one folded residue see \cite{cantor}. The results in \cite{history} use other tests and a different reference process. The present law permits membership in any of the supplied lists, including composites. It places a constraint on attempts to prove irrationality from only a limited collection of position statistics.
+
+\clearpage
+\sect{Arithmetic conditions on the lists}\label{sec:good}
+Write $V(z)=\prod_{p\le z}(1-1/p)$, and let
+\[
+ \lambda=hV(U)\sim e^{-\gam}s^a,\quad
+ L=s-\lceil\sqrt s\rceil,\quad u_0=\lceil s/\sqrt{\log s}\rceil .
+\]
+Here $\gam$ is Euler's constant, and we use Mertens' theorem \cite{mertens}. A frequency $\alpha\in\RR/\mathbb Z$ is \emph{major} if
+\[
+ \dist(\alpha,b'/q')\le e^{s^{.45}}/G
+ \quad\text{for some odd }q'\le e^{s^{.4}}\text{ and some }b'\in\mathbb Z.
+\]
+Otherwise it is minor. Every reduced dyadic with denominator between $2$ and $2^L$ is minor, by the separation of distinct fractions.
+
+Write $e(t)=\exp(2\pi\mathrm i t)$. For each of the $m$ lists of half-positions $\mathcal Y_j$ set
+\[
+ M_j=\card{\mathcal Y_j},\qquad
+ \phi_j(\alpha)=M_j^{-1}\sum_{y\in\mathcal Y_j} e(\alpha y).
+\]
+Our good records satisfy the size condition $\lambda/2\le M_j\le 2\lambda$, and the following two properties.
+\begin{enumerate}[label=(\alph*),itemsep=6pt]
+\item For each $0\le u<P$, at fewer than $u_0$ indices $j$ is $u/2^j$ minor and
+\[
+                 |\phi_j(u/2^j)|>\log s/\sqrt\lambda .
+\]
+\item Put $b_*=\lceil(\dy s)^2\rceil$ and $R_*=2^{\floor{b_*/2}}$. For $b_*\le l\le s-b_*$ and every list there is no off-diagonal relation
+\begin{equation}\label{eq:off}
+ \dist\left(\frac{d\sum_{\nu=1}^k c_\nu y_\nu}{2^{l-1}},\mathbb Z\right)
+               < R_*^{-1/2}
+\end{equation}
+among $1\le k\le4$ distinct elements of that list with $c_\nu\in\{\pm1,\pm2\}$. This includes all nonempty differences after cancelling matching terms in second and fourth moments.
+\end{enumerate}
+The tests of goodness use the record alone. We prove them simultaneously for the prescribed ranks without assuming any independence of the cells which the actual primes occupy.
+
+\clearpage
+\sect{Enough real windows}\label{sec:enough}
+We give details of the sieve normalization as it will also be useful in Section~\ref{sec:entropy}. For finitely many primes take hit events $Y_p$ specifying $\nu_p$ residue classes, $0<\gamma_p=\nu_p/p<1$. For independent uniform residues write $Y_e=\prod_{p\mid e}\1_{Y_p}$ for squarefree $e$ composed of the selected primes. With
+\[
+ b_p=\frac{\gamma_p}{1-\gamma_p},\qquad b_e=\prod_{p\mid e}b_p,
+ \quad Z=\sum_{e\le D_0} b_e,
+\]
+there is a square
+$\Psi=(\sum_{e\le D_0}\ell_e Y_e)^2$ of mean $1/Z$, equal to one on avoidance, with $|\ell_e|\le1$.
+
+Indeed, set $\gamma_e=\prod_{p\mid e}\gamma_p$ and
+$u_r=\sum_{r\mid e}\ell_e\gamma_e$. Expanding $\gamma_{[e,f]}$ by divisors of $(e,f)$ gives mean $\sum_r u_r^2/b_r$. Take $u_r=\mu_{\rm M}(r)b_r/Z$ with $\mu_{\rm M}$ the M\"obius function. Inversion gives $\ell_1=1$ and
+\[
+ |\ell_e|=\frac{\prod_{p\mid e}(1-\gamma_p)^{-1}}{Z}
+                \sum_{\substack{f\le D_0/e\\(e,f)=1}} b_f \le 1 ,
+\]
+since multiplying such $f$ by any divisor of $e$ stays within the sum for $Z$.
+
+\para{Pair bound.}
+For two sites at distance $r\le H$ use primes $2<p\le z=X^{1/64}$ not dividing $r$, with $\nu_p=2$ and $D_0=X^{1/4}$. Under the unrestricted product of the $b_e$ weights normalized to mass one, the mean of $\log e$ is $2\log z+O(1)$ or smaller. Thus at least half the mass lies at $e\le D_0$. Counting each congruence on the physical interval incurs total error at most $X^{-1}(\sum_{e\le D_0}2^{\omega(e)})^2\ll X^{-1/2}G^2$ in probability. Mertens' theorem gives the upper bound
+\begin{equation}\label{eq:pair}
+       \frac{C}{G^2}\prod_{\substack{p\mid r\\p>2}}(1-2/p)^{-1}.
+\end{equation}
+
+\clearpage
+The product in \eqref{eq:pair} has bounded average on any initial segment by expanding it over divisors and using convergence of $\prod_{p>2}(1+2/(p(p-2)))$. The number of primes in the entire interval has mean $(8+o(1))m$ by the prime number theorem and second moment $O(m^2)$ by \eqref{eq:pair}. Cauchy--Schwarz gives probability bounded below of at least $m$ marks. The expected number of pairs in one cell, summed over cells, is $O(Hh/G^2)=o(1)$.
+
+\sect{Moving small lists from residues to integers}\label{sec:transfer}
+In the complete experiment choose independent uniform residues for $v$ at all primes up to $U$. We will compare distributions of the surviving offsets in prescribed cells. A joint comparison of \emph{all} cells is unnecessary.
+
+\begin{lemma}\label{lem:transfer}
+In any fixed union of at most $s$ cells, the set of all surviving offsets through $U$ has total variation distance at most
+\[
+             \exp(-\Omega(s^{a+2}\log s))
+\]
+between physical translations and complete residues.
+\end{lemma}
+
+\para{Joint inclusion.}
+For a fixed set of at most $K=\lceil s^{a+2}\rceil$ offsets compare the probability that all survive. Expose primes up to $G^{1/4}$ exactly. If some prime hits every residue the probability is zero in both laws. Group larger primes in bands
+\[
+ U^{2^{-j-1}}<p\le U^{2^{-j}},\qquad j=0,1,\ldots ,
+\]
+trimming the final band. The sum of the hit probabilities in a band is $O(K)$ by Mertens' estimates, and each probability is at most $K/G^{1/4}=o(1)$. The band avoidance probability is at least $\exp(-O(K))$.
+
+Use the even Bonferroni upper polynomial in each band, at the first even order $r_j\ge s^{a+3}+j$. Subtract the sum of products replacing one factor by the difference of that upper polynomial and the previous odd lower polynomial. This gives a lower bound by telescoping, since the uppers are nonnegative. In the complete law the difference in band $j$ has mean at most $(C K)^{r_j}/r_j!$.
+
+\clearpage
+After division by the exact avoidance probabilities, summing the relative errors and multiplying the upper bounds costs only
+$\exp(-\Omega(s^{a+3}\log s))$ in relative error. Over the physical interval each congruence has absolute counting error at most $1/X$ in probability. The logarithm of the modulus of a polynomial term is
+\[
+ O\left(G^{1/4}+\sum_j r_j 2^{-j}\log U\right)=O(G/s^2).
+\]
+The total number of selected primes above $G^{1/4}$ per term is polynomial in $s$ because there are $O(s)$ bands. Hence the extra cost of assigning one of the prescribed offsets per selected prime, and of choosing a correction band, is $\exp(s^{O(1)})$. The modulus fixes the selected primes. Even enumerating all early residues, the total absolute counting error is $X^{-1+o(1)}$. In the nonzero case the complete probability is at least $\exp(-O(G^{1/4}+Ks))$, enough for the same relative comparison.
+
+\para{A factorial bound.}
+For the number $M$ of survivors in the indicated cells in the complete law,
+\begin{equation}\label{eq:mom}
+   \EE\binom{M}{l}\le\frac{(C s\lambda)^l}{l!},\qquad l\le K .
+\end{equation}
+First expose primes to $w=\exp(s^{.2})$. In every cell, uniformly in the residues, there are at most $2hV(w)$ survivors. To see this, use the adjacent even and odd truncations near $s^{.15}$. The factorial remainder in the formal density is at most
+$(C\log s)^{\floor{s^{.15}}}/\floor{s^{.15}}!$. Rounding each product count costs one, with at most $\exp(O(s^{.35}))$ terms, negligible compared with $hV(w)$.
+
+Above $w$, compare the joint survival of $l$ distinct labels with independent survival. At primes without collisions, $1-l/p\le(1-1/p)^l$. Each pair of offsets has $O(\log H)$ prime divisors of its difference. Thus the logarithmic excess, summed over all larger primes that identify a pair, is $O(l^2\log H/w)=o(1)$, since a loss of one distinct residue costs $O(1/p)$. This proves \eqref{eq:mom}. The bound for the $K$-th moment also transfers to integers by joint inclusion.
+
+\clearpage
+\para{From inclusions to sets.}
+For each proposed exact set of size below $K$, apply the two adjacent inclusion--exclusion bounds to the other offsets, stopping at total sizes $K-1,K$. When summing errors, a set of $l$ required survivors occurs at most $2^l$ times. Thus the total accumulated relative-comparison error, now on an absolute scale, is at most
+\[
+ \exp(-\Omega(s^{a+3}\log s))\sum_{l<K}2^l(C s\lambda)^l/l!
+           \le \exp(-\Omega(s^{a+3}\log s)).
+\]
+The last term and the cost of discarding records of size at least $K$ are both bounded by a constant times $(2C s\lambda)^K/K!$. This proves Lemma~\ref{lem:transfer}.
+
+\sect{Small character averages on many lists}\label{sec:minor}
+We next work in the complete experiment. With parity fixed, describe each cell on its half-lattice $y$. Sieve by the remaining odd primes up to $w$ as before. For every minor $\alpha$, summing $e(\alpha y)$ along a progression of odd step $r\le\exp(O(s^{.35}))$ costs at most
+\[
+           \min(h,1/\dist(r\alpha,\mathbb Z))\le G\exp(-s^{.45}).
+\]
+Indeed $\alpha$ is far from all rationals with denominator $r$. The truncated sieve has $\exp(O(s^{.35}))$ terms. For a complex sum the error is bounded by the total difference between the two truncations of the count. Therefore all normalized minor means through $w$ are at most $s^{-D_1}$ for every fixed $D_1$, for sufficiently large $s$. The counts themselves are $(1+o(1))h V(w)$.
+
+Continue to prime $H$. Given the initial residues, changing one further residue changes a count or a real or imaginary sum on a cell by at most $C(h/p+1)$. The sum of squares of these bounds is $O(h^2/w+H)$. Conditional expectations are obtained by multiplying by $V(H)/V(w)$. The bounded differences inequality gives simultaneous sizes $(1+o(1))hV(H)$ and minor means at most $s^{-D_1}$ through $H$, outside probability $\exp(-\exp(\Omega(s^{.2})))$. We used a fixed larger exponent at the preceding stage and took a union over at most $mP$ frequencies per cell.
+
+\clearpage
+\para{List sizes.}
+Every prime above $H$ sees distinct labels. Conditional on the pools at $H$, the count in each cell through $H^4$ has variance at most its mean, because two sites have survival probability at most the product of the individual probabilities. That mean is of order $h/\log H$. Chebyshev's inequality gives simultaneous relative error $o(1)$ with probability tending to one, even after a polynomial union.
+
+Above $H^4$ we can couple the hits on the entire row at $p$ to independent Bernoulli hits of probability $1/p$ per label at total variation cost $O(H^2/p^2)$. Compare zero hits and one hit, bounding multiple hits by the second factorial moment. Summing costs gives $O(H^{-2})$. The resulting independent thinnings to $U$ yield the required size bounds, with an extra probability loss of at most $2J\exp(-\Omega(\lambda))$. This part of the argument needs only a polynomial union and transfers by Lemma~\ref{lem:transfer} applied to single cells.
+
+\para{Simultaneous exceptions.}
+For the much larger union over frequencies use exact exchangeability above $H$. Once the pools through $H$ and the sizes through $U$ are given, the latter lists are independent uniform subsets of the respective pools. This follows by independent permutations within the pools, since every later prime treats all remaining labels identically.
+
+In a prescribed set of $u_0$ cells, with sizes in the required range, the probability that all of the specified minor means are bad is at most
+\[
+       \exp(-\Omega(u_0\log^2 s))+\exp(-\exp(\Omega(s^{.2}))).
+\]
+Here one applies the sampling inequality without replacement \cite{hoeff} to both components in each cell, using $D_1>a+2$ above. Transfer the joint event including the size restrictions by Lemma~\ref{lem:transfer}. There are at most $P(mJ)^{u_0}=\exp(O(s\log s))$ choices of frequency, ranks and cells. The total loss is $o(1)$. We have proved property (a) of Section~\ref{sec:good}, uniformly for every increasing assignment of cells to ranks. The weaker coupling error for the size calculation never enters this exponential union.
+
+\clearpage
+\sect{A common multiplier for many ranks}\label{sec:multi}
+For any fixed $k\le4$ distinct offsets, the probability that all survive is at most $G^{-k}s^{O(1)}$. In the complete law simply ignore primes through $H$ and use the independent upper bound for the $k$ labels at every larger prime. The joint inclusion calculation transfers this upper bound.
+
+For each proposed relation \eqref{eq:off}, work on either parity lattice. After fixing all but the last of its entries, the last entry has at most a proportion
+\[
+            O_d\big(R_*^{-1/2}+2^{-l}+2^l/h\big)
+\]
+of possible values, by counting over periods of length $2^{l-1}$. This is smaller than any fixed reciprocal power of $s$. Multiply by $O(h^k)$ and by the joint survival bound, then sum over cells, exponents and coefficient choices. We obtain property (b) with probability $1-o(1)$. Together with Section~\ref{sec:enough} this proves the assertion on prevalence of good records.
+
+\para{Consequence for a fixed record.}
+Take $w$ uniformly over positive odd integers at most $R_*$. For every list and each $l$ in the bulk $[b_*,s-b_*]$, write
+\[
+                  Z=M_j|\phi_j(dw/2^l)|^2.
+\]
+Then uniformly over these pairs of indices
+\begin{equation}\label{eq:aux}
+            \EE_w Z=1+o(1),\qquad
+            \EE_w Z^2=2-1/M_j+o(1).
+\end{equation}
+The diagonal terms give respectively $M_j$ and $2M_j^2-M_j$ before normalization. After any common terms have been cancelled, the geometric sum over odd $w$ costs $O(R_*^{-1/2})$ in the mean by \eqref{eq:off}. Even after all off-diagonal tuples are summed this is negligible.
+
+Apply Cauchy--Schwarz using the uniform law of a bulk rank $l$ and $w$ together, taking list $j=l+1$. The chance of $Z\ge1/\log^2 s$ is at least $(\EE Z-1/\log^2s)^2/\EE Z^2\ge1/2-o(1)$. Thus a single odd $w$ gives $|\phi_{l+1}(dw/2^l)|\ge s^{-a/2-o(1)}$ on at least $(1/2-o(1))s$ ranks.
+
+\clearpage
+\sect{The marginal correction}\label{sec:correct}
+From now through Section~\ref{sec:dual} all estimates are uniform on good records. Write $\EE$ for expectation under $\mu$. Fix a prescribed interval $I$ and set
+\[
+             h_0=N\1_{D\in I},\qquad n_*=s\log s,\qquad
+             \log N=c n_*+o(n_*).
+\]
+Here $h_0$ has mean one for a uniform cyclic argument, and its expectation under $\mu$ may differ from one.
+
+\begin{lemma}\label{lem:dual}
+Let $V$ be a real vector space of functions on a finite probability space, containing the constants. If $h_0\ge0$ and
+\begin{equation}\label{eq:correct}
+ |\EE[(1-h_0)f]|\le \delta \EE[h_0 |f|]\qquad(f\in V)
+\end{equation}
+for some $\delta<1$, there is a probability density $h_0(1+z)$ matching the original expectations on $V$ with $|z|\le\delta$.
+\end{lemma}
+
+\begin{proof}
+We may take $\delta\ge0$. The linear functional on the left before taking absolute values extends to all real functions dominated by $\delta\EE[h_0|f|]$, by the real Hahn--Banach theorem. Evaluation on the point masses gives its form $\EE[h_0 z f]$, since its coefficient at each point has absolute value at most $\delta$ times the mass there under $h_0\mu$. Add back the $h_0$ part and test the constant function one.
+\end{proof}
+
+\para{Coordinate projection.}
+For any product of $b$ coordinates let $E_j$ average coordinate $j$ alone. The orthogonal projection onto sums of functions of at most $q$ coordinates in the complex space $L^2(\mu)$ is
+\begin{equation}\label{eq:proj}
+ \Pi=\sum_{\substack{A\subseteq[1,b]\\|A|\le q}}
+           \prod_{j\in A}(1-E_j)\prod_{j\notin A}E_j.
+\end{equation}
+Indeed these are the orthogonal summands of the expansion of the identity into constants and mean-zero functions at each site. The expansion in averages and identities has total absolute coefficient sum at most $\sum_{i\le q}2^i\binom bi$. Each term averages at least $b-q$ coordinates.
+
+\clearpage
+\sect{Matching half the positions}\label{sec:half}
+Assume $q\le(1/2-\eps)s$. Use $b=m$ in \eqref{eq:proj}. Then the coefficient bound is $\exp(O(s\log\log s))=\exp(o(n_*))$. We show that after fixing any $2q$ positions,
+\begin{equation}\label{eq:mix2}
+          |\EE[h_0-1\mid\text{fixed values}]|
+                    \le\exp(-\Omega(n_*)).
+\end{equation}
+
+On $\mathbb Z/P\mathbb Z$ write the Fourier expansion of the interval function as $\sum_t \widehat h_0(t)e(tD/P)$. Its coefficients have modulus at most one, with constant term one. Every contributing $t\ne0$ has $v_2(t)<m-s$ by summing the geometric progression of length $B$. Hence the $L$ indices starting at $v_2(t)+1$ have minor frequencies $t/2^j$.
+
+\para{Counting by digits.}
+If $l$ of the $m$ indices are minor, there are at most $2^l\binom ml$ possible $t$. Read the digits from the least significant end. Given the first $j-1$ digits, the two choices for $t/2^j\bmod 1$ differ by a half. They cannot both be major, since a difference of two small odd-denominator rationals is at distance at least $\tfrac12 e^{-2s^{.4}}$ from $1/2$ modulo one. Specify the minor indices and their digits. At every other index there is at most one choice.
+
+The conditional Fourier term factors over the unfixed positions. Thus the left side of \eqref{eq:mix2} is bounded by
+\[
+       \sum_{l=L}^m 2^l\binom ml
+                  \left(\frac{\log s}{\sqrt\lambda}\right)^{l-2q-u_0}.
+\]
+Here $l-2q-u_0\gg_\eps l$, and $\log(2em/l)=O(\log\log s)$ throughout. This proves \eqref{eq:mix2} for every $a>0$.
+
+\para{Inverting a finite operator.}
+On the range of $\Pi$ let $A f=\Pi((h_0-1)f)$. Write $f=\Pi f$ and expand both projections in averages. Each summand fixes at most $q$ coordinates outside and reads at most $q$ inside. Condition on their union and apply \eqref{eq:mix2}. The squared coefficient bound costs $\exp(o(n_*))$. Thus $\norm A_{\infty\to\infty}\le\exp(-\Omega(n_*))$.
+
+\clearpage
+Taking $z=(1+A)^{-1}1=1+O(\exp(-\Omega(n_*)))$ by a convergent geometric series gives $\Pi(h_0 z)=1$. Everything here preserves real functions. The density $h_0z$ has the required properties.
+
+\sect{When more than half can be matched}\label{sec:groups}
+Assume now
+\[
+        c < \frac a2(1-q/s)
+\]
+with a fixed strict margin. In particular $q<L$ for large $s$. Group ranks by their residue modulo $L$. Regard each of the $L$ groups as a single coordinate in \eqref{eq:proj}. These are still independent. We will preserve all tests on $q$ whole groups at once. Denote the complex range of this projection by $V$.
+
+Let $U_t$ denote multiplication by $e(tD/P)$ and $\Pi_t=U_t\Pi U_{-t}$. The modulation factors across the groups. Locally the average $E_j$ is changed into projection onto a unit-modulus function $\chi_{t,j}$,
+\[
+               f\longmapsto \chi_{t,j}\EE_j[\overline{\chi_{t,j}}f].
+\]
+This has norm one on both $L^1$ and $L^\infty$. Between two successive projections at a group the cost is the modulus of the inner product of their two characters. The characters of a whole group factor further over its ranks.
+
+\para{Usable differences.}
+For every nonzero difference $t$ with $v_2(t)+L\le m$ the ranks
+\[
+               v_2(t)+1,\ldots,v_2(t)+L
+\]
+visit every group exactly once. All these local frequencies are nonintegral dyadics with denominator at most $2^L$. From property (a), all but $o(s)$ groups have overlap at most
+\[
+                 \log s/\sqrt\lambda=s^{-a/2+o(1)}.
+\]
+We will apply this to finitely many pairs of frequencies at a time. The estimates are uniform in those pairs. The norm cost of all projection coefficients in one expansion is at most $3^L=\exp(o(n_*))$.
+
+\clearpage
+\sect{Two bounds for products of projections}\label{sec:product}
+Fix a positive integer $K_0$ which can be chosen large in terms of the strict margin. A list $S'=(0,u_2,\ldots,u_l)$ consists of distinct frequencies, $1\le l\le K_0$, with each new node within $Ns^8$ of the preceding one in cyclic distance. Lift the frequencies successively to integers. The diameter is at most $K_0 N s^8<2^{m-L}$ for large $s$, so every pairwise difference is usable. Write $i$ for the last node and put
+\[
+        Q_{S'}=\Pi_0\Pi_{u_2}\cdots\Pi_i,\qquad r=L-q.
+\]
+At length one this means just $\Pi_0$. We have
+\begin{equation}\label{eq:operator}
+ \norm{Q_{S'}}_{1\to1}
+       \le \exp\left(-\tfrac a2 (lr-L)_+\log s+o(n_*)\right).
+\end{equation}
+Indeed any tensor summand averages at least $r$ groups in each projection. The first use of a group is free. Every subsequent use costs the overlap with the preceding projection in that group, regardless of intervening identities. At least $(lr-L)_+$ such pairs occur. The union of exceptional groups over the bounded number of pairs costs $o(s)$ incidences, even counting repetitions. Tensor norms multiply as upper bounds by successive integration. The total coefficient cost is $\exp(O_{K_0}(s))$.
+
+\para{An incoming character.}
+For a contributing nonzero frequency $t$ of $h_0$, let $\eta=1$ if some node $u$ of $S'$ satisfies $u\equiv t\bmod 2^{m-L+1}$, and zero otherwise. There can be at most one such node. It cannot be zero. We claim
+\begin{equation}\label{eq:dualproduct}
+ \norm{Q_{S'}^*U_t1}_\infty
+       \le \exp\left(-\tfrac a2(l-\eta) r\log s+o(n_*)\right).
+\end{equation}
+In the adjoint product the action starts at node zero. At each averaging incidence the incoming character in the group is at frequency $t$ or at a previous node. Even the first average supplies an overlap, except that we discard all incidences at the possible exceptional node. Every other difference is usable. The preceding argument gives \eqref{eq:dualproduct}. For any $S'$ only $O_{K_0}(2^L)$ frequencies $t$ have $\eta=1$.
+
+\clearpage
+\sect{A filter with prescribed zeros}\label{sec:filter}
+We describe the step which controls the cost of a new frequency. For a lifted list as in Section~\ref{sec:product} put
+\[
+          A_i(S')=\prod_{j\in S',\,j\ne i}\frac{|i-j|}{N},
+\]
+with the empty product equal to one. Take a nonnegative function $g$ on the cyclic group, supported in the central half of $I$, of mean one and maximum at most $8N$, with
+\[
+            \sum_{|u|>Ns^8}|\widehat g(u)|\le\exp(-\Omega(s^2)).
+\]
+All absolute values of cyclic frequencies use least representatives. For example take the sum of a uniform variable on $B/8$ consecutive integers and $s^2$ independent uniform variables on $\floor{B/(16s^2)}$ consecutive integers each. Center the resulting support and multiply the probabilities by $P$. Beyond the cutoff each of the short geometric sums has normalized modulus $O(s^{-6})$, and $P=\exp(O(s\log s))$.
+
+Let $h_*=\floor{B/(100 K_0 s^8)}$. Define a filter $w_{S',i}$ by its Fourier coefficients
+\begin{equation}\label{eq:filter}
+ \widehat w_{S',i}(u)=
+ \widehat g(u-i)
+ \prod_{j\in S',\,j\ne i}
+       \frac{e((u-j)h_*/P)-1}{e((i-j)h_*/P)-1}.
+\end{equation}
+This has value one at $i$ and zero at every other node. Each factor in frequency corresponds in physical space to a linear combination of the identity and translation by $h_*$. Starting with the modulation of $g$ by $i$, all the shifts remain in $I$.
+
+For fixed $K_0$, write $s^{O(1)}$ for an arbitrary polynomial loss, uniform in the nodes. The denominators in \eqref{eq:filter} have modulus $\gg |i-j|/(N K_0 s^8)$ since their phases are small. Consequently
+\begin{align}
+ |w_{S',i}| &\le \frac{s^{O(1)}}{A_i(S')}\,h_0,\label{eq:physical}\\
+ \sum_{|u-i|>Ns^8}|\widehat w_{S',i}(u)|
+       &\le \frac{\exp(-\Omega(s^2))}{A_i(S')}.\label{eq:far}
+\end{align}
+In \eqref{eq:physical} both functions are evaluated on the same cyclic argument.
+
+\clearpage
+For $u\notin S'$ with $|u-i|\le Ns^8$, append the lift of $u$ to form $S''$. Using $|e(x)-1|\le 2\pi|x|$ on each numerator yields
+\begin{equation}\label{eq:branch}
+ \frac{|\widehat w_{S',i}(u)|}{A_u(S'')}
+            \le \frac{s^{O(1)}}{A_i(S')}\frac{N}{|u-i|}.
+\end{equation}
+All spacings to the older nodes cancel. Only the new spacing remains. In particular its reciprocal has a harmonic sum as $u$ varies. This cancellation is the reason the transition in Theorem~\ref{th:threshold} has coefficient $2/a$.
+
+\sect{A reverse inequality on the interval}\label{sec:reverse}
+Fix $f\in V$ and set $v_u=U_u f=\Pi_u v_u$. At any list the filter gives the exact identity
+\begin{equation}\label{eq:rec}
+ Q_{S'} v_i =
+ Q_{S'}(w_{S',i}(D)f)
+  -\sum_{u\notin S'}\widehat w_{S',i}(u)Q_{S'}v_u.
+\end{equation}
+For a nearby new $u$, the last vector equals $Q_{S''}v_u$. This is an insertion on the right, so no commutation of projections is assumed.
+
+Begin at the list $(0)$, for which the left side is $f$. Expand \eqref{eq:rec} at every list of length below $K_0$, retaining the first term and stopping at far jumps. At depth $K_0$ retain the left side. Let $b(S')$ be the product of the absolute values of the coefficients on the route to $S'$, starting at one. By \eqref{eq:branch} and $\sum_{h=1}^{\floor{Ns^8}}1/h=O(\log P)$ we have
+\begin{equation}\label{eq:sumweight}
+      \sum_{\operatorname{length}(S')=l}\frac{b(S')}{A_i(S')}
+               \le (s^{O(1)}N)^{l-1}.
+\end{equation}
+The sum already includes every branch. In particular we never additionally multiply this bound by the number of frequencies. A far jump contributes in total $\exp(-\Omega(s^2))\norm f_1$ by \eqref{eq:far}, \eqref{eq:sumweight} and the crude projection norm bound. This holds for every fixed $K_0$.
+
+\clearpage
+Write $\sigma=(a/2)(1-q/s)-c$, bounded below by a fixed $\sigma_0>0$. At length $l$ the total $L^1$ cost of the first terms of \eqref{eq:rec} is at most $\EE[h_0 |f|]$ times
+\begin{equation}\label{eq:combine}
+ \exp\left(\left((l-1)c-\tfrac a2(l(1-q/s)-1)_+ +o(1)\right)n_*\right)
+\end{equation}
+by \eqref{eq:operator}, \eqref{eq:physical} and \eqref{eq:sumweight}. The same multiplier bounds the terminal contribution relative to $\norm f_1$ at $l=K_0$, since $A_i(S')\le s^{O(1)}$. The coefficient of $n_*$ is at most $a/2-c-l\sigma_0+o(1)$. Hence by taking $K_0$ sufficiently large we can absorb the terminal and far contributions into the left side, obtaining
+\begin{equation}\label{eq:reverse}
+         \norm f_1\le \exp((a/2+1)n_*)\,\EE[h_0|f|].
+\end{equation}
+The exponent here can be fixed independently of $K_0$.
+
+\sect{Paying for the dual error}\label{sec:dual}
+To obtain the much smaller error in \eqref{eq:correct}, apply the same expansion to each functional $\ip{U_t1}{f}$ in $\EE[(h_0-1)f]$, with the complex inner product conjugate-linear on the left. The interval function is real. Each nonzero Fourier weight has modulus at most one. Evaluate the norm after moving $Q_{S'}$ to the character, using \eqref{eq:dualproduct}.
+
+At any fixed list there are at most $P=N\exp(O(s))$ contributing frequencies with $\eta=0$ and at most $K_0 2^L=\exp(O(s))$ with $\eta=1$. The extra factor $N$ is needed only in the first case. Accordingly the first terms at depth $l$ and fixed $\eta$ cost at most $\EE[h_0|f|]$ times
+\[
+       \exp\left(\left((l-\eta)c-
+          \tfrac a2(l-\eta)(1-q/s)+o(1)\right)n_*\right).
+\]
+This includes the branch count in \eqref{eq:sumweight}. Since $\eta=1$ requires $l\ge2$, there is always at least one strict saving.
+
+\clearpage
+At $l=K_0$ the same multiplier is applied to $\norm f_1$. Choose $(K_0-1)\sigma_0>a/2+2$, so \eqref{eq:reverse} absorbs this last cost with room to spare. The far jumps are negligible even after an extra factor $P$. This proves \eqref{eq:correct} with $\delta=\exp(-\Omega(n_*))$. Lemma~\ref{lem:dual} now gives the law on the entire interval. Together with Section~\ref{sec:half} this proves Theorem~\ref{th:threshold}(i).
+
+\sect{A short row test}\label{sec:short}
+For any increasing row let the fold $W(j,k)$ be given by
+\[
+ W(j,0)=0,\qquad W(j,k+1)=2W(j,k)+x_{j+k+1}-x_{j+k}.
+\]
+Under \eqref{eq:defB} we have $W(j,k)+r_{j+k}=2^k r_j$. Take $m=6s$, $k=s+20+\lceil\dy d\rceil$ and choose $j$ uniformly in $1,\ldots,s$. Accept if
+\begin{equation}\label{eq:short}
+               (-d W(j,k))\bmod 2^k < 2048\,dG .
+\end{equation}
+This uses $k+1$ inspected positions per summand.
+
+For compatible rows the residue is at most $d r_{j+k}$. From the height recursion,
+\[
+   r_{s+k}\le H+2^{-(m-s-k)}G^3=H+o(G),\qquad
+   \sum_{j=1}^{s} r_{j+k}\le H+2r_{s+k}\le3H+o(G).
+\]
+For the second inequality, sum $r_j=(x_{j+1}+r_{j+1})-(x_j+r_j)$ for all but the last rank of the sum. As $H=(48+o(1))Gs$, the acceptance probability is at least $0.92$ for large $X$.
+
+Under $\mu$, cover the acceptable residues by at most $\lceil2048dG/B\rceil+1$ intervals of $B$ consecutive residues. The probability of each is $(1+o(1))B/2^k$, uniformly on good records. We verify this next.
+
+\clearpage
+An interval of length $B$ modulo $2^k$ has no nonconstant contributing frequency $t$ with $v_2(t)\ge k-s$. Now
+\begin{equation}\label{eq:fold}
+ W(j,k)=2y_{j+k}+\sum_{l=1}^{k-1}2^{k-l}y_{j+l}-2^k y_j.
+\end{equation}
+Among the interior positions the frequencies $dt/2^l$ include $L$ consecutive minor values, starting at $l=v_2(dt)+1$. They fit since $v_2(d)$ is fixed and $s-L\to\infty$. Property (a) applies with the rank-shifted numerator $2^jdt$ reduced modulo $P$. All but $o(s)$ such factors are at most $s^{-a/2+o(1)}$ in modulus. The sum over at most $2^k$ modes is negligible. This proves the probability assertion and gives acceptance under $\mu$ below $0.01$. Taking the rejection probability as the test proves part (ii) for $c=0$.
+
+\sect{Splitting a long row}\label{sec:long}
+Let $c>0$ and choose fixed $\rho$ as in Section~\ref{sec:main}. From Section~\ref{sec:multi} choose one multiplier $w$ on each record. Define
+\[
+   F=e\left(dw\,W(1,m-1)/2^{m-1}\right)
+                 =\prod_{j=1}^{m} f_j(y_j).
+\]
+Here the factors are the separate exponentials from \eqref{eq:fold}. The first is one. The factor at position $l+1$ for $1\le l\le m-2$ has frequency $dw/2^l$, and the last has the same frequency as its predecessor. On every compatible row,
+\begin{equation}\label{eq:long}
+          |F-1|\le 2\pi d w\,r_m/2^{m-1}.
+\end{equation}
+
+Pick $A$ of size $\floor{\rho s}$ among the good bulk positions $l+1$ in Section~\ref{sec:multi}. All choices can be made deterministically, for example using the first admissible multiplier and the earliest eligible ranks with the explicit cutoff $1/(\sqrt{M_j}\log s)$. Form
+\[
+         X_A=\prod_{j\in A}\overline{f_j},\qquad
+         Y_A=\prod_{j\notin A}f_j=X_AF .
+\]
+In particular $|X_A-Y_A|=|1-F|$.
+
+\clearpage
+The means under $\mu$ satisfy
+\begin{align}
+ |\EE X_A|&\ge\exp(-(a\rho/2+o(1))n_*),\label{eq:first}\\
+ |\EE Y_A|&\le\exp(-(a(1-\rho)/2+o(1))n_*).\label{eq:second}
+\end{align}
+The first bound follows by independence and the choice of $A$. To check the second use the numerator $2dw$ at the actual ranks $l+1$ in property (a). Restrict this estimate to $b_*\le l\le L=s-\lceil\sqrt{s}\rceil$. Since $d$ is fixed and $w$ is odd, each such frequency is a nonintegral dyadic with denominator at most $2^L$, hence minor. At most $o(s)$ of these have inadequate decay, and at least $(1-\rho)s-o(s)$ remain outside $A$. Ignore the other factors using their unit norm. Since $\rho<1/2$, the second mean is negligible relative to the first.
+
+\sect{A sparse expansion with a uniform error}\label{sec:expand}
+Keep the first $J_0=s+\lceil(\dy s)^3\rceil$ factors whenever they occur in $Y_A$. For each later factor extract its value at the leftmost candidate of the list. Write the remaining ratio as $1+u_l$ for position $J_0+l$, $l\ge1$. From \eqref{eq:fold}, $w\le R_*$ and the cell width we get
+\[
+       |u_l|\le C d R_* h\,2^{-J_0-l}\le 2^{-l}
+\]
+for large $s$, including the last doubled coefficient. The extracted constants depend only on the record.
+
+Expand the product and keep exactly the subsets $T$ with $\sum_{l\in T}l\le 3m$. Denote the result, with its earlier factors and constants, by $\widetilde Y_A$. The uniform error is at most
+\begin{equation}\label{eq:error}
+  |Y_A-\widetilde Y_A|\le C_0 2^{-3m/2},\qquad
+              C_0=\prod_{l\ge1}(1+2^{-l/2})<\infty ,
+\end{equation}
+by weighting the discarded terms by $2^{(\sum l)/2}$. The sum of the supremum norms of retained terms is at most $\prod_{l\ge1}(1+2^{-l})\le e$. As $|T|(|T|+1)/2\le3m$, a single term reads at most
+\[
+             J_0-\floor{\rho s}+\sqrt{6m}=(1-\rho)s+o(s)
+\]
+positions. The product $X_A$ reads only $\floor{\rho s}$.
+
+\clearpage
+\para{The resulting score.}
+For the given record put $z=\overline{\EE X_A}/|\EE X_A|$. Our test, its reference value and its error on compatible rows are
+\begin{align}
+       Q(x)&=\re\big(z(X_A-\widetilde Y_A)\big),\nonumber\\
+       b_Q&=\EE Q\ \ge (1-o(1))|\EE X_A|,\label{eq:score}\\
+       |Q(x)|&\le C_0 2^{-3m/2}+2\pi d R_*G^3/2^{m-1}
+                     \qquad (x\in\Lift_d).\nonumber
+\end{align}
+Both errors are $o(|\EE X_A|)$ because $c>a\rho/2$. Since $q>(1-\rho)s$ with a fixed proportional margin and $\rho<1/2$, the test belongs to $V_q$. This proves Theorem~\ref{th:threshold}(ii).
+
+\sect{The missing estimate for actual primes}\label{sec:emp}
+Let $\mathcal E_X$ be the set of starts with enough primes, the required singleton cells and good records. Denote the true row there by $x(v)$ and use the statistic $Q_v$ and its reference value $b_v$ from \eqref{eq:score}. Define
+\[
+   \mathcal D_d(X)=
+    \frac{\sum_{v\in\mathcal E_X}\big(b_v-Q_v(x(v))\big)}
+         {\sum_{v\in\mathcal E_X} b_v}.
+\]
+
+\begin{theorem}\label{th:open}
+Fix the parameters $a,c,\rho$ in the long test. If $dS\in\mathbb Z$, then $\mathcal D_d(X)=1+o(1)$. In particular it suffices for irrationality that for each positive integer $d$ one can choose admissible parameters with
+\begin{equation}\label{eq:missing}
+                   \liminf_{X\to\infty}\mathcal D_d(X)<1 .
+\end{equation}
+\end{theorem}
+
+The denominator here is positive for large $X$. A fixed improvement on one side over a cofinal sequence of scales would suffice. We have no proof of \eqref{eq:missing} for every $d$. Even on the good records the comparison law is an independent replacement model. A sieve giving us the candidate lists does not give us the conditional law of the selected primes.
+
+\clearpage
+\begin{proof}
+For a nonnegative integer $N_1$ we have the finite inequality
+\begin{equation}\label{eq:cost}
+ \sum_{i<N_1}R_i\le
+ p_{2N_1}+100(p_{2N_1}+8)^2\,2^{-N_1}.
+\end{equation}
+Indeed, telescope $R_i=(p_{i+1}+R_{i+1})-(p_i+R_i)$, then use $R_{N_1}\le(p_{2N_1}-p_{N_1})/2+R_{2N_1}2^{-N_1}$. The elementary estimate $R_i\le100(p_i+8)^2$ follows, for example, by summing the bound $p_j\le17(j+2)^2$ from \cite{remote} and using $p_i\ge i+2$. This finite version is also in the Lean files.
+
+Use $N_1=\pi(2X+H)$. The right side of \eqref{eq:cost} is $O(X)$ by the prime number theorem. A prime of rank $i$ can be the last observed prime on at most $H$ translations. Hence if $n(v)$ is the first rank,
+\[
+        \sum_{v\in\mathcal E_X} R_{n(v)+m-1}\ll HX.
+\]
+Applying \eqref{eq:long} and \eqref{eq:error} with the actual heights from \eqref{eq:lift}, the magnitude of the sum of actual scores is
+\[
+ \ll X\big(2^{-3m/2}+dR_*H\,2^{-m}\big)
+       \le X\exp\big((-c+o(1))n_*\big).
+\]
+The reference sum is at least $X\exp(-(a\rho/2+o(1))n_*)$. Division proves the assertion. In particular the proof has accounted for all terminal heights, including the exceptional ones.
+\end{proof}
+
+\para{At the short horizon.}
+An analogous sufficient comparison uses \eqref{eq:short}. If $dS$ is integral, the same terminal estimate shows that the conditional acceptance among $\mathcal E_X$ is at least $0.92-o(1)$. One can discard terminals above $G^3$ here by Markov's inequality since $H/G^3=o(1)$. A cofinal upper bound below $0.92$ with a fixed gap for each $d$ would therefore suffice. The longer test lowers the order per summand at the expense of a smaller separation.
+
+\clearpage
+\sect{What the record leaves hidden about real primes}\label{sec:entropy}
+There is an unconditional limit on the probability of guessing all the true positions from their record. We give it separately, as the argument has different losses from the projection argument.
+
+\begin{theorem}\label{th:guess}
+In the experiment of Section~\ref{sec:exp} suppose $a>1$. Let $E$ be the event that the count and singleton requirements hold. Let $Z_v$ be the record, $Y_v$ the actual vector of $m$ offsets. For any rule returning at most $D_1$ guesses from a record,
+\begin{align}
+ &\prob(E,\ Y_v\text{ is one of the guesses from }Z_v)\nonumber\\
+ &\qquad\le (1+o(1))D_1\left(\frac{2J}{GV(U)}\right)^m
+                    +\exp(-\Omega(s^{a+2}\log s)).\label{eq:list}
+\end{align}
+In particular the conditional Shannon entropy in natural units satisfies
+\begin{equation}\label{eq:entropy}
+       \Ent(Y_v\mid Z_v,E)\ge m\log\frac{\lambda}{16m}-o(m)-O(1)
+                \ge (a-1-o(1))m\log s.
+\end{equation}
+\end{theorem}
+
+The conditioning on $E$ in the entropy means that the underlying probability law is restricted to that event. The same assertion holds with $E$ replaced by the good event, since this only restricts the success probability and still has probability bounded below.
+
+\para{A square for a fixed vector.}
+Fix $m$ cells and one proposed position in each. On primes $U<p\le D_0=X^{1/2-s^{-3/2}}$ the $m$ labels are distinct modulo $p$. Form the square $\Psi$ of Section~\ref{sec:enough} with $\nu_p=m$. It is one if all of the proposed positions are primes, and in the complete law its mean is $1/Z$ for
+\[
+ Z=\sum_{\substack{e\le D_0,\ e\ {\rm squarefree}\\P^-(e)>U}}
+                        \prod_{p\mid e}\frac{m}{p-m}.
+\]
+Here $P^-(1)=\infty$ and otherwise $P^-$ denotes the least prime divisor. We need the growing-dimension estimate
+\begin{equation}\label{eq:Z}
+              Z\ge(1-o(1))\frac{(GV(U)/2)^m}{m!}.
+\end{equation}
+
+\clearpage
+\para{Harmonic supply.}
+Put $t_0=G/s^{a+4}$. For $t\ge0$,
+\[
+ \sum_{\substack{n\le e^t\\P^-(n)>U}}\frac1n
+    \ge (1-O(\exp(-\Omega(\sqrt{s})))) V(U)(t-t_0)_+ .
+\]
+To see this, count integers in $[1,T]$ for $T\ge e^{t_0}$ with the bands of Section~\ref{sec:transfer} at even truncation orders just above $\sqrt s+j$, now with one forbidden residue. Relative truncation errors sum to $\exp(-\Omega(\sqrt{s}\log s))$. The total absolute rounding error in the count is $\exp(O(\sqrt s\log U+G^{1/4}))$, by the same modulus argument. This is negligible compared with $T V(U)$ since $s\log U=t_0$. Partial summation over $T\ge e^{t_0}$ gives the lower bound.
+
+By applying the cumulative estimate against nonnegative decreasing functions one coordinate at a time, the harmonic mass of ordered $m$-tuples of these rough numbers with product at most $D_0$ is at least
+\[
+           (1-o(1)) V(U)^m(\log D_0-m t_0)^m/m!.
+\]
+Equivalently integrate over the simplex of $m$ log sizes, each at least $t_0$. For each prime $p>U$, tuples whose product is divisible by $p^2$ have mass at most $m^2/p^2$ times the unrestricted tuple mass, by removing the two prime factors from their slots. The loss summed over $p$ is $o(1)$ relative to that mass.
+
+A squarefree product $e$ occurs in the ordered sum with mass $m^{\omega(e)}/e\le\prod_{p\mid e}m/(p-m)$. This proves \eqref{eq:Z}, since $m/s^{3/2}+m^2t_0/G=o(1)$.
+
+\para{Keeping the record in the estimate.}
+Continue to fix the proposed cells and vector. Regard the low lists of these $m$ prescribed cells as a random record $\mathcal R$ whether or not the actual primes select these cells. For every event $A$ of $\mathcal R$ we claim
+\begin{equation}\label{eq:weighted}
+ \EE_v[\Psi\1_A]\le Z^{-1}\prob_{\rm CRT}(A)
+                         +\exp(-\Omega(s^{a+2}\log s)).
+\end{equation}
+
+\clearpage
+Repeat Lemma~\ref{lem:transfer} with the same $K$ and band orders. The collection now has $m=O(s\log s)$ cells, so the factorial bound uses $(C m\lambda)^l/l!$ in \eqref{eq:mom}, still sufficient. The two low-sieve inequalities may be multiplied by the nonnegative square. Its coefficients involve only larger primes. The complete main term for every low polynomial is therefore multiplied by exactly $1/Z$.
+
+For the rounding error the additional total absolute coefficient cost, including all high hit labels, is at most
+\[
+ \left(\sum_{e\le D_0} m^{\omega(e)}\right)^2
+         \le D_0^2(1+\log D_0)^{2m-2}.
+\]
+The last inequality uses the ordered divisor function, bounding the last factor by the product cutoff and summing reciprocals of the others. The low expansion costs $\exp(O(G/s^2))$, and all prescribed sets up to size $K$ cost only $\exp(s^{O(1)})$. After division by $X$, the rounding error is $\exp(-\Omega(G/s^{3/2}))$. The complete factorial argument and the two adjacent inversions therefore prove \eqref{eq:weighted}.
+
+\para{The counting gain.}
+For each proposed vector take $A$ to be the event that it appears in the guesses from the supplied cells and $\mathcal R$. A correct guess on the true record is bounded by the corresponding weighted event since $\Psi=1$ there. On summing over vectors, the complete law of $\mathcal R$ for a given cell set is common to all of them, so the main term is at most $D_1/Z$ per cell set. There are at most $\binom Jm$ sets. The aggregate error remains of the order in \eqref{eq:weighted}, since the number of possible sets and vectors is at most $H^m=\exp(O(s^2\log s))$. Using \eqref{eq:Z} proves \eqref{eq:list}.
+
+Finally, the optimal single guess conditional on $E$ has success probability equal to the mean largest conditional atom. Apply Jensen's inequality to its negative logarithm and use $\prob(E)\gg1$ and $J=(8+o(1))Gm/h$. This gives \eqref{eq:entropy}.
+
+The loss of roughly $\log m$ per mark in this entropy bound exceeds the typical one-bit cost per mark of a long dyadic constraint. Thus this result on the real primes leaves room for the obstruction in the comparison experiment.
+
+\clearpage
+\sect{An exact obstruction on a complete residue period}\label{sec:crt}
+A variant of the lower construction preserves additional congruence tests. It takes place on a full period. We specify the change of scale because the period is much longer than the sample of real translations.
+
+Choose $0<a<1$ and now use
+\[
+       h=G/(\log s)^3,\qquad U=X^{1/s^a},\qquad
+       Y=X^{\exp(-\gam)},\qquad \mathcal M=\operatorname{lcm}(1,\ldots,\floor Y).
+\]
+Keep $G,s,m,H$ as before. Take $v$ uniform modulo $\mathcal M$, marking offsets $i$ with $\gcd(v+i,\mathcal M)=1$. On actual physical rows these marks would be precisely the primes since $Y>\sqrt{2X+H}$ eventually and $Y<X$. On a full period they are survivors and have mean density $V(Y)\sim1/G$.
+
+\begin{theorem}\label{th:crt}
+For any fixed $C>0$ and $q\le(\beta-\eps)s$, there exists a new law on the full period under which with probability $1-o(1)$ there are at least $m$ marks and the first $m$ admit positive even heights with last height at most $2G$. Its joint observations agree \emph{exactly} with those of the uniform law on the following data.
+\begin{itemize}[itemsep=4pt]
+\item All prime-power residues in $\mathcal M$ for primes through $U$, all cell counts of marks, all marked positions in multiply occupied cells and all marks beyond the first $m$.
+\item At most $q$ further exact mark positions among the first $m$.
+\item Residues at any collection of additional moduli dividing $\mathcal M$ whose least common multiple is at most $X^C$.
+\end{itemize}
+\end{theorem}
+
+We use the ordinary interpretation of the observations when the count is below $m$, leaving the law unchanged on those rows. As before one can use adaptive tests within the stated budgets.
+
+\para{Proof.}
+The low list sizes now have scale $\lambda\sim e^{-\gam}s^a/(\log s)^3=s^{a+o(1)}$. The complete-law arguments in Section~\ref{sec:minor} apply without any transfer to physical intervals. The factor $\log s/\sqrt\lambda$ still has the required exponent $-a/2+o(1)$.
+
+\clearpage
+The total pool through $H^4$ is concentrated by the same variance estimate, followed by the Bernoulli coupling from $H^4$ to $Y$. Thus the total count is $(8+o(1))m$ with probability tending to one. The mean number of positions in multiply occupied cells is $O(Hh/G^2)=O(s/(\log s)^2)$, by the complete pair bound. For this bound ignore the two forbidden-class collisions by using a factor $(1-2/p)^{-1}$ for each odd prime dividing the difference as in \eqref{eq:pair}, and a constant for parity. Consequently the number of fixed positions in the first $m$ is $o(s)$ with high probability, for instance at most $s/\sqrt{\log s}$.
+
+Given all the low residues and the final count, the final survivor set is a uniform subset of the pooled low lists. Condition further on the entire first item of the theorem. The remaining singleton choices among the first $m$ are independent uniform list elements. Treat fixed ranks as deterministic coordinates. In either lower proof at most $o(s)$ additional exceptional factors or groups arise. Indeed the fixed ranks are common to all frequency differences. For the half-order proof the loss is at most $o(s)$ among the $l$ factors. The fixed strict margin in both proofs absorbs these changes.
+
+Apply the lower construction, with order $\floor{(\beta-\eps/2)s}$, on the good records. After selecting the new survivor set, draw the high residues according to the old conditional law given that set and the low residues. All subsets of the given size have positive conditional probability whenever that size can occur. The resulting law has the height property.
+
+\para{Why extra moduli cost so little.}
+A fixed additional observation specifies prime-power residues for at most $C s^a$ high primes, since each costs more than $\log U$ in logarithmic size. For each such prime the prescribed residue hits at most one low candidate. Conditional on the final survivor set, the old probability of this collection of specified residues depends only on the final size and the membership in the survivor set of the explicitly hit candidates. To verify this, first fix the specified residues. All other high primes treat the remaining labels symmetrically. Divide the joint probability by the probability of that particular final set, which depends only on its size. Higher powers cause no change to the hit rule.
+
+\clearpage
+Each membership query costs at most one additional singleton position. The $O_C(s^a)$ extra positions fit within the reserved margin. Equality of all these joint probabilities follows by conditioning and averaging. This proves Theorem~\ref{th:crt}.
+
+The construction controls averages over the full period. Passing to the physical interval of $X$ consecutive starts requires further information about the selected primes.
+
+\sect{Eight exact finite examples}\label{sec:eight}
+The file \texttt{tests/patterns.csv} describes actual small windows with $m$ consecutive, singly placed primes. Each occupied cell has two candidates. The verifier checks primality by division and recomputes the lists at the stated cutoff. Cells are consecutive and start immediately after the given translation. These examples were selected by searching for feasible weights and a missing pattern one order higher.
+
+\begin{center}
+\small
+\begin{tabular}{rrrrrrrr}
+\toprule
+Start $v$ & Span & Width & $U$ & $m$ & $B$ & Support & $q$\\
+\midrule
+1\,213\,021 &60&10&11&6&32&24&1\\
+1\,252\,461 &150&10&11&6&8&14&1\\
+1\,296\,125 &156&12&19&8&128&100&1\\
+1\,174\,191 &50&10&11&5&16&16&3\\
+1\,309\,631 &70&10&11&5&8&16&2\\
+1\,319\,451 &120&10&11&6&32&32&3\\
+2\,213\,421 &120&10&11&8&128&128&2\\
+2\,048\,407 &120&10&11&7&64&64&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Use $b=1$ for absolute half-coordinates. The permitted $A$ form a length-$B$ interval beginning at one plus the maximum last half-position plus the recorded skip. We enumerate all $2^m$ assignments and check the congruence of Section~\ref{sec:path}. Each supported row is checked through the positive recursion. On each example the actual prime row lies outside the chosen bucket.
+
+Normalize the supplied positive integer weights by their sum. At order $k\le q$, each prescribed pattern on $k$ positions receives exactly mass $2^{-k}$. Conversely the displayed mask and pattern are absent from the entire support at $q+1$ positions. This certifies the maximum order for that bucket. The eight cases check 394 supported assignments and 966 cylinder probabilities. In three cases the uniform law on the bucket fails a marginal check and the supplied weights correct it.
+
+\clearpage
+\sect{A finite score comparison}\label{sec:finite}
+The second verifier uses all $4\,096$ translations beginning with $v=2^{20}$. We use $H=1\,280$, cells of width ten and $U=11$. Keep the first $41$ primes in each row and freeze exact positions in all multiply occupied cells. This is a finite variant of the statistic, with $k=40$ gaps and phase denominator $P_0=2^{40}$. We choose multiplier one in addition to the indicated denominator $d$.
+
+For rank $j=0,\ldots,k$, the coefficients in the position expansion of the integer fold $W$ are
+\[
+             a_0=-P_0/2,\qquad
+             a_j=\max(1,2^{k-1-j})\quad (1\le j\le k).
+\]
+At each free position use the midpoint $b_j$ of the extreme candidates as anchor, except at $j=0$ where we use the smallest candidate. The zeroth variation is invisible modulo $P_0$ by parity. Use the actual values as anchors at fixed positions. Put $W_0=\sum a_j b_j$. These quantities are integral. Let $B'$ be the first $q$ variable nonzero ranks and $A'$ the next $q$. Denote the remaining variable ranks by $T$. Write
+\[
+   u=d\sum_{j\in A'} a_j(x_j-b_j),\qquad
+   z=dW_0+d\sum_{j\in B'} a_j(x_j-b_j).
+\]
+Take the real part of $e(-u/P_0)-e(z/P_0)$, a difference of two functions each reading $q$ positions. Multiplying the first factor by $e(dW/P_0)$ gives the second up to an error at most $7d\sum_{j\in T}a_j t_j/P_0$, with $t_j$ the radius of the candidate list.
+
+For $[u]=\min_{n\in\mathbb Z}|u-nP_0|$, the score times $P_0^2$ is at least
+\[
+                           8[z]^2-20[u]^2 .
+\]
+This uses $8x^2\le1-\cos(2\pi x)\le20x^2$ on $[-1/2,1/2]$, by the secant and tangent bounds for the sine on $[0,\pi/2]$. On the same scale the total truncation price is bounded by $7dP_0\sum_v\sum_{j\in T(v)}a_j t_j$. The terminal price for all starts is at most $7dH P_0(p_{2N_1}+1)$ by \eqref{eq:cost}, with $N_1=82\,397$, $p_{2N_1}=2\,231\,209$. The verifier checks the omitted term is below one.
+
+\clearpage
+\begin{center}
+\includegraphics[width=.99\linewidth]{scores.pdf}
+\end{center}
+
+Each number is a lower bound on the score minus both prices, divided by $4\,096P_0^2$ and displayed with rounding. All comparisons use unrounded integers. Positive entries exclude $dS\in\mathbb Z$. A nonpositive entry is inconclusive. There are 26 strict margins in 48 comparisons. The first successful tested orders are $2,3,3,3,3,4,6,6$ in the indicated order of the denominators.
+
+The parameters were chosen during exploratory calculations. The examples illustrate the costs of the two-product test. The finite exclusions themselves are readily available by enclosing the original series, and their number gives no uniform result for an unbounded denominator.
+
+\sect{Verification and boundaries}\label{sec:verify}
+Fifteen Lean files accompany the proofs. The finite positive extension, the congruence giving a path, the shift filter, its spacing identity, the incidence count, the selection of a common multiplier from moment bounds and the sparse approximation are checked there. In particular \texttt{Bridge251.few\_positions} places the real score in an arbitrary test space containing all inspections of the specified order.
+
+The estimator \texttt{Bridge251.Sample.compare} bounds the sum on genuine primes for every supplied finite sample satisfying explicit hypotheses. Its proof includes the cost of all repeated endpoints. The implication \texttt{Bridge251.positions\_pinned} concludes the pinned type from \texttt{Bridge251.Separates}. This latter proposition requests a strict finite comparison for every $d>0$. The asymptotic comparison \eqref{eq:missing} would supply it, by \eqref{eq:first}, \eqref{eq:error} and \eqref{eq:cost}.
+
+\clearpage
+The asymptotic sieve estimates, full product and filter bounds, entropy calculation and applications to full periods are arguments on paper. The Lean development proves the finite implications listed in the accompanying guide. All numerical verification can be repeated using Python's standard library and exact integers.
+
+\begin{claimbox}
+\textbf{Remaining problem.} Prove \eqref{eq:missing}, or obtain any other strict finite price comparison on the actual ordered primes for each positive integer $d$. The matched laws show exactly what a given inspection order can distinguish in this particular reference experiment. The original irrationality question remains open.
+\end{claimbox}
+
+\begin{thebibliography}{9}
+\small
+\raggedright\setlength{\itemsep}{7pt}
+\bibitem{origin}
+\href{https://www.erdosproblems.com/251}{Erd\H os Problem 251} and the
+\href{https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/251.lean#L34}{pinned real series in Lean}.
+\bibitem{mertens}
+\href{https://dms.umontreal.ca/~andrew/Courses/Chapter2.pdf}{Infinitely many primes, with analysis}, Section 2.13, for Mertens' estimates.
+\bibitem{hoeff}
+\href{https://arxiv.org/abs/1309.4029}{Concentration inequalities for sampling without replacement}, Bernoulli 21 (2015), 1361--1385. The comparison with sampling with replacement gives the bounded-sample tail used above.
+\bibitem{remote}
+\href{https://github.com/lefttosolve2/open-math-agents/blob/37962a97cef7fa3fdce9d231af3486aebd2bb08e/reductions/Erdos251.erdos_251.R1.lean}{Reduction R1 of the prime series}. The earlier quadratic bound and its attribution are in \texttt{Remote.lean}.
+\bibitem{history}
+signozian, \href{https://github.com/signozian/open-math-agents/tree/c6261e26b258a6b1ad555e4e39f5d12c5bce095c/research/erdos251/short-history}{Short histories in the prime series}. We reuse formal phase identities, the finite inverse recursion and the approach of truncating a product of small perturbations.
+\bibitem{cantor}
+signozian, \href{https://github.com/signozian/open-math-agents/tree/05f33b7a57eb92436f37725ee2aaa1505bd6eccd/research/erdos251/prime-cantor}{Prime gaps and Cantor series with increasing ratios}. Includes a comparison using counts and residues for the fixed ratio two.
+\end{thebibliography}
+\end{document}
