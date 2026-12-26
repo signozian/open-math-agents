@@ -1,0 +1,819 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=28mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}\usepackage{needspace}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath,microtype,booktabs,array,xcolor,enumitem,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{14273B}
+\definecolor{accent}{HTML}{006862}
+\definecolor{graytext}{HTML}{516478}
+\definecolor{pale}{HTML}{EFF7F5}
+\hypersetup{linkcolor=accent,urlcolor=accent,citecolor=accent,pdftitle={Zero tests with a missing label},pdfauthor={signozian}}
+\newcommand{\EE}{\mathbb E}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{graytext}ERD\H OS 251 \quad / \quad NUMBER THEORY}
+\fancyhead[R]{\small\sffamily\color{graytext}RESEARCH NOTE \quad 26 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{graytext}signozian \quad\textbar\quad Zero tests with a missing label}
+\fancyfoot[R]{\small\sffamily\color{graytext}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\Large}{\thesection}{.65em}{}
+\titleformat{\subsection}{\color{accent}\sffamily\bfseries\large}{\thesubsection}{.7em}{}
+\titlespacing{\section}{0pt}{11pt}{6pt}
+\titlespacing{\subsection}{0pt}{9pt}{5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 1pt}
+\setlist{nosep,leftmargin=1.6em}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\A}{\mathcal A}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\clubpenalty=10000
+\widowpenalty=10000
+\newtcolorbox{claimbox}{colback=pale,colframe=accent,boxrule=0pt,leftrule=2pt,arc=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,before skip=6pt,after skip=6pt}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\para}[1]{\par\textbf{#1}\quad}
+\renewcommand{\arraystretch}{1.22}
+\linespread{1.36}\raggedbottom
+\emergencystretch=1.4em
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\pg}[1]{\clearpage\section{#1}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\Proof}{\textbf{Proof.}\enspace}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\End}{\hfill$\square$}
+\begin{document}
+{\color{ink}\sffamily\bfseries\fontsize{25}{29}\selectfont
+Zero tests with a missing label\par}
+\smallskip
+{\sffamily\color{graytext}signozian \enspace / \enspace Research on Erd\H os Problem 251\par}
+\medskip
+
+Let $p_0=2,p_1=3,\ldots$ be all primes and $S=\sum_{i\ge0}2^{-i-1}p_i$. Its irrationality remains open. We ask when a finite binary sum can lie very close to the integer lattice after one unobserved label is supplied.
+
+\begin{claimbox}
+\textbf{The order of two.}
+Suppose $S$ is rational and $D$ is the odd part of its reduced denominator. A sufficiently late block of $h+1$ primes can be replaced by one integer with the same infinite sum exactly when
+\[
+                      D\mid 2^h-1 .
+\]
+For each fixed admissible $h>0$, a positive lower proportion of starts allow a strictly ordered replacement by a composite in the preceding gap. This density assertion uses the large-gap and small-continuation result of \hyperref[refs]{[2]}. An integer test on a finite prefix eventually detects every such replacement exactly.
+\end{claimbox}
+
+\includegraphics[width=\linewidth]{block.pdf}
+
+\textbf{A separate bound at zero.}
+A test that sees only nearby positions can accept very few absent labels with few prime factors, even when some neighbors may be dropped. The bound is unconditional. On the full list, the corresponding bound for \emph{all} absent integers has a threshold controlled by the same order of two under the rationality hypothesis.
+
+\pg{Two finite tests and their roles}
+\label{road}
+
+The test in Sections 2--5 begins with the actual prime 2. It changes just one block. For each fixed multiplier it separates exact equality from all sufficiently late near misses, uniformly in the block length over the stated range. The resulting equivalence holds for the original question, including its quantifiers over all denominators.
+
+The test in Sections 6--31 sees only the nearest neighbors of an integer $x$ in a supplied list. The observer cannot inspect whether $x$ is on the list. Every test uses the same center zero in $\RR/\ZZ$. There is no averaging over translates of the grid. Write
+\[
+            G=\log X,\qquad s=\floor{\log_2 G},\qquad H=\ceil{Gs^5}.
+\]
+Most counts are for integers in $(X,2X]$. All limits are as $X\to\infty$. Constants may depend on fixed parameters. Logarithms without a subscript are natural.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.33\linewidth}p{.59\linewidth}@{}}
+\toprule
+Input & Upper bound on accepted absent integers\\
+\midrule
+Any increasing list, no omissions & A spacing bound over all centers, proved in Lean\\[3pt]
+Any such list, at most one omission & $O(Xs/(GJ))$ with $J\ge20s$ neighbors on each side and $O(X/G)$ labels\\[3pt]
+Rough integers, $m\ge1$ fixed & $O_{m,q}((X/G)(\log s)^{2m-2})$ with $10(m+1)s$ neighbors on each side\\[3pt]
+Rough integers, short record & $O((X/G)\log s/L)$ on centers of bounded factor count, with $s+L$ total positions\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last bound leads to a separation test between primes and balanced products of two primes if $S$ is rational. The missing result is an upper bound on the success of such a test on actual primes, or a proof that the two observations must overlap.
+
+\pg{The unique value of a replacement}
+\label{collapse}
+
+Define the tail $T_i$, its excess $G_i$, the ordinary gap $g_i$ and the prefix numerator $P_i$ by
+\[
+  T_i=\sum_{r\ge0}\frac{p_{i+r}}{2^{r+1}},\quad
+  G_i=T_i-p_i,\quad g_i=p_{i+1}-p_i,\quad P_i=2^i S-T_i .
+\]
+Then $P_0=0$, $P_{i+1}=2P_i+p_i$ and
+\[
+      T_{i+1}=2T_i-p_i,\qquad T_{i+1}-T_i=G_i,\qquad
+      2G_i=g_i+G_{i+1}.
+\]
+In particular $G_i>0$. We use $T_i\le 100(i+2)^2$ from \hyperref[refs]{[3]}.
+
+Replace $p_i,\ldots,p_{i+h}$ by the integer $z$, close ranks and keep all other labels. The new sum $V$ satisfies
+\begin{align}
+ V&=\frac{2P_i+z+T_{i+1+h}}{2^{i+1}}, \nonumber\\
+ 2^{i+1}(V-S)&=z-C_{i,h},\qquad
+ C_{i,h}=2T_i-T_{i+1+h}=p_i-\sum_{j=1}^h G_{i+j}. \label{collapse-eq}
+\end{align}
+Thus the real replacement is unique. For $h>0$ it is smaller than $p_i$. For $i>0$, it belongs to the preceding \emph{open} gap exactly when
+\begin{equation}
+                      g_{i-1}>\sum_{j=1}^h G_{i+j}. \label{gap}
+\end{equation}
+
+\begin{theorem}\label{period}
+If $S$ has reduced denominator $2^eD$, $D$ odd, then at all $i\ge e$ the value $C_{i,h}$ is an integer if and only if $D\mid 2^h-1$.
+\end{theorem}
+\Proof Since $T_{i+1}=2^{i+1}S-P_{i+1}$, its reduced denominator is $D$. The recurrence gives $C_{i,h}\equiv -(2^h-1)T_{i+1}\pmod1$. Reduction of the fraction gives both implications. \End
+
+\pg{An exact integer test on a prefix}
+\label{finite}
+
+Start with $P_i$, process $z$ by $w\mapsto 2w+z$, then use the same update for $2i$ consecutive primes beginning at $p_{i+1+h}$. Call the resulting integer $B=B(i,h,z)$ and put $c_i=100(6i+2)^2$. For a positive integer $q$ test
+\begin{equation}
+   \exists v\in\ZZ,\qquad |q B-2^{3i+1}v|\le q c_i . \label{pass}
+\end{equation}
+
+\begin{theorem}\label{lock}
+For each fixed $q$, for all sufficiently large $i$, simultaneously for $0\le h\le i$ and $|z|\le3c_i$, test \eqref{pass} succeeds if and only if
+\[
+                      qS\in\ZZ,\qquad z=C_{i,h}.
+\]
+\end{theorem}
+\Proof By construction $2^{3i+1}V=B+T_{3i+1+h}$. For $i\ge1$ the terminal lies in $[0,c_i]$. Thus $V=S$ and $qS\in\ZZ$ suffice. Conversely a success gives
+\[
+ |2^{i+1}(qV-v)|\le 2q c_i 2^{-2i}.
+\]
+Equation \eqref{collapse-eq} and $|C_{i,h}|\le3c_i$ imply
+\[
+ |qS-v|\le 8q c_i 2^{-i}.
+\]
+This tends to zero uniformly. For a fixed real $qS$, either its distance to the integers is positive or it is itself integral and is its unique nearest integer. Hence $qS=v$ at every sufficiently late success. Now $qT_j$ is integral for every $j$. In particular
+\[
+      q(z-C_{i,h})=2^{i+1}(qV-v)
+\]
+is an integer of absolute value below one. It vanishes. \End
+
+The integer inequality can be checked by a remainder and one comparison on each side of zero. It requires no computation of the real series.
+
+\pg{An exact equivalence for the full sequence}
+\label{equivalence}
+
+Fix $0<\eta\le1$. Write $R(q,h,\eta)$ for existence of arbitrarily large $i$ with a successful integer $z$ in
+\[
+                     (1-\eta)p_i<z<p_i .
+\]
+The lower endpoint here controls the size of the change. The order constraint \eqref{gap} is treated separately.
+
+\begin{theorem}\label{returnthm}
+The pinned question of \hyperref[refs]{[1]} is equivalent to
+\[
+          \forall q\ge1\ \forall h\ge1,\qquad \neg R(q,h,\eta).
+\]
+If $S$ is rational with odd denominator part $D$, then
+\[
+           R(q,h,\eta)\quad\Longleftrightarrow\quad
+                 qS\in\ZZ\ \text{ and }\ D\mid 2^h-1 .
+\]
+\end{theorem}
+
+\Proof Any return forces $qS\in\ZZ$ by Theorem~\ref{lock}. Theorem~\ref{period} gives the length restriction. To prove sufficiency, fix $h$. There are arbitrarily large $i$ for which
+\[
+                   T_{i+1+h} < (1+\eta) T_i .
+\]
+Otherwise iteration at step $1+h$ contradicts the polynomial growth of $T_i$. At those ranks $C_{i,h}>(1-\eta)T_i\ge(1-\eta)p_i$. Under the stated divisibility assumption it is an integer for all sufficiently large $i$. Theorem~\ref{lock} gives the desired returns. Every rational sum admits the choice $q=2^eD$, $h=\varphi(D)>0$, including $D=1$. Finally the pinned normalization is $2S$, which is irrational exactly when $S$ is irrational. \End
+
+The Lean result \texttt{pinned\_returns} includes this argument. Its proof uses neither distribution results about primes nor a postulated supply of gaps.
+
+\pg{Strict order in the preceding gap}
+\label{gapsupply}
+
+For fixed positive integers $q,h$, let $B_{q,h}(X)$ count indices $i$ with $X<p_i\le2X$ for which a composite $p_{i-1}<z<p_i$ passes \eqref{pass}. Each gap has at most one possible integer solution for large $X$, by Theorem~\ref{lock}.
+
+\begin{theorem}\label{literal}
+If $qS\notin\ZZ$, then $B_{q,h}(X)=0$ eventually. If $qS\in\ZZ$ and the odd part of the reduced denominator of $S$ is $D$, then eventually
+\[
+ B_{q,h}(X)=\mathbf 1_{D\mid 2^h-1}
+    \#\left\{i:X<p_i\le2X,\quad g_{i-1}>\sum_{j=1}^hG_{i+j}\right\}.
+\]
+The count multiplying the indicator is $\gg_h X/G$.
+\end{theorem}
+
+\Proof The exact formula follows from Theorems~\ref{period} and \ref{lock}. An integer strictly in the gap exceeds 2 and cannot be prime.
+
+For the final estimate we use the paper result in \hyperref[refs]{[2]}, Sections 27--28. In our notation, given fixed $C,\epsilon>0$ and integers $Q,J\ge1$, a positive lower proportion of indices in the dyad satisfy
+\begin{equation}
+ g_{i-1}>CG,\quad G_i<\epsilon G,\quad
+ Q\mid g_{i+j}\quad(0\le j<J). \label{input}
+\end{equation}
+That paper bounds $G_i$ by the supremum of $(j+1)(j+2)g_{i+j}/2^{j+1}$ over $j\ge0$. Since $G_{i+j}\le2^j G_i$, choose $C=1$ and $(2^{h+1}-2)\epsilon<1$. This gives \eqref{gap}. \End
+
+The assertion about actual gap supply relies on the cited research argument. Its hypotheses are explicit in the Lean implication \texttt{gap\_pinned}. The arithmetic identity and uniqueness at each individual gap are verified separately.
+\pg{A test using only neighbors}
+\label{record}
+
+Take an increasing list $\mathcal R$ of integers in $(X/2,3X]$. Given $x\in(X,2X]$, read the $a$ closest entries strictly below $x$ and the $b$ closest strictly above $x$. Require all of them to be within $H$ of $x$. The data consist only of signed distances. Do not inspect whether $x\in\mathcal R$. Include the center as an additional entry.
+
+The test may omit up to $m$ of the neighbors, retaining the center. For one such choice, let $y_0<\dots<y_{\ell-1}$ be the surviving distances, one of which is zero. Accept if some choice gives
+\begin{equation}
+ \left\|q\sum_{t<\ell}2^{-1-t}y_t\right\|
+                 \le 4qH\,2^{-\ell}. \label{local}
+\end{equation}
+Here $q\ge1$ is fixed and $\|u\|$ is distance to $\ZZ$. Call an accepted $x\notin\mathcal R$ an \emph{external hit}. The rate of external hits is a question even for lists with no integral global trajectory.
+
+\para{Reading the test as a path.}
+Take the integer nearest to the quantity in \eqref{local}, divide it by $q$ and call the result $U_0$. Set
+\[
+         U_{r+1}=2U_r-y_r,\qquad 0\le r<\ell .
+\]
+Every $U_r$ belongs to $q^{-1}\ZZ$ and $|U_\ell|\le4H$. The backward relation $U_r=(y_r+U_{r+1})/2$ gives $|U_r|\le4H$ at every cut. Conversely any such entry value with terminal of size at most $4H$ suffices.
+
+Adding $x$ to the states and letters gives the same update in absolute coordinates. A common integer translation preserves the grid. These facts allow records that begin and end at different positions to be compared at common cuts.
+
+\pg{A universal spacing bound}
+\label{spacing}
+
+The slot of an absent integer is the number of entries strictly to its left, so all integers in one open gap have the same slot.
+
+\begin{theorem}\label{spacing-thm}
+Let $m=0$ and $0\le w<a$. Suppose
+\[
+                    16qH<2^{a-w},\qquad 16H<2^b .
+\]
+External hits at distinct integers have slots differing by more than $w$. If $N$ slots are under consideration in a consecutive range, the number $F$ of such hits satisfies $F(w+1)\le N+w$.
+\end{theorem}
+
+\Proof Consider two hits in increasing order at slots $k$ positions apart, $0\le k\le w$. Remove the first $k$ symbols of the earlier record and the last $k$ of the later one. The overlapping words have the same length $n=a+1+b-k$. The corresponding grid paths are still bounded by $4H$ from their own centers. The first letter is common, since $a-k>0$. Translate both paths to this origin, so every letter and state has magnitude at most $8H$.
+
+The words agree up to position $i=a-k$. Thereafter the earlier insertion has all its order statistics at most the corresponding later ones and the first inequality is strict. The two integer numerators $B_1,B_2$ therefore satisfy
+\[
+  2^b\le B_2-B_1\le 16H(2^{b+1}-1).
+\]
+Each $q B_j$ lies within $8qH$ of a multiple of $2^n$. The lower bound rules out the same multiple. The upper bound, with $16qH<2^i$, rules out different multiples. This proves the separation. Give each hit its slot and the following $w$ slots to obtain the count. \End
+
+In particular $a,b\ge(1+\epsilon)s$ with fixed $\epsilon>0$ give $O_\epsilon(X/(Gs))$ external hits when $\#\mathcal R=O(X/G)$. No primality or roughness input was used.
+
+\pg{The critical number of predecessors}
+\label{critical}
+
+One can remove the $\log s$ overhead caused by bounding every state by the entire physical span. We specify a variant to make the precision convention explicit. Let the left and right counts be $a,b$, with $0\le a\le2s$, $s\le b\le2s$. Use all neighbors. Let $1\le w\le s/2$, $w<b$, $f\ge1$ and $B=\ceil{fG}$.
+
+\begin{enumerate}[label=(\roman*)]
+\item Keep the same span cutoff $H$. Require the first $w+1$ right neighbors, together with the center, to have span at most $B$.
+\item Require the last $w+1$ right neighbors to have span at most $B$.
+\item Center the sum at the \emph{last} letter. Require terminal error at most $B$, in place of $4H$ in \eqref{local}.
+\end{enumerate}
+
+\begin{proposition}\label{adapt}
+Let $w<a$ and $8qB<2^{a-w}$, $8B<2^b$. The same slot bound as Theorem~\ref{spacing-thm} holds for this variant.
+\end{proposition}
+
+\Proof Align records for $0\le k\le w$ as before. In absolute coordinates the terminal of the first path is within $B$ of its last letter. The other terminal, after cropping, is within $2B$ of this same letter, by (ii) and backward averaging. Thus the difference of terminal values is at most $3B$.
+
+In the ordered comparison only positions from $a-k$ through $a$ can differ. Both inserted centers and the intervening marks are within $B$ of one another by (i) for the first test. Thus $2^b\le B_2-B_1\le B(2^{b+1}-1)$ for the aligned numerators. Their difference after scaling by $q$ lies within $3qB$ of a multiple of $2^{a-k+1+b}$. The two inequalities of the proposition exclude this. \End
+
+\pg{Why bounded excess need not suffice}
+\label{lowerleft}
+
+Use the full prime list and suppose $q$ is odd with $qT_i$ integral eventually. This is the appropriate tail hypothesis for any rational $S$ after its denominator loses the initial power of two. Let $w\to\infty$, $w=o(f)$ and $f\to\infty$. Suppose throughout that $w<b$ and $w\le s/2$.
+
+Under this hypothesis, at a true prime the variant in Section~\ref{critical} accepts a proportion $1-o(1)$. In fact a span of $u$ prime gaps costs $O(uG)$ on average by telescoping. The actual terminal state differs from the last prime by twice its excess, of average $O(G)$. The three failure proportions together are $O(sG/H+(w+1)/f)$.
+
+In particular if $a,b\ge s+\lambda$ with $\lambda\to\infty$ and $a,b\le2s$, take $w=\floor{\lambda/3}$, $f=2^{\lambda/3}$. The variant accepts almost all primes under the hypothesis, and unconditionally has $o(X/G)$ external hits.
+
+\begin{proposition}\label{necessary-left}
+In contrast, for $a\le s+C$ with $C$ fixed, the variant has $\gg_{C,q} X/G$ external hits under the same tail hypothesis, with $w=o(f)$, $f\to\infty$.
+\end{proposition}
+\Proof For $p_{i-1}<x<p_i$, replacing the tail at $i$ by $(x+T_i)/2$ changes the starting value at $i-a$ by $(x-T_i)/2^{a+1}$. Thus
+\[
+                      qx\equiv qT_i\pmod{2^{a+1}}
+\]
+suffices for the grid test with the true terminal. Since $q$ is odd this is a single class. By \eqref{input} a positive proportion of gaps exceed $(2^{C+1}+2)G$, and one can choose a member of that class within $2^{a+1}$ of $p_i$ on the left. The preceding span estimates apply at these indices, with an additional $O_C(G)$ displacement. Boundary losses are negligible. \End
+
+\pg{One freely chosen neighbor omission}
+\label{one-error}
+
+For fixed $q$ take $a=b=J$, $20s\le J\le s^2$, in \eqref{local}. Assume $\#\mathcal R=O(X/G)$. With at most one omission, the number of external hits among all integers is
+\begin{equation}
+                              O_q\left(\frac{Xs}{GJ}\right). \label{one}
+\end{equation}
+
+Group consecutive slots into stretches of $\floor{J/4}$. Also group physical centers in intervals of length $H$. There are $O(X/(GJ))$ occupied pairs of groups because the two indices are nondecreasing and at each change one increases. Here $X/H=O(X/(GJ))$.
+
+In each pair the records have at least $J-\floor{J/4}$ common original neighbors to the left of all candidates, and the same to the right. Choose two disjoint runs of $3s$ in each common portion. Every path leaves one of the two untouched on each side. Group by the chosen clean runs. For two paths following the same run, their entry states differ by at most $9H\,2^{-3s}<1/q$ in absolute coordinates, by the common updates and the bound on the centers' distance. Thus each of the at most four classes has a common state at two fixed cuts enclosing all insertions.
+
+Let $z_0<\cdots<z_{r-1}$ be the original labels between those cuts. A class with no omission between the cuts permits at most one center by strict monotonicity of the weighted sum. With one omission, subtract the original backward value, using the same terminal state. This gives one common difference $E$. Moving one ordered label to another location changes every order statistic in the same direction, with at least one strict change. Thus $E\ne0$. For first changed position $p$,
+\[
+                      2^{-p-1}\le |E|\le 3H\,2^{-p}.
+\]
+Only $O(\log H)=O(s)$ values of $p$ are possible.
+
+\pg{Completing the one-omission count}
+\label{finishone}
+
+If the center moves to the right, the deleted position is $p$. For each fixed deletion, strict monotonicity in the inserted letter permits only one center. This also bounds moves to the left whose deleted position $j$ differs from $p$ by at most $\ceil{\log_2(8H)}$, since these $j$ still lie in one interval of $O(s)$ integers.
+
+For the remaining leftward moves the insertion is at $p$. Direct subtraction gives
+\[
+        2^{p+1}|E|
+          = z_p-x+\sum_{t=p+1}^j2^{p-t}(z_t-z_{t-1}).
+\]
+For fixed $p$ the sum strictly increases with $j$. Its variation over the remaining range of $j$ is less than one, because the total span of all letters in the group is at most $3H$ and the additional weights are at most $1/(8H)$. Two different values of $j$ cannot both give integer $x$. Thus $O(s)$ centers suffice in each group, proving \eqref{one}.
+
+\begin{claimbox}
+\textbf{Consequence.} Taking $J/s\to\infty$ gives $o(X/G)$ external hits on the scale of the number of primes. The bound holds even on lists of composite numbers. It uses the order and integrality of the entries.
+\end{claimbox}
+
+\smallskip Allowing two omissions changes the argument. A single inserted value can compensate exactly for two removed labels. For example, when the actual tails are integers, the value $p_j-G_{j+1}$ replaces $p_j,p_{j+1}$ and rejoins $T_{j+2}$. It is a valid ordered replacement when $g_{j-1}>G_{j+1}$. This is the first instance of the threshold below.
+\pg{A sharp threshold under rationality}
+\label{threshold}
+
+Return to the full list of primes. Let $F_{m,q}(X)$ count all external integers accepted by \eqref{local}, with $m\ge0$ fixed and $a=b=J=\ceil{10(m+1)s}$. Count each integer once regardless of the number of witnesses.
+
+\begin{theorem}\label{localthresh}
+Suppose $S$ is rational with odd denominator part $D$. Set
+\[
+               h_D=1+\operatorname{ord}_D(2),\qquad
+               \operatorname{ord}_1(2)=1 .
+\]
+Then for every sufficiently large $X$,
+\[
+ \begin{array}{rl}
+  F_{m,q}(X)\ll_{m,q,D} Xs^5/G^2 &\text{if } D\nmid q
+                                       \text{ or }m<h_D,\\[3pt]
+  F_{m,q}(X)\gg_{m,q,D} X/G &\text{if }D\mid q
+                                       \text{ and }m\ge h_D .
+ \end{array}
+\]
+The upper case allows every possible mask within the budget.
+\end{theorem}
+
+The two tests have different requirements on $q$. In the prefix test \eqref{pass}, $q$ must clear the entire denominator. In this neighboring test there is no preperiod left, so only $D$ matters. Also, $h_D$ counts omitted labels. The replacement of Section~\ref{collapse} decreases the length by one less than that number.
+
+\para{Finding common states.}
+The sum of the $G_i$ over the enlarged dyad is $O(X)$ by telescoping $T_{i+1}-T_i=G_i$ and the prime number theorem. Discard all centers whose record contains a true label with excess above $G^3$. Each such label costs at most $2H+1$ centers. The total cost is $O(Xs^5/G^2)$.
+
+\pg{Why the threshold is necessary}
+\label{necessity}
+
+Each side of an accepted record has a run of at least $9s$ consecutive untouched labels for all large $X$. The true states are in $D^{-1}\ZZ$ and the competing states in $q^{-1}\ZZ$. At the last common label their difference has size at most $5H+G^3$. Moving back to the first label makes this at most
+\[
+                        (5H+G^3)2^{1-9s}<1/(qD).
+\]
+The states must agree there. In particular $D\mid q$ since the reduced denominator at the common entrance is exactly $D$.
+
+Take two such common cuts enclosing the inserted center, with states $A,A'$. Suppose the original list uses $r$ entries between them, the competing list omits $t$ and inserts one. Forward propagation gives
+\[
+                2^r DA\equiv DA'\equiv 2^{r-t+1}DA\pmod D .
+\]
+The numerator $DA$ is a unit modulo $D$. Thus $t\equiv1\pmod{\operatorname{ord}_D(2)}$.
+
+There must be an omission. Inserting a label alone strictly decreases the backward value, since the common exit state exceeds all involved labels. With one omission the new list has the old length and its order statistics change in one direction, strictly somewhere. This too is impossible. It follows that $t\ge h_D$.
+
+\para{Sufficiency.}
+For $D\mid q$ and $m\ge h_D$, use the preceding gap of $p_j$ and the replacement $C_{j,h_D-1}$ of Section~\ref{collapse}. It is integral by Theorem~\ref{period}, and \eqref{input} puts it strictly inside a gap at $\gg X/G$ distinct ranks. Drop the $h_D$ original entries that it replaces. The resulting trajectory is on the $q$-grid and rejoins the true trajectory after the insertion.
+
+\pg{Several hits in one gap}
+\label{packets}
+
+The last step of sufficiency requires the actual span and the endpoint in \eqref{local}. The displacement of the new center from $p_j$ is $O_D(G)$ on the constructed ranks. The sums of spans of $O_m(s)$ consecutive prime labels cost $O_m(sX)$ over the dyad. The true exit excess, at a fixed shift of $j$, has total cost $O(X)$. Thus only $o(X/G)$ of the constructed ranks are lost to the two cutoffs and the dyad endpoints. This completes the proof of Theorem~\ref{localthresh}.
+
+\begin{corollary}
+In the lower case of that theorem, for each fixed $K\ge1$, at least $c_{K,m,q,D}X/G$ distinct gaps contain $K$ or more external hits.
+\end{corollary}
+
+\Proof Put $t=h_D$. Use \eqref{input} with $Q=2^K$ and at least $t+K$ internal gaps. Take the same sufficiently small continuation as before. For $0\le r<K$ put
+\[
+ x_r=p_j-\sum_{v=1}^{t-2}G_{j+v}-2^{-r}G_{j+t-1+r}.
+\]
+The first value is $C_{j,t-1}$. From $2G_k-G_{k+1}=g_k$,
+\[
+              x_{r+1}-x_r=\frac{g_{j+t-1+r}}{2^{r+1}} .
+\]
+These increments are positive integers. Every $x_r$ is smaller than $p_j$ and at least $x_0$, so all lie in the gap.
+
+Omit $p_j,\ldots,p_{j+t-2}$ and also $p_{j+t-1+r}$. The tail immediately after the insertion is $T_{j+t-1}+2^{-r}G_{j+t-1+r}$, obtained by moving back $r$ keeps from the single later omission. The formula for $x_r$ makes the entry value exactly $T_j$. Use the same endpoint argument as above. \End
+\pg{A square sieve with additional tests}
+\label{square}
+
+We now bound external hits with few prime factors, \emph{without} a hypothesis on $S$. Suppose all members of $\mathcal R$ have least prime factor above $X^{.4}$. Put $\Omega(x)$ for the number of prime factors counted with multiplicity and $\omega(x)$ for their number without multiplicity. We give the counting input, including its dependence on the number of observed sites.
+
+Suppose $r+D\le C s$ distinct integer shifts of an anchor have total span $O_C(H)$, with the anchor at one of the shifts. Require the first $r$ labels to be rough as above and the other $D$ labels to have $\omega\le K$. In this count $D$ is a number of sites, independent of the denominator notation. For $0<t\le1$ the number of anchors in the enlarged dyad is
+\begin{equation}
+    \ll X\, G^{-r-D(1-t)}\,t^{-K D}\exp(O_C(s\log s)). \label{squareeq}
+\end{equation}
+For $K$ fixed, take $t=1/s$ to recover the full power $G^{-r-D}$ at the cost shown in the exponential factor. Sites required only to have no prime divisor below $X^{1/(C_0s)}$ may be charged as rough, by choosing the sieve cutoff small enough for the fixed $C_0$.
+
+\Proof Use primes $2Cs<p\le Y=X^{1/(A s)}$ with $A$ large depending on $C,C_0$. Ignore the primes dividing any nonzero difference of shifts. The product of differences has logarithm $O_C(s^3)$, so the reciprocal sum of omitted divisors above $s^4$ is negligible. By Mertens' estimate the retained reciprocal mass is at least $\log G-O_C(\log s)$.
+
+At each retained prime forbid the $r$ residues of the rough sites. Independently for each remaining site and each prime forbid its residue with probability $1-t$. Every target anchor survives with probability at least $t^{K D}$. We next justify an upper bound uniform over deterministic choices.
+
+\pg{The cost of the square}
+\label{squareproof}
+
+Let $\nu_p\le Cs$ be the number of forbidden residues, and $u_p=\nu_p/p$. Omit zero choices. For squarefree $e$ supported on these primes put $v(e)=\prod_{p\mid e}u_p/(1-u_p)$, and use $R=X^{1/20}$. If $I_p$ indicates the forbidden residues at $p$, form
+\[
+ F=\frac{1}{Z}\sum_{e\le R} v(e)\prod_{p\mid e}(1-I_p/u_p),
+ \qquad Z=\sum_{e\le R} v(e).
+\]
+Both sums run over the indicated squarefree integers, including 1. The value on a surviving anchor is 1. On the full product of residue classes the centered products are orthogonal and their squared means equal $1/v(e)$. Hence $\EE F^2=1/Z$.
+
+For the count on an interval, the unnormalized $e$-summand has absolute value at most one since $u_p<1/2$. The product of two summands has period at most $R^2$. Bounding the two end pieces of an incomplete period costs $O(R^4)$ after summing all pairs. Thus the surviving count is $O(X/Z+R^4)$.
+
+The full mass of $v$ equals $\prod_p(1-u_p)^{-1}$. Its normalized distribution has expected log modulus
+\[
+                \sum_p u_p\log p \le 2Cs\log Y .
+\]
+Take $A$ large, so at least half the mass lies below $R$. The total bound is $O(X\prod_p(1-u_p))$ since this product is $X^{-o(1)}$. Averaging the independent choices replaces $\nu_p$ by $r+D(1-t)$ in every factor. The reciprocal mass estimate gives \eqref{squareeq}. \End
+
+For a fixed progression of modulus $J=X^{o(1)}$ one can count in its progression variable instead, omitting primes dividing $J$. We will only use this with a controlled omitted reciprocal sum.
+\pg{A short record at the center zero}
+\label{short}
+
+Let $\mathcal R$ be any ordered list as in Section~\ref{square}, with $\#\mathcal R\ll X/G$. Choose integers $L,m$ with
+\[
+  L/\log s\to\infty,\quad L\le s/8,\quad 0\le m\le s,\quad
+                m\log(2s/\max(1,m))=o(L).
+\]
+Take $M=s+L$, $a=\floor{s/2}$ and $b=M-a-1$.
+
+\begin{theorem}\label{outside}
+For fixed $K,q$, among all $x\in(X,2X]$ absent from the list and having $\omega(x)\le K$, the number accepted by \eqref{local} is
+\begin{equation}
+                   O_{K,q}\left(\frac XG\,\frac{\log s}{L}\right).
+                   \label{outside-eq}
+\end{equation}
+The same holds if the condition on $\omega$ is replaced by absence of prime factors through $X^{1/(C_0s)}$, with a constant depending on $C_0$. The estimates are uniform in the choice of the list.
+\end{theorem}
+
+\Proof Group the insertion slots in consecutive groups of $s$ slots and the possible centers in cells of length $H$. In physical order one coordinate or the other increases at each change of pair. Thus the number of occupied pairs is
+\[
+             O(\#\mathcal R/s+X/H+1)=O(X/(Gs)).
+\]
+Set $D=\ceil{C s\log s/L}$ with $C$ sufficiently large. Pairs with fewer than $D$ qualifying integers cost \eqref{outside-eq} in total. Each other pair supplies $D$ distinct accepted integers. None can be a neighboring label of any other one, by absence from $\mathcal R$. This fact allows $D$ separate small factors in the count.
+
+\pg{Counting independent center coordinates}
+\label{coordinates}
+
+Take the ordered union of the $r$ neighbors involved in the $D$ tests. We have $r<3s$, and all sites including the centers lie in an interval of length $3H$. Anchor all offsets at the first neighbor. An integer translation of at most $3H$ changes a weighted sum of length $\ell$ by an integer plus an error of at most $3H2^{-\ell}$. Thus we may use $8qH2^{-\ell}$ on the right of \eqref{local}.
+
+Specify $r$, the consecutive subinterval of the union for each record, and each omission set. The logarithm of the number of specifications is
+\[
+        O\big(D(\log s+m\log(2s/\max(1,m)))\big)=o(LD).
+\]
+Freeze the $r-1$ free neighbor coordinates. In a single test, with $a'$ left labels retained, the coefficient of the free integer center is $q2^{-a'-1}$. We have $a-m\le a'\le a$ and $\ell\ge M-m$. The number of integer targets is $O_q(1+H2^{-a'})$, and the number of possible offsets per target is $O(1+H2^{a'-\ell})$. The fraction of the $O(H)$ box this permits is at most
+\begin{equation}
+ O_q\left(\frac{(1+H2^{-a'})(1+H2^{a'-\ell})}{H}\right)
+                  \le 2^{-L+o(L)} . \label{pivot}
+\end{equation}
+For the last step expand the product. The terms are $1/H$, $2^{-a'}$, $2^{a'-\ell}$ and $H2^{-\ell}$. Only the last can be as large as the displayed upper bound.
+
+Multiply over all $D$ centers. The rough tuple estimate \eqref{squareeq} gives at most
+\[
+ \frac XG\,\exp(O_{K,q}(s\log s))\,2^{-(1-o(1))LD}
+\]
+witnesses in total, using $(O(H))^{r+D-1}$ before the saving. Each witness fixes its group and cell for a given list. Even multiplying by $H$ to cover every center in each remaining pair is harmless on choosing $C$ large. \End
+
+\pg{What the test would detect on primes}
+\label{primes}
+
+Suppose the list contains every prime of the enlarged dyad and $O(\rho X/G)$ additional marks, where $\rho\to0$. If $qS\in\ZZ$, the fraction of prime centers missed by \eqref{local} with the short record is at most
+\begin{equation}
+                 O_q\left(\frac{\rho s}{m+1}+s^{-3}\right).
+                 \label{errors}
+\end{equation}
+
+Indeed each extra can occur as a neighbor of at most $a+b$ prime centers. The average number of extras seen is $O(\rho s)$. The span failure is $O(sG/H)$ by comparison with the corresponding true prime spans. A fixed prime can be the last retained prime of at most $b+1$ such tests if all extras are dropped. Its true excess then costs $O(sG)$ on average. When that excess is at most $H$, the true terminal in relative coordinates is the last retained distance plus twice the excess. It has size at most $3H$. This gives \eqref{errors}.
+
+For instance let $Y=X^{1/2-\rho}$ with $\rho G\to\infty$, and take every integer of least prime factor greater than $Y$. Eventually all extra sites are products of two primes greater than $Y$. There are $\asymp \rho X/G$ such products in the dyad and $O(\rho X/G)$ on the enlarged interval. For the upper bound sum over the smaller factor $Y<p\le\sqrt{3X}$. For the lower bound take $Y<p\le X^{1/2-\rho/2}$ and a prime cofactor in $(X/p,2X/p]$. The prime number theorem on dyadic intervals gives reciprocal mass of order $\rho$ in both ranges.
+
+Take $m=\ceil{s\sqrt\rho}$ and $L=o(s)$ tending to infinity sufficiently fast for Theorem~\ref{outside}. Under rationality the test accepts almost all primes. Unconditionally, of all nonprimes with $\omega\le K$, only $o(X/G)$ are accepted, including those already on the list. This last count could still include every one of the $\asymp\rho X/G$ extra sites.
+
+\pg{Separating the extra products themselves}
+\label{supplement}
+
+Keep the preceding two-prime example and write $\mathcal B$ for the extra sites in $(X,2X]$. Assume $\rho s/\log s\to\infty$. We can leave almost all of the extra sites in place and bound errors on this smaller population.
+
+\begin{theorem}\label{screen}
+For each fixed $q$, there is a single sieve obtained by adding prime moduli above $Y$ that removes $o(\rho X/G)$ of the old marks and has the following properties for the test with $M=s+o(s)$.
+\begin{enumerate}[label=(\roman*)]
+\item At uniform $x\in\mathcal B$, the probability of acceptance is $o(1)$ unconditionally.
+\item At uniform prime $x$, the probability of acceptance is $1-o(1)$ if $qS\in\ZZ$.
+\end{enumerate}
+Both tests use only the relative positions of the punctured neighbors surviving that same sieve.
+\end{theorem}
+
+\Proof Supplement the original sieve independently at each prime $Y<p\le\sqrt{2X}$ with probability $\alpha$. For a given $x\in\mathcal B$, one such prime divides $x$. Its coordinate cannot affect the decision, because it divides no $x+h$ with $0<|h|\le H$. Hence
+\[
+  \Pr(\text{accept }x)\le \alpha^{-1}
+         \Pr(\text{accept }x\text{ and }x\text{ is absent}).
+\]
+The cutoff is crucial. The observer need only read sites at distances at most $H$. Sum over $x\in\mathcal B$ and use Theorem~\ref{outside} at $K=2$ for each realization. The average acceptance probability is $O_q(\log s/(\alpha\rho L))$.
+
+Each original extra disappears with probability at most $2\alpha$. Choose $L/s\to0$, then $\alpha\to0$, both slowly enough for the preceding error to vanish. Markov's inequality gives one sieve with both bounds within a factor of three of their means. No prime has been removed, so \eqref{errors} still applies. \End
+
+\pg{A precise arithmetic question}
+\label{arithmetic}
+
+The preceding test has a version with no choice of a particular supplemental sieve. Use $m=\ceil{s\sqrt\rho}$ and, for instance,
+\[
+ u=\rho^{1/4}+\left(\frac{\log s}{\rho s}\right)^{1/4},\qquad
+ L=\ceil{us},\qquad \alpha=u .
+\]
+Eventually $L\le s/8$. The mask cost is $o(L)$ and $\alpha\rho L/\log s\to\infty$. Independently include the supplemental primes with this probability. Conceal the outcome and observe only the resulting relative positions, or a failure symbol if a record cannot be filled in the allowed span.
+
+Let $P_X$ and $Q_X$ be the two laws of these observations, with the center uniform among primes or among $\mathcal B$, respectively. The center itself is never inspected, even for the second law. The divisibility argument in Section~\ref{supplement} gives the same bounds on average. Consequently
+\begin{equation}
+            S\in\mathbb Q\quad\Longrightarrow\quad
+                    \|P_X-Q_X\|_{\rm TV}\longrightarrow1 .\label{tv}
+\end{equation}
+Here the total variation distance is the supremum of the absolute difference of event probabilities. The same experiment works for every fixed candidate denominator. Only the final decision depends on its value.
+
+\begin{claimbox}
+To prove irrationality it would suffice to exhibit one such choice of $\rho$ and an unbounded sequence of $X$ with overlap
+\[
+                    \sum_W\min(P_X(W),Q_X(W))\ge c>0 .
+\]
+The sum includes the failure symbol. No positive lower bound on this overlap has been proved here.
+\end{claimbox}
+
+Ordinary unconditional error measured on the pooled list would have limited force, since the prior mass of the product class tends to zero. The separate error bounds in Theorem~\ref{screen} are essential to \eqref{tv}.
+\pg{All integers with a fixed error budget}
+\label{direction}
+
+We next drop the factor restriction on the center, keeping roughness of the input list. Fix $m\ge1$, $q\ge1$, $a=b=J=10(m+1)s$ and $\#\mathcal R=O(X/G)$. The following bound does not assume rationality.
+\begin{theorem}\label{allcenters}
+The number of external hits in \eqref{local}, among \emph{all} integers, is
+\[
+                      O_{m,q}\left(\frac XG(\log s)^{2m-2}\right).
+\]
+\end{theorem}
+
+We first prove the exponent $2m$ by bounding the number of possible centers in a slot outside a small exceptional set. Throughout the proof a slot is considered only if at least one center has all required neighbors within $H$. Its neighbors then have span at most $2H$.
+
+On either side choose $m+1$ disjoint runs of $4s$ input labels. Each accepted record has a clean run on either side. Within any of the $O_m(1)$ classes specified by those choices, the two entrance states at those runs are fixed. Indeed after a common run differences of states have grown by $2^{4s}$, yet in common coordinates both remain $O(H)$. The initial difference is in $q^{-1}\ZZ$.
+
+With these two states given, traverse the input from the left cut forward and from the right cut backward towards the insertion. The masks on the two sides determine the states immediately before and after the inserted center. Hence they determine the center itself. In particular there are $O_m(s^m)$ possibilities in \emph{every} slot.
+
+\para{Goal for a single direction.}
+On good slots to be specified, for a given state and $u\le m$ omissions in one direction, we claim at most $O_{m,q}((\log s)^{2u})$ masks. The bound holds for all entering states at once. We may use any subsegment and split the traversal at any bounded number of prescribed marks.
+
+\pg{A short segment in either direction}
+\label{ranklemma}
+
+Split long traversals into $O_m(1)$ segments of at most $s/2$ letters. Consider $t\le s/2$ current letters in traversal order, with $u$ drops, $l=t-u$ keeps, and all states bounded by $10H$ after translation to a nearby input label. Put $w=\floor{t/2}$. For a mask define its coefficient at a drop to be zero. At a keep preceded by $k$ other keeps use
+\[
+        2^{-1-k}\quad\text{for forward traversal},\qquad
+        2^k\quad\text{for backward traversal}.
+\]
+With specified entrance state the forward scalar product lies within $10H2^{-l}$ of a fixed real. In reverse, the scalar product multiplied by $q$ is a fixed residue modulo $2^l$, by successive inverse updates $U\mapsto(U+y)/2$. The sums of coefficients are the same across masks of the given count. Differences of two tests therefore cancel any common translation of the letters.
+
+We claim that for $t\ge C_0\log s$, except on very few starts, the restrictions to the first $w$ columns of all these rows have affine dimension $O_{m,q}(\log s)$, uniformly in the specified state.
+
+For failure take $r=\ceil{C_1\log s}$ independent row differences with one common reference. Choose a nonsingular minor in $r$ first-half columns by a deterministic rule. Anchor at one last-half label, and freeze all other nonpivot offsets in the signed box $[-2H,2H]$.
+
+\para{Forward.}
+The determinant has magnitude at least $2^{-wr}$. The row sums of absolute coefficients are at most two. Enlarge each acceptable integer pivot vector to a half-open unit cube. Its image lies in the tested box with each radius enlarged by at most one. As $H2^{-t}\gg1$, the relative count in the pivot coordinates is at most
+\[
+                           (C\,2^{w-t+u})^r .
+\]
+
+\pg{Recovering the masks}
+\label{masks}
+
+\para{Backward.}
+The integer coefficients of the pivot matrix have row sums in absolute value $O_q(2^w)$. Each of the $r$ residues allows $O_q(1+H2^{w-t+u})$ integer targets as the pivots vary. Given all targets, the nonsingular matrix determines at most one pivot vector. This gives the same relative bound as in the forward case.
+
+There are $\exp(O_m((r+1)\log s))$ choices of counts and masks. Applying \eqref{squareeq} to the $t$ labels alone costs $\exp(O_m(t\log s))$ relative to the box, with the number of starts normalized by $X/G$. Thus the exceptional count is bounded by
+\[
+ \frac XG\exp\left(O_{m,q}((t+r+1)\log s)
+                     -r(t-w-u)\log 2\right).
+\]
+Choose $C_1$ large and then $C_0$ large. We obtain any required fixed power saving in $s$. No union over entering states was taken. Each segment start can contribute to at most $O_m(s)$ slots. Summing over lengths and directions still permits the removal of all exceptional slots at total hit cost $o(X/G)$, by the crude bound $O_m(s^m)$ per slot.
+
+\para{Branching.}
+At a good step, each index at which two prefixes first disagree gives a difference vector with first nonzero coordinate at that index. Distinct such indices yield triangular independence, so there are at most $r$ branching indices in the first half. The flags at those indices determine the whole first half. If $v$ marks are dropped there, the number of possibilities is at most $\sum_{j\le v}\binom rj=O_m((\log s)^v)$, with value one for $v=0$.
+
+Repeat on the remaining half with the known next state. The last $O(\log s)$ positions use literal flags. The allocation of $u$ drops over $O(\log s)$ layers costs $O_m((\log s)^u)$ choices, proving the claimed directional bound. A bounded number of segment boundaries does not affect the result. Applied on both sides this gives $O_{m,q}((\log s)^{2m})$ centers per good slot.
+
+\pg{Saving the cost of one omission}
+\label{pairs}
+
+Group the slots by stretches of $s$ and physical cells of length $H$ as in Section~\ref{short}. There are $O(X/(Gs))$ occupied pairs. In each, choose $m+1$ disjoint runs of length $4s$ on either side, common to all records and leaving clearance $s$ on either side of the central slots. This is possible by the choice of $J$. Group witnesses by an untouched run on each side. For each class, fix the two corresponding cuts and one reference witness.
+
+Use input labels $r_i$ and write $g_i'=r_{i+1}-r_i$. For any $1\le y\le G$ the number of input gaps at most $y$ is
+\[
+                              O(Xy/G^2).
+\]
+Indeed apply the square of Section~\ref{squareproof} at dimension two, retaining fixed small primes apart from divisors of the displacement $a$. The loss is at most a constant times $\prod_{p\mid a}(1+6/p)$. Its sum over $1\le a\le y$ is $O(y)$ by expanding over squarefree divisors and using $\prod_p(1+6/p^2)<\infty$.
+
+Let $A=10m+100$, $g_*=G/s^A$ and
+\[
+                 L_0=\ceil{(A+20)\log_2 s}+10m .
+\]
+Discard pairs touching a gap below $g_*$ in their $O_m(s)$ surrounding labels. Each small gap affects $O_m(s)$ slots. Even the crude slot bound gives total loss $o(X/G)$.
+
+Call the reference insertion slot, its omissions, and both cut indices special. Positions within $4L_0$ of these cost $O_m(\log s)$ slots per class. By Section~\ref{masks} their global cost is $o(X/G)$. We show that all remaining hits except for a similar negligible family have an omission whose position can be counted jointly with the insertion slot at cost $O_m(X/G)$.
+
+\pg{The local size of a state}
+\label{localsize}
+
+For each input index put
+\[
+ B_i=C_m\left(g'_{i-1}+\sum_{u=0}^{L_0-1}2^{-u}g'_{i+u}
+                           +H2^{-L_0}\right),
+\]
+setting missing gaps to zero. Choose the fixed constant $C_m$ large. By telescoping $\sum_i B_i=O_m(X)$. With $L_0$ subsequent input labels available, a state before slot $i$ or just after an insertion there is within $B_i$ of $r_i$. Expand backwards over $L_0$ labels. The gap at distance $u$ enters with weight at most $2^{m-u}$ since at least $u-m$ preceding updates occurred. A possible earlier displacement is at most $g'_{i-1}$ and the remaining terminal costs $O_m(H2^{-L_0})$.
+
+If the reference has no special index for $L_0$ steps from $i$, its state $Y_i^*$ before $r_i$ satisfies
+\[
+                  Y_i^*-r_i\ge g'_i/2-O(H2^{-L_0})\ge g'_i/4 .
+\]
+Here and below we use absolute coordinates for both paths.
+
+For either orientation there are only $O_m(X/G)$ ordered pairs $(i,j)$ satisfying
+\begin{equation}
+                          g'_i\le C_m' 2^{-|i-j|}B_j . \label{charged}
+\end{equation}
+At distance $u$ either $g'_i\le G2^{-u/2}$ or $B_j\ge G2^{u/2}/C_m'$. The previous gap count and the first moment of $B$ give the claim on summing a geometric series.
+
+Whenever one index is the slot and the other a candidate omission, that omission may be specified for free after counting the pair. Split the appropriate traversal there. The other $m-1$ drops cost $O_{m,q}((\log s)^{2m-2})$ choices by Section~\ref{masks}. A slot can meet more than one physical cell, but successful centers at that slot lie within $H$ of its immediate left neighbor, so the multiplicity is bounded.
+
+\pg{Comparing with the reference path}
+\label{comparison}
+
+Write $j$ for the insertion slot. Follow the candidate from the left cut and write $\Delta_i$ for its state minus the reference state at slot $i$. On common keeps it doubles. At a candidate omission away from reference special indices it changes to
+\[
+                       \Delta_{i+1}=\Delta_i-(Y_i^*-r_i).
+\]
+Consider any candidate omission $i<j$ at distance greater than $2L_0$ from all special indices. If $\Delta_i<g_*/16$, the next difference is at most $-g_i'/8$. On the next clean stretch every keep doubles its magnitude and another omission can only increase it. Thus $j<i+L_0$, since otherwise the difference exceeds the $O(H)$ bound even allowing $m$ missed doublings. At slot $j$,
+\[
+              2^{j-i-1-m}g'_i/8\le|\Delta_j|\le2B_j .
+\]
+This is a pair of type \eqref{charged}.
+
+Every other pre-insertion omission is either within $2L_0$ of a special index or occurs with $|\Delta_i|\ge g_*/16$. Given the preceding decisions, between special indices the difference is a prescribed number times a power of two until the next omission. Only $O_m(L_0)$ indices can have magnitude between $g_*/16$ and $O(H)$. Thus at most $O_m(L_0^m)$ pre-insertion histories remain per class. If $|\Delta_j|\ge g_*/16$ the slot itself has only $O_m(L_0)$ further possibilities. These slots cost $o(X/G)$ globally by the good-slot bound.
+
+Otherwise insertion gives $2\Delta_j+Y_j^*-x\ge g'_j/8$. Unless a candidate omission occurs within $L_0$ steps this exceeds the state bound after doubling. At the first such omission $k\ge j$, the difference is at least $2^{k-j}g'_j/8$ and at most $2B_k$, also valid for $k=j$ immediately after insertion. This is again \eqref{charged}. This proves Theorem~\ref{allcenters}. \End
+\pg{Two omissions in the dyadic case}
+\label{valuations}
+
+If $S$ is dyadic, then for $m=2$ and every fixed $q$ we can improve the upper exponent in Theorem~\ref{allcenters} from two to one. On the true list this gives
+\[
+                   X/G \ll_q F_{2,q}(X)\ll_q (X/G)\log s .
+\]
+
+Outside the exceptional centers of Section~\ref{threshold}, exactly two labels between the common cuts are omitted. Both follow the inserted $x$. Indeed if an earlier one is dropped, replacing it by $x$ increases the ordered value. Removing a second label can only increase it further, since the common terminal exceeds all labels. This contradicts equality at the entrance.
+
+Write $p_{j-1}<x<p_j$ and let the dropped positions be $j+i,j+l$ with $0\le i<l$. A single omission at distance $k$ increases the local tail by $2^{-k}$ times its excess. The first omission shortens the distance to the second by one. Hence
+\begin{equation}
+              x=T_j-2^{-i}G_{j+i}-2^{1-l}G_{j+l} . \label{two-drops}
+\end{equation}
+If $i\ge1$, then $2^{-i}G_{j+i}\le G_{j+1}/2$. Since $x<p_j$,
+\[
+                       g_j/2\le G_j-2^{-i}G_{j+i}<2^{1-l}G_{j+l}.
+\]
+The proportion of such $j$ is $O(2^{-l/2})$. Indeed either $G_{j+l}>G2^{l/2}$ or $g_j<4G2^{-l/2}$. Use respectively the first moment and the gap count in Section~\ref{pairs}. Only $O(s)$ shifts are involved, so all estimates can use the enlarged dyad. Summing over $l$ and its at most $l$ choices of $i$ gives $O(X/G)$ centers.
+
+\pg{The power of two in a true excess}
+\label{vproof}
+
+If $i=0$ in \eqref{two-drops}, integrality of $x$ forces $2^{l-1}\mid G_{j+l}$, since all sufficiently late excesses are positive integers in the dyadic case. Each endpoint $j+l$ therefore has at most $1+v_2(G_{j+l})$ possible distances $l$.
+
+\begin{lemma}
+If $qT_j$ is integral eventually, the average $v_2(qG_j)$ on the dyad is $O_q(\log s)$.
+\end{lemma}
+\Proof Take $s$ successive integers $U_j=qG_j$ beginning at a uniform prime rank in the dyad. Except on proportion $O_q(sG/H)$, all are at most $H$. On this box, the gaps are recovered from
+\[
+                         q g_j=2U_j-U_{j+1}.
+\]
+Thus a vector fixes the $s$ prime offsets, of span $O(sH)$. The square bound of Section~\ref{square} applies unchanged since the logarithm of the product of differences is still $O(s^3)$. Each such vector has probability at most $G^{1-s}\exp(O_q(s\log s))$.
+
+For any $H\ge1$, summing by valuation gives
+\[
+ \sum_{1\le n\le H}2^{v_2(n)/2}\le H\sum_{a\ge0}2^{-a/2}.
+\]
+Thus vectors in the box with total valuation above $C s\log s$ are negligible even after weighting by their maximum possible valuation, on choosing $C$ sufficiently large. Outside the box use $v_2(U)\le s+2+2U/G$. The exceptional probability absorbs the term $s+2$, and the remaining mean is bounded. Averaging over the $s$ positions changes the dyad mean negligibly by the endpoint count and the polynomial bound on $T_j$. \End
+
+Taking $q=1$ proves the upper bound of Section~\ref{valuations}. The lower bound is Theorem~\ref{localthresh}.
+
+\pg{Prime divisors of an accepted integer}
+\label{factors}
+
+Return to the rough setting of Theorem~\ref{allcenters} and its lengths. Put
+\[
+ \mathcal P=\{p\text{ prime}:10H<p\le X^{1/s^4}\},\quad
+ \lambda=\sum_{p\in\mathcal P}1/p=\log G-O(\log s).
+\]
+Let $\omega_{\mathcal P}(x)$ count distinct prime factors in this set. For every sufficiently large fixed constant $C_{m,q}$ and
+\[
+                  C_{m,q}\sqrt{s\log s}\le u\le\lambda/2
+\]
+the number of external hits with $|\omega_{\mathcal P}(x)-\lambda|\ge u$ is
+\begin{equation}
+                 O_{m,q}\left(\frac XG\frac{s\log s}{u^2}\right).
+                 \label{factorbound}
+\end{equation}
+In particular outside $o(X/G)$ external hits, the indicated factor count is $(1+o(1))\log G$. Under the rationality hypothesis this conclusion applies at the threshold, including the fixed-size families in Section~\ref{packets}. Their members need not have bounded $\Omega$.
+
+\Proof Use the groups of $s$ slots and physical cells of Section~\ref{short}. For each sign of the deviation, consider $D=\ceil{C s^2\log s/u^2}$ simultaneous hits in one pair. Take $C$ large and then $C_{m,q}$ large enough that $D\le s$. There are $r=O_m(s)$ other labels in a common box of length $3H$. For each center, a choice of neighbors and a mask now costs $O_m(\log s)$ bits. Formula \eqref{pivot} before division by the box size gives just $O_q(1)$ integer coordinates per center. Indeed each side of the inserted letter contains at least $J-m$ keeps. None of the inserted coordinates is a queried label.
+
+\pg{Two deviation estimates}
+\label{deviations}
+
+After all offsets are fixed, the $r+D$ sites give distinct residues modulo each prime in $\mathcal P$. For a lower deviation use the random exclusions of Section~\ref{square} on $\mathcal P$ alone, with $t=1-u/\lambda$. The cost in addition to $X G^{-r}\exp(O_m(s\log s))$ is
+\[
+     \left(e^{-u} t^{-(\lambda-u)}\right)^D
+                     \le \exp(-c D u^2/s).
+\]
+
+For an upper deviation put $k=\ceil{\lambda+u}$ and $j=\floor u$. At each center select $j$ of its distinct factors in $\mathcal P$. The selected factors at different centers are disjoint. Their product $Q\le X^{jD/s^4}=X^{o(1)}$ fixes one residue of the anchor modulo $Q$. Apply the same rough-site square in that progression, omitting divisors of $Q$. The resulting extra loss is bounded, since $rjD/H=o(1)$.
+
+Sum the factor $Q^{-1}$ from the progression over the choices. Each center has at least $\binom kj$ selections. Thus the additional factor per center is
+\[
+       \frac{\lambda^j}{k(k-1)\cdots(k-j+1)}
+                                  \le \exp(-c' u^2/s).
+\]
+Indeed at least half the denominator factors are at least $\lambda+u/2$ and every other one exceeds $\lambda$. This suffices on the stated range.
+
+Summing the offsets at cost $(O(H))^{r-1}$ and including the specifications and the charge $H$ for every occupied exceptional pair leaves
+\[
+           \frac XG\exp(O_{m,q}(s\log s)-c''Du^2/s).
+\]
+Increasing $C$ makes this negligible. The other pairs have fewer than $D$ centers of that sign, which gives \eqref{factorbound}. \End
+\pg{An integer scan on actual primes}
+\label{experiments}
+
+In $(65536,131072]$ the file \texttt{windows.csv} gives exact counts using $H=2695$ and equal neighbor counts. There are 5,709 prime centers. The 59,826 composite centers tested lie inside gaps with both bounding primes in the dyad. For each gap and mask, the numerator is an affine function of the inserted integer. We intersect intervals for all relevant integer targets and check every reported hit again by Horner evaluation.
+
+\includegraphics[width=\linewidth]{scan.pdf}
+
+The vertical coordinate is $\log_{10}(1+\text{count})$. The chart uses no omissions. With 30 neighbors on each side the numbers of passing external centers were as follows.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Multiplier & Allowed omissions & Centers tested & Hits\\
+\midrule
+1 & 2 & 59,826 & 0\\
+3 & 1 & 59,826 & 0\\
+5 & 1 & 59,826 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These are finite counts at one scale. They give no lower or upper limiting frequency and cannot settle any unbounded family of candidate denominators.
+
+\pg{Positive controls and independent checks}
+\label{controls}
+
+To check the other side of the decision, \texttt{replacements.py} builds increasing integer lists with known rational tails. For a prescribed odd $D$, use integer increments $u_j$ congruent to $2^{j+1}$ modulo $D$. Set $Y_{j+1}=Y_j+u_j$ and define labels $(Y_j-u_j)/D$. The generator arranges $Y_0\equiv u_0\bmod D$ and $0<u_{j+1}<2u_j$. This makes the labels integral and increasing, with normalized tails $Y_j/D$. Outside a finite interval, take $u_j=20D+2(2^j\bmod D)$.
+
+\includegraphics[width=\linewidth]{orders.pdf}
+
+Dark dots mark successful length decreases in the synthetic examples. The full table contains 640 cases with $1\le h\le64$. All finite decisions at multiplier $D$ agree with the order condition. The extra runs at $D+1$ for $D>1$ find no hits. The case $D=61$ first succeeds at $h=60$, beyond the displayed range.
+
+The independent comparison in \texttt{counts.py} uses 6,144 small records and also recovers deliberately removed labels. The file \texttt{thinning.py} checks all 32 two-color and 243 three-color assignments at five prime moduli for each of three flank lengths. All tests use the Python standard library.
+
+\pg{Formal scope}
+\label{formal}
+
+The 24 Lean modules use the pinned statement of \hyperref[refs]{[1]}. They build on the previous series \hyperref[refs]{[3,4]}. The main declarations below are in the namespace \texttt{Info251}.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.40\linewidth}p{.55\linewidth}@{}}
+\toprule
+Declaration & Result checked in Lean\\
+\midrule
+\texttt{pinned\_returns} & Theorem~\ref{returnthm}, with the relative interval\\
+\texttt{exact\_collapse} & Exactness of the finite integer test\\
+\texttt{stable\_denominator} & Odd denominator and all late lengths\\
+\texttt{literal\_threshold} & Unique finite solution inside a gap satisfying \eqref{gap}\\
+\texttt{gap\_pinned} & Equivalence given the explicit \texttt{GapSupply} hypothesis\\
+\texttt{common\_run}, \texttt{length\_congruence} & Agreement and the residue for a general local switch\\
+\texttt{unsupported\_count} & Disjoint slots in Theorem~\ref{spacing-thm}\\
+\texttt{count\_center}, \texttt{column\_product} & Integer fiber and simultaneous columns\\
+\texttt{selected\_screen} & Selection by a single independent coordinate\\
+\texttt{pinned\_rejection} & Direct rejection criterion using translated blocks\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The prime distribution input \eqref{input}, square sieve, asymptotic counts, allocation of masks and applications of the finite lemmas are paper proofs. The Lean results retain every arithmetic hypothesis they use. The paper results have not undergone independent external peer review.
+
+\pg{What is still missing}
+\label{refs}
+
+Theorem~\ref{returnthm} leaves a specific question. For each fixed $q,h\ge1$, can we exclude all sufficiently late solutions of \eqref{pass} with $0<z<p_i$? A different route would be to prove a positive overlap in \eqref{tv} along an unbounded sequence of scales. Both estimates remain open.
+
+The local bounds distinguish three situations. Without omissions, large enough flanks separate external hits even for arbitrary ordered lists. A rational value on the prime list would permit a positive proportion of external hits when the error budget first reaches the threshold in Theorem~\ref{localthresh}. The sieve excludes almost all such hits among centers with few prime factors. The remaining centers can have ordinary numbers of prime divisors. The bounds do not exclude that case.
+
+\para{Sources and dependencies.}
+\begin{enumerate}[label={[\arabic*]},itemsep=6pt]
+\item \href{https://www.erdosproblems.com/251}{Erd\H os Problems 251} and the \href{https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/251.lean}{Formal Conjectures statement}, revision \texttt{9097e2f90e66}.
+\item \href{https://github.com/signozian/open-math-agents/tree/9bd1f49130fa12ca821878c9850f3730768de6e5/research/erdos251/weighted-tails}{The distribution of weighted prime gaps}, Sections 27--28, especially \href{https://github.com/signozian/open-math-agents/blob/9bd1f49130fa12ca821878c9850f3730768de6e5/research/erdos251/weighted-tails/paper/additions.tex}{the additional gap theorem}. Its analytic argument uses the fixed-dimensional input from \href{https://github.com/openai/math/blob/main/preprints/Positive-lower-density-of-large-prime-gaps-September-25-2026/main.pdf}{OpenAI, Positive lower density of large prime gaps}, Proposition 5.1 and Lemma 5.4.
+\item \href{https://github.com/signozian/open-math-agents/tree/afa319859657e99656983880bb87ef3f14d7e0a8/research/erdos251/fixed-zero}{Weighted prime sums at a fixed grid}. Polynomial bounds, fixed-grid test and finite interval lemmas.
+\item \href{https://github.com/signozian/open-math-agents/tree/9bd1f49130fa12ca821878c9850f3730768de6e5/research/erdos251/critical-grid}{Prime tails on dyadic grids}. Denominator dependence and the preceding amplified test.
+\end{enumerate}
+\end{document}
