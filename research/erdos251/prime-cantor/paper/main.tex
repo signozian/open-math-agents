@@ -1,0 +1,874 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}\usepackage{needspace}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath,microtype,booktabs,array,xcolor,enumitem,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{14273B}
+\definecolor{accent}{HTML}{006862}
+\definecolor{graytext}{HTML}{516478}
+\definecolor{pale}{HTML}{EFF7F5}
+\hypersetup{linkcolor=accent,urlcolor=accent,citecolor=accent,pdftitle={Prime gaps and Cantor series},pdfauthor={signozian}}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\code}{\mathcal C}
+\newcommand{\wt}{\mathcal W}
+\newcommand{\Zn}{\mathcal Z}
+\newcommand{\Con}{\mathcal F}
+\newcommand{\Lone}{L^1}
+\newcommand{\amp}{\mathcal A}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\lem}[1]{\medskip\noindent{\sffamily\bfseries\color{accent}#1}\enspace}
+\newcommand{\lowV}{\mathcal V}
+\newcommand{\toinf}{\longrightarrow\infty}
+\newcommand{\Jj}{\mathcal J}
+\newcommand{\pmain}{\mathcal T}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{graytext}ERD\H OS 251 \quad / \quad NUMBER THEORY}
+\fancyhead[R]{\small\sffamily\color{graytext}RESEARCH NOTE \quad 26 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{graytext}signozian \quad\textbar\quad Prime gaps and Cantor series}
+\fancyfoot[R]{\small\sffamily\color{graytext}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\Large}{\thesection}{.65em}{}
+\titleformat{\subsection}{\color{accent}\sffamily\bfseries\large}{\thesubsection}{.7em}{}
+\titlespacing{\section}{0pt}{11pt}{6pt}
+\titlespacing{\subsection}{0pt}{9pt}{5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 1pt}
+\setlist{nosep,leftmargin=1.6em}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\SSS}{\mathfrak S}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\A}{\mathcal A}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\clubpenalty=10000
+\widowpenalty=10000
+\newcommand{\sect}[1]{\Needspace{8\baselineskip}\section{#1}}
+\newtcolorbox{claimbox}{colback=pale,colframe=accent,boxrule=0pt,leftrule=2pt,arc=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,before skip=6pt,after skip=6pt}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\para}[1]{\par\textbf{#1}\quad}
+\linespread{1.19}\raggedbottom
+\emergencystretch=1.4em
+\newcommand{\II}{\mathcal I}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\fr}[1]{\left\{#1\right\}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\eul}{\mathrm e}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\bits}{\operatorname{bits}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\defi}{\operatorname{def}}
+\newcommand{\gam}{\gamma_{\mathrm E}}
+\newcommand{\ps}{\mathcal P}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\spec}{\mathcal S}
+\newcommand{\low}{\mathcal L}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\Ew}{\mathbb E_w}
+\newcommand{\coef}{\mathcal B}
+\newcommand{\EL}{\mathbb E_{\!0}}
+\newcommand{\En}{\mathcal E}
+\newcommand{\rot}[1]{\mathrm e\left(#1\right)}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Cont}{\mathcal C}
+\newcommand{\Pd}{\mathbb P_N}
+\newcommand{\Md}{\mathbb M_N}
+\newcommand{\gapclock}{\mathcal D}
+\newcommand{\rough}{P^{-}}
+\newcommand{\IC}{\mathcal I}
+\newcommand{\detec}{\mathcal H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\bigO}{\mathcal O}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\sqfree}{\mathcal D}
+\newcommand{\gc}{\mathcal M}
+\begin{document}
+{\color{ink}\sffamily\bfseries\fontsize{25}{29}\selectfont
+Prime gaps and Cantor series\\with increasing ratios\par}
+\smallskip
+{\sffamily\color{graytext}signozian \enspace / \enspace Research on Erd\H os Problem 251\par}
+\medskip
+
+Let $p_0=2,p_1=3,\ldots$ be the primes in order. Given integers $q_i\ge2$, form
+\[
+        S(q)=\sum_{i\ge0}\frac{p_i}{q_0q_1\cdots q_i}.
+\]
+Use natural logarithms and write $J_n=\log\log n$ for large $n$.
+
+\begin{claimbox}
+\textbf{Theorem 1.} Suppose the $q_i$ are eventually nondecreasing. If $S(q)$ is rational, then at least one of the following holds.
+\begin{enumerate}[leftmargin=1.35em,itemsep=3pt]
+\item There is a positive integer $a$ such that $q_i=1+a p_i$ eventually.
+\item The growth of the ratios satisfies
+\begin{equation}\label{eq:main}
+ \limsup_{n\to\infty}\frac{q_n-2eJ_n}{\sqrt{J_n\log J_n}}
+                  \le -\sqrt{2}\,e .
+\end{equation}
+\end{enumerate}
+The first case always gives a rational sum.
+\end{claimbox}
+
+For example, take $q_n=\max(2,\lceil 2e\log\log n\rceil)$ for large $n$, with any admissible initial values. The series is irrational. The same holds for any eventually nondecreasing $q_n=o(p_n)$ which exceeds $2e\log\log n$ infinitely often.
+
+\para{The original question.}
+The constant choice $q_i=2$ gives the series in Erd\H os Problem 251 \cite{origin}. Its irrationality remains open. We give a precise remaining estimate on actual blocks of primes in Section~\ref{sec:binary}. Both that estimate and the moving-ratio result concern the complete ordered sequence of primes.
+
+\para{Verification.}
+The asymptotic arguments are on paper. Thirteen Lean modules check the recurrence, finite certificates, the exceptional rational case and conditional implications. The numerical checks use exact arithmetic on a finite sample.
+
+\clearpage
+\sect{What changes at the double logarithm}\label{sec:road}
+Earlier results on the monotone problem include the classification for $q_n/\log n\to\infty$ in \cite{ht}. A construction in \cite{nonmono} shows why the wider question without monotonicity requires care. The proof below uses monotonicity both to control the far tail and to find intervals where the ratio is constant.
+
+Put $G=\log N$, $J=\log G$, $k=\lfloor J\rfloor$. We study an interval of ranks of length comparable to $N$, starting at $N$, on which $q_i=Q$. Suppose $dS(q)$ is integral. Each stretch of $k$ consecutive primes in the interior has a description by $k$ nonnegative integers and one residue modulo $d$. A small sum of these integers implies a strong restriction on the number of possible prime patterns.
+
+The elementary upper sieve for $k$ primes costs a factor $2^k k!$. The simplex of admissible descriptions contributes a reciprocal factorial. With $U=Q-1$, the proportion whose description has sum at most $kGt/U$ is bounded to leading order by
+\[
+                         dG\left(\frac{2kt}{U}\right)^k.
+\]
+This explains the main threshold $2eJ$ at $t=1$. To obtain the correction in \eqref{eq:main} we need intervals containing more primes than this counting argument permits.
+
+We construct a nonnegative weight on translations which increases the mean prime count. Its second moment is small enough that the gain cannot come only from sets as rare as those in the upper bound.
+
+\sect{An interval with extra primes}\label{sec:gain}
+Here is the unconditional input, stated separately. Write $X=NG$. A translation interval $\mathcal I$ consists of all integers between two endpoints of size comparable to $X$, with length comparable to $X$. Expectations without subscripts refer to its uniform law.
+
+\setcounter{theorem}{1}
+\begin{theorem}\label{th:gain}
+Let $k\asymp J$ be an integer, $L_k=\sqrt{k\log k}$, and fix $0<\theta<1/\sqrt2$. Set
+\[
+ H=\lfloor G(k-\theta L_k)\rfloor,\quad
+ A(v)=\#\{p\text{ prime}:v<p\le v+H\}.
+\]
+For every $\theta^2<\beta<1/2$ and all sufficiently large $N$,
+\begin{equation}\label{eq:surplus}
+       \Pp\{A(v)\ge k+\lceil\sqrt k\rceil\}
+                   \ge \exp(-O(k^\beta\log k)).
+\end{equation}
+The implicit constant may depend on the fixed parameters and the comparison constants.
+\end{theorem}
+
+In particular $k^\beta\log k=o(L_k)$. We prove Theorem~\ref{th:gain} after the deduction of Theorem 1. Its proof applies a divisor polynomial to all $H$ sites, allowing only a small number of sites in any one monomial. Section~\ref{sec:upper} gives a matching upper bound on the gain for nonnegative weights in a complete residue model.
+
+\begin{center}
+\includegraphics[width=.97\linewidth]{scales.pdf}
+\end{center}
+\para{A finite reading.}
+If the number of translations in \eqref{eq:surplus} were smaller than the bound needed in the moment calculation, a finite fourth-moment inequality would fail. Conversely, under rationality every such translation must either have a low-cost description or incur a large terminal error. This is the comparison in \texttt{SurplusCriterion.lean}.
+
+\sect{The exact recurrence}\label{sec:carry}
+For the actual sequence of ratios define
+\[
+ T_i=\sum_{j\ge0}\frac{p_{i+j}}{q_i\cdots q_{i+j}},\qquad
+ g_i=p_{i+1}-p_i.
+\]
+Then $T_{i+1}=q_i T_i-p_i$. If $d S(q)\in\mathbb Z$ with $d>0$ integral, then $d T_i$ is an integer for every $i$. For an integer $Q\ge2$ put
+\[
+ C_i=(Q-1)T_i-p_i .
+\]
+We suppress the dependence on $Q$. Where $q_i=Q$,
+\begin{equation}\label{eq:rec}
+ C_{i+1}=Q C_i-g_i,\qquad
+ (Q-1)\sum_{j=0}^{k-1}C_{i+j}=p_{i+k}-p_i+C_{i+k}-C_i
+\end{equation}
+with the second identity requiring $k$ steps at this ratio. The tail $T_i$ still includes every later change in the ratio.
+
+Suppose the next $l+1$ ratios beginning at $i$ are $Q$ and $p_{i+l+1}<Q^l$. Then $C_i>0$. Indeed a nonpositive $C_i$ would give $C_{i+1}\le-1$, hence $C_{i+l+1}\le-Q^l$, contradicting nonnegativity of $T_{i+l+1}$. We will use $l=\lceil G^2\rceil$ in rank intervals of order $N$.
+
+Monotonicity on the remaining tail gives
+\begin{equation}\label{eq:frozen}
+ C_i\le \sum_{t\ge0}g_{i+t}/Q^{t+1}
+            \le(2/Q)\sum_{t\ge0}g_{i+t}/2^{t+1}
+\end{equation}
+when $q_i=Q$. The first inequality follows by replacing all later ratios by $Q$ and collecting differences. The sum of the last dyadic heights over $i\le 3N$ is $O(NG)$, by telescoping the gaps at each $t$ and using $p_j\ll (j+2)\log(j+3)$.
+
+\sect{The fast-growth alternative}\label{sec:fast}
+We give the argument to keep the classification self-contained. Assume $q_n/\log n\to\infty$ and $dS(q)\in\mathbb Z$. First suppose $q_N\le N/G^4$ infinitely often. On $[N/2,N]$ remove the last $\lceil G^2\rceil+1$ ranks and the same number of positions before each change of ratio. Since there are at most $N/G^4$ changes, this costs $o(N)$ ranks. At each remaining rank take $Q=q_i$ in Section~\ref{sec:carry}. Then $C_i\ge1/d$. Yet by \eqref{eq:frozen} their sum is
+\[
+             O\left(\frac{NG}{q_{\lfloor N/2\rfloor}}\right)=o(N),
+\]
+a contradiction.
+
+Thus $q_i> i/(\log i)^4$ eventually. By the prime number theorem with its classical remainder, $g_i=o(i/(\log i)^4)$. For example the asymptotic formula with error $O(x/\log^9 x)$ implies a prime in $(x,x+x/\log^6 x]$ for all large $x$.
+
+The shifted tails satisfy $T_{i+2}\ll p_{i+2}/q_i$ by monotonicity and the prime number theorem, using $p_{i+j}\ll(j+1)^2p_i$ for $i$ large. Hence
+\[
+  T_{i+1}-T_i\le \frac{g_i}{q_i}
+                    +O\left(\frac{p_{i+2}}{q_i^2}\right)=o(1)
+                    \quad\text{as an upper bound}.
+\]
+The positive integers $dT_i$ are eventually nonincreasing and stabilize. The recurrence gives $p_i/(q_i-1)$ constant on the tail. Its reciprocal must be a positive integer, since the denominator in lowest terms divides every sufficiently large prime. Conversely, $q_i=1+a p_i$ on a tail makes that shifted sum $1/a$ by telescoping, which gives a rational initial sum.
+
+\sect{Finding the interval of ranks}\label{sec:flat}
+Assume now that $\liminf q_i/\log i<\infty$. Choose $B\ge2$ such that $q_m\le B\log m$ infinitely often. If \eqref{eq:main} fails there are fixed
+\[
+          0<c_0<c_1<c_2<1/\sqrt 2
+\]
+and arbitrarily large $n$ with $q_n\ge2e(J_n-c_0\sqrt{J_n\log J_n})$.
+
+If $q_{n^2}\le4B\log n$, take $R=n$. On $[R,R^2]$ all ratios are bounded by $4B\log R$ and bounded below by $q_n$. Otherwise take the first $m>n^2$ with $q_m\le B\log m$. Then $m>n^4$ by monotonicity. With $R=\sqrt m$ the ratios on $[R,R^2]$ lie between $B\log R$ and $2B\log R$, allowing rounding of the endpoints.
+
+In each case the interval has logarithmic length $\log R$ and at most $4B\log R$ jumps. It contains
+\[
+           [N,(1+\kappa)N],\qquad q_i=Q
+\]
+for a fixed $\kappa\in(0,1/2)$ depending only on $B$. Indeed split the log interval into consecutive pieces of length $1/(10B)$, use a piece free of jumps and shorten it at both ends before rounding.
+
+Since $J_N-J_R=O(1)$, writing $U=Q-1$ we have
+\begin{equation}\label{eq:base}
+        2e(J-c_1\sqrt{J\log J})\le U\ll_B G.
+\end{equation}
+We use the interior rank interval from $N+\kappa N/4$ to $N+\kappa N/2$. A buffer of $\lceil G^2\rceil$ ranks on either side lies on the same plateau for large $N$, even after adding $O(J)$ further ranks.
+
+\sect{Encoding consecutive gaps}\label{sec:code}
+Suppose $d S(q)$ is integral. In the interior of the plateau put $y_j=dC_{i+j}$ for a start $i$. These are positive integers. Write
+\[
+ y_j=d z_j+r_j,\qquad 0\le r_j<d.
+\]
+Equation~\eqref{eq:rec} gives
+\begin{equation}\label{eq:decode}
+ r_{j+1}=Q r_j\bmod d,\qquad
+        g_{i+j}=Qz_j+\lfloor Qr_j/d\rfloor-z_{j+1}.
+\end{equation}
+Thus a single initial residue and a list of $k$ nonnegative integers determine the offsets of $k$ primes. Once the first $j$ integers are known, the next offset is a known integer minus $z_j$.
+
+\para{Counting question.}
+Keep $Q,d$ fixed on this plateau, let $k=\lfloor J\rfloor$, and take $1/2\le t\le1$. Count all starts with $p_i\asymp X$ whose $k-1$ gaps admit any description \eqref{eq:decode} with
+\begin{equation}\label{eq:budget}
+                     \sum_{j<k}z_j\le kGt/U .
+\end{equation}
+We shall prove, uniformly under \eqref{eq:base}, that the count divided by $N$ is at most
+\begin{equation}\label{eq:count}
+    O_d\left(G\left(\frac{2kt}{U}\right)^k\right)
+           +O_d\left(e^{-k^2/6}\right).
+\end{equation}
+Implicit constants may depend on $B$ and the comparison interval for $p_i$. This question about representations of prime gaps makes sense without assuming rationality.
+
+Put $x_j=p_{i+j}-p_i$. We keep only strictly increasing offsets $0=x_0<\cdots<x_{k-1}$. By \eqref{eq:decode} and \eqref{eq:budget} their diameter is at most $Q kGt/U+kQ\ll_B kG$.
+
+\sect{The upper sieve at growing dimension}\label{sec:uppercount}
+Let $z_*=k^5$, $\Pi=\prod_{p\le z_*}p$ and $V_*=\varphi(\Pi)/\Pi$. Fix offsets as in Section~\ref{sec:code}. For each $b\bmod\Pi$, on an interval of length $P\asymp X$ with coordinates of size comparable to $X$, we claim the count of $v\equiv b\bmod\Pi$ with all $v+x_j$ prime is at most
+\begin{equation}\label{eq:sieve}
+   (1+o(1))\frac P\Pi\frac{2^k k!}{(G V_*)^k}
+                  +N\exp(-k^9).
+\end{equation}
+The count is zero unless all the $b+x_j$ are units modulo $\Pi$.
+
+Put $D=\exp(G/2-k^{10})$. Let $M$ be the product of the distinct primes dividing $\Pi\prod_{i<j}(x_j-x_i)$. The extra primes have product of logarithm $O_B(k^3)$, so their reciprocal sum is $O_B(k^3/z_*)=o(1/k)$. In particular $\varphi(M)/M=V_*(1+o(1/k))$.
+
+For $p\nmid M$, $p\le D$, the $k$ forbidden residues are distinct. On squarefree numbers with these factors put
+\[
+          f_0(a)=k^{\omega(a)}/a,\qquad
+          w_0(a)=\prod_{p\mid a}\frac{k}{p-k},\qquad
+          Z_0=\sum_{a\le D} w_0(a),
+\]
+where $\omega$ counts distinct prime factors. The indicator $I_a$ of hitting a forbidden residue at every prime factor of $a$ has count $P f_0(a)/\Pi+O(k^{\omega(a)})$ in the progression. This remains true for least common multiples of two support moduli. We sieve by the square of $\sum_{a\le D}\lambda_a I_a$, with $\lambda_1=1$. It equals one on every desired translation.
+
+\sect{Evaluating the upper square}\label{sec:square}
+The main quadratic form is
+\[
+ \sum_{r,s}\lambda_r\lambda_s f_0([r,s])
+ =\sum_a\frac1{w_0(a)}\left(\sum_{a\mid r}\lambda_r f_0(r)\right)^2
+\]
+since $1/f_0((r,s))=\sum_{a\mid(r,s)}1/w_0(a)$. Set the inner sums equal to $\mu(a) w_0(a)/Z_0$, using the M\"obius function. Inversion gives $\lambda_1=1$ and
+\[
+ |\lambda_r|=\frac{\prod_{p\mid r}(1+w_0(p))}{Z_0}
+              \sum_{\substack{b\le D/r\\(b,r)=1}}w_0(b)\le1.
+\]
+The last step adjoins all divisors of $r$ to every $b$. The main form is $1/Z_0$. The total absolute error is bounded by
+\[
+ O\left(\left(\sum_{r\le D} k^{\omega(r)}\right)^2\right)
+      \ll D^2(1+\log D)^{2k-2}\ll N\exp(-k^9)
+\]
+by comparison with the ordered $k$-fold divisor function and summation over all but its last variable.
+
+To estimate $Z_0$ from below, first sum $1/(d_1\cdots d_k)$ over ordered integers coprime to $M$ with product at most $D$. For $s\ge0$, grouping complete periods of length $M$ gives
+\[
+      \sum_{\substack{d\le e^s\\(d,M)=1}}\frac1d
+         \ \ge\ \frac{\varphi(M)}M(s-C)_+,\qquad C=\log M+2.
+\]
+Indeed each complete period contributes at least $\varphi(M)$ divided by its right endpoint. Integrating against nonnegative decreasing functions gives for the ordered sum the lower bound
+\[
+             \left(\frac{\varphi(M)}M\right)^k
+                     \frac{(\log D-k C)_+^k}{k!}.
+\]
+
+\sect{Small primes along the description}\label{sec:small}
+Removing any specified $p^2\mid d_i$ or $p\mid(d_i,d_j)$ from an ordered tuple costs at most $1/p^2$ times the whole ordered sum by division. Thus discarding nonsquarefree products loses only $O(k^2/z_*)=o(1)$ in relative terms. Each remaining product $a$ contributes $k^{\omega(a)}/a\le w_0(a)$ after accounting for its assignments. Since $C=O_B(k^6)$ and $G$ grows exponentially in $k$,
+\[
+               Z_0\ge(1-o(1))(G V_*/2)^k/k! .
+\]
+Together with Section~\ref{sec:square} this proves \eqref{eq:sieve}.
+
+For counting descriptions we need to recover the factors $V_*$. Fix a unit $b$ modulo $\Pi$ for the starting prime. At each step $j\ge1$ the small primes impose a condition
+\[
+                   (b_j-z_j,\Pi)=1
+\]
+for an integer $b_j$ determined by the earlier choices. Uniformly in the translate, the number of admissible $z_j$ in $[0,w]$ is at most
+\begin{equation}\label{eq:one}
+      (1+o(1/k))V_*(w+E),\qquad E=\exp((\log k)^3).
+\end{equation}
+For the upper bound, take the first even inclusion-exclusion order $m$ above $\log k$. The sum of rounding errors is at most $(1+z_*)^{m+1}=o(V_*E)$. The difference in the main coefficient from $V_*$ is bounded by $(\sum_{p\le z_*}1/p)^{m+1}/(m+1)!=o(V_*/k)$ by Mertens' estimates \cite{mertens}. There is no small-prime restriction on $z_0$.
+
+\sect{The factorial cancellation}\label{sec:cancel}
+An upper bound $A(w+C)$ on the number of choices in $[0,w]$ allows us to replace the next coordinate by constant density $A$ on $[-C,\infty)$ when integrating a nonnegative decreasing majorant. This follows by superposition of lower intervals. Apply the observation inductively to the remaining budget. The shifts $b_j$ may depend on the past since the envelope is uniform.
+
+Put $T=kGt/U$. For each of the $d$ initial residues and each unit $b\bmod\Pi$, \eqref{eq:one} gives at most
+\[
+       (1+o(1)) V_*^{k-1}\frac{(T+1+(k-1)E)^k}{k!}
+\]
+descriptions. The extra unit allows for the unrestricted first coordinate. If $U\le G^{1/3}$ the enlarged volume is $(1+o(1))T^k/k!$. Multiplying by \eqref{eq:sieve} and by the $\Pi V_*$ possible starting classes cancels every factor $V_*$ and the factorial. After division by $N$ the main term is
+\[
+                          O_d\left(G(2kt/U)^k\right).
+\]
+The additive errors total $\ll_d\exp(-k^8)$ since $\log\Pi=O(k^6)$ and at most $d(1+kG)^k$ lists occur in a row.
+
+If $U>G^{1/3}$ use simply $d(T+k)^k/k!$ descriptions and all $\Pi$ rows. Since $T+k\ll kG^{2/3}$, the normalized count is at most
+\[
+    O_d\left(G\left(\frac{C k}{G^{1/3}V_*}\right)^k+\exp(-k^8)\right)
+                    =O_d(\exp(-k^2/6)).
+\]
+This proves \eqref{eq:count}. We have used no lower bound on prime tuple frequencies and have ignored possible extra primes between the specified positions.
+
+\sect{How the surplus gives a contradiction}\label{sec:imp}
+Take $H$ as in Theorem~\ref{th:gain} with $\theta=c_2$, $k=\lfloor J\rfloor$, and $r=\lceil\sqrt k\rceil$. Choose a translation interval $\mathcal I$ so that all primes between $v$ and $v+H$ have ranks in the interior interval of Section~\ref{sec:flat}. Such an interval of length comparable to $X$ exists by the prime number theorem, since $\kappa$ is fixed.
+
+If $A(v)\ge k+r$, let $p_i$ be the first prime after $v$ and $e_*=i+k+r-1$. Then $p_{e_*}-p_i\le H$. The recurrence \eqref{eq:rec} and nonnegativity of the gaps give
+\begin{align*}
+ U\sum_{j<k}z_j
+    &\le p_{i+k}-p_i+C_{i+k}-C_i\\
+    &\le p_{e_*}-p_i+Q^{1-r} C_{e_*}.
+\end{align*}
+In the second line iterate from $i+k$ to $e_*$ and bound the intervening discounted gaps by their total. The fraction of translations with final term $Q^{1-r} C_{e_*}>G$ is $O(kQ^{1-r})$. Indeed \eqref{eq:frozen} bounds the sum of the relevant carries by $O(NG)$, and each first prime comes from at most $H$ translations. This exception is $\exp(-\Omega(\sqrt k\log k))$ under \eqref{eq:base}.
+
+Otherwise \eqref{eq:budget} holds with $t=(H+G)/(kG)$. The logarithm of the first term of \eqref{eq:count} is at most
+\[
+ J+k\log(2kt/U)+O_d(1)
+           \le -(c_2-c_1+o(1)) L_k.
+\]
+Converting starts into translations costs only $O(k)$ as a factor. We conclude that $\Pp(A\ge k+r)\le\exp(-c_3 L_k)$ for a fixed $c_3>0$. This contradicts \eqref{eq:surplus}, proving Theorem 1 subject to Theorem~\ref{th:gain}.
+
+\sect{Constructing the weight}\label{sec:design}
+For the rest of the proof of Theorem~\ref{th:gain} take $k\asymp J$ and choose fixed constants
+\[
+ 0<\alpha<\beta<1/2,\qquad 0<\lambda<\eta<1/4,
+       \qquad 2\sqrt{\lambda\alpha}>\theta .
+\]
+These choices are possible since $\beta>\theta^2$.
+Put
+\[
+   R=\lceil k^\beta\rceil,\quad a=k^{-\alpha},\quad
+   z=G^{1/4},\quad Z=X^{1/k^{10}}.
+\]
+At the conductor cutoff $\exp(G^{3/4})$ in Gallagher's theorem \cite{gall}, omit the largest prime factor $B_0$ of the possible exceptional conductor. If none exists, omit nothing. When present, $B_0\to\infty$, since bounded largest prime factor for a primitive real conductor leaves only finitely many conductors, each eventually nonexceptional. Write
+\[
+   V(y)=\prod_{\substack{p\le y\\p\ne B_0}}(1-1/p),\qquad
+   V=V(Z),\quad L=G V\asymp k^{10}.
+\]
+The possible omitted prime is below $Z$ eventually.
+
+For each position $1\le i\le H$ we will use a nonnegative polynomial $B_i$ approximating survival of $v+i$ at all these primes through $Z$. Above $Z$ use the centered factors
+\[
+         X_{p,i}=\frac{1-p\1_{\{p\mid v+i\}}}{p-1}.
+\]
+For $t>0$ set
+\[
+          f(t)=\frac{\sqrt{\lambda/\log(1/a)}}{\sqrt k\,L(t+a)} .
+\]
+We use this expression only through $t=\eta$ and set $f(0)=1$. It is nonincreasing for sufficiently large parameters.
+
+\sect{The two restrictions on each monomial}\label{sec:monomial}
+Write $t_d=\log d/\log X$. An assignment $(d_i)_{i\le H}$ uses squarefree integers supported on primes above $Z$, including $d_i=1$. Call $i$ active when $d_i>1$. Require
+\[
+          \#\{i:d_i>1\}\le R,\qquad
+          \sum_{i\le H}t_{d_i}\le\eta.
+\]
+We can allow shared primes between divisors. Define
+\[
+     F(v)=\sum_{(d_i)}
+           \prod_{i:d_i>1}\left(B_i(v) f(t_{d_i})
+                                \prod_{p\mid d_i} X_{p,i}\right),
+       \qquad w(v)=F(v)^2 .
+\]
+The product of all high divisors in a monomial is at most $X^\eta$. The restriction on the number of active sites is what keeps the fourth moment sufficiently small.
+
+Let $\E_0$ denote the expectation on the complete period of the congruences. Each prime has an independent uniform residue, shared by all sites. Let $\E_i$ be the expectation conditioned on $v+i$ being a unit at all primes used. We will prove
+\begin{align}
+  \E_0 F^2&\ge1-o(1),&
+  \E_0 F^4&\le\exp(O(R\log k)),\label{eq:four}\\
+ \frac{\sum_{i\le H}\E_i F^2}{H\,\E_0 F^2}
+   &\ge 1+(2\sqrt{\lambda\alpha}+o(1))\sqrt{\frac{\log k}k}.
+   \label{eq:gain}
+\end{align}
+The square is essential in the transfer used here. The individual expansion coefficients of $F$ may have either sign. After transfer, \eqref{eq:gain} raises the weighted mean enough to yield Theorem~\ref{th:gain}.
+
+\sect{Lower prime coordinates}\label{sec:low}
+For $p\le z$ keep the avoidance indicator exactly, using one common small primorial. Partition $(z,Z]$ into nonempty intersections with
+\[
+                          (Z^{2^{-j-1}},Z^{2^{-j}}],\qquad j\ge0 .
+\]
+For each $i$ and band $j$ let $N_{ij}$ count primes in the band dividing $v+i$. Take $b_j$ to be the smallest even integer at least $k^2+j$. Define $B_i$ to be the small avoidance indicator times
+\[
+                 \prod_j\left(\sum_{l=0}^{b_j}(-1)^l
+                                       \binom{N_{ij}}l\right).
+\]
+The omission convention is in force. Each factor is a nonnegative upper bound by the Bonferroni inequalities. The logarithm of each supporting modulus across the bands is $O(k^2\log Z)$.
+
+In any product of at most four copies of $F$, fix the active lists. There are at most $4R$ distinct labels. Replace the low factors by exact joint avoidance, with absolute error in their complete expectation at most $\exp(-c k^2)$. This holds also under any one of the conditional means $\E_i$.
+
+Indeed, let $T$ count all hit incidences in the bands over the distinct labels. The product is bounded by $2^{4T}$ and an excess requires $T>k^2$. At a prime not dividing a pairwise difference at most one label is hit, so its factor in $\E_0 32^T$ is $1+O(R/p)$. There are $O(R^2)$ collision primes above $z$, since $H\ll G\log G$. Each costs at most $1+O(R\,32^{4R}/z)$. The same estimates hold after conditioning, with $1/(p-1)$ in place of $1/p$ for the possible hits. Thus the moment is at most $\exp(O(Rk))$, which proves the error estimate.
+
+\sect{Averaging the lower coordinates}\label{sec:average}
+For $j\le4R+1$ distinct sites chosen uniformly in $[1,H]$, the mean probability of joint survival is
+\begin{equation}\label{eq:low}
+                     V^j(1+O(e^{-c k})).
+\end{equation}
+On $(z,Z]$ the estimate with $(V/V(z))^j$ holds even for fixed sites. At collision primes the logarithmic error is $O(R/p)$ apiece, and at the others it is $O(R^2/p^2)$. Their sum is $O(R^3/z)$.
+
+For $p\le z$ let $D_0$ count surviving sites in the whole interval. Its mean is $H V(z)$ and its variance is at most that mean plus one. To verify the variance, first take only odd primes on a progression of step two. For separation $t$ in progression steps the ratio of pair survival to the product is
+\[
+   \prod_p\left(1-\frac1{(p-1)^2}\right)
+        \prod_{p\mid t}\left(1+\frac1{p-2}\right).
+\]
+Here both products use the indicated odd primes. Expanding the second one and counting multiples of $d$ up to $y$ by $y/d$ bounds the sum of these ratios over $1\le t\le y$ by $y$. Summing over the right endpoint proves the variance bound in one parity. When 2 is included the random parity selects one of two lengths differing by at most one. The conditional means differ by at most one, so unconditionally $\V D_0\le H V(z)+1$ suffices.
+
+By Chebyshev we can restrict $D_0$ to relative error $e^{-c k}$ for some small $c>0$, at the cost of an exponentially small exceptional probability. In its descending factorial moment $(D_0)_j$ even the trivial bound $H^j$ on this exception costs only $\exp(O(R\log k))$ relative to the main term. Divide by $(H)_j$ to obtain \eqref{eq:low}. For a uniform forced site, adjoin it to the list of distinct sites and divide by $V$. A site already present therefore saves a factor $V$.
+
+\sect{The high divisor sums}\label{sec:harmonic}
+For squarefree $1<d\le X^\eta$ with all factors above $Z$ define
+\[
+ m_j=\sum_d\frac{f(t_d)^j}{\varphi(d)}\quad(j=1,2),
+ \qquad e_j=\sum_d\frac{t_d f(t_d)^j}{\varphi(d)} .
+\]
+The estimates needed are
+\begin{align}
+ m_1&\sim\sqrt{\lambda\alpha\log k/k},&
+ m_2&\sim\frac{\lambda}{k L a\log(1/a)},\label{eq:mom}\\
+ e_1&=o(m_1),&
+ e_2&\sim\frac{\lambda}{k L},&
+ \sum_d\frac{t_d^2 f(t_d)^2}{\varphi(d)}
+           &\ll\frac1{kL\log k}.\label{eq:size}
+\end{align}
+
+The cumulative harmonic mass through $t_d\le t$ is $(1+o(1))Lt$ uniformly for $k^{-3}\le t\le\eta$. Here are details. Sieve all primes through $Z$, including the optional omission for this calculation only. The product changes by $1+o(1)$. To count through $Y\ge X^{k^{-4}}$ use the same halving-log bands all the way down to 2 with even orders above $k^2+j$. The sum of hit probabilities on each band is $O(1)$. The next factorial moment bounds the mean error by $\exp(-c(k^2+j))$ times the no-hit probability. Multiply the uppers and subtract the sum of the single excess bounds times the other uppers to bracket joint avoidance. The support is $X^{O(k^{-8})}$, with each modulus specifying its selected primes. Counting residues therefore has negligible error. Squares of primes above $Z$ cost $O(Y/Z)$.
+
+Apply partial summation starting at $X^{k^{-4}}$. The initial harmonic mass is $O(1+L k^{-4})$ by the Euler product, and $d/\varphi(d)=1+O(k^{10}/Z)$ on the required support. This gives the asserted uniform mass since $\log X/G\to1$. Integrate the displayed functions against this count to obtain \eqref{eq:mom}--\eqref{eq:size}. For precision, $t|g'(t)|\le4g(t)$ for each integrand, and the omitted range through $k^{-3}$ costs at most $O(L k^{-3})$ times its supremum there.
+
+\sect{Replacing high residues by independent copies}\label{sec:high}
+For fixed active lists in up to four monomials, replace the uniform residue at each prime $p>Z$ by separate independent uniform residues, one per site. Repeated occurrences of the same site still use the same residue there. A forced site has no hits in either law. We justify this comparison only for the expectations needed here.
+
+At each $p$, expand the array of choices of which slots use $p$. There are at most $4R$ slots, with multiplicity at most four at a single site. For choices at just one ordinary site the local moments agree, apart from a possible change from $1/p$ to $1/(p-1)$ in the hit probability under a forced exclusion elsewhere. This costs $O(1/p^2)$. For choices at two or more distinct sites the expectation of the absolute product is $O(2^{4R}(R+1)/p^2)$ under either law. Indeed at most one of the distinct sites can be hit in the common row, and in the independent model one can multiply the separate absolute moments.
+
+The sum of all local absolute entries, including the empty entry, is at most $1+C R/p$, since $p>Z$ dominates $\exp(C'R)$. The sum of all differences is at most $\exp(O(R))/p^2$. Summing the expanded array errors over primes gives a bound
+\[
+                    \exp(O(R\log k))/Z
+\]
+using $\sum_{Z<p\le X^\eta}1/p=O(\log k)$. We can drop the size constraints and the factors $f\le1$ for this error bound.
+
+There are at most $(H+1)^{4R+4}$ choices of active lists. Thus this error and the absolute low-coordinate error of Section~\ref{sec:low} remain negligible, even after using the full high absolute mass $\exp(O(R\log k))$. By \eqref{eq:low} the remaining calculation can use independent site survivals of probability $V$, also when one site is forced and averaged over its possible positions. The relative error is $O(e^{-c k})$ for the nonnegative second-moment terms below. For the fourth moment we use an absolute upper estimate.
+
+\sect{The contribution of a forced prime}\label{sec:gain2}
+In the independent model the ordinary second moment is exactly
+\[
+   \mathcal Z=\sum_{j\le R}\binom Hj V^j
+     \sum_{\substack{d_1,\ldots,d_j>1\\\sum t_{d_i}\le\eta}}
+                       \prod_{i=1}^j \frac{f(t_{d_i})^2}{\varphi(d_i)} .
+\]
+The inner sum has the prime restrictions of Section~\ref{sec:harmonic}. Both sides must use exactly the same divisor at each site, since $X_{p,i}$ has mean zero and second moment $1/(p-1)$. In particular $1\le\mathcal Z\le(1+Vm_2)^H$.
+
+With one forced site, the part avoiding that site in both monomials is at least $(1-R/H)\mathcal Z$. Its appearance on exactly one side contributes
+\[
+ 2\sum_{j<R}\binom{H-1}j V^j
+   \sum_{\substack{d_1,\ldots,d_j,d>1\\t_d+\sum t_{d_i}\le\eta}}
+       \frac{f(t_d)}{\varphi(d)}
+       \prod_{i=1}^j\frac{f(t_{d_i})^2}{\varphi(d_i)}.
+\]
+This uses the value $1/(p-1)$ of a forced high factor. All remaining terms have nonnegative expectations.
+
+Removing the restrictions on the number and the total log size of the slots gives $2m_1(1+Vm_2)^{H-1}$. They cost only a relative $o(1)$ here. Indeed independently activate each ordinary site with probability $Vm_2/(1+Vm_2)$. Sample the ordinary divisors from the normalized $m_2$ mass and the extra divisor from the normalized $m_1$ mass. The expected active count is $O(k^\alpha/\log k)=o(R)$. The ordinary total size has mean $(H-1)V e_2/(1+Vm_2)\to\lambda$ and variance $O(1/\log k)$ by \eqref{eq:size}. The extra divisor has mean size $o(1)$. Since $\lambda<\eta$, the restrictions hold with probability $1-o(1)$. This proves \eqref{eq:gain}. Crucially the truncation loss applies to the gain, while the original contribution was retained using $\mathcal Z$ itself.
+
+\sect{Fourth moments and expansion costs}\label{sec:cost}
+In four copies of $F$ the union of all active sets has size $j\le4R$. For a given $j$ the choices of sites and their roles number at most $H^j15^j$. Their average low factor is $\le 2V^j$ by \eqref{eq:low} and the absolute errors already bounded. The total high absolute mass is at most $\exp(O(R\log k))$ by Section~\ref{sec:high}. As $HV=O(k^{11})$, the upper bound in \eqref{eq:four} follows.
+
+Write each polynomial as a real linear combination of congruence indicators in the form
+\[
+            \sum_d\sum_{b\bmod d} c(d,b)\1_{\{v\equiv b\bmod d\}}.
+\]
+For $F^j$, $j=2,4$, we have the bounds
+\[
+  d\le X^{j\eta+o(1)},\qquad
+       \max_d\sum_b|c(d,b)|\le\exp(O(G^{.4})).
+\]
+Indeed the common small row costs $\exp(O(z))$ and a monomial uses at most $R$ intermediate sets of bands, each with log support $O(k^2\log Z)$. Their combined cost in the log modulus is $o(G)$. The high support follows from the size restriction. Each intermediate expansion uses only $O(k^3)$ primes per active site and each high monomial at most $\eta k^{10}$. There are at most $(H+1)^{4R+4}$ choices of lists.
+
+For each prime in a specified modulus, the choices across these lists and slots cost at most $\exp(O(R))$ including absolute coefficients. Intersect the hit residues, discarding incompatible choices. High primes absent from the modulus may enter as constant terms. Together these cost at most $\prod_{Z<p\le X^\eta}(1+C/p)^{4R}=\exp(O(R\log k))$. These estimates prove the coefficient bound. Since $4\eta<1$, ordinary counting transfers both moments in \eqref{eq:four} with a power saving in absolute error.
+
+\sect{Transfer to the actual primes}\label{sec:transfer}
+For clarity we recall the one-prime argument of \cite{density}. Take the nonnegative test $w=F^2$. By the preceding bounds the modulus support is at most $X^\delta$ for a fixed $2\eta<\delta<1/2$. Uniformly for $1\le i\le H$,
+\begin{equation}\label{eq:transfer}
+ \EE[w(v)\1_{\{v+i\ {\rm prime}\}}]
+    =\frac{\E_i w}{G}\big(1+O(J/G)\big)
+                   +O(\exp(-G^{3/4}/3)).
+\end{equation}
+Expand on the units of the complete period after the shift by $i$. A primitive character of conductor $d$ has coefficient of absolute value at most $\E_i w$ by positivity. Only moduli divisible by $d$ contribute. Thus there is also a bound
+\[
+          \exp(O(G^{.4}))\sum_{\substack{m\le X^\delta\\d\mid m}}
+                    1/\varphi(m)\ll G\exp(O(G^{.4}))/\varphi(d).
+\]
+The primes in our interval exceed the modulus support.
+
+Use Gallagher's theorem \cite[Theorems 11.1--11.2]{gall} at $T=\exp(G^{3/4})$. Its hypotheses on the endpoint $x\asymp X$ and length $h\asymp X$ hold since $T=X^{o(1)}$, $\exp(\sqrt{\log x})\le T$ and $h\ge x/T$. The exceptional conductor cannot occur. Beyond the principal term, the absolute errors summed over primitive characters up to $T$ in the log-weighted interval are
+\[
+             O(X\exp(-c G^{1/4})+T^2 X^{1/2}G^{O(1)}).
+\]
+The second term permits removing higher prime powers and moving both endpoints by at most $H$. Multiply this bound by $\E_i w$.
+
+For $D<d\le2D$ beyond $T$, Vaughan's estimate \cite[Theorem 1.2]{vah} bounds the sum of absolute log-weighted prime sums over primitive characters, divided by their respective $\varphi(d)$, by
+\[
+              G^{O(1)}(X/D+X^{1/2}D+X^{2/3}D^{1/2}+X^{5/6}).
+\]
+The cost of prime powers is covered by the second term. The coefficient bound and dyadic summation give the additive error in \eqref{eq:transfer}. Finally use $\log(v+i)=G+O(J)$ and $w\ge0$ to remove the logarithm.
+
+\sect{Extracting many translations}\label{sec:extract}
+From \eqref{eq:gain} and \eqref{eq:transfer},
+\[
+   \frac{\EE[wA]}{\EE w}
+   \ \ge\ \frac HG+\left(2\sqrt{\lambda\alpha}+o(1)\right)L_k .
+\]
+The relative price $O(J/G)$ in \eqref{eq:transfer} is negligible at this scale. Also $\EE A^4\ll k^{44}$. For example bound each prime indicator by its low upper polynomial. The terms with $j$ distinct sites in the fourth moment then have total $O((HV)^j)$ using \eqref{eq:low} and ordinary congruence counting as in Section~\ref{sec:cost}.
+
+Let $E$ be the event $A\ge k+\lceil\sqrt k\rceil$. Since $2\sqrt{\lambda\alpha}>\theta$, for a fixed $c_4>0$ we have eventually
+\begin{align*}
+ c_4 L_k&\le \EE[w(A-k-\lceil\sqrt k\rceil)]\\
+       &\le \EE[\1_E w A]\\
+       &\le (\EE w^2)^{1/2}(\EE A^4)^{1/4}\Pp(E)^{1/4}.
+\end{align*}
+Together with \eqref{eq:four} this gives \eqref{eq:surplus}. This completes Theorems 1 and 2.
+
+The square was defined with two separate restrictions. Its modulus support is what permits a prime estimate at one position. The cap on the active count controls the fourth moment. Neither restriction asserts an upper bound on the actual number of primes in a short interval.
+
+\sect{A sharp bound for the method}\label{sec:upper}
+In the following comparison all prime tests are complete-period conditional means. We give the bound to locate the limitation on the gain in Section~\ref{sec:gain2}. The proof uses the interpolation idea of \cite{hankel} with a small perturbation of the constant function.
+
+Fix $0<\delta<1/2$, $0<\beta<1/2$ and $Y=X^\delta$. Take a uniform integer on the complete period of all moduli $\le Y$, optionally omitting one prime tending to infinity. In this paragraph and the rest of the comparison $H\sim kG$ and $k\asymp J$. For each site $i$ condition on avoiding every retained prime through $Y$ to define $M_i$.
+
+\begin{theorem}\label{th:opt}
+Let $w$ be a real linear combination of congruence indicators of moduli at most $Y$, nonnegative everywhere on the period, with $\E_0w=1$ and $\log\E_0w^2\le k^{\beta+o(1)}$. Then
+\begin{equation}\label{eq:sharp}
+       G^{-1}\sum_{i\le H}M_i(w)
+         \le H/G+\left(\sqrt{2\delta\beta}+o(1)\right)L_k .
+\end{equation}
+The leading coefficient is best possible in this class.
+\end{theorem}
+
+Indeed the lower construction uses $\alpha<\beta$ and $\lambda<\eta<\delta/2$. The fourth moment for its square root yields the required logarithmic second-moment bound after normalization. One can take $\alpha,\lambda$ arbitrarily close to $\beta,\delta/2$ respectively. The upper bound does not require a representation as a sum of squares.
+
+The statement bounds a weighted first moment. It does not bound an individual prime count. A separate transfer estimate such as \eqref{eq:transfer} is required for conclusions about actual primes.
+
+\sect{Survivors at an intermediate cutoff}\label{sec:intermediate}
+Fix $\epsilon>0$ with $\beta+\epsilon<1/2$. Set $s=k^{-\beta-\epsilon}$, $U_0=X^s$. Write $K$ for the number of sites surviving through $U_0$ and $b=H V(U_0)\asymp k/s$. We claim
+\begin{equation}\label{eq:lowK}
+ \frac{\E_0 wK}{G V(U_0)}\le H/G+o(L_k).
+\end{equation}
+
+For each fixed $C$ and uniformly for $0\le l\le k^C$ we have
+\[
+                 \E_0 (K)_l\le(1+O(e^{-c k^{1/3}}))b^l .
+\]
+To see this, sieve first through $z_0=\exp(k^{1/3})$ at even inclusion-exclusion order just above $k^{1/3}$. The number of surviving sites is at most $H V(z_0)(1+O(e^{-c k^{1/3}}))$ uniformly in the row. The rounding cost is $\exp(O(k^{2/3}))$ and the main error is bounded by the next factorial moment, as in \eqref{eq:one}. For a specified list of $l$ distinct survivors, the logarithmic cost of collisions at larger primes is $O(l^2\log H/z_0)$. In this estimate one can charge each pair of sites separately for any residue shared by more than two sites. The other logarithmic errors are $O(l^2/z_0)$.
+
+Put $E=k^{\beta+\epsilon/2}$ and $m=\lceil\sqrt{b E}\rceil$. Ordinary powers are nonnegative combinations of descending factorials. Compare $\E_0 K^m$ with the moment of a Poisson random variable of mean $b$. Using $x^m\le(m/(et))^m\exp(tx)$ at $t=m/b$ gives
+\[
+    (\E_0 K^m)^{1/m}\le b\exp(O(m/b)).
+\]
+By interpolation $\|w\|_{m/(m-1)}\le\exp(E/m)$. H\"older now proves \eqref{eq:lowK}, since $k\sqrt{E/b}=o(L_k)$. We will also use $\Pp(K>(1+\rho)b)\le\exp(-c_\rho b)$ for fixed $\rho>0$. This follows by taking the descending factorial of order $\lfloor c_0\rho b\rfloor$ with $c_0>0$ sufficiently small.
+
+\sect{Independent bits for a single column}\label{sec:bits}
+Write
+\[
+  a_*=\frac{V(Y)}{V(U_0)},\qquad
+  \xi=\frac1{G V(Y)}\sim e^{\gam}\delta .
+\]
+Here $\gam$ is Euler's constant. We have $a_*\sim s/\delta$. Fix $0<q<1$ and an integer memory $m\ge1$, independent of $X$. The letter $q$ in this comparison is a probability. Split the primes in $(U_0,Y]$ into $n$ consecutive bands, taking $n$ nearest to $\log(1/a_*)/\log(1/q)$ and endpoints nearest in cumulative log product to equal subdivisions. If $q_j$ is the probability of no hit at one site in band $j$, then $q_j=q+o(1)$ uniformly. Set
+\[
+ a_j=\prod_{\ell>j}q_\ell,\quad t_j=q_j a_j,\qquad
+               t_j\le(1+o(1))\log p/\log Y
+\]
+for primes $p$ in band $j$, by Mertens' theorem.
+
+For the moment use independent bits $x_j$ of mean $q_j$, with 1 indicating no hit. Put $A_*=\prod_j x_j$. Write $h_j=\max(1,j-m)$, $I_j=\prod_{\ell<h_j}x_\ell$, $J_j=\{h_j,\ldots,j-1\}$. For $T\subseteq J_j$ define
+\begin{align*}
+ A_{j,T}&=a_j I_j(x_j-q_j)
+        \prod_{\ell\in T}(x_\ell-q_\ell)\prod_{\ell\in J_j\setminus T}q_\ell,\\
+ s_{j,T}&=\left[t_j+\sum_{\ell\in T}t_\ell\right]_{\Delta},
+                    \qquad \Delta=a_*/n ,
+\end{align*}
+where brackets round down to the mesh. All frequencies are positive. Summing $A_{j,T}$ first over $T$ and then over $j$ telescopes to $A_*-a_*$. If some bits are forced to zero, the conditional expectation of $A_{j,T}$ vanishes unless every bit in $\{j\}\cup T$ is forced. This follows from the centered factors.
+
+\sect{A quadratic error with a known mean}\label{sec:quadratic}
+At frequency $s_{j,T}$ place the coefficient $A_{j,T}/s_{j,T}$, adding contributions at coincident frequencies. Call the resulting list $b_l$ at $l\Delta$. Then
+\[
+ \sum_l |b_l|\ll n,\quad
+ \sum_l l\Delta b_l=A_*-a_*,\quad
+ Q_*=\sum_{i,j}\min(i\Delta,j\Delta)b_i b_j\ge0.
+\]
+The last assertion follows by summing squared coefficient tails. The absolute coefficient mass arising from each band is $O(1)$, with constants depending on $m,q$. Because $t_j$ increases geometrically, $Q_*\ll\sum_j(n-j+1)t_j\ll1$.
+
+Distinct bands have zero cross expectation by centering at the later bit. Within one band the different subsets are orthogonal by the same reasoning at a bit in their symmetric difference. Squaring the remaining terms gives
+\[
+ \EE Q_*=a_*\sum_{j=1}^n\frac{1-q_j}{q_j}
+                  \EE_T\frac{t_j}{s_{j,T}}
+            =(\kappa+o(1)) a_* n ,
+\]
+where the law of $T$ includes each $\ell\in J_j$ independently with probability $1-q_\ell$. Indeed $\EE I_j=a_*/a_{h_j-1}$, and the factors in the square from each preceding bit have sum $q_\ell^2+q_\ell(1-q_\ell)=q_\ell$. Here $a_0=a_*$. The first $m$ bands cost $O(a_*)$.
+
+For independent Bernoulli variables $\varepsilon_\ell$ of parameter $1-q$, the limit is
+\begin{equation}\label{eq:kappa}
+ \kappa=\frac{1-q}q\EE\left(1+\sum_{\ell=1}^m q^\ell\varepsilon_\ell\right)^{-1}.
+\end{equation}
+This uses $t_{j-\ell}/t_j\to q^\ell$ uniformly for the fixed memory, and $\Delta/t_j\le1/n$.
+
+\sect{A bounded function on the imaginary axis}\label{sec:analytic}
+Let $u$ be a fixed positive constant times $1/\sqrt{k\log k}$, to be chosen below. For a given column put $c_0=1$ and solve
+\[
+              c_j=u\sum_{l\ge0} b_{j+l} c_l,\qquad j\ge1,
+\]
+with all coefficients zero beyond the finite list. This is a contraction in the sum norm on the positive indices, since $u\sum|b_i|=O(un)=o(1)$. Thus
+\[
+       \sum_{j>0}|c_j|=O(un),\qquad
+       \sum_{j>0}|c_j-u b_j|=O((un)^2).
+\]
+For $P(w)=\sum_{j\ge0}c_jw^j$ the function
+\[
+                   F_x(z)=\frac{P(e^{\Delta z})}{P(e^{-\Delta z})}
+\]
+is holomorphic on the closed right half-plane, has modulus one on its boundary and takes value one at zero. It is $1+O(un|z|)$ for $|z|\le1$, since the frequencies are bounded. All assertions are uniform in the bits.
+
+In the Laurent expansion of $P(w)/P(1/w)$ for $|w|\ge1$, the positive coefficients are $u b_j$. Indeed after subtracting $\sum_{j>0}u b_j w^j$ and multiplying by $P(1/w)$, every positive coefficient vanishes by the defining equations. The remainder is bounded on $|w|\ge1$. Hence forcing zeroes in a set $S$ of bands leaves conditional mean of growth at most a finite constant times $\exp(\Re z\sum_{j\in S}t_j)$.
+
+For the derivative we have
+\begin{align*}
+ \tfrac12F_x'(0)
+ &=u\sum_j j\Delta b_j-
+     \frac{u}{P(1)}\sum_{j,l\ge1}\min(j\Delta,l\Delta)b_j c_l\\
+ &=u(A_*-a_*)-u^2 Q_*+O((un)^3).
+\end{align*}
+For the first identity multiply the equations for $c_j$ by $j\Delta$ and collect terms. The second uses the two sum-norm bounds and bounded frequencies.
+
+\sect{Keeping the common residue row}\label{sec:signed}
+Fix the low row through $U_0$ with its $K$ surviving sites. At each higher prime $p\le Y$, the actual row gives a label $L_p$, either the unique surviving site hit by $p$ or label zero. Here $p>H$. Under the ordinary law each nonzero label has probability $b_p=1/p$.
+
+Introduce independent hit bits $Y_{p,i}$ of probability $b_p$ on the $K$ columns with product measure $\nu_p$. For the actual labels use signed measures on these bits given by
+\[
+ dM_{p,i}=\frac{Y_{p,i}}{b_p}\,d\nu_p,\qquad
+ dM_{p,0}=\frac{1-\sum_iY_{p,i}}{1-Kb_p}\,d\nu_p.
+\]
+Each has mass one. Their mixture with the ordinary label probabilities is $\nu_p$. For every actual row take the product of these signed measures and average with density $w$, retaining the low row. Denote the result by $\mu$. Its total mass is one and its total variation norm is at most $1+O(H^2/U_0)$ by $|1-j|\le1-j+j(j-1)$ for nonnegative integers $j$.
+
+Let $R'$ count columns with no bit hits and $R_0$ count sites surviving all actual primes through $Y$. Then
+\begin{equation}\label{eq:Rmatch}
+             \int R'\,d\mu=\E_0 w R_0+o(1).
+\end{equation}
+A column actually hit has zero mass on survival. For one never hit, the survival mass equals
+\[
+  \prod_{p:L_p\ne0}(1-b_p)
+       \prod_{p:L_p=0}\left(1+\frac{(K-1)b_p^2}{1-Kb_p}\right).
+\]
+With at most $G^2$ nonzero labels this is $1+O((G^2+H)/U_0)$. The unweighted expectation of two to the number of nonzero labels is at most $\exp(O(H\log(1/a_*)))$ by independence over primes. The exceptional tail is therefore negligible even after multiplying by $w$ and $H$, by Cauchy--Schwarz.
+
+\sect{A derivative bound from the moduli}\label{sec:der}
+Make the column bits $x_j$ the indicators of no hit in each band. In the independent mixture these have the laws used in Section~\ref{sec:bits}. Put
+\[
+                 \mathcal J(z)=\int\prod_{i=1}^K F_{x_i}(z)\,d\mu ,
+\]
+where $x_i$ now denotes a whole column. This finite average has boundary modulus at most $\|\mu\|_1$.
+
+Expand $w$ into its congruence summands. For one such summand modulo $d\le Y$, high primes not dividing $d$ give the independent mixture. A high prime dividing $d$ gives an affine density in its hit bits, by averaging the displayed signed measures with the conditional label probabilities. This works also if a higher prime power is specified. On expanding, at most one hit is forced per such prime. The conditional growth bound of Section~\ref{sec:analytic} now gives exponent at most
+\[
+         (1+o(1))\sum_{p\mid d}\frac{\log p}{\log Y}\le1+o(1)
+\]
+in the right half-plane. All prefactors are finite and the bound on the exponent is uniform.
+
+It follows that $|\mathcal J(z)|\le\|\mu\|_1 \exp((1+o(1))\Re z)$ there. Indeed subtract the common exponent by multiplying by its negative exponential. Divide also by $1+\rho z$ for fixed $\rho>0$, apply the maximum modulus principle on increasing half-disks, then let $\rho$ decrease to zero.
+
+On the disk of radius $1/H$ the product is uniformly bounded by Section~\ref{sec:analytic}. Since $\mathcal J(0)=1$ and $\mathcal J$ is real on the real line, its Taylor expansion at $z=H^{-3}$ gives
+\[
+                          \mathcal J'(0)\le1+o(1).
+\]
+The remainder is $O(H^2|z|^2)$ there and $\|\mu\|_1-1=O(H^2/U_0)=o(H^{-3})$. This avoids any uniformity requirement on the growth prefactors.
+
+\sect{Cost of the quadratic error}\label{sec:charge}
+The second-moment bound on $w$ gives
+\[
+                 \int\sum_{i=1}^K Q_*(x_i)\,d\mu
+                    \le(\kappa+o(1))a_* b n .
+\]
+For fixed small $\rho>0$ we may restrict to $K\le(1+\rho)b$ by Section~\ref{sec:intermediate}. On any such low row the independent columns have total mean at most $(1+\rho)(\kappa+o(1))a_* b n$ and variance $O(a_* b n)$ since the quadratic forms are nonnegative and bounded. The exponential moment bound for sums of bounded independent variables therefore gives probability $\le\exp(-c_\rho a_* b n)$ of exceeding $(1+2\rho)\kappa a_* b n$. Here $a_* b n\asymp k\log k$.
+
+For any event $E$ of low rows and bits, let $M_L$ denote the signed product for a row of labels. Cauchy--Schwarz gives
+\begin{align*}
+ \E_0[w |M_L|(E)]\le{}&(\E_0 w^2)^{1/2}
+       (1+O(H^2/U_0))^{1/2}\\
+    &{}\times(\Pp_{\rm ind}(E)+O(H^2/U_0))^{1/2}.
+\end{align*}
+Indeed the unweighted signed mixture is the independent law, and the excess variation on every row is $O(H^2/U_0)$. Both exceptional probabilities therefore remain negligible after multiplication even by $O(H)$. This proves the estimate by letting $\rho$ tend to zero.
+
+Finally the integrated remainder in the derivative expansion is
+\[
+ O\big((un)^3 \E_0[wK]\big)
+       \ll k^{\beta+\epsilon-1/2}(\log k)^{3/2}=o(1)
+\]
+by the low-survivor bound. Taking the derivative of the product at zero, where every factor equals one, and using \eqref{eq:Rmatch}, gives
+\[
+       2u(\E_0[w R_0]-a_*\E_0[w K])
+              \le 1+2u^2(\kappa+o(1))a_* b n+o(1).
+\]
+
+\sect{Optimizing the leading constant}\label{sec:optimization}
+We have $G^{-1}\sum_i M_i(w)=\xi\E_0[wR_0]$, $\xi a_*=1/(G V(U_0))$ and $\xi a_* b=H/G$ exactly. Thus
+\[
+ \frac1G\sum_i M_i(w)
+  \le\frac HG+\frac{\xi}{2u}+u\kappa k n+o(L_k).
+\]
+Choose $u=\sqrt{\xi/(2\kappa k n)}$. This gives the gain $\sqrt{2\xi\kappa k n}+o(L_k)$, with
+\[
+ n\sim\frac{(\beta+\epsilon)\log k}{\log(1/q)},\qquad
+                    \xi\sim e^{\gam}\delta .
+\]
+The constants in \eqref{eq:kappa} satisfy
+\[
+     \lim_{q\uparrow1}\lim_{m\to\infty}\frac{\kappa}{\log(1/q)}=e^{-\gam}.
+\]
+For completeness insert $1/(1+x)=\int_0^\infty e^{-v(1+x)}\,dv$. After taking the limit in $m$, the expectation inside the integral is the product of $1-(1-q)(1-e^{-vq^\ell})$ for $\ell\ge1$. Taking logarithms and using a Riemann sum with step $\log(1/q)$ gives, for fixed $v$,
+\[
+      \exp\left(-\int_0^v\frac{1-e^{-t}}{t}\,dt\right).
+\]
+The quadratic remainder in the logarithm tends to zero. Dominate the integrand by $e^{-v}$. The resulting integral is the difference between the endpoint values of
+\[
+             v\exp\left(-\int_0^v\frac{1-e^{-t}}{t}\,dt\right).
+\]
+These are $0$ and $e^{-\gam}$ by the classical integral for Euler's constant. Also $(1-q)/(q\log(1/q))\to1$. Letting $\epsilon\downarrow0$ proves Theorem~\ref{th:opt}. In particular the limiting coefficient $1/\sqrt2$ is sharp for this comparison as both parameters approach one half.
+
+\sect{The remaining estimate for base two}\label{sec:binary}
+There is a direct conditional test on the original primes. Fix $K>1/\log 2$, $k=\lfloor KJ\rfloor$, and take $H$ as in Theorem~\ref{th:gain} with any fixed $0<\theta<1/\sqrt2$. Put $r=\lceil\sqrt k\rceil$ and
+\[
+              W(n,m)=\sum_{j<m}2^{m-1-j}g_{n+j}.
+\]
+For a fixed positive integer $d$ count ranks $n\in[N,2N]$ satisfying both
+\begin{align}
+ p_{n+k+r-1}-p_n&\le H,\notag\\
+      (-d W(n,k-1))\bmod 2^{k-1}&<d(H+G+1),\label{eq:test}
+\end{align}
+using the least nonnegative residue. If $d S(2)$ is integral, then the count is at least
+\begin{equation}\label{eq:wanted}
+            N\exp(-O(k^\beta\log k))
+         \qquad (\theta^2<\beta<1/2)
+\end{equation}
+for all sufficiently large $N$.
+
+Indeed use translations between $p_N$ and $p_{2N}-H$ in Theorem~\ref{th:gain}. Take the first prime of each qualifying interval. The terminal exception in Section~\ref{sec:imp} costs $O(k2^{1-r})$ in probability, negligible relative to \eqref{eq:surplus}. For the others $\sum_{j<k}C_{n+j}\le H+G$ by that calculation. Since $d C_{n+k-1}=2^{k-1} d C_n-d W(n,k-1)$, its residue proves \eqref{eq:test}. Each rank costs at most $H$ translations, giving \eqref{eq:wanted}.
+
+For instance an upper bound $O_d(N/(\log N)^\gamma)$ for any fixed $\gamma>0$ along unbounded scales for each $d$ would prove irrationality. The span requirement is part of the test. At $Q=2$, $U=1$ and the state count of Section~\ref{sec:cancel} is too large to give such a bound.
+
+\sect{A finite version with a reserve}\label{sec:finite}
+For any $B\ge2$ let the next ratios be constant $B$ over the ranks used below, including the indicated reserve. In the Lean notation $m$ is the number of gaps in the description, so $m+1$ states are used. Put $e=n+m+1+r$ and define
+\[
+ C_{\max}(j)=17((j+2)^2+2(j+2)+3),\quad
+ V_B(j,0)=B\, C_{\max}(j),\quad
+ V_B(j,l+1)=\frac{g_j+V_B(j+1,l)}B .
+\]
+The growth bound $p_i\le17(i+2)^2$ gives $T_i\le C_{\max}(i)$ by comparison with the dyadic series, as in \cite{semi}. Hence $C_e\le V_B(e,l)$ under the $l$-step reserve. Assuming a further step and $p_{e+l+1}<B^l$ ensures the required positivity throughout the description. Define the budget
+\[
+             D=p_e-p_n+V_B(e,l)/B^r .
+\]
+For a denominator $d$ to work, there must be a description \eqref{eq:decode} of the $m$ gaps with $(B-1)\sum_{i=0}^m z_i\le D$. This is \texttt{Fits} in the code. Every such description restores a nonnegative integer terminal value $y$ with
+\[
+    B^m\mid y+d\sum_{i<m}B^{m-1-i}g_{n+i},\qquad
+     (B-1)y<d(D+B-1).
+\]
+Testing the least possible residue is therefore sufficient for an exclusion. Passing that single test makes no assertion of rationality.
+
+For any finite sample of translations, a nonnegative weight $w$ and observed count $A$, suppose every translation with $A>K$ would belong to a set $E$ under rationality with denominator $d$. If $K,D_0\ge0$ and $\sum wA\ge D_0+K\sum w$, the necessary inequality is
+\[
+                  D_0^4\le |E|\left(\sum w^2\right)^2\sum A^4.
+\]
+This follows by Cauchy--Schwarz twice. The two forms of the test are formalized separately.
+
+\clearpage
+\sect{Finite observations on the original primes}\label{sec:samples}
+For a reproducible example take $N=2^j$, $9\le j\le18$. In this section only let $G$ be the ceiling of the band mean gap. Write $b(t)$ for the bit length of a positive integer. Use
+\[
+ m=6b(G),\quad r=\lfloor\sqrt m\rfloor,\quad l=4j+20,\qquad
+ H=G\left(m-\left\lfloor\sqrt{m b(m)/14}\right\rfloor\right).
+\]
+These parameters were chosen after exploratory scans. The first trial at shorter block lengths did not give strict comparisons on these bands. The final choices illustrate the exact comparison, independently of the asymptotic choice in Theorem~\ref{th:gain}.
+
+Take $p_{N-1}\le v<p_{2N-1}$ and $p_n$ the first prime after $v$. Call $v$ high if $p_{n+m+1+r}\le v+H$. Include in $E$ every $v$ with $V_2(e,l)>G2^r$ or with $(-d W(n,m))\bmod 2^m<d(H+G+1)$. Thus under $dS(2)\in\mathbb Z$ every high translation would be in $E$.
+
+\begin{center}
+\includegraphics[width=\linewidth]{bands.pdf}
+\end{center}
+{\small The horizontal axis uses the ten rank bands. The red line for each band uses the largest cover among $d=1,3,5,7,19$. Counts are normalized only for this plot.\par}
+
+For $10\le j\le18$ the high count exceeds all five cover sizes. At $j=9$ there are no high translations and the comparison is inconclusive. The data cover $7\,750\,406$ translations and give 45 individual exclusions. The five denominators stay fixed.
+
+\clearpage\sect{What is verified in Lean}\label{sec:formal}
+The 13 modules use Lean 4.33.1. They import the prime bound and the dyadic enclosure through two earlier modules \cite{semi,remote}. All new results use the namespace \texttt{Exit251}.
+
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.36\linewidth}>{\raggedright\arraybackslash}p{.59\linewidth}@{}}
+\toprule
+\textbf{Modules}&\textbf{Content}\\
+\midrule
+\texttt{CantorPrime}, \texttt{FlatCarry}, \texttt{FlatGrowth}
+&Convergence, recurrence, integrality, positivity and the exact sum of the carries on a plateau.\\[5pt]
+\texttt{ResiduePath}, \texttt{IntegralBlock}, \texttt{PlateauCode}
+&Recovering all offsets from a single residue and the quotients. This includes the total cost of the quotients.\\[5pt]
+\texttt{ShortSpan}, \texttt{FinitePlateau}, \texttt{EndpointResidue}
+&The terminal allowance, a finite obstruction and the extra test by a single residue.\\[5pt]
+\texttt{SurplusCost}, \texttt{SurplusCriterion}
+&The fourth-moment comparison and a finite weighted trial. Its existence for every positive denominator implies the exact pinned statement at base two.\\[5pt]
+\texttt{ConstantTail}, \texttt{IntegerStop}
+&Telescoping on the exceptional tail and stabilization of the scaled tails under the increment bound.\\
+\bottomrule
+\end{tabular}
+
+The analytic sieve estimates and their asymptotic specializations are paper proofs. In particular, \texttt{pinned} and \texttt{trials\_pinned} each take an explicit hypothesis. Neither file claims the missing estimate for base two.
+
+The exact Python checks are in \texttt{tests/}. They reconstruct the prime list and the sample table, including a second computation of each witness, and test small instances of the sieve square, the local moment calculations and the integer recurrence. The README gives the commands to reproduce the checks.
+
+\clearpage
+\begin{thebibliography}{10}
+\small
+\raggedright\setlength{\itemsep}{5pt}
+\bibitem{origin} \href{https://www.erdosproblems.com/251}{Erd\H os Problem 251} and \href{https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/251.lean#L34}{the pinned Lean statement}. The latter asks for the irrationality of twice the sum with every ratio equal to two.
+\bibitem{ht} \href{https://doi.org/10.1515/crll.2004.038}{On the irrationality of Cantor series}, J. Reine Angew. Math. 571 (2004), 145--158. See also the \href{https://erdosproblems.ai/wiki/library/irrationality/hancl_2004_irrationality_cantor_series/theorem_6_1}{statement and discussion of Theorem 6.1} on monotone ratios growing faster than the logarithm.
+\bibitem{nonmono} \href{https://web.math.pmf.unizg.hr/~vjekovac/files/Erdos_problem_251.pdf}{On the Erd\H os problem \#251}, 2026. A construction with varying ratios for the auxiliary question without monotonicity.
+\bibitem{gall} \href{https://ramare-olivier.github.io/Maths/ChennaiLectures2010.pdf}{Local models and pseudo-caracters}, Chapter 11, Theorems 11.1--11.2. Gallagher's theorem with the exceptional character isolated.
+\bibitem{vah} \href{https://arxiv.org/abs/1309.2730}{A variant of the Bombieri--Vinogradov theorem with explicit constants and applications}, Theorem 1.2. The mean value bound is used above a growing threshold for primitive conductors.
+\bibitem{mertens} \href{https://dms.umontreal.ca/~andrew/Courses/Chapter2.pdf}{Infinitely many primes, with analysis}, Section 2.13, for Mertens' estimates.
+\bibitem{remote} \href{https://github.com/lefttosolve2/open-math-agents/blob/37962a97cef7fa3fdce9d231af3486aebd2bb08e/reductions/Erdos251.erdos_251.R1.lean}{Reduction R1 of the prime series}. The earlier formal argument for a quadratic prime bound and its attribution appear in \texttt{Remote.lean}.
+\bibitem{semi} signozian, \href{https://github.com/signozian/open-math-agents/tree/9178477d2150af1d29853acfd359733de453aea1/research/erdos251/semiprime-words}{Binary words in the prime and semiprime series}. The dyadic enclosure in \texttt{DiscountTail.lean} is reused here.
+\bibitem{density} signozian, \href{https://github.com/signozian/open-math-agents/tree/8f472a65814b93c1694517ce1ae959356d4894e9/research/erdos251/cluster-density}{Frequency of prescribed words in consecutive prime gaps}. A prime transfer for nonnegative congruence tests and bounds on the cost of a weight.
+\bibitem{hankel} signozian, \href{https://github.com/signozian/open-math-agents/tree/e478ff4d4999705da8ec35ee22a1aadd721b437f/research/erdos251/hankel-sieve}{A sharp bound for the first sieve moment}. The band decomposition and complex interpolation used in the upper bound have been adapted to a growing mean count.
+\end{thebibliography}
+\end{document}
