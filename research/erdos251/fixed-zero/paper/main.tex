@@ -1,0 +1,601 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}\usepackage{needspace}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath,microtype,booktabs,array,xcolor,enumitem,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{14273B}
+\definecolor{accent}{HTML}{006862}
+\definecolor{graytext}{HTML}{516478}
+\definecolor{pale}{HTML}{EFF7F5}
+\hypersetup{linkcolor=accent,urlcolor=accent,citecolor=accent,pdftitle={Weighted prime sums at a fixed grid},pdfauthor={signozian}}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\code}{\mathcal C}
+\newcommand{\wt}{\mathcal W}
+\newcommand{\Zn}{\mathcal Z}
+\newcommand{\Con}{\mathcal F}
+\newcommand{\Lone}{L^1}
+\newcommand{\amp}{\mathcal A}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\lem}[1]{\medskip\noindent{\sffamily\bfseries\color{accent}#1}\enspace}
+\newcommand{\lowV}{\mathcal V}
+\newcommand{\toinf}{\longrightarrow\infty}
+\newcommand{\Jj}{\mathcal J}
+\newcommand{\pmain}{\mathcal T}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{graytext}ERD\H OS 251 \quad / \quad NUMBER THEORY}
+\fancyhead[R]{\small\sffamily\color{graytext}RESEARCH NOTE \quad 26 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{graytext}signozian \quad\textbar\quad Weighted prime sums at a fixed grid}
+\fancyfoot[R]{\small\sffamily\color{graytext}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\Large}{\thesection}{.65em}{}
+\titleformat{\subsection}{\color{accent}\sffamily\bfseries\large}{\thesubsection}{.7em}{}
+\titlespacing{\section}{0pt}{11pt}{6pt}
+\titlespacing{\subsection}{0pt}{9pt}{5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 1pt}
+\setlist{nosep,leftmargin=1.6em}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\SSS}{\mathfrak S}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\A}{\mathcal A}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\clubpenalty=10000
+\widowpenalty=10000
+\newcommand{\sect}[1]{\Needspace{8\baselineskip}\section{#1}}
+\newtcolorbox{claimbox}{colback=pale,colframe=accent,boxrule=0pt,leftrule=2pt,arc=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,before skip=6pt,after skip=6pt}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\para}[1]{\par\textbf{#1}\quad}
+\linespread{1.34}\raggedbottom
+\emergencystretch=1.4em
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\pg}[1]{\clearpage\section{#1}}
+\newcommand{\tw}{\widetilde}
+\newcommand{\mt}{\mathcal M}
+\newcommand{\Sstar}{S_{\varnothing}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\begin{document}
+{\color{ink}\sffamily\bfseries\fontsize{24}{28}\selectfont
+Weighted prime sums at a fixed grid\par}
+\smallskip
+{\sffamily\color{graytext}signozian \enspace / \enspace Research on Erd\H os Problem 251\par}
+\medskip
+
+The question is whether the number
+\[
+        S=\sum_{i\ge0}\frac{p_i}{2^{i+1}},\qquad
+          p_0=2,\quad p_1=3,\quad p_2=5,\quad\ldots
+\]
+is irrational. We give three equivalent finite tests for this assertion. The missing step in each test is an estimate for the actual primes that holds for every denominator. The question remains open.
+
+\begin{claimbox}
+\textbf{Main result.} Give each omission a weight depending on two adjacent tails. Among all $2^n$ ways to omit entries from the first half of a list of $2n$ primes, the total weight in \emph{any} interval of length $2^{-n-2}$ is at most one. The constant is sharp. For a rational center, the limiting weighted mass has an explicit power series indexed by exact finite deletions.
+\end{claimbox}
+
+\includegraphics[width=\linewidth]{mask.pdf}
+
+The probability version omits a positive fraction of the first half on average. It tests a mass exponentially smaller than one. A second test counts masks of a prescribed size without weights. A third uses integer transitions and a table of lower bounds. All three keep the center fixed in advance.
+
+\textbf{Finite evidence.} With $2{,}097{,}152$ input primes and denominator $3$, the table excludes every set of up to $400{,}708$ omissions at distance $2^{-1{,}048{,}579}$ from an integer after scaling by $3$. We also test all denominators up to $10^{9859}$ with up to $15$ arbitrary omissions.
+
+\pg{The reference tail and the experiment}
+
+Write $[m]=\{0,\dots,m-1\}$. If $A\subset[2n]$, let $q_0<q_1<\cdots$ be the surviving labels of the finite list, in order. Set
+\[
+ X_A=\sum_{j=0}^{2n-|A|-1} q_j2^{-j-1},\qquad
+ \|x\|=\min_{a\in\ZZ}|x-a|,\qquad \eta_n=2^{-n-3}.
+\]
+A hit at an integer denominator $d\ge1$ means $\|dX_A\|\le\eta_n$. The hit at a specified numerator $a$ means $|dX_A-a|\le\eta_n$. For a finite $E\subset\NN$, let $S_E$ be the corresponding \emph{infinite} sum with just $E$ omitted. Put
+\[
+ T_i=\sum_{j\ge0}p_{i+j}2^{-j-1},\qquad
+ G_i=T_i-p_i,\qquad g_i=p_{i+1}-p_i.
+\]
+Then $T_{i+1}=2T_i-p_i$, $T_{i+1}-T_i=G_i$ and $2G_i=G_{i+1}+g_i$. In particular $G_i\ge1$, since $p_{i+j}-p_i\ge j$.
+
+For $0\le i\le 2n$ let $T_i^*$ be the finite sum stopping just before input rank $2n$. For $i\le n$ set
+\[
+ B_i=T_i^*-p_i=G_i-2^{i-2n}T_{2n},\qquad
+ C_n=100(2n+2)^2 .
+\]
+We use $T_{2n}\le C_n$. One elementary bound is $p_j\le17(j+2)^2$ from the earlier tail calculation \hyperref[ref]{[3]}. Summing the geometric moments gives $T_j\le17((j+2)^2+2(j+2)+3)\le100(j+2)^2$. Thus $B_n\ge1/4$ for $4C_n\le 2^n$. This last sufficient condition holds eventually.
+
+\para{Normalization.} The pinned Lean declaration in \hyperref[ref]{[2]} asks for irrationality of $\sum_{i\ge0}p_i2^{-i}=2S$. Multiplication and division by two each preserve rationality. In the proofs below $d$ always scales $S$ or the compressed list in the convention with first weight $1/2$.
+
+\para{Two sampling rules.} Sections 2--7 allow any $A\subset[n]$ and keep the second half. Sections 8 onward allow omissions from either half. We will say explicitly where at least one early omission is required.
+
+\pg{A sharp interval bound}
+Suppose $B_n\ge1/4$. At each $i<n$ write $B=B_i$, $H=B_{i+1}$. Then $2B-H=g_i>0$ and both heights are positive by backward induction. Put
+\[
+    w_{i,n}=\frac{2B-H}{2(B+H)}=\frac{g_i}{g_i+3B_{i+1}},
+    \qquad w_n(A)=\prod_{i\in A}w_{i,n}.
+\]
+All these weights are positive rational numbers that can be computed from the finite list. By convention $w_n(\varnothing)=1$.
+\begin{theorem}\label{bound}
+For every real $t$,
+\begin{equation}\label{interval}
+  \sum_{\substack{A\subset[n]\\0\le t-X_A\le2^{-n-2}}} w_n(A)\le1 .
+\end{equation}
+The bound is attained at $t=X_\varnothing$. It holds for any strictly increasing real input list with $B_n\ge1/4$.
+\end{theorem}
+
+Process the input up to but excluding rank $i$. Let $r_i$ be the number kept so far and let $W_i$ be the integer formed by starting at zero, updating $W\mapsto 2W+p_j$ on a keep and leaving $W$ unchanged on an omission. For real labels the same recursion gives a real number. Define
+\[
+      D_i=2^{r_i}t-W_i-T_i^* .
+\]
+On keeping the next label the new value is $2D_i$. On omitting it the new value is $D_i-B_i$. At $n$ we have $D_n=2^{r_n}(t-X_A)$, since the second half is unedited. The paths in \eqref{interval} have $0\le D_n\le1/4$.
+
+For $B>0$ use the function
+\[
+ f(B,y)=
+ \begin{cases}
+ 0& y<0,\\
+ B/\max(B,y)& y\ge0 .
+ \end{cases}
+\]
+The estimate follows by adding a local inequality over the tree. We prove this inequality and its sharpness on the next page.
+\pg{How the weights arise}
+\begin{lemma}\label{local}
+If $0<H<2B$, the largest coefficient $w$ for which
+\[
+      f(H,2y)+w f(H,y-B)\le f(B,y)\qquad(y\in\RR)
+\]
+is $w=(2B-H)/(2(B+H))$.
+\end{lemma}
+\begin{proof}
+For $y<0$ all three terms vanish. For $0\le y<B$ the second term vanishes and the first is at most one. For $y\ge B$ the first term is $H/(2y)$ and
+\[
+       y f(H,y-B)\le B+H.
+\]
+Indeed, up to $B+H$ this follows from $f\le1$. Beyond $B+H$ use $yH/(y-B)\le B+H$. Multiplying the desired inequality by $y$ reduces it to $H/2+w(B+H)\le B$. At $y=B+H$ this is also necessary.
+\end{proof}
+
+\includegraphics[width=\linewidth]{potential.pdf}
+
+\textbf{Proof of Theorem \ref{bound}.} Multiply the local inequality at each node by the product of the weights of earlier omissions. Sum at each depth and telescope. The terminal sum of the weighted potentials is at most $f(B_0,t-T_0^*)\le1$. Each path in \eqref{interval} ends with potential one and all contributions are nonnegative. The empty path alone gives the full bound at $t=X_\varnothing$.\hfill$\square$
+
+The same proof with $f^\alpha$, $\alpha>0$, gives the sharp local coefficient $(1-(H/(2B))^\alpha)/(1+H/B)^\alpha$ for that function. The arithmetic examples below use $\alpha=1$.
+
+\pg{The limit at the integer grid}
+
+Continue to assume $B_n\ge1/4$ for every finite list in Sections 4--7. Define a polynomial in $z$ by
+\[
+ P_{n,d}(z)=
+  \sum_{\substack{\varnothing\ne A\subset[n]\\ \|dX_A\|\le\eta_n}}
+       z^{|A|}w_n(A).
+\]
+Write $P_{n,d,a}$ for the polynomial restricted to the specified integer $a$. Put $w_i=g_i/(g_i+3G_{i+1})$ and $w(E)=\prod_{i\in E}w_i$.
+
+\begin{theorem}\label{limit}
+For every fixed positive integer $d$, as $n\to\infty$ we have
+\[
+ P_{n,d}(z)\longrightarrow
+ P_d(z)=\sum_{\substack{\varnothing\ne E\subset\NN,\ |E|<\infty\\
+                           dS_E\in\ZZ}} z^{|E|}w(E)
+\]
+locally uniformly in the open unit disk. The right side vanishes identically exactly when $dS$ is not dyadic. The analogous limit for $P_{n,d,a}$ restricts the sum to $dS_E=a$. At a fixed numerator the coefficients sum to at most one, both for the limit and for each finite polynomial.
+\end{theorem}
+
+\para{Uniform bound at each order.}
+A hit at $a$ puts $X_A$ in an interval of length $2\eta_n/d\le2^{-n-2}$. Thus Theorem \ref{bound} gives the last assertion for finite polynomials. It passes to the limit by summing finitely many coefficients at a time. When $|A|=e$ the $j$th retained label is at most $p_{j+e}$, so $0<X_A\le T_e$. Relevant numerators lie between zero and $dT_e+1$. The coefficient of $z^e$ in $P_{n,d}$ is bounded by
+\begin{equation}\label{coefficient}
+                  dT_e+2\le100d(e+2)^2+2 .
+\end{equation}
+For each $0<\rho<1$, the tail of orders $e\ge h$ on $|z|\le\rho$ is therefore $O_\rho(d(h+2)^2\rho^h)$. For a fixed numerator the bound is simply $\rho^h$.
+
+Only stabilization at each fixed order is needed to identify the limit. This next step uses the input order and the fixed choice of the center.
+
+\pg{Why only exact finite omissions survive}\label{compact}
+
+Fix $e$ and $d$. Every sequence of distinct $e$-element sets admits a subsequence whose indicators stabilize at every coordinate. Its limiting set $H$ has size less than $e$ and is eventually contained in each set. Indeed, $e$ stable ones would force all the sets in the subsequence to agree from some point on.
+
+By the summable envelope $p_{j+e}2^{-j-1}$ the corresponding infinite sums converge to $S_H$. If all were exact hits their scaled sums would be integers, eventually equal to $dS_H$. Yet every additional omission strictly increases the infinite sum. This proves finiteness of
+\[
+            \mathcal C_{d,e}=\{E\subset\NN\mid |E|=e,\ dS_E\in\ZZ\}.
+\]
+
+Suppose that infinitely many distinct first-half masks of size $e$ give finite hits as $n$ grows. The truncation error is at most $C_n2^{-2n+e}=o_e(2^{-n})$. Pass to the subsequence above. The scaled values converge to an integer $dS_H$, so their nearest integers eventually equal $dS_H$. At the first extra omission, the compressed rank is at most $n-1$. That label increases by at least one and no later one decreases. Therefore $S_A-S_H\ge2^{-n}$, contradicting $\|dX_A\|\le\eta_n$ for large $n$.
+
+For each fixed $E$ of size $e$, the truncation error shows that it gives a finite hit for all sufficiently large $n$ exactly if $E\in\mathcal C_{d,e}$. Consequently the whole set of successful masks of size $e$ stabilizes. Because $w_{i,n}\to w_i$, this proves convergence of the coefficients. Equation \eqref{coefficient} now gives the claimed analytic convergence.
+
+Closing ranks after $e$ omissions multiplies the common infinite suffix by $2^e$. Hence $S_E-2^e S$ is dyadic. An exact hit forces $dS$ to be dyadic. Conversely, if the reduced denominator of $dS$ is $2^v$, deleting the first $e\ge\max(1,v)$ labels gives an exact hit, since $T_e-2^eS$ is an integer. All weights are positive. This completes the proof of Theorem \ref{limit}.\hfill$\square$
+
+The upper bound $\max(1,v)$ is sufficient. The argument does not recover $v$ from the first nonzero order, since the dyadic correction depends on the omission sites.
+\pg{A test with a fixed positive threshold}
+
+\begin{theorem}\label{light}
+Fix $0<r<1$. The following assertions are equivalent.
+\begin{enumerate}
+\item The number $S$ is irrational.
+\item $P_{n,d}(r)\to0$ for every positive integer $d$.
+\item For every positive integer $d$ and integer $a$ there is an $n\ge1$ such that
+\begin{equation}\label{light-test}
+           16dC_n\le2^n,\qquad P_{n,d,a}(r)<r/2600 .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Theorem \ref{limit} proves the first implication. The second uses positivity of the terms and the eventual size inequality. For the last implication suppose $dS=u\in\ZZ$. Omitting the first label alone gives $dS_{\{0\}}=2u-dp_0=a$. Truncation after $2n-1$ retained labels costs at most $dC_n 2^{-2n+1}\le\eta_n$. Moreover
+\[
+       w_{0,n}=\frac{g_0}{2(B_0+B_1)}\ge\frac{1}{2600}
+\]
+by $B_0\le T_0\le400$, $B_1\le T_1\le900$ and $g_0=1$. Thus this one mask rules out \eqref{light-test} at $a$ for every admissible $n$.\hfill$\square$
+
+\para{An alternative proof at one numerator.} Under irrationality, $dS_E$ for $|E|\le h$ have a common positive distance from $\ZZ$ for each fixed $h$. An induction removes the last omission at $i$. Its cost is at most $2^hG_i2^{-i}$, which tends uniformly to zero. For bounded last site there are only finitely many choices, and each scaled value is irrational. This proves the induction step and, by the truncation bound, eventually excludes all orders up to $h$. The total subsequent mass is at most $r^{h+1}$ by \eqref{interval}. This argument is formalized in Lean.
+
+\begin{claimbox}
+For example, take $r=1/2$. The remaining assertion at each $(d,a)$ is a strict upper bound of $1/5200$ on an explicitly computable sum of positive rationals. The inclusion of all orders makes this an estimate on the first half of the list with no unedited case.
+\end{claimbox}
+
+\pg{Why the probability scale is exponential}
+Omit each $i<n$ independently with probability $r w_{i,n}/(1+r w_{i,n})$, keeping the second half. The probability of no omissions is
+\[
+     b_n(r)=\prod_{0\le i<n}(1+r w_{i,n})^{-1}.
+\]
+Thus $P_{n,d}(r)$ is the probability of a nonempty hit divided by $b_n(r)$. For each fixed $r\in(0,1)$ and the actual primes, $b_n(r)=\exp(-\Theta_r(n))$. The expected number of omissions is $\Theta_r(n)$.
+
+To see this, the prime number theorem gives $T_{n+1}=O(n\log n)$ by summing the geometric tail. Since $\sum_{i<n}G_{i+1}=T_{n+1}-T_1$, at most $n/4$ tested sites have $G_{i+1}>C\log n$ for a sufficiently large absolute $C$. At most $n/4$ sites have $g_i<c\log n$ for a sufficiently small $c>0$ by the pair estimate below with $X$ a fixed large multiple of $n\log n$. On at least half the sites $w_{i,n}\ge c/(c+3C)$. This proves both claims.
+
+\para{The elementary pair estimate.} The number of prime pairs $p,p+h$ with $p\le X$, $1\le h\le H\le X$, is $O(HX/\log^2 X)$. Here are details to specify the uniformity. At fixed $h$, use squarefree $d\le Z=X^{1/8}$ coprime to $2h$, and multiplicative factors $a_p=2/p$, $b_p=2/(p-2)$. Set $J=\sum_d b_d$. Square the divisor sum $\sum_{d\mid m(m+h)}\lambda_d$, with $\lambda_1=1$ and this support. Apart from $O(Z)$ small primes the square majorizes the pair indicator. Its mean main coefficient is
+\[
+   \sum_{d,e}\lambda_d\lambda_e a_{[d,e]}=
+       \sum_s b_s^{-1}\Big(\sum_{s\mid d}\lambda_d a_d\Big)^2 ,
+\]
+by expanding $1/a_{\gcd(d,e)}$ over divisors. Invert to set the inner sums to $\mu(s)b_s/J$. This gives $\lambda_1=1$, $|\lambda_d|a_d\le1$ and main coefficient $1/J$. The residue-count error in the total is at most $(\sum_d |\lambda_d|2^{\omega(d)})^2=O(Z^4)$. Here $\omega(d)$ counts distinct prime factors.
+
+\pg{Completing the sieve and removing the weights}
+
+For the lower bound on $J$, include each allowed prime $p\le Y=Z^{1/8}$ independently with probability $2/p$. The resulting product has mean logarithm at most $4\log Y$. Indeed the valuations in $\lfloor Y\rfloor !$ give $\sum_{p\le Y}(\log p)/p\le2\log Y$. At least half the product weight lies below or at $Z$. Therefore
+\[
+ J\ \ge\ \tfrac12\prod_{\substack{p\le Y\\p\nmid2h}}(1-2/p)^{-1}
+    \ \gg\ (\log X)^2\left(\frac{\varphi(2h)}{2h}\right)^2 .
+\]
+Use $(1-2/p)^{-1}\ge(1-1/p)^{-2}$ and the harmonic sum up to $Y$. Finally $\sum_{h\le H}(h/\varphi(h))^2=O(H)$ by expanding the nonnegative factors over divisors and using the convergent product of $1+O(p^{-2})$. Summing the fixed-$h$ bounds proves the estimate.
+
+\para{Uniform counting.} We now let $A$ range over all $k$-subsets of $[2n]$ and define
+\[
+   Z(n,k,d)=\#\{A: |A|=k,\ A\cap[n]\ne\varnothing,\ \|dX_A\|\le\eta_n\}.
+\]
+Call $(n,k,b)$ admissible at $d$ if $k,b\ge1$ are integers and
+\begin{equation}\label{safe}
+      b+k\le n,\qquad 16dC_n\le2^b,\qquad 128 b^2 k\le n.
+\end{equation}
+
+\begin{theorem}\label{plain}
+The number $S$ is irrational if and only if for every $d\ge1$ some admissible triple has
+\[
+                       2 Z(n,k,d)<\binom n{k-1}.
+\]
+Under irrationality this holds for every admissible triple with sufficiently large $n$ at fixed $d$.
+\end{theorem}
+The test is entirely integral. Write $M=2n-k$, $W=W_{2n}$ and $u=dW\bmod 2^M$ in $[0,2^M)$. The hit condition becomes
+\[
+                   8\cdot2^n\min(u,2^M-u)\le2^M .
+\]
+\pg{A separated code for the early omissions}
+
+Suppose $A$ has $e$ omissions before input rank $n$. Record, for each such omission at $i$, the number $j$ of labels retained before $i$. The input rank is $j$ plus the number of earlier omissions. Give $j$ a letter from an alphabet of $2b$ letters, using $j$ for $j<b$ and $b+(j\bmod b)$ for $j\ge b$.
+
+\begin{lemma}\label{alphabet}
+For admissible parameters, two hits of the same early order $e$ with the same word have identical first-half omission sets. Hence that order contributes at most $(2b)^e\binom n{k-e}$ hits.
+\end{lemma}
+
+\begin{proof}
+A history $H$ is the set of omissions already made, with all subsequent labels provisionally retained. Its reference value is $S_H$. At a new omission $i$ the reference increases by $G_i2^{-j}$, since $T_{i+1}-T_i=G_i$. From that point on, even with all remaining omissions, the total increase from $S_H$ to $S_A$ is at most $C_n 2^{-j}$. Indeed the normalized suffix at this cut is obtained from $T_{2n}$ by scanning backwards, doing nothing on omissions and averaging with smaller labels on keeps.
+
+Each hit lies within $2^{-n}/4$ of an integer after replacing $dX_A$ by $dS_A$, since $dC_n2^{-(2n-k)}\le2^{-n}/16$. At a first different decision with equal letters the two next ranks satisfy $j\ge b$, $j'\ge j+b$ after relabeling. Both masks have the same reference before these omissions. The first increase after scaling by $d$ is at least $2^{-j}/2$ and the second at most $2^{-j}/16$. Their difference is greater than twice the allowed error because $j<n$. They cannot give the same integer. Yet both scaled increases are in $[0,1/16]$, so the integers cannot differ either. This proves injectivity. There are $\binom n{k-e}$ possible late completions.
+\end{proof}
+
+The argument uses $b+k\le n$ and $16dC_n\le2^b$. It remains valid without the last inequality of \eqref{safe}. This will allow a larger omission order in Section 11.
+
+\pg{The first order controls the finite threshold}
+
+For $0\le j<k$ the last inequality of \eqref{safe} gives
+\[
+ \binom n{j+1}\ge32b^2 \binom nj .
+\]
+By Lemma \ref{alphabet}, the contribution of $e\ge2$ to $Z$ is bounded above by
+\[
+  \sum_{e=2}^k(2b)^e\binom n{k-e}<\tfrac12\binom n{k-1}.
+\]
+In fact for $k\ge2$ the first summand is at most $1/8$ of the reference and the ratio of successive terms is at most $1/(16b)$. For $k=1$ the sum is zero.
+
+If $S$ is irrational the first order eventually disappears, uniformly in the admissible choices of $k$ and $b$. Indeed the infinite values after a single omission are
+\[
+            S_{\{i\}}=S+2^{-i}G_i .
+\]
+They converge to $S$, and each is $2S$ plus a dyadic rational. Thus for fixed $d$ their scaled distances from the integer grid have a positive common lower bound. The further change due to late omissions and truncation is bounded by $C_n 2^{-n+1}+C_n2^{-(2n-k)}$, which tends to zero uniformly. This proves the required strict inequality. Admissible triples exist for each fixed $d$. For instance take $n=128t^4$, $k=t^2$ and $b=t$ for sufficiently large integers $t$.
+
+Conversely, let $dS$ be integral. Omit just rank zero in the first half and choose the remaining $k-1$ omissions from $[n+b+1,2n)$. The first change gives $2S-p_0$. After scaling by $d$, both the later change and the final truncation have size at most $2^{-n}/16$. Every such mask hits. Moreover
+\[
+       \binom{n-b-1}{k-1}\ge
+       \left(1-\frac{(b+1)(k-1)}n\right)\binom n{k-1}
+       \ge \tfrac12\binom n{k-1}.
+\]
+The first inequality is a union bound for forbidden positions. This proves Theorem \ref{plain}.\hfill$\square$
+
+\pg{A larger sample and every fixed order}
+
+Here $t=\lfloor\log_2 n\rfloor+1$, $b=3t+12$ and $k=\lfloor n/(32t)\rfloor$. These parameters satisfy the first two inequalities of \eqref{safe} eventually for fixed $d$. Let $Z_{n,d,a}$ count hits with $|A|=k$ among the first $2n$ primes and at least $a$ omissions before $n$. In this section $a\ge0$ is a fixed \emph{order}, independent of any numerator. Write $c_{d,e}=|\mathcal C_{d,e}|$, allowing $E=\varnothing$ at order zero.
+
+\begin{theorem}\label{orders}
+If $dS$ has reduced denominator $2^v$, put $j=\min\{e\ge a:c_{d,e}>0\}$. Then $a\le j\le\max(v,a)$, and for all sufficiently large $n$,
+\[
+ (1-bk/n)c_{d,j}\le
+       \frac{Z_{n,d,a}}{\binom n{k-j}}
+       \le c_{d,j}+O_{d,a}(1/\log n).
+\]
+The mean over $N\le n<2N$ of the middle expression equals
+$c_{d,j}+O_{d,a}(\log\log N/\log N)$. If $dS$ is not dyadic then for every fixed $h\ge1$,
+\[
+       \frac{Z_{n,d,a}}{\binom nk}=O_{d,h}((\log n)^{-h}).
+\]
+\end{theorem}
+
+The upper bound on $j$ follows by deleting a prefix. The inequality $j\ge a$ is part of its definition. We give the proof in detail because allowing arbitrary late completions changes the error at the scale of the grid.
+
+\para{A one-sided margin.} Fix $d$ and $h$. For all $|H|\le h$, the distance from $dS_H$ to the next \emph{strictly larger} integer is bounded below by some $\sigma_{d,h}>0$. An integer has distance one under this convention. Otherwise take a subsequence with stabilizing coordinates, as in Section \ref{compact}. The sums would approach an integer from below. Every approximating mask eventually contains the entire limiting mask, so its sum is at least the limiting sum. This contradiction proves the claim.
+\pg{Localizing the first few omissions}
+
+Consider a mask of early order $e$ that hits. After a history $H$ of earlier omissions, the next one occurs at $i<n$, with $u=i-|H|$ retained so far. Its increase is at least $2^{-u}/2$. The finite truncation costs at most $C_n2^{-2n+k}$. Since $u<n$, the integer hit is strictly above $dS_H$ for all large $n$. If $|H|<h$ the one-sided margin implies
+\begin{equation}\label{loc}
+ \sigma_{d,h}\le C d(u+e+2)^2 2^{-u}
+          +d p_{2n-1}2^{-n+e}+\eta_n
+\end{equation}
+for an absolute $C$. To obtain \eqref{loc}, bound only the tail of $X_A$ after the first $u$ retained labels. Until the end of the first half each label at output rank $\ell$ is at most $p_{\ell+e}$. The later ones contribute at most $p_{2n-1}2^{-n+e}$. Dropping the unedited reference tail is an upper estimate.
+
+Since $e\le k\le n/2$, the last two terms tend to zero uniformly. Use $(u+e+2)^2\ll(e+1)^2 2^{u/2}$ to obtain $u\ll_{d,h}1+\log(e+1)$. Each of the first $h$ omission ranks therefore has at most $C_{d,h}(1+\log(e+1))$ choices. The constant $C_{d,h}$ here is unrelated to the count $c_{d,h}$.
+
+For $e\ge h$ record these first $h$ ranks exactly and use the letters of Lemma \ref{alphabet} for the rest. By the same first-disagreement argument, the number of possible early sets is at most
+\[
+       [C_{d,h}(1+\log(e+1))]^h (2b)^{e-h}.
+\]
+Each allows at most $\binom n{k-e}$ completions. Divide by $\binom nk$ and use
+\[
+    \frac{\binom n{k-e}}{\binom nk}\le
+       \left(\frac{k}{n-k}\right)^e,\qquad
+        \frac{2bk}{n-k}\le\frac{9}{31}
+\]
+for large $n$. Summation over $e\ge h$ gives $O_{d,h}((k/n)^h)$.
+
+\pg{The leading term and its average}
+
+At any fixed order $e$, localization with $h=e$ leaves only a fixed finite set of possible early masks (the empty mask is immediate). Every completion of an early set $E$ has value $S_E+O_e(n^2 2^{-n})$, uniformly by the common prefix. Consequently only exact early sets can survive eventually. Together with the preceding tail estimate, this proves the non-dyadic case. In the dyadic case apply that estimate at $h=j+1$, then divide through by $\binom n{k-j}/\binom nk\asymp_j(k/n)^j$ to get the stated upper bound.
+
+If $E\in\mathcal C_{d,j}$, keeping the next $b$ labels after $n$ guarantees a hit for all sufficiently large $n$. Both suffixes are bounded by $O_j(n^2 2^{-n-b})$. A uniformly random late completion avoids these $b$ positions with probability at least $1-bk/n$. This proves the pointwise lower estimate.
+
+\para{A shorter protected interval on average.}
+For $N\le n<2N$ take $l=\lceil3\log_2\log N\rceil$. The probability of any omission on $[n,n+l)$ is $O(l/\log N)$. Condition on retaining these positions. For $m\le n-l$ let $R_m$ count the retained labels among the next $m$. Any specified $u$ of these slots are all omitted with probability at most $(k/(n-l))^u$. Expanding the product of $1+\one_{\rm omitted}$ over the $m$ slots gives
+\[
+         \EE\,2^{-R_m}\le
+         \left(\frac{1+k/(n-l)}{2}\right)^m\le(3/4)^m .
+\]
+
+Center the remaining labels at $p_{n+l}$. Each gap $g_{n+l+s}$ contributes to all labels after it, whose total remaining weight in the finite list is at most $2^{-R_{s+1}}$ if $s+1\le n-l$, and zero beyond the list. In the infinite reference it is $2^{-s-1}$. The missing constant at truncation costs at most $p_{n+l}2^{-2n+k}$. Thus the conditional expected error is
+\[
+ O_j\left(n^2 2^{-2n+k}
+       +2^{-n-l}\sum_{s\ge0}(3/4)^s g_{n+l+s}\right).
+\]
+After multiplying by $2^n$ and averaging over $n$, the gap sum costs $O(\log N)$ by telescoping and $p_i\ll(i+2)\log(i+2)$. Markov's inequality bounds the conditional miss rate by $O_{d,j}((\log N)^{-2})$ on average. Adding the protection cost proves Theorem \ref{orders}.\hfill$\square$
+\pg{An integer path forced by any hit}
+
+Return to arbitrary masks in $[2n]$, allowing the empty mask and all sizes up to $k$. Assume
+\begin{equation}\label{length}
+       0\le k\le n,\qquad 8dC_n\le 2^{n-k}.
+\end{equation}
+Write $P=p_{2n-1}$ and suppose $|dX_A-a|\le\eta_n$. With $r_i,W_i$ as in Section 2 set
+\[
+          Y_i=2^{r_i}a-dW_i,\qquad H_i=Y_i-dp_i .
+\]
+These are integers. The key point is that the bounds below hold as long as the number of \emph{retained} labels is at most $n$, even if the input rank has already passed $n$.
+
+\begin{lemma}\label{path}
+For every input cut $i\le2n$ with $r_i\le n$ we have $dp_i\le Y_i\le dP$. The two moves at input rank $i$ are
+\[
+\begin{array}{c|cc}
+    &Y_{i+1}-Y_i&H_{i+1}\\\hline
+   \text{keep}&H_i&2H_i-dg_i\\
+   \text{omit}&0&H_i-dg_i .
+\end{array}
+\]
+\end{lemma}
+
+\begin{proof}
+For a real $x$ put $U_i(x)=2^{r_i}x-W_i$. The finite suffix $U_i(X_A)$ lies in $[0,P]$. The infinite suffix $U_i(S_A)$ is at least $T_i\ge p_i$ by increasing order. Also
+\[
+     d(S_A-X_A)\le dC_n2^{-2n+|A|}\le\eta_n .
+\]
+Consequently $Y_i$ lies within $1/8$ of $dU_i(X_A)$ and within $1/4$ of $dU_i(S_A)$. The desired bounds follow by integrality. The moves follow by substituting $r_{i+1}$ and $W_{i+1}$.
+\end{proof}
+
+Charge $H_i$ for a keep and a fixed integer $c\ge0$ for an omission. Through any such cut with $j$ omissions the charge is $Y_i-Y_0+cj\le dP+cj$. This telescoping calculation needs no statistical model for the prime gaps.
+
+\pg{A finite table of lower bounds}
+
+Fix a horizon $m$ and a column cutoff $L\ge1$. A height $x<L$ is represented by itself. All higher values are represented by column $L$. At each row use $u=dg_i$. The table allows the following moves. The transition rules impose no bound at a column with no possible move.
+
+\begin{center}
+\begin{tabular}{@{}llcl@{}}
+\toprule
+Column & Move & Cost & Successor $y$\\
+\midrule
+$x<L$ & keep & $x$ & $\min(2x-u,L)$ if $2x\ge u$\\
+$x<L$ & omit & $c$ & $x-u$ if $x\ge u$\\
+$L$ & keep & $L$ & $y=L$ or $y+u\ge2L$\\
+$L$ & omit & $c$ & $y+u\ge L$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All successor columns are integers in $[0,L]$. High columns allow extra paths and charge at most the true cost. This preserves every lower bound on the original paths.
+
+A certificate of value $v$ consists of nonnegative integer entries $F_i(x)$ with $F_0(x)\ge v$, $F_m(x)=0$, and
+\begin{equation}\label{dual}
+          F_i(x)\le \text{cost}+F_{i+1}(y)
+\end{equation}
+on every permitted move. The minimum along row zero of the backward recursion gives such a $v$. Take the minimum of the available right sides in each cell. One may cap every entry at a large positive integer, using this cap also when the list of moves is empty.
+
+\begin{theorem}\label{motion}
+Assume \eqref{length} and $v>dP+ck$. Either of the following certificates excludes all hits with at most $k$ omissions.
+\begin{enumerate}
+\item A table of horizon $m=n$.
+\item A table of horizon $m=n+k$ with the additional inequalities
+\begin{equation}\label{stop}
+              F_{n+j}(x)\le c(k-j)\qquad(0\le j\le k).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\pg{The stopping rule and the converse}
+
+For the first table, summing \eqref{dual} through $n$ steps and using Lemma \ref{path} gives $v\le dP+ck$ on a hit. For the second, stop just after $n$ labels have been kept. Such a cut exists because at least $2n-k\ge n$ labels survive. Its input index is $n+j$ with $j\le k$. Summing up to that cut and using \eqref{stop} gives
+\[
+                v\le dP+cj+F_{n+j}(x)\le dP+ck .
+\]
+This proves Theorem \ref{motion}. In particular the second rule checks all stopping rows in one backward pass.
+
+\begin{theorem}\label{pressure}
+Irrationality of $S$ is equivalent to the following assertion. For every $d\ge1$ there exist $n,L,c,v$ and a table of horizon $n$ such that $8dC_n\le2^n$ and $v>dP$.
+\end{theorem}
+
+\begin{proof}
+If $dS$ is an integer, the empty mask hits by \eqref{length} at $k=0$. Theorem \ref{motion} excludes such an integer given the table.
+
+Conversely suppose $S$ is irrational and put $\delta=\|dS\|>0$. Choose $n$ large, $L=c=v=1+2dC_n$, with $2^n\delta>2L$ and $8dC_n\le2^n$. Put $F_n=0$. For $i<n$ put $F_i(x)=L$ if $x=L$ or
+\[
+                  2^{n-i}|x-dG_i|>2L ,
+\]
+and put $F_i(x)=0$ otherwise. The initial condition follows from $G_0=S-p_0$. All omissions and high-column keeps pay $L$. A keep below $L$ doubles the error $x-dG_i$, so a large error persists or the successor reaches column $L$. Such an error cannot reach the last row in a single keep from below $L$, since $0\le2x-dg_i\le2L$ there and $0\le dG_n\le L$. These facts verify \eqref{dual}, and $L>dP$.
+\end{proof}
+The construction uses the unknown margin only in this existence proof. Verification of a proposed table uses integers throughout.
+\pg{Two computations of the same certificate}
+
+Use $n=2^{20}=1{,}048{,}576$, $P=34{,}136{,}029$, $L=1024d$ and $c=3L$. For the table \eqref{stop}, the margins in the last two columns are $v-dP-ck$ at the stated $k$ and the corresponding margin after increasing $k$ by one.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$d$ & Fixed-row value & $k$ at the variable cut & Margin & Next\\
+\midrule
+1&932646670&411339&243&$-1805$\\
+2&1865293339&411339&485&$-3611$\\
+3&2746158000&400708&6027&$-3023$\\
+5&4577846706&400125&9581&$-3567$\\
+7&6396388850&399312&6182&$-8154$\\
+11&10070880959&400428&20524&$-2004$\\
+31&28292168150&398559&56508&$-6980$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\includegraphics[width=\linewidth]{cuts.pdf}
+
+\textbf{Backward calculation.} At every row after reaching row $n$, include the extra upper bound \eqref{stop} among the minima. All states are capped at $2^{60}$. The lowest available cost never requires that cap, since the path remaining in column $L$ pays $L$ per step. All additions fit in signed 64-bit arithmetic.
+
+\textbf{Forward calculation.} Start with cost zero at every column, then minimize the accumulated cost arriving at each destination. Let $V_i$ be the minimum cost at row $i$. The computed margin is
+\[
+                   \min_{0\le j\le k}(V_{n+j}-dP-cj).
+\]
+This is the same minimization over paths and stopping rows. The programs use separate prime sieves. A negative next margin means only that this particular bound stops certifying exclusions.
+
+\pg{Many denominators from one intact block}
+
+There is also an inexpensive test for a full range of denominators. Let a contiguous block of $m$ input labels starting at rank $s$ have no omissions, where $s+m\le n$. Its Horner numerator is
+\[
+                 U=\sum_{j=0}^{m-1}2^{m-1-j}p_{s+j}.
+\]
+For any hit there exists an integer $z$ such that
+\begin{equation}\label{strip}
+             \frac{U-1}{2^m}\le\frac zd\le\frac{U+P+1}{2^m}.
+\end{equation}
+Indeed take $z=Y_s$ as in Section 14. The quantity $2^m(dU_s(X_A)-z)$ has magnitude at most $2^{m+r_s}\eta_n\le1$. The normalized finite suffix after the block is $2^mU_s(X_A)-U$ and lies in $[0,P]$. This proves \eqref{strip} for every $d\ge1$ without \eqref{length}.
+
+Suppose the closed interval in \eqref{strip} lies strictly between $a/b<c/f$ with $b,f>0$ and $bc-af=1$. Every intermediate fraction $z/d$, reduced or not, has $d\ge b+f$, because
+\[
+               d=f(bz-ad)+b(cd-fz)\ge f+b.
+\]
+Thus if each of $l$ disjoint blocks has such a certificate with $b+f>D$, every hit with $d\le D$ requires at least $l$ omissions.
+
+\begin{center}\small
+\begin{tabular}{@{}rrr@{\qquad\qquad}rrr@{}}
+\toprule
+$m$ & Max.\ omissions & $\log_{10}D$ & $m$ & Max.\ omissions & $\log_{10}D$\\
+\midrule
+128&8191&13&4096&255&611\\
+256&4095&33&8192&127&1228\\
+512&2047&71&16384&63&2461\\
+1024&1023&148&32768&31&4927\\
+2048&511&303&65536&15&9859\\
+\bottomrule
+\end{tabular}
+\end{center}
+These checks use the same $n$ and $P$ as the preceding page and $l=n/m$. The program searches via continued fractions of the midpoint, lowering a trial bound until it finds a strict enclosure. It verifies the determinant and both strict inequalities by integer arithmetic. The table records sufficient powers of ten.
+
+\pg{Finite controls and the proof boundary}
+
+\para{Exhaustive checks.} For the first $2n$ primes and separately for the first $2n$ positive odd numbers, the interval scan processes all subsets of $[n]$ at $n=6,8,\ldots,18$. At $n=18$ there are $262{,}144$ subsets per list. Sorting the dyadic values and sliding the left endpoint enumerates the maximum, since a maximizing window may end at a sample value. All weights share a common integer denominator.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Input at $n=18$ & All & Nonempty & Grid & Mean fraction\\
+\midrule
+Primes&1&0.369159&0&0.102725\\
+Odd integers&1&0.340988&0.330246&0.111112\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two columns give maximum interval mass before the factor $r^{|A|}$. The grid column is $P_{n,1}(1/2)$ and the last column gives the mean fraction omitted at $r=1/2$. Noninteger entries are rounded down at six decimals. The prime grid entry is exactly zero, as can also be checked directly on the dyadic numerators.
+
+For the odd list the infinite sum is $3$ and each $G_i=2$. Among singleton omissions only ranks zero and one give an integer. At $n=60$ and $k=3$ the unweighted experiment finds $1438$ hits for each of these two early singletons and none for the others. The small prime tests include both empty hit sets and forced hits when $d=2^{2n-k}$.
+
+\para{Verification scope.} The formal development includes the local and full interval inequalities, the equivalence of the weighted test at one numerator at a time, the unweighted finite test, the two table implications, the table equivalence and the intact-block implications. It also checks the input normalization via the pinned type. The power series limit, average estimates, positive density argument and numerical runs are separate mathematical or computational results. The Lean kernel does not rerun the large tables or prime sieves.
+
+\para{Remaining task.} A strict estimate at the fixed grid, valid at some length for every required denominator and numerator, would prove the conjecture. The uniform interval estimate is sharp at a moving endpoint. The computed exclusions cover finite ranges and leave this arithmetic step open.
+
+\pg{Reproduction and sources}\label{ref}
+
+The companion directory contains the paper source, numerical checks, tables and 34 Lean modules. Its README gives the build commands and dependencies. The main entry points are listed below.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Lean declaration in \texttt{Zero251} & Result\\
+\midrule
+\texttt{sharp\_odds} & Optimal local coefficient for $f$\\
+\texttt{interval\_mass} & Weighted interval bound\\
+\texttt{orders\_disappear} & Uniform exclusion at bounded order\\
+\texttt{center\_limit} & Mass at one numerator tends to zero\\
+\texttt{weighted\_iff} & Fixed positive threshold\\
+\texttt{finite\_criterion} & Unweighted integral count\\
+\texttt{Table.moving} & Variable stopping rule\\
+\texttt{pressure\_iff} & Integer table equivalence\\
+\texttt{simultaneous} & All denominators through $D$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The final implications \texttt{weight\_target}, \texttt{exact\_target} and \texttt{pressure\_pinned} take explicit hypotheses. Each has the pinned type as its conclusion. The conditional implications do not supply those hypotheses.
+
+\begin{enumerate}[label={[\arabic*]},itemsep=7pt]
+\item \href{https://www.erdosproblems.com/251}{Erd\H os Problems, Problem 251}. Source question and historical comments. The \href{https://www.erdosproblems.com/forum/thread/251}{discussion} includes the distinction between the full prime list and sparse changes.
+\item \href{https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/251.lean}{Formal Conjectures, Erd\H os Problems 251}, revision \texttt{9097e2f90e66}. We use its zero-based prime indexing throughout.
+\item \href{https://github.com/lefttosolve2/open-math-agents/blob/37962a97cef7fa3fdce9d231af3486aebd2bb08e/reductions/Erdos251.erdos_251.R1.lean}{Left to Solve, earlier reduction for Problem 251}. The \texttt{Remote} module carries the earlier elementary prime bounds and the Farey denominator inequality with attribution.
+\item \href{https://github.com/signozian/open-math-agents/tree/e1ade5d2378724801173b5ba7bb02de6eb4cb686/research/erdos251/prime-erasures}{Values of ordered prime subsequences}, companion study at revision \texttt{e1ade5d23787}. We use its definitions of the retained length, integer numerator and binary tail recursion.
+\end{enumerate}
+\end{document}
