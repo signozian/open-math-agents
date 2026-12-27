@@ -1,0 +1,1043 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=28mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}\usepackage{needspace}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath,microtype,booktabs,array,xcolor,enumitem,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{14273B}
+\definecolor{accent}{HTML}{006862}
+\definecolor{graytext}{HTML}{516478}
+\definecolor{pale}{HTML}{EFF7F5}
+\hypersetup{linkcolor=accent,urlcolor=accent,citecolor=accent,pdftitle={Uniform bounds at zero for the prime series},pdfauthor={signozian}}
+\newcommand{\EE}{\mathbb E}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{graytext}ERD\H OS 251 \quad / \quad NUMBER THEORY}
+\fancyhead[R]{\small\sffamily\color{graytext}RESEARCH NOTE \quad 27 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{graytext}signozian \quad\textbar\quad Uniform bounds at zero for the prime series}
+\fancyfoot[R]{\small\sffamily\color{graytext}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\Large}{\thesection}{.65em}{}
+\titleformat{\subsection}{\color{accent}\sffamily\bfseries\large}{\thesubsection}{.7em}{}
+\titlespacing{\section}{0pt}{11pt}{6pt}
+\titlespacing{\subsection}{0pt}{9pt}{5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 1pt}
+\setlist{nosep,leftmargin=1.6em}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\A}{\mathcal A}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\clubpenalty=10000
+\widowpenalty=10000
+\newtcolorbox{claimbox}{colback=pale,colframe=accent,boxrule=0pt,leftrule=2pt,arc=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,before skip=6pt,after skip=6pt}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\para}[1]{\par\textbf{#1}\quad}
+\renewcommand{\arraystretch}{1.22}
+\linespread{1.23}\raggedbottom
+\emergencystretch=1.4em
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\pg}[1]{\clearpage\section{#1}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\Proof}{\textbf{Proof.}\enspace}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\End}{\hfill$\square$}
+\begin{document}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\tet}{t_*}
+\newcommand{\cc}{c_*}
+\newcommand{\bits}{\log_2}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\epsi}{\epsilon}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cir}[1]{\left\|#1\right\|}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\maj}{\mathfrak M}
+\newcommand{\divider}{\par{\color{accent}\rule{\linewidth}{.5pt}}\par}
+\newcommand{\obs}{\mathcal C}
+\newcommand{\base}{\mathcal B}
+\newcommand{\sym}{\mathfrak S}
+\newcommand{\ctr}[2]{\left[#1\right]_{#2}}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\nn}{\mathcal N}
+\newcommand{\away}{\operatorname{dist}}
+\newcommand{\cw}{\mathrm{cw}}
+
+\newcommand{\D}{D_n}
+\newcommand{\V}{V_n}
+\newcommand{\M}{M_n}
+\newcommand{\Z}{Z_n}
+\newcommand{\sh}{\sigma_0}
+\newcommand{\ww}{w_{i,n}}
+\newcommand{\charge}{\mathcal C}
+\newcommand{\G}{G}
+\newcommand{\bb}{\beta}
+\newcommand{\diam}{\operatorname{diam}}
+
+{\color{ink}\sffamily\bfseries\fontsize{24}{29}\selectfont
+Uniform bounds at zero for the\\binary prime series\par}
+\smallskip
+{\sffamily\color{graytext}signozian \enspace / \enspace Research on Erd\H os Problem 251\par}
+
+Put $S=\sum_{i\ge0}p_i2^{-i-1}$ for the primes $2=p_0<p_1<\cdots$. Delete any subset of the first $n$ labels and retain the next $n$ labels. We bound the total weight of the resulting finite sums that land within $2^{-n-3}$ of an integer after multiplication by $d$. The original list participates with weight one.
+
+\begin{claimbox}
+For every $n\ge 2^{32}$ the weight is below $2^{-8192}$ at \emph{each} positive integer $d\le 2^{7296}$. Its mean over $1\le d\le D$ is below $2^{-7200}$ for \emph{every} positive integer $D$. These bounds use a finite survey verified by two programs. Reserving one block gives a separate fully formal bound.
+\end{claimbox}
+
+\includegraphics[width=\linewidth]{lengths.pdf}
+
+A moving interval of multipliers recovers the reciprocal of the full denominator of $S$ in the limit, with zero for irrational values. The interval can have polynomial length at exponentially large multipliers.
+
+\textbf{The open step.} Arbitrarily small uniform bounds at arbitrarily late cuts would prove irrationality. The constants above are fixed. Erd\H os Problem 251 remains open.
+
+\pg{Input, omissions and weights}\label{def}
+
+We use the conventional normalization on the \href{https://www.erdosproblems.com/251}{source page}. The pinned \href{https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/251.lean}{Lean target} is the irrationality of $2S$. Write $[n]=\{0,\ldots,n-1\}$, and let
+\[
+ T_i=\sum_{a\ge0}2^{-a-1}p_{i+a},\quad G_i=T_i-p_i,\quad
+ g_i=p_{i+1}-p_i .
+\]
+Thus $T_0=S$, $T_{i+1}=2T_i-p_i$, $T_{i+1}-T_i=G_i$ and $2G_i=g_i+G_{i+1}$. In particular $G_i\ge1$ by averaging the gaps. The elementary estimates from \hyperref[refs]{[1]} give
+\[
+ p_i\le17(i+2)^2,\qquad T_i\le100(i+2)^2 .
+\]
+
+Given $A\subseteq[n]$, delete the labels at those positions in $[2n]$. If $q_1,\ldots,q_{2n-|A|}$ remain, in order, define
+\[
+       X_A=\sum_{\ell=1}^{2n-|A|}q_\ell 2^{-\ell}.
+\]
+The implicit parameter is $n$. Define the finite reference heights
+\[
+ B_i=G_i-2^{i-2n}T_{2n}
+   =\sum_{a=0}^{2n-i-1}2^{-a-1}p_{i+a}-p_i,\qquad 0\le i\le n.
+\]
+For $n\ge32$ we have $1/2\le B_i\le100(i+2)^2$, using $4\cdot100(2n+2)^2\le2^n$. Also $2B_i=g_i+B_{i+1}$.
+
+The odds and products of \hyperref[refs]{[2,3]} are
+\[
+ r_{i,n}=\frac{B_{i+1}}{2B_i},\quad w(r)=\frac{1-r}{1+2r},
+ \quad \ww=w(r_{i,n}),\qquad w_n(A)=\prod_{i\in A}\ww.
+\]
+All ratios and individual omission weights lie strictly between zero and one. For shorter numerical examples we check positivity directly.
+\pg{Two estimates with no upper cutoff on length}
+
+Let $\cir{x}$ denote distance to the nearest integer. For positive integers $d,D$ put $\eta_n=2^{-n-3}$ and
+\begin{equation}\label{counts}
+ Z_n(d)=\sum_{\substack{A\subseteq[n]\\\cir{dX_A}\le\eta_n}}w_n(A),
+ \qquad M_n(D)=\frac1D\sum_{d=1}^D Z_n(d).
+\end{equation}
+The center is always zero modulo one. If slots are omitted independently with odds $\ww$, the hit probability divided by the probability of no omissions is $Z_n(d)$. Thus even a bound of one has content. In the full list the expected number of omissions grows at least linearly, as proved by the averaged pair estimate in \hyperref[refs]{[2]}.
+
+\begin{theorem}\label{main}
+For all integers $n\ge2^{32}$,
+\begin{align}
+ 2^{15500} Z_n(d)&\le 1+1600d\quad(1\le d\le2^{7296}),\label{ind}\\
+        M_n(D)&<2^{-7200}\quad(D\ge1).\label{av}
+\end{align}
+In particular $Z_n(d)<2^{-8192}$ in the range of \eqref{ind}. The finite integer inputs of Section~\ref{survey} enter both estimates.
+\end{theorem}
+
+\para{Why the two bounds differ.} Every mask hitting at a multiplier through $2^{7296}$ must accumulate a large total cost across its omitted positions. When $D$ is arbitrary, we instead charge each mask by the reciprocal of the least denominator it sees. In each range the possible rational points occupy only a few grids. This gives a convergent sum of bounds independently of $D$.
+
+The ordering matters. We use the literal next prime at every retained position and charge omissions at their original ranks. The estimates include all $2^n$ masks and use no hypothesis about how frequently any particular pattern of gaps occurs.
+
+\pg{A common block with a closed proof}\label{reserved}
+
+For an input index $i$ write $M_n^{(i)}(D)$ for \eqref{counts} with the restriction
+\[
+                   A\cap[i,i+8192)=\varnothing .
+\]
+The weights of the allowed masks stay unchanged. All first-half positions outside the indicated block can be kept or omitted.
+
+\begin{theorem}\label{closed}
+There is a single $i$ with
+\[
+        16\cdot10^{15}\le i\le 41\,125\,901\,746\,842\,624
+\]
+such that at every $n\ge42\cdot10^{15}$ and every $D\ge1$,
+\[
+                       M_n^{(i)}(D)<2^{-1024}.
+\]
+Furthermore for the unedited list itself, for all these $n,D$,
+\[
+ (2^{1120}+1)\,\#\{1\le d\le D:\cir{d X_\varnothing}\le\eta_n\}\le D.
+\]
+These statements have closed proofs in Lean, including the finite arithmetic.
+\end{theorem}
+
+The proof uses one previously certified run of 2,304 primes near $10^{18}$ from \hyperref[refs]{[4,5]}. The additional positions in the longer reserved block control the contribution of every later omission for masks of moderate cost. The other masks are handled by a summable estimate.
+
+\begin{theorem}\label{eq}
+The following property is equivalent to the pinned Erd\H os problem.
+\[
+ \forall\epsilon>0\quad\forall N\quad\exists n\ge N\quad
+             \forall D\ge1,\quad M_n(D)<\epsilon .
+\]
+For each fixed $i$, replacing $M_n$ by $M_n^{(i)}$ gives the same equivalence.
+\end{theorem}
+
+Both directions are proved in Lean. In particular one does not have to know the denominator to specify the sequence of tests. For fixed $n$ the summands in $d$ have period dividing $2^{2n}$, so an initial-segment mean is bounded by the maximum through one period.
+
+\pg{A margin even with arbitrarily late omissions}\label{sparse}
+
+For a finite set $E\subset\NN$, let $S_E$ be the infinite sum with the indicated omissions, closing ranks. Positions after the largest omission are restored literally. Write $X_{E,m}$ for the analogous finite sum on $[m]$ when $E\subseteq[m]$, so $X_{A,2n}=X_A$.
+
+\begin{theorem}\label{separation}
+Suppose $e=|E|\le261\,843$ and $v$ is a nonnegative integer with
+\[
+                 v+14721e\le 3\,858\,744\,960 .
+\]
+For every positive integer $b\le2^{7296}$,
+\[
+       \cir{2^v b S_E}>2^{-2^{32}},
+       \qquad
+       \cir{2^v b X_{E,m}}>2^{-2^{32}}
+\]
+whenever $m\ge2^{32}$ and $E\subseteq[m]$ in the finite assertion. The infinite assertion has no restriction on the positions of the omissions.
+\end{theorem}
+
+This is another consequence of the integer survey. In particular a rational $S_E$ would have reduced denominator exceeding $2^{7296}$. The obstructions to a small odd part and to a short binary transient can be read separately.
+
+\begin{center}
+\begin{tabular}{rr}
+\toprule
+Omissions $e$ & Largest allowed $v$\\
+\midrule
+0 & $3\,858\,744\,960$\\
+1 & $3\,858\,730\,239$\\
+100,000 & $2\,386\,644\,960$\\
+200,000 & $914\,544\,960$\\
+261,843 & $4\,154\,157$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The reason for the coefficient 14721 is elementary. An omission may spoil a whole block of 14720 labels. It may also reduce the number of keeps before the first remaining usable block by one.
+\pg{A transition in the multiplier range}\label{transition}
+
+For a finite mask $E$, put $w(E)=\prod_{i\in E}w(r_i)$ where $r_i=G_{i+1}/(2G_i)$. If $S_E$ is rational, write $b_E$ for its reduced positive denominator. Define
+\[
+      D_n=\floor{\frac{2^{n-3}}{p_{2n}}},\qquad
+      D_n^*=\frac{2^{n-3}}{T_{2n}} .
+\]
+The first number is a finite choice using one prime beyond $[2n]$. Their ratio tends to one by the prime number theorem and geometric summation.
+
+\begin{theorem}\label{moving}
+Uniformly for $u$ in each fixed bounded interval of $[0,\infty)$,
+\begin{equation}\label{slope}
+ \frac1{D_n}\sum_{1\le d\le u D_n} Z_n(d)\ \longrightarrow\
+    \sum_{\substack{E\ {\rm finite}\\S_E\in\mathbb Q}}
+         \frac{w(E)}{b_E}\min(u,2^{-|E|}).
+\end{equation}
+The coefficients $w(E)/b_E$ on the right are summable.
+\end{theorem}
+
+\includegraphics[width=\linewidth]{intervals.pdf}
+
+The slope decreases at $2^{-e}$ by the total coefficient at order $e$. In particular the mean on $(D_n/2,D_n]$ tends to $1/\operatorname{den}(S)$ if $S$ is rational and to zero otherwise. This is an ordinary limit including the dyadic part of the denominator. Section~\ref{small-int} gives a local form on much shorter intervals.
+
+\pg{Reading a path of omissions}\label{path}
+
+We give the proof in full, including the elementary estimates from the earlier studies that are needed for the constants. Fix $n\ge32$. At each input position $i$ let $j_i$ be the number of labels already retained and $W_i$ their Horner numerator. Start both at zero. Keeping $p_i$ replaces $(j_i,W_i)$ by $(j_i+1,2W_i+p_i)$, and omitting it leaves the pair unchanged. Write
+\[
+        Y_i(t)=2^{j_i}t-W_i,\qquad V_i=B_i+p_i,\qquad
+        x_i(t)=\frac{Y_i(t)-V_i}{B_i}.
+\]
+The reference $V_i$ is the unedited finite tail. With $t=X_A$ the value $Y_i$ is the normalized remainder of the edited sum. Because all labels from $n$ through $2n-1$ are retained,
+\[
+  Y_n(X_A)=V_n,\qquad
+  x_n(t)=2^{n-|A|}(t-X_A)/B_n .
+\]
+Here and below $V_n$ also denotes the terminal value with this same cutoff $2n$.
+
+For $r=r_{i,n}$ the two transitions for the normalized variable $x=x_i(t)$ are
+\[
+        x\longmapsto x/r\quad\text{on a keep},\qquad
+        x\longmapsto (x-1)/(2r)\quad\text{on an omission}.
+\]
+They follow from $V_{i+1}=2V_i-p_i$ and $V_{i+1}-V_i=B_i$. With the infinite reference $T_i$ in place of $V_i$ the same formulas hold with $r_i$.
+
+\para{Using a right endpoint.} If $|X_A-u|\le2\eta_n$, set $t=u+2\eta_n$. Then $0\le x_n(t)\le1$. The shift by the same amount at every real center will preserve their exact spacing. This allows us to handle the doubled tolerance needed when subtracting two hits.
+
+\pg{The square profile}\label{profile}
+
+Set $\psi(x)=0$ for $x<0$, $\psi(x)=1$ on $[0,1]$ and $\psi(x)=9/(x+2)^2$ for $x>1$. For $0<r<1$ write
+\[
+ \bb(r)=9\left(\frac{1}{(3+2r)^2}
+                    -\frac{r^2}{(1+4r)^2}\right).
+\]
+The local inequality of \hyperref[refs]{[3]} is
+\begin{equation}\label{local}
+       \psi(x/r)+\bb(r)\psi((x-1)/(2r))\le\psi(x).
+\end{equation}
+To see this, $x<1$ follows by inspection. On $x\ge1$ use
+\[
+ D_r(x)=9\left((x+2)^{-2}-r^2(x+2r)^{-2}\right).
+\]
+The sign of its derivative is nonpositive since
+\[
+ (x+2r)^3-r^2(x+2)^3
+ =(1-r)((1+r)x^3+6rx^2-8r^2)\ge0 .
+\]
+Indeed the bracket is at least $(1-r)(1+8r)$. Through $x=1+2r$ the second profile is one and $D_r(1+2r)=\bb(r)$.
+
+For $x\ge1+2r$ the quotient of $D_r(x)$ by the second profile is
+\[
+ \frac{(x+4r-1)^2}{4r^2}
+    \left(\frac1{(x+2)^2}-\frac{r^2}{(x+2r)^2}\right).
+\]
+Its derivative has the sign of
+\[
+       (3-4r)(x+2r)^3-r^2(1-2r)(x+2)^3 .
+\]
+We verify that sign on the next page. The equality at $1+2r$ also shows that no larger coefficient in \eqref{local} can work for this profile.
+\pg{A cost for every omitted site}\label{price}
+
+The last expression of Section~\ref{profile} factors as
+\[
+ (1-r)\big((1-r)(3+2r)x^3+6r(3-2r)x^2
+                            +8r^2(3x+4r-1)\big).
+\]
+All three terms in the bracket are positive for $x\ge1+2r$. This proves \eqref{local}.
+
+\begin{lemma}\label{clip}
+With $f(r)=\min(r,1/16)$ one has
+\[
+                         e^{f(r)} w(r)\le\bb(r).
+\]
+\end{lemma}
+
+\Proof Both factors are positive. It suffices to check $f(r)\le1-w(r)/\bb(r)$, since $e^{-f}\ge1-f$. After multiplication by $9(2r+1)^2(2r^2+7r+1)$ the right side minus the left is
+\[
+ \begin{cases}
+ r(6-37r-206r^2-316r^3-72r^4),&r\le1/16,\\[2pt]
+ (56r^4+1276r^3+686r^2+141r-9)/16,&r\ge1/16.
+ \end{cases}
+\]
+The bracket on the first line decreases and the numerator on the second increases. Direct evaluation at $1/16$ proves the signs.\End
+
+For a mask define
+\[
+       \charge_n(A)=\sum_{i\in A} f(r_{i,n}),\qquad
+       \bb_n(A)=\prod_{i\in A}\bb(r_{i,n}).
+\]
+We call a mask light if $\charge_n(A)\le10752$. A light mask omits at most $172032$ positions with $r_{i,n}\ge1/16$. Omissions at any other positions force $B_{i+1}<B_i/8$. Thus a large number of omissions at small cost entails repeated decreases in the actual finite height. We use this fact to bound the unseen suffix after a fixed block.
+
+\pg{Finite families of separated centers}\label{sep}
+
+Suppose every mask in a family is assigned to a center $u$ with $|X_A-u|\le2\eta_n$. Suppose any two distinct centers have distance at least $1/R$ with $R>0$. Each mask is counted just once. At the right endpoint $t=u+2\eta_n$, Section~\ref{path} gives terminal potential one. Multiply \eqref{local} at each vertex by the product of the stronger odds along its preceding path. Summing over a level and telescoping down the binary tree gives
+\[
+       \sum_{A\text{ assigned to }u}\bb_n(A)
+           \le\psi\left(\frac{t-X_\varnothing}{B_0}\right).
+\]
+The same holds for any smaller nonnegative odds.
+
+Nonnegative arguments on the right are separated by at least $1/(RB_0)$. Charge the first by one. Each further value of the decreasing profile is bounded by the integral over the preceding interval of that length, multiplied by $RB_0$. Since $\int_0^\infty\psi=4$, we get
+\begin{equation}\label{linear}
+       \sum_A e^{\charge_n(A)}w_n(A)
+         \le \sum_A\bb_n(A)\le 1+4R B_0\le1+1600R .
+\end{equation}
+At a single center the bound is one.
+
+\para{Continuing a fixed prefix.} After $i$ inputs with $j$ keeps and omission set $E\subseteq[i]$, the normalized arguments $x_i(t)$ at distinct centers are separated by $2^j/(RB_i)$. Applying the same estimate to this subtree gives
+\begin{equation}\label{branch}
+       \sum_{A:\,A\cap[i]=E}w_n(A)
+                           \le w_n(E)(1+4R B_i 2^{-j})
+\end{equation}
+for the assigned family. No ordering by the number of remaining omissions is needed. The analogous assertion holds on any interval of positions, with the reference continuation attached at its right edge.
+
+\pg{Two bounds on prefixes}\label{prefix}
+
+For an interval $[a,b)$ and real $z>0$, summing the product of the odds over omissions and a factor $z$ for each keep gives
+\[
+                      \prod_{a\le i<b}(\ww+z).
+\]
+There are two useful uniform bounds from \hyperref[refs]{[3]}.
+\begin{align}
+ \prod_{a\le i<b}(\ww+3/4)&\le(B_a/B_b)^{3/8},\label{prod1}\\
+ \prod_{a\le i<b}(\ww+1/2)&\le(3/4)^{b-a}(B_a/B_b)^{1/2}.\label{prod2}
+\end{align}
+To check \eqref{prod1}, put $x=B_{i+1}/B_i\in(0,2)$. The factor times $x^{3/8}$ is
+\[
+                        \frac{7+x}{4+4x}x^{3/8}.
+\]
+Its logarithmic derivative has the sign of $(x-1)(x-7)$, so the maximum is one. For \eqref{prod2} the corresponding expression is $3\sqrt{x}/(2+2x)\le3/4$. Multiply over the interval.
+
+For prefixes from zero the right sides are at most $16$ and $32(3/4)^b$, since $B_0/B_b\le800$. Consequently the total weight of prefixes of input length $i$ having at most $t$ keeps is bounded above by each of
+\begin{equation}\label{costs}
+                16(4/3)^t,\qquad 32\,2^t(3/4)^i .
+\end{equation}
+The second bound pays for prefixes whose input length greatly exceeds their output length. The first one will determine the exponent in the separated-center bound.
+
+\pg{A sublinear bound in the number of grid points}\label{stops}
+
+\begin{lemma}\label{power}
+Suppose the centers are separated by $2^{-t}$, for an integer $t\ge8$. The total original weight of all assigned masks is at most
+\[
+        P(t)=2^{27}t^3(4/3)^t,\qquad
+        \sh=\log_2(4/3)<5/12.
+\]
+In particular $P(t)<2^{t/2}$ for all sufficiently large $t$.
+\end{lemma}
+
+\Proof Stop at the first $t$ keeps. Prefixes that never reach that number cost at most $16(4/3)^t$. At an input length $i$ where stopping occurs, use \eqref{costs} and the suffix factor $1+4B_i\le1+400(i+2)^2$ in \eqref{branch}. We may overcount by using all prefixes having $t$ keeps at that cut. Put
+\[
+                         U=2^{20}t^2(4/3)^t .
+\]
+Through $i=3t$, each row costs at most $U$, since $32(1+400(3t+2)^2)\le 2^{20}t^2$. At $i=3t$ the second bound in \eqref{costs} before its constant is $(27/32)^t$. For $i\ge3t$ its ratio including the suffix factor satisfies
+\[
+             \frac34\frac{1+400(i+3)^2}{1+400(i+2)^2}\le\frac78 ,
+\]
+as $i\ge24$. Hence the rows through $n$ cost at most $(3t+8)U$ altogether. Adding the unfinished paths proves the claimed bound. Finally $(4/3)^{12}<32$.\End
+
+For $k\ge4$, the lemma applies to all rationals with denominator at most $2^k$ using $t=2k$, by the elementary separation of distinct reduced fractions. The resulting reciprocal sum converges because $2\sh<1$. We next improve $2k$ to $k$ on a long initial range.
+\pg{Paying for a mask only once}\label{packing}
+
+For each $A\subseteq[n]$ choose the least positive integer $b=b_n(A)$ for which $\cir{bX_A}\le2\eta_n$. Such an integer exists since $X_A$ is dyadic. Write $a$ for the nearest integer to $bX_A$ and put $x=a/b$. This fraction is reduced. Any common factor greater than one would decrease the eligible denominator by division.
+
+If $m$ is a hit at the original radius $\eta_n$, then $m\ge b$. If $m'<m$ is a second hit, subtraction gives $\cir{(m-m')X_A}\le2\eta_n$ and therefore $m-m'\ge b$. Counting in $[1,D]$ gives the fundamental estimate
+\begin{equation}\label{bill}
+                 M_n(D)\le\sum_{A\subseteq[n]}\frac{w_n(A)}{b_n(A)} .
+\end{equation}
+No relation between $D$ and the binary length is required.
+
+We assign $A$ to the point $x$. Write $\mathcal F_k$ for the family with $2^{k-1}<b\le2^k$ for $k=0,1,\ldots$, taking $b=1$ in $\mathcal F_0$. In a single family it suffices to multiply every weight bound by $2^{1-k}$ to estimate the contribution to \eqref{bill}.
+
+\para{An integer expression for the marker.} At cut $i$ we have
+\[
+                    Y_i(x)=\frac{2^{j_i}a-bW_i}{b}.
+\]
+The reduced denominator of this point has the same odd part as $b$, whatever the prefix. If $j_i\ge k$ and $b\le2^k$, the reduced denominator is precisely that odd part. The identity is valid with negative numerators too. The following comparisons use different masks at the same input cut and may involve different $j_i$.
+
+\pg{The cost bounds the terminal value}\label{terminal}
+
+Suppose at most $172032$ omitted positions have $r_{i,n}\ge1/16$. This applies to every light mask and to every mask with at most $172032$ omissions.
+
+\begin{lemma}\label{suffix}
+If $0\le i\le n$, then
+\[
+       0\le Y_i(X_A)\le 1000(i+2^{20})^2 .
+\]
+In particular $Y_i(X_A)\le2^{74}$ at every $i\le\min(n,2^{32})$.
+\end{lemma}
+
+\Proof Consider $[i,j)$ with $j\le n$ and $\ell=j-i\ge2^{20}+i$. With fewer than $65536$ keeps, at most $172032+65536\le\ell/2$ steps would be keeps or omissions at ratios at least $1/16$. Each multiplies the reference height by at most two. Every other step decreases it by a factor greater than eight. Thus $B_j\le2^{-\ell}B_i<1/2$, which is impossible. For the strict inequality use $B_i\le100(i+2)^2$ and $4\cdot100(2\ell+2)^2\le2^\ell$.
+
+Now use decreasing induction in $i$. Put $j=2i+2^{20}$. When $j>n$, the normalized value is between zero and $p_{2n-1}$, which suffices by the quadratic bound. Otherwise there are at least four keeps between $i$ and $j$. All intervening labels are at most $p_j$. Discounting the suffix through those keeps gives
+\[
+       Y_i(X_A)\le p_j+\frac1{16}Y_j(X_A)
+                 \le17(j+2)^2+\frac{1000}{16}(j+2^{20})^2 .
+\]
+This is at most $1000(i+2^{20})^2$. Positivity follows from the definition of the finite sum. Substitution of $i=2^{32}$ gives the last assertion.\End
+
+\pg{One marker from a common input interval}\label{marker}
+
+Call an input interval intact for $A$ if no rank in it is omitted. For such $[i,i+m)$ write its unmodified word
+\[
+                    W(i,m)=\sum_{h=0}^{m-1}2^{m-1-h}p_{i+h}.
+\]
+For this mask's center $x$ and $i+m\le n$, the marker at the beginning satisfies
+\[
+      2^mY_i(x)-W(i,m)=Y_{i+m}(x),\qquad
+      |Y_{i+m}(x)-Y_{i+m}(X_A)|\le 1 .
+\]
+The second bound uses $2^{j_{i+m}}|x-X_A|\le2^{i+m}2\eta_n$. Under the hypotheses of Lemma~\ref{suffix}, if $i+m\le 2^{32}$, we obtain
+\begin{equation}\label{markerlength}
+                 |2^mY_i(x)-W(i,m)|\le2^{75}.
+\end{equation}
+
+For two such masks on the same intact interval, with centers of denominators at most $2^k$, the marker difference has absolute value at most $2^{76-m}$. Two distinct rational markers with those denominators have distance at least $2^{-2k}$. Thus the markers coincide if $m\ge2k+77$. Their odd parts are then equal.
+
+If both markers are known to have the \emph{same} reduced denominator at most $2^k$, the lower bound for a nonzero difference improves to $2^{-k}$. In this case $m\ge k+77$ suffices. This second estimate will apply after using a shorter auxiliary interval to identify a common odd part.
+
+\para{Lattice consequence.} For a fixed odd part $q\le2^k$, all centers with denominator $b\le2^k$ and this odd part lie in
+\[
+                   \frac{1}{q\,2^{\floor{\log_2(2^k/q)}}}\ZZ .
+\]
+It has spacing at least $2^{-k}$, even if the numerators are unrestricted.
+
+\pg{At most two odd parts}\label{two}
+
+\begin{lemma}\label{classes}
+Assume $n\ge2^{32}$. Among all masks with $b_n(A)\le2^k$, there are at most two different odd parts for $0\le k\le16384$, and at most $k+1$ for $k\le45056$.
+\end{lemma}
+
+\Proof First take $e=|A|\ge k$. At the input cut $n$ the true remaining word $V_n$ is common, and
+\[
+             |Y_n(x)-V_n|\le2^{n-e}2\eta_n/b=2^{-e-2}/b.
+\]
+Two such markers with denominators dividing $b,b'$ differ by at most $1/(2bb')$. They are therefore identical. This handles every mask when $k=0$.
+
+Otherwise the low orders $e<k$ give a second class. Given two of them, consider $2k$ disjoint consecutive intervals of length $2k+256$ starting at zero. When $k\le16384$ their union ends by $2^{32}$. Together the two masks have fewer than $2k$ omissions, so at least one interval is intact for both. They satisfy the hypothesis of Lemma~\ref{suffix} by the bound on the order. Their odd parts are equal by \eqref{markerlength}. We may choose the common interval separately for each pair.
+
+For $k\le45056$ use just $k$ intervals instead. Their total length is at most
+\[
+                 45056(2\cdot45056+256)=4\,071\,620\,608 .
+\]
+Each low-order mask leaves one interval intact. Subdivide by the index of one such interval. Within a subclass the markers coincide as before. There are at most $k$ low-order subclasses and one remaining high-order class.\End
+\pg{A finite integer survey}\label{survey}
+
+Set $m=14720$, $V=2^m$, $L=2^{7296}$ and $H=2^{80}$. The $j$th block begins at $s_j=jm$, $0\le j<262144$. Its input is the literal prime list on $[s_j,s_j+m)$. Put $W=W(s_j,m)$.
+
+\para{Separation.} For each block the finite calculation supplies integers $c,u$, $0<c<L$, satisfying
+\begin{equation}\label{ticket}
+       cH<|cW-Vu|,\qquad L(|cW-Vu|+cH)<V .
+\end{equation}
+Thus $|Vy-W|\le H$ implies $0<|cy-u|<1/L$. Such $y$ cannot be a rational of denominator at most $L$. The inequalities do not require $c,u$ to be reduced.
+
+\para{Cost.} For a position $i$ of the block form
+\[
+ h_i=\sum_{\ell=1}^{12} 2^{12-\ell} g_{i+\ell},\qquad
+ \pi_j=\min_{s_j\le i<s_j+m}\min\left(
+        \frac{2^{20}}{16},\floor{\frac{2^{20} h_i}{2^{12}g_i+h_i}}\right).
+\]
+Here $\pi_j$ is a price, with no prime-counting meaning. The twelve gaps are available in the reference before the cut. Indeed the last block ends at rank $3\,858\,759\,680$, and thirteen more primes suffice. The relation for $B_i$ shows $h_i\le2^{12}B_{i+1}$. Therefore for every $i$ in this block
+\[
+           2^{-20}\pi_j\le \min\left(\frac1{16},
+                 \frac{B_{i+1}}{g_i+B_{i+1}}\right)=f(r_{i,n}).
+\]
+The survey gives one lower bound on the total cost of intersecting all the blocks. It applies to every $n\ge2^{32}$.
+
+\pg{Checking the finite data}\label{checks}
+
+The generation program \texttt{cover.cpp} uses a segmented sieve of the odd integers. It forms $W\bmod V$ in 16-bit groups. Euclidean division against $V$ tracks the denominator of a convergent until the absolute residual is below $V/L$. The program checks both margins and writes the resulting $c$ in 912 bytes, least significant byte first.
+
+The independent checker \texttt{check\_cover.cpp} uses a second sieve on all integers, forms the word from left to right and multiplies in fixed arrays of 64-bit limbs. It accepts only nonzero $c$ with the two margins on the centered residue. This verifies the existence of $u$ in \eqref{ticket}. Both programs compute all the prices independently. Both sieves account for every prime up to the square root of the common ceiling $2^{37}$.
+
+\includegraphics[width=\linewidth]{survey.pdf}
+
+The last prime of the blocks is $93\,441\,173\,473$. The final extra prime is $93\,441\,173\,957$. The 16 cumulative records and all 262,144 validity checks agree. The sum of prices is $11\,849\,671\,670$. Exclude the first 300 blocks from the proof and use the cap on each price to get
+\begin{equation}\label{prices}
+ \sum_{300\le j<262144}\pi_j
+ \ge 11\,830\,010\,870>10752\cdot2^{20}.
+\end{equation}
+
+\pg{A bound for each individual multiplier}\label{each}
+
+For a light mask, \eqref{prices} forces at least one intact block with $j\ge300$. Its start $s_j$ is greater than $2^{20}$ and at least 65,536 labels have been kept before it, by the proof of Lemma~\ref{suffix}. Apply \eqref{markerlength}. Its rational marker is within the interval excluded by \eqref{ticket} for every denominator up to $2^{7296}$.
+
+Consequently if $b_n(A)\le2^k$ and $k\le14592$, a light mask has
+\begin{equation}\label{core}
+           \text{odd part of } b_n(A)>2^{7296}.
+\end{equation}
+The keeps preceding the intact block clear every factor of two. In particular no light mask can hit at an individual multiplier $d\le2^{7296}$, since a hit would give $b_n(A)\le d$.
+
+For that multiplier use the centers $a/d$ of the actual hits. Their spacing is at least $1/d$, so \eqref{linear} gives
+\[
+       e^{10752}\,Z_n(d)\le1+1600d .
+\]
+The estimate $\log 2<0.6931471808$ gives $e^{10752}>2^{15500}$, proving \eqref{ind}. Moreover $1+1600d\le2^{11}2^{7296}$ and $11+7296+8192<15500$.
+
+\begin{claimbox}
+\textbf{Scope of the finite input.} The survey is used only in the two statements \eqref{ticket} and \eqref{prices}. The Lean proposition \texttt{Average251.Measured} uses their lower-bound form. No assumption on later primes, on limiting frequencies of gaps or on the rationality of $S$ enters this finite input.
+\end{claimbox}
+
+\pg{The first 14,592 bits}\label{small}
+
+Fix $0\le k\le14592$. By Lemma~\ref{classes}, we need only two odd parts. In one such group, masks with cost larger than 10752 have total weight at most
+\[
+ (1+1600\cdot2^k)2^{-15500}\le2^{k-7235}
+\]
+by \eqref{linear} on the shared grid.
+
+For light masks the group is empty unless $k\ge7296$. Subdivide further by an intact measured block with $j\ge300$ and by the number of preceding keeps. This takes fewer than $2^{18}2^{32}=2^{50}$ classes. If there are several choices of block, one can use all of them for an upper bound.
+
+Within a class the markers have precisely the same denominator $q$, the odd part of the center denominator. By \eqref{markerlength}, the difference between two markers has magnitude at most
+\[
+                        2^{76-14720}<2^{-14592}.
+\]
+It must vanish. Since the number of preceding keeps agrees, the difference between the original centers is a dyadic rational. Both full denominators are $q2^v$ with $v\le k-7296$ by \eqref{core}. Therefore the centers lie on a single translated grid of spacing at least $2^{7296-k}$.
+
+The linear estimate summed over the block and keep choices gives
+\[
+      2^{50}\big(1+1600\cdot2^{k-7296}\big)\le2^{k-7235}.
+\]
+Adding the two cost ranges and two odd parts, and then dividing by the lower bound for $b$, proves
+\begin{equation}\label{smallbill}
+              \sum_{A\in\mathcal F_k}w_n(A)/b_n(A)\le 8/2^{7235}.
+\end{equation}
+In this step using the odd part inside each measured block is important. The original denominators of two masks in the same group need not coincide.
+
+\pg{Summing the other denominator ranges}\label{sum}
+
+For a real $0<u<1$ define $Q(u,k)=2^{32}(k+1)^4u^k$. For $14592<k\le45056$ there are at most $k+1$ grids of spacing $2^{-k}$. Lemma~\ref{power} gives
+\[
+       \sum_{A\in\mathcal F_k}w_n(A)/b_n(A)
+          \le 2^{1-k}(k+1)P(k)\le Q(2/3,k).
+\]
+For $k>45056$ we use the unrestricted separation $2^{-2k}$ instead. This gives $2^{1-k}P(2k)\le Q(8/9,k)$.
+
+For $k\ge100$ and $0<u\le8/9$ the quotient of successive $Q$ terms is at most $(101/100)^4(8/9)<15/16$. Both starting terms satisfy
+\[
+                     Q(2/3,14592),\quad Q(8/9,45056)\le 2^{-7400}.
+\]
+Indeed $2^{32}(k+1)^4\le2^{96}$ there. Use $(2/3)^{12}<2^{-7}$ with $14592=12\cdot1216$, and $(8/9)^6<1/2$ with $45056\ge6\cdot7509$.
+
+Combining \eqref{smallbill} and the two geometric sums, the right side of \eqref{bill} is less than
+\[
+             2^{14}\frac8{2^{7235}}+2\frac{16}{2^{7400}}<2^{-7200}.
+\]
+This proves Theorem~\ref{main}. \End
+
+\para{Uniform tightness.} Independently of the survey, the unrestricted bound $2^{1-k}P(2k)$ applies at every $k\ge4$, even if centers other than the least-denominator assignment are used, provided each mask is used once. For $b>B$ the reciprocal cost is consequently
+\begin{equation}\label{tight}
+         O\big((1+\log B)^3 B^{2\sh-1}\big)
+\end{equation}
+uniformly in $n\ge32$. This estimate will allow us to pass to limits.
+\pg{Proof of the sparse margin}
+
+Fix $E,b,e,v$ as in Theorem~\ref{separation}. Among the last $e+1$ measured blocks at least one is intact. They all start at block indices at least 300. Let $s$ be the input rank at the start of the intact block. The number of preceding keeps is at least
+\[
+                  14720(262143-e)-e\ge v .
+\]
+
+Use $X=S_E$ or $X=X_{E,m}$ as in that theorem. For $i\le2^{32}$ the normalized edited suffix has
+\[
+               0\le Y_i(X)\le T_{i+e}\le2^{74}.
+\]
+Indeed the $j$th remaining label from cut $i$, counted from zero, is at most $p_{i+e+j}$. A finite truncation only reduces the sum. Use $e\le261843$ in the quadratic bound.
+
+Suppose $\cir{2^v b X}\le2^{-2^{32}}$. Choose $y=a/(2^v b)$ at this tolerance after scaling. The rational marker $Y_s(y)$ has denominator dividing $b$, because the earlier keeps supply the factor $2^v$. At the end of the block the difference between $Y_{s+14720}(X)$ and $Y_{s+14720}(y)$ has magnitude at most one. Thus
+\[
+       |2^{14720}Y_s(y)-W(s,14720)|\le 2^{74}+1 .
+\]
+This contradicts \eqref{ticket}, proving both assertions. \End
+
+This argument measures the effect of omissions at arbitrary locations, including locations beyond the last label used to verify the prime survey. With $v=0$ the margin applies at all denominators in the stated range. A larger binary exponent is available by taking a smaller omission budget. The finite count in \eqref{counts} includes even those masks whose order exceeds that budget.
+
+\pg{One fully certified interval}\label{verified}
+
+We prove Theorem~\ref{closed}. Here the only numerical input on the primes beyond the elementary bounds is the following closed theorem of \hyperref[refs]{[4,5]}. There is an index $i$ in the indicated rank range such that
+\begin{equation}\label{anchor}
+             2^{4096}|qT_i-z|\ge1
+            \qquad(1\le q\le 2^{1120},\ z\in\ZZ).
+\end{equation}
+It follows from a certified run starting at prime $1\,000\,000\,029\,292\,284\,271$. In the notation of \hyperref[refs]{[5]}, its integer witness $b$ satisfies $2^{2304}b\le 2^{4096}$. The separation in that paper gives \eqref{anchor} for this $i$ at every $q\le2^{1120}$.
+
+Require that the interval $[i,i+8192)$ be intact. Let $n\ge42\cdot10^{15}$. For any light mask and its least-denominator center $x$, the suffix argument gives
+\[
+                   2^{8192}|Y_i(x)-T_i|\le2^{130}.
+\]
+Indeed the first 8192 labels agree, and after them both the true tail and the edited remainder are bounded by $2^{129}$ by Lemma~\ref{suffix} and the quadratic bound. Propagating the original approximation to that endpoint adds at most one.
+
+For $b_n(A)\le 2^{2048}$ the number of earlier keeps exceeds 2048 by Lemma~\ref{suffix}'s proof. Consequently the reduced denominator of $Y_i(x)$ is the odd part $q$ of $b_n(A)$. If $q\le 2^{1120}$ then \eqref{anchor} contradicts the last inequality, since $4096+1120+130<8192$. In particular the unedited mask has least denominator greater than $2^{1120}$. The single-mask spacing argument of Section~\ref{packing} proves the final assertion of Theorem~\ref{closed}.
+
+\pg{Finishing the closed estimate}
+
+Among light masks with $b_n(A)\le2^k$, $k\le2048$, every marker at $i$ is the same. Their differences have magnitude at most $2^{131-8192}<2^{-4096}$, and their denominators are at most $2^{2048}$. Thus the odd part $q>2^{1120}$ is common to all these masks.
+
+For each keep count before $i$ the centers lie on a translated grid of spacing at least $2^{1120-k}$ as in Section~\ref{small}. There are fewer than $2^{56}$ keep counts, so these light masks for $k\ge1120$ cost at most
+\[
+            2^{56}\big(1+1600\cdot2^{k-1120}\big)\le 2^{k-1053}
+\]
+in original weight. At smaller $k$ there are none. The heavy masks require at most two ordinary grids by Lemma~\ref{classes}. Each costs at most $2^{k-1053}$ by \eqref{linear}. Thus the reciprocal cost through order $k=2048$ of the denominator decomposition is at most $2^{12}\cdot 6/2^{1053}$.
+
+Above that range the proof of Section~\ref{sum} works with the new starting value $Q(2/3,2048)\le2^{-1053}$, using $2048\ge12\cdot170$. The larger tail keeps its previous bound. Consequently the total reciprocal cost is less than
+\[
+                   \frac{2^{12}\cdot6+32}{2^{1053}}<2^{-1024}.
+\]
+This proves the reserved estimate for every $D$ simultaneously. \End
+
+\para{The two levels of verification.} The numerical hypotheses \eqref{ticket} and \eqref{prices} do not occur in this proof. Lean derives the existence of the index in \eqref{anchor} from the prime and intervening composite certificates in the earlier studies. For Theorem~\ref{main} the larger survey is instead an explicit finite hypothesis of the formal proof.
+
+\pg{Why decay would suffice}\label{ifandonly}
+
+Suppose $dS$ is integral. For all large $n$, the unedited mask satisfies
+\[
+                \cir{dX_\varnothing}\le d\,2^{-2n}T_{2n}\le\eta_n .
+\]
+It therefore contributes at least $1/d$ to $M_n(d)$ and every reserved version. This proves sufficiency in Theorem~\ref{eq}.
+
+For necessity assume $S$ irrational. We prove that for each fixed $B$ there are arbitrarily late $n$ at which $b_n(A)>B$ for \emph{every} mask. Write $L=B!$. For any fixed order bound $h$, no mask of order at most $h$ can have $b_n(A)\le B$ at sufficiently late $n$. Indeed the finite sets of order at most $h$ form a compact space for coordinatewise convergence of their indicator sequences. Their infinite values vary continuously since each retained label at rank $r$ is at most $p_{r+h}$. Truncation errors tend to zero uniformly at these orders. Any limiting hit would have $L S_E$ integral, impossible as $S_E$ is $2^{|E|}S$ plus a dyadic rational.
+
+Take $h=L$. If $e>L$ and $b_n(A)\le B$ then $L Y_n(x)$ is integral at the least center $x$. The distance from $L T_n$ to this integer is at most
+\[
+              L\,2^{-e-2}+L\,2^{-n}T_{2n}<1/4
+\]
+for all sufficiently large $n$. But $T_n\equiv 2^n S\pmod1$ and $\cir{2^n LS}\ge1/4$ infinitely often. Otherwise the nearest integers must double at every late step by the triangle inequality, making $LS$ dyadic.
+
+At each such late cut all masks are in the tail of \eqref{tight}. Let $B$ grow. This proves necessity simultaneously for every multiplier horizon and every fixed reservation. \End
+\pg{The full transition law}\label{limits}
+
+For an arbitrary fixed $U>0$ use all $m\le U D_n$. Each mask with a hit has just one reduced center $x=a/b$ across that entire range for large $n$. Indeed for two hits with numerators $a_1,a_2$ and multipliers $m_1,m_2$ the integer $m_1 a_2-m_2 a_1$ has magnitude at most $(m_1+m_2)\eta_n=o(1)$. All its hits are multiples of $b$ and $|X_A-x|\le\eta_n/b$.
+
+For the sum in \eqref{slope}, the normalized contribution of one mask is at most $Uw_n(A)/b$. Thus \eqref{tight} removes large denominators uniformly. At any fixed $b$, large numerators are negligible uniformly by \eqref{local}, charging a center with endpoint $t=x+\eta_n/b$. Indeed the resulting bounds decrease quadratically in positive $a$ and vanish for sufficiently negative $a$, since $X_\varnothing,B_0$ are bounded. We may therefore work at one fixed reduced center $x$.
+
+Write $S_A$ for the infinite value after those same finite omissions. The identities
+\begin{align}
+       S_A-X_A&=2^{e-2n}T_{2n},\quad e=|A|,\label{gap}\\
+       w_n(A)/w(A)&=1+O(n T_{2n}2^{-n})\label{weights}
+\end{align}
+hold uniformly for $A\subseteq[n]$. To check the second, the individual odds equal $g_i/(g_i+3B_{i+1})$. Replacing $B_{i+1}$ by $G_{i+1}$ changes this by a relative $O(T_{2n}2^{-n})$, using the common numerator and $g_i\ge1$. The product has the stated error.
+
+The proof splits the masks according to the sign of $S_A-x$. A strict inequality from above requires particular care because the terminal correction in \eqref{gap} can remove a very small excess.
+
+\pg{Paying for strict overshoots}\label{over}
+
+Fix a real $x$. For a nonempty finite $A$, put $i=\max A$, $P=A\setminus\{i\}$ and $j=i-|P|$. Then
+\[
+                     S_A-S_P=2^{-j}G_i .
+\]
+Consider all finite masks with
+\begin{equation}\label{charge}
+                      0<2^j(S_A-x)<g_i/4 .
+\end{equation}
+Their total \emph{true} weight is at most one, with no limit on the last rank.
+
+For the proof use the infinite reference version of \eqref{local}, run on arbitrary finite trees with the original odds. The argument of $\psi$ at the vertex before the final omission is $y=2^j(x-S_P)/G_i$. With $r=r_i$, condition \eqref{charge} gives
+\[
+                  (1+r)/2<y<1,
+\]
+since $g_i=2G_i(1-r)$. The omission child has negative argument. The difference between the parent's value and the sum of the two weighted children is at least
+\[
+        1-\frac{36r^2}{(1+5r)^2}
+          =\frac{(1-r)(1+11r)}{(1+5r)^2}\ge w(r).
+\]
+The last inequality reduces to $3r(1-r)\ge0$. After multiplication by $w(P)$ this pays for $w(A)$. Each charged last omission uses a different parent vertex. Summing all such differences telescopes to at most the root value. Increasing the tree depth proves the assertion.
+
+If $S_A>x$ and there is a hit centered at $x$ then
+\[
+  2^j(S_A-x)\le2^{-n}T_{2n}+2^{-e-3}/m<g_i/4
+\]
+for all large $n$, since $j\le n-e$. Each fixed strict overshoot eventually contributes zero. The summable charge and \eqref{weights} give convergence to zero for the entire class. The empty mask, if a strict overshoot, also disappears.
+
+\pg{Undershoots and exact rational values}\label{under}
+
+Now take $S_A\le x$. From \eqref{gap} we have
+\[
+                x-X_A\ge 2^{e-2n} T_{2n}.
+\]
+Consequently a hit requires $m\le 2^{-e}D_n^*$. The number of hits by this mask divided by $D_n$ is at most $2^{-e}D_n^*/(bD_n)$. All masks having any hit at $x$ together have weight at most one. Therefore orders $e>J$ contribute $O(2^{-J}/b)$ at this center.
+
+At bounded order no strict undershoot can persist. Otherwise take a coordinatewise convergent subsequence of the masks with finite limit $E$. Continuity at bounded order and \eqref{gap} force $S_E=x$. But the later masks on this subsequence contain $E$, which forces their infinite values to be at least $x$. The same argument with strict monotonicity for proper inclusion shows that there are only finitely many exact masks of bounded order at this center.
+
+For each exact mask $S_E=x$ the count through $uD_n$ is eventually
+\[
+             \floor{\frac{\min(uD_n,2^{-|E|}D_n^*)}{b}} .
+\]
+Indeed at multiples of $b$ the test compares precisely the scaled error in \eqref{gap} with $\eta_n$. The ratio $D_n^*/D_n$ tends to one, giving the desired coefficient at this mask.
+
+For any finite family of exact masks all are assigned to their true centers at doubled tolerance eventually. Apply \eqref{tight} to that finite family and let $n$ increase. The single-center bound also passes to the limit. Taking suprema over finite families gives the same summable bounds on the right of \eqref{slope}. The preceding cutoffs in order, numerator and denominator prove that equation. Its right side is Lipschitz in $u$ by summability. The left sides are nondecreasing, so a finite mesh in $[0,U]$ proves uniformity. \End
+
+\pg{Large horizons and a second way to read the limit}\label{larger}
+
+For any fixed $v>0$ one has, uniformly for $D\ge vD_n$,
+\begin{equation}\label{fullrange}
+ M_n(D)=\sum_{E:\,S_E\in\mathbb Q}
+       \frac{w(E)}{b_E}\min(1,2^{-|E|}D_n/D)+o(1),
+\end{equation}
+with the sum over finite sets. It remains only to check sequences $D/D_n\to\infty$.
+
+Return to the least doubled-radius denominator of each mask in \eqref{bill}. Its center $x=a/b$ is independent of $D$. Remove large denominators and then large numerators as before. The strict overshoot proof still applies at doubled tolerance. The last term $2^{-e-3}/m$ is replaced by $2^{-e-2}/b\le1/8$ for nonempty masks.
+
+Otherwise $\delta=|bX_A-a|$ satisfies
+\[
+                b\,2^{e-2n}T_{2n}\le\delta\le2\eta_n .
+\]
+Each hit requires $\cir{m\delta}\le b\eta_n$. Counting intervals of length $2b\eta_n$ around integers, the number of these $m$ is at most
+\[
+                 (D\delta+2)(2b\eta_n/\delta+1).
+\]
+After division by $D$ this is $O_b(\eta_n+1/D)+O(D_n^*/D)$, tending to zero. At this fixed center the total weight is at most one. This proves \eqref{fullrange}.
+
+At the other end, \eqref{slope} gives the exact total of every fixed order by subtracting the slopes just below and above its breakpoint. The change at $u=1$ is precisely $1/\operatorname{den}(S)$ on the rational alternative. The formula remains valid even when the odd denominator is one. Thus an estimate decaying to zero on the upper half alone would resolve the original problem.
+\pg{The local slope}\label{small-int}
+
+Fix $0<u<v$ with $[u,v]$ disjoint from all $2^{-e}$, $e\ge0$. Take an arbitrary interval $I$ of $H$ consecutive integers inside $[uD_n,vD_n]$. Put $h_0=1+\floor{\log_2 H}$. Define $I'$ by removing the multiple of $2^{h_0}$, if present. At most one point is removed.
+
+\begin{theorem}\label{short}
+Uniformly for $H\ge n^{1.52}$ as $n\to\infty$,
+\begin{equation}\label{localmean}
+ \frac1H\sum_{m\in I'}Z_n(m)\ \longrightarrow\
+    \sum_{\substack{E\ {\rm finite},\ S_E\in\mathbb Q\\2^{-|E|}>v}}
+                                   \frac{w(E)}{b_E}.
+\end{equation}
+For instance on $[2/3,3/4]$ the limit is zero for irrational $S$ and the reciprocal of the full denominator otherwise.
+\end{theorem}
+
+An interval strictly between two consecutive multiples of a power of two, of length one less than that power, needs no removal.
+
+The reduced center of a mask is unique on the whole band by the argument in Section~\ref{limits}. Denominators $b\le H$ cost at most $2w_n(A)/b$ per mask. Hence the reciprocal tail estimate applies. At a fixed denominator and numerator, strict overshoots disappear as in Section~\ref{over}. In the other direction $m\ge uD_n$ forces bounded order. Now Section~\ref{under} applies, and every remaining exact mask contributes on the whole interval at the required multiples of $b$, or contributes nowhere. Its normalized count in the first case is $1/b+O(1/H)$.
+
+Thus it suffices to bound the masks with $b>H$. Each can hit at most once. We first show how to do this at $H\ge n^{80}$ with elementary estimates, then sharpen the exponent using two prime-gap results.
+
+\pg{An affine relation from the low digits}\label{line}
+
+Fix the omission count $e$ and the exact valuation $a=\nu_2(m)<h_0$. Write $k=n-e$, $m=2^a h$ with $h$ odd and $L=h_0-a$. Then $|h-h'|<2^L$ in this interval. Write $W=W_n$ for the numerator of the first $k$ retained labels, so
+\[
+                         2^k X_A=W+V_n .
+\]
+The last input prime is odd, hence $X_A$ has denominator exactly $2^{n+k}$. Since $m<2^n$ eventually, the hit tolerance implies $a\le k-3$. Set $r=k-a$. If $c$ is the nearest integer to $mX_A$, we have
+\begin{equation}\label{lineeq}
+ z_h=2^r c-hW,\quad |z_h-hV_n|\le 2^{-e-a-3},\quad
+                       hW+z_h\equiv0\pmod{2^r}.
+\end{equation}
+The integer $z_h$ depends only on $h$ at this fixed valuation.
+
+\para{Injectivity.} The residue of $W$ modulo $2^r$ determines $h$ in the family $b>H$. Indeed if two masks have the same residue then their values $2^a X_A$ differ by an integer. Their respective centers $c/h$ after scaling by $2^a$ have precisely that same difference, since multiplying the error by $hh'$ gives at most $(h+h')\eta_n=o(1)$. The shared reduced denominator after scaling is at least $b/2^a>H/2^a$. It must divide both $h,h'$, forcing $h=h'$.
+
+Fix the lowest $L_0=\min(r,\max(0,L-e-a))$ bits of $W$. If $L_0=r$ then $h$ is known. Otherwise the determinant of any three rows $(1,h,z_h)$ is divisible by $2^{L_0}$ by \eqref{lineeq}. Subtract $V_n$ times the middle column from the last. Subtracting one row from each of the others bounds the magnitude by $4\cdot2^L 2^{-e-a-3}<2^{L_0}$. Hence all the points $(h,z_h)$ lie on one line.
+
+\pg{Only two short windows need to be free}\label{free}
+
+For at least two different $h$ on a line write $z_h=\alpha h+\beta$ with rational $\alpha,\beta$. If $\beta=0$, subtracting the congruences in \eqref{lineeq} after multiplication by the opposite odd integers gives equal residues $W$ modulo $2^r$, which is impossible. Hence $\beta\ne0$.
+
+Let $t=\nu_2(\beta)$, allowing a negative valuation. For distinct $h,h'$ the same subtraction gives
+\[
+             hh'(W-W')\equiv\beta(h-h')\pmod{2^r}.
+\]
+The right side is an integer by the line equation. The residues differ, so
+\[
+                 \nu_2(W-W')=t+\nu_2(h-h')<r.
+\]
+Thus with $s=\max(t,L_0)$ the lowest $s$ bits agree, and the next $\min(L,r-s)$ bits determine $h$. For a single $h$ set $s=r$. At a fixed $h$, \eqref{lineeq} specifies all $r$ bits by oddness.
+
+\includegraphics[width=\linewidth]{windows.pdf}
+
+More precisely the five successive keep counts read from right to left are
+\[
+      L_0,\quad s-L_0,\quad j=\min(L,r-s),\quad r-s-j,\quad a .
+\]
+The first and third windows are free, as are the $a$ leading labels. The second and fourth stretches have prescribed residues. After the first window is read, the line and the remaining keep counts are fixed. At each prescribed stretch subtract the \emph{entire} contribution of the lower labels already read before dividing out the corresponding power of two. This accounts for all carries across the boundaries.
+
+\pg{Counting the five stretches}\label{coarse}
+
+Choose four internal cuts in $[0,n]$ to separate the five input stretches. There are at most $(n+1)^4$ choices, and overcounting is harmless. An interval with exactly $j$ keeps and no residue restriction has total weight at most
+\begin{equation}\label{freecost}
+       (4/3)^j (B_{\rm start}/B_{\rm end})^{3/8}
+                        \ll n^{3/4}(4/3)^j
+\end{equation}
+by \eqref{prod1}. With a prescribed numerator residue modulo $2^j$, the weight is at most $1+4 B_{\rm start}\ll n^2$. To see this append the same reference continuation to each stretch. Its possible starting values are on a translated integer grid, so use the profile argument of Section~\ref{sep}, with terminal argument zero.
+
+Apply these bounds in reconstruction order, each conditioned on the available lower labels. Empty stretches are allowed. The total for a given $e,a$ is
+\[
+            O\big(n^{4+9/4+4}(4/3)^{2L+a}\big).
+\]
+Summing over $e\le n$ and then geometrically over $a$ by $2L+a=2h_0-a$ gives, after division by $H$,
+\begin{equation}\label{crude}
+                          O\big(n^{12} H^{2\sh-1}\big).
+\end{equation}
+This tends to zero uniformly for $H\ge n^{80}$. No prime-spacing estimate beyond quadratic growth has entered this proof.
+
+\para{Which estimates need improving.} At smaller $H$ the four input cuts are too expensive if each is allowed to vary over all $n+1$ possibilities. The geometric cost of keeping few labels from a long interval controls the lengths of the free stretches. For the other stretches we will use the size of the displacements near a short interval of possible cuts.
+\pg{A stopping estimate for one fixed stretch}\label{localstop}
+
+Assume $n^{1.52}\le H\le n^{80}$, so $h_0=O(\log n)$. By \eqref{prod2}, a free stretch of input length $\ell$ and $j\le 2h_0$ keeps costs at most
+\[
+             2^j (3/4)^\ell\sqrt{B_{\rm start}/B_{\rm end}}.
+\]
+We may discard all terms where any free stretch has length $>10^4\log n$. The resulting negative power of $n$ absorbs all four cut choices, all orders and valuations and all other factors in \eqref{crude}. Hence the first free stretch on the left ends at $i_1=O(\log n)$, with $B_{i_1}=n^{o(1)}$.
+
+Take either of the following two choices for $(u_0,q,\alpha,\sigma)$.
+\[
+ (1,3/4,3/8,\log_2(4/3)),\quad
+ (4/5,4/5,3/10,\log_2(5/4)).
+\]
+At odds $v_i=u_0\ww$ one has
+\[
+                    (v_i+q)(B_{i+1}/B_i)^\alpha\le1 .
+\]
+The first case is \eqref{prod1}. In the second, the logarithmic derivative of $(4+x)x^{3/10}/(2+2x)$ has the sign of $(x-1)(x-4)$. Its maximum for $0<x<2$ is $5/4$. Use $x=B_{i+1}/B_i$.
+
+Write $M=\max(1,\max_{i\le n}B_i)$. At these odds every free stretch with $j$ keeps costs at most $2^{\sigma j}(B_{\rm start}/B_{\rm end})^\alpha$. Every stretch with $j$ keeps and prescribed residue modulo $2^j$ costs at most
+\begin{equation}\label{stoplocal}
+                   O\big(B_{\rm start}^\alpha M^{\sigma-\alpha}\big).
+\end{equation}
+The latter estimate uses a stopping rule that adapts to the next reference height.
+
+\pg{Cost when the omission count is small}\label{smallorders}
+
+To prove \eqref{stoplocal}, after a prefix of $\ell$ keeps ending at input cut $i$, the remaining weight is at most $1+4 B_i2^{-\ell}$. Indeed the terminal grid spacing in the current coordinates is $2^\ell$. For $B_{\rm start}\le1$ this suffices. Otherwise stop at the terminal cut or just before the first step at which \emph{either} child could have $B_{i+1}\le 2^{\ell'}$ with its new keep count $\ell'$.
+
+At a stopped parent $B_i>2^\ell$. If it has children, both satisfy $B_{i+1}\le2\cdot2^{\ell'}$, so the combined remaining weight is at most 18. Moreover the products
+\[
+       v(\text{prefix})\,q^\ell(B_i/B_{\rm start})^\alpha
+\]
+sum to at most one over this stopping family, by the local product inequality. Here $v(\text{prefix})$ denotes the product of the new omission odds. Since $2^{\sigma\ell} B_i^{-\alpha}\le M^{\sigma-\alpha}$ at each stop, this proves \eqref{stoplocal}.
+
+\para{Case $e+a<L$.} Use the second choice of odds. The free keep count is at most $L_0+L+a\le2h_0-e$. Returning to the original odds costs $(5/4)^e$, paid by the $-e$ in this inequality.
+
+Write $0,i_1,i_2,i_3,i_4,n$ for the cuts from left to right. Use the ordinary prescribed estimate for the first fixed stretch and \eqref{stoplocal} for the second. The powers of $B_{i_3}$ cancel. The remaining positive powers are $B_{i_2}^{\alpha} B_{i_4}^{\alpha} M^{\sigma-\alpha}$. All other factors apart from $H^{2\sigma}$ cost $n^{o(1)}$. Indeed $e,a$ are logarithmically bounded, and there are only logarithmically many choices of each input length once its keep count is known. The lengths depending on the first free window are summed after it is read. Division by $H$ gives
+\[
+                n^{o(1)}M^{0.3+\log_2(5/4)}
+                          H^{2\log_2(5/4)-1}.
+\]
+
+\pg{The arithmetic estimates for the short interval}\label{arithmetic}
+
+We use two external bounds. The concluding count in \hyperref[refs]{[6]} gives $\gg x^{0.525}/\log x$ primes in $(x,x+x^{0.525}]$ for all large $x$. In particular the maximum ordinary gap through rank $2n$ is at most $n^{0.525+o(1)}$. Thus
+\begin{equation}\label{bhp}
+       M\le n^{0.525+o(1)},\qquad
+       \sum_{i\in J} B_i\le n^{0.525+o(1)}
+\end{equation}
+on any interval $J\subseteq[0,n]$ of $\le n^{0.41+o(1)}$ indices. For the first bound use the geometrically weighted mean of gaps in the definition of $G_i$, truncating after $10\log_2 n$ terms and bounding the remainder by the quadratic estimate. For the second, the $G_i$ telescope to the difference of two tails. The span of their leading primes is $O(|J|\log n)+n^{0.525+o(1)}$ by concatenating the intervals from \hyperref[refs]{[6]}. Before the last interval the lower count bounds their total length by $O(|J|\log n)$, and the last interval costs at most $n^{0.525+o(1)}$. The finitely many small initial inputs change only constants.
+
+Theorem 1 of \hyperref[refs]{[7]} gives
+\[
+                          \sum_{i<n}g_i^2\le n^{1.23+o(1)} .
+\]
+For any fixed $m,e$ at valuation $a$, equation \eqref{lineeq} fixes $W$ modulo $2^{k-a}$. Thus the finite $X_A$ at these parameters lie on one translated grid of denominator $2^a$. The stronger mass on this grid is at most $1+1600\cdot2^a$ by the square profile with these values as exact centers. Since $f(r)\ge r/16$, masks with $\sum_{i\in A}r_{i,n}>10^4\log n$ contribute $o(1)$ after summing over $m,e$ and dividing by $H$. We used $2^a\le H\le n^{80}$ here.
+
+\pg{Completing the local estimate}\label{endlocal}
+
+For the remaining masks $r_{i,n}\ge1/(3g_i)$ because $B_{i+1}\ge1/2$ and $g_i\ge1$. H\"older gives
+\[
+     e^3\le\left(\sum_{i\in A}\frac1{g_i}\right)^2
+                  \sum_{i<n}g_i^2\le n^{1.23+o(1)}.
+\]
+Thus we may take $e\le E=n^{0.41+o(1)}$. For $e+a<L$ the bound on the preceding pages is already $o(1)$ by \eqref{bhp}, since
+\[
+      .525(.3+\log_2(5/4))<1.52(1-2\log_2(5/4)).
+\]
+
+\para{Case $e+a\ge L$.} Use the first set of odds of Section~\ref{localstop}. Now $L_0=0$, so the line is determined before any labels are read. Place the zero-length bottom interval at $n$, so $i_4=n$. The free stretches together have at most $L+a=h_0$ keeps. The fixed bottom stretch starts at $i_3$, where
+\[
+                       n-s-E\le i_3\le n-s
+\]
+since its keep count $s$ is known. Both free input lengths are $O(\log n)$. The first fixed stretch has cost $n^{o(1)}$. Applying \eqref{stoplocal} to the other fixed stretch cancels the factor $B_{i_3}^{-\alpha}$ from the preceding free stretch. This gives at most
+\[
+         n^{o(1)}H^{\sh} B_{i_2}^{3/8} M^{\sh-3/8}
+\]
+for fixed cuts. With $i_3-i_2$ fixed, sum over $i_3$ using H\"older and \eqref{bhp}, at cost $(E+1)^{1-3/8} n^{.525(3/8)+o(1)}$ for the $B_{i_2}$ term. Summing the orders, valuations and short free lengths and dividing by $H$ gives
+\[
+             n^{.41(2-3/8)+.525\sh+o(1)}H^{\sh-1}=o(1).
+\]
+Indeed the exponent before $H$ is below $.885$ and $1.52(1-\sh)>.889$. This proves Theorem~\ref{short}. \End
+\pg{Exact finite checks}\label{checks2}
+
+For a word with $k=n-e$ keeps before the midpoint, put $Q=2^{n+k}$ and $z=2^k X_A\cdot 2^n$. For $m<2^n$ and $k\ge3$, the test is exactly
+\[
+                     \operatorname{dist}(mz,Q\ZZ)\le2^{k-3}.
+\]
+For $k<3$ there are no hits as $z$ is odd. The forward computation enumerates the masks and finds the first multiplier by Euclidean division. Indeed any reduced hit fraction has
+\[
+               |X_A-a/b|\le\eta_n/b<1/(2b^2)
+\]
+through $D_n$, so it is a continued fraction convergent. All other hits in this range use the same center. The reverse computation applies \eqref{lineeq} before any mask choices. Read the numerator from the low end, retaining a label only if it matches the required parity, then subtracting it and halving the residue. After the prescribed bits are exhausted, the remaining keeps are free. Both scans use exact integers throughout.
+
+\includegraphics[width=\linewidth]{data.pdf}
+
+The plot gives $10^9$ times the mean over $D_n/2<m\le D_n$ for the actual prime list. Raw checks apply at these small lengths since the finite heights are positive. The irregular changes illustrate why a handful of very small measurements cannot establish convergence.
+
+\pg{Control inputs and positive hits}\label{controls}
+
+The two scans agree on the full mask and multiplier pairs at $16\le n\le20$ for the primes and three increasing integer controls. They also agree on both prime-list hits at $n=23$. The controls use the same definitions, replacing $p_i$ by the displayed label and using that list's own $D_n$.
+\begin{center}
+\small
+\begin{tabular}{lrr}
+\toprule
+Labels & Infinite sum & Upper-half mean at $n=20$\\
+\midrule
+$2i+3$ & $5$ & $0.95316455$\\
+$4i+3+2(i\bmod 2)$ & $23/3$ & $0.31343283$\\
+$4i+3+2\one_{\{i=3\}}$ & $57/8$ & $0.11940298$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The decimal entries are rounded down. The expected limits are $1,1/3,1/8$ by the same proof of \eqref{slope}. All three lists have quadratic growth and their true terminal averages are asymptotic to their leading labels.
+
+The following counts are for the prime inputs. A pair includes the mask, so hits by two masks at the same multiplier count twice. The last column counts distinct multipliers in $[1,D_n]$.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & $D_n$ & All pairs & Upper-half pairs & Distinct $m$\\
+\midrule
+23 & 4,969 & 2 & 0 & 1\\
+24 & 9,238 & 248 & 248 & 1\\
+25 & 18,001 & 2,122 & 2,119 & 10\\
+26 & 34,807 & 603 & 89 & 15\\
+28 & 124,737 & 4,138 & 2,703 & 32\\
+30 & 474,267 & 50,116 & 42,290 & 95\\
+32 & 1,715,242 & 262,967 & 122,571 & 300\\
+33 & 3,243,933 & 314,455 & 150,716 & 443\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $n=23$ the two masks each omit four labels and both hit at $331$. The repeated multiplier is one reason to keep the distinction between mask weights, pair counts and the union of qualifying multipliers.
+
+\pg{Intervals with no hits at all}\label{localdata}
+
+For $n=2^b$ take $J=2^{\ceil{8b/5}}$ and
+\[
+            m_0=J\floor{\frac{7D_n}{10J}},\qquad
+            m_0<m<m_0+J .
+\]
+All tested intervals lie in $[2D_n/3,3D_n/4]$. In every row below, every one of the $2^n$ masks misses at every multiplier. The terminal column counts multipliers that pass the initial necessary test. The next column gives the largest omission count that test allows. The final column is the number of low retained labels read for exclusion.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & Multipliers & Terminal & Max.\ $e$ & Depth\\
+\midrule
+128 & 4,095 & 682 & 9 & 64\\
+256 & 8,191 & 1,359 & 11 & 128\\
+512 & 32,767 & 5,448 & 14 & 160\\
+1024 & 65,535 & 10,924 & 13 & 160\\
+2048 & 262,143 & 43,687 & 16 & 160\\
+4096 & 1,048,575 & 174,753 & 21 & 160\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $m=2^a h$, put $\delta=\operatorname{dist}(h\,2^n V_n,2^n\ZZ)$, a positive integer. The first test derived from \eqref{lineeq} gives
+\[
+                e\le n-a-3-\ceil{\log_2\delta}.
+\]
+The code checks that $n-e-a$ is at least the listed depth for every remaining possibility. Reading the indicated low labels must give the residue $-z_h/h$ at that depth. The search allows any number of omissions through the displayed per-multiplier bound. If no branch survives, no full mask can satisfy \eqref{lineeq}. A second search uses direct integer products and finite sets of possible remainders, without modular inversion. This is a finite calculation, separate from the all-length estimates. No prime-distribution theorem enters these rows.
+\pg{What Lean checks}\label{formal}
+
+The accompanying 49 modules have namespace \texttt{Average251}. The checkout is pinned to the revision of \texttt{formal-conjectures} in the source statement. The checker requests axiom reports for 149 declarations.
+
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,labelsep=0pt,itemsep=5pt]
+\item[\texttt{uniform\_average} and \texttt{individual}]
+These prove the two estimates of Theorem~\ref{main} under the finite input \texttt{Measured}. The first works by bounding \texttt{reciprocal\_sum}. The exponential form \eqref{ind} is \texttt{exponential\_individual}.
+\item[\texttt{sparse\_infinite} and \texttt{sparse\_finite}]
+Theorem~\ref{separation} uses the same measured input. The infinite value is written as the Horner prefix plus the unedited tail divided by the corresponding power of two. Its cutoff can be any rank beyond the last omission.
+\item[\texttt{closed\_average} and \texttt{closed\_unedited}]
+The two inequalities of Theorem~\ref{closed} have no external arithmetic hypothesis. The scripts rebuild the previous prime and compositeness proofs as dependencies.
+\item[\texttt{pinned\_average\_iff} and \texttt{pinned\_reserved\_iff}]
+These give Theorem~\ref{eq} against the exact type of the pinned target. No numerical experiment is involved in either direction.
+\end{description}
+
+The moving-scale proof, local slopes and the numerical examples are presented separately from the formal statements. The larger survey is reproducible with the two integer programs. Its accepted integer inputs are not expanded into individual Lean proofs of primality for the billions of labels.
+
+\pg{Reproducing the calculation}
+
+\para{Standard checks.} The program \texttt{tests/check-all.sh} requires Python 3.10 or newer and uses its standard library. It regenerates the three finite comparison tables, checks the two search orders, verifies the numerical constants and tests the modular recurrence by direct enumeration on smaller instances.
+
+\para{Large integer survey.} Run \texttt{tests/check-survey.sh} with a C++17 compiler that supports unsigned 128-bit integers and a 64-bit GMP installation with its C++ interface. The two programs use separate sieves and separate integer implementations. Both are deterministic. The additional Python check computes 20 full untruncated Horner words and verifies the certificate inequalities on them. A changed multiplier is required to fail the second checker.
+
+The generated witness stream has $239\,075\,328$ bytes and the following SHA-256 digest, split across two lines.
+\begin{center}
+\texttt{bf1fd2a731f761f3e0a011da0148a1c9}\\
+\texttt{d7b4bd0411e64fef11e386aa7cc6bf29}
+\end{center}
+The stream is regenerated in a temporary directory. The archive includes the cumulative table \texttt{cover.csv}, both programs and the checking scripts.
+
+\para{Lean.} Run \texttt{lean/check-lean.sh} with the path to the pinned checkout. A second checker in the parent research directory builds all studies together and compares the declared axiom reports against the allowed set. The tests and the preprint may be run independently.
+
+\para{What would settle the question.} One route is to obtain survey and tail bounds of unbounded strength for the same ordered sequence. Another is to prove that the mean in the upper half of Section~\ref{transition} tends to zero. Neither the finite run of exact misses nor the fixed uniform exponent provides that step.
+
+\pg{References}\label{refs}
+
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.2em,itemsep=10pt]
+\item \href{https://www.erdosproblems.com/251}{Erd\H os Problems, question 251} and the \href{https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/251.lean}{pinned Lean formulation}. The elementary prime and tail bounds used here are also proved in the bundled prerequisite modules \texttt{Remote} and \texttt{FixedTail}.
+\item \href{https://github.com/signozian/open-math-agents/tree/afa319859657e99656983880bb87ef3f14d7e0a8/research/erdos251/fixed-zero}{Fixed zero}. The original weighted omission tree, compactness at bounded order and finite integer tests.
+\item \href{https://github.com/signozian/open-math-agents/tree/9bd1f49130fa12ca821878c9850f3730768de6e5/research/erdos251/critical-grid}{Critical grid}. The square profile and the two generating polynomial bounds. The preceding study treats the undamped limit at a fixed multiplier.
+\item \href{https://github.com/signozian/open-math-agents/tree/e827fe74f297cefbffd0bb02848ffb209f8514b0/research/erdos251/positive-collisions}{Positive collisions}. The long prime run and an unconditional lower bound for the denominator in the rational alternative.
+\item \href{https://github.com/signozian/open-math-agents/tree/6856b8f7c0cbcb8c12e5e86847241a3a022ff109/research/erdos251/carry-deficit}{Carry deficit}. The quantitative separation of the geometric tail at the certified run.
+\item R. C. Baker, G. Harman and J. Pintz,
+\href{https://www.cs.umd.edu/~gasarch/BLOGPAPERS/BakerHarmanPintz.pdf\#page=31}{The difference between consecutive primes, II},
+\emph{Proceedings of the London Mathematical Society} 83 (2001), 532--562. The final estimate on page 562 gives the short-interval lower count used in \eqref{bhp}.
+\item J. Stadlmann, \href{https://arxiv.org/pdf/2212.10867}{On the mean square gap between primes}, Theorem 1. The exponent $1.23$ enters only the refinement of the local multiplier window.
+\end{enumerate}
+
+The results here are research notes. The outstanding assertion for the original series is the uniform decay in Theorem~\ref{eq}, or equivalently the vanishing of the upper-half limit in Theorem~\ref{moving}.
+\end{document}
