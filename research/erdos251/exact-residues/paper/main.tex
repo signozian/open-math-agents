@@ -1,0 +1,831 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=28mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}\usepackage{needspace}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath,microtype,booktabs,array,xcolor,enumitem,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{14273B}
+\definecolor{accent}{HTML}{006862}
+\definecolor{graytext}{HTML}{516478}
+\definecolor{pale}{HTML}{EFF7F5}
+\hypersetup{linkcolor=accent,urlcolor=accent,citecolor=accent,pdftitle={Exact binary prime residues},pdfauthor={signozian}}
+\newcommand{\EE}{\mathbb E}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{graytext}ERD\H OS 251 \quad / \quad NUMBER THEORY}
+\fancyhead[R]{\small\sffamily\color{graytext}RESEARCH NOTE \quad 27 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{graytext}signozian \quad\textbar\quad Exact binary prime residues}
+\fancyfoot[R]{\small\sffamily\color{graytext}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\Large}{\thesection}{.65em}{}
+\titleformat{\subsection}{\color{accent}\sffamily\bfseries\large}{\thesubsection}{.7em}{}
+\titlespacing{\section}{0pt}{11pt}{6pt}
+\titlespacing{\subsection}{0pt}{9pt}{5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 1pt}
+\setlist{nosep,leftmargin=1.6em}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\A}{\mathcal A}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\clubpenalty=10000
+\widowpenalty=10000
+\newtcolorbox{claimbox}{colback=pale,colframe=accent,boxrule=0pt,leftrule=2pt,arc=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,before skip=6pt,after skip=6pt}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\para}[1]{\par\textbf{#1}\quad}
+\renewcommand{\arraystretch}{1.22}
+\linespread{1.30}\raggedbottom
+\emergencystretch=1.4em
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\pg}[1]{\clearpage\section{#1}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\Proof}{\textbf{Proof.}\enspace}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\End}{\hfill$\square$}
+\begin{document}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\tet}{t_*}
+\newcommand{\cc}{c_*}
+\newcommand{\bits}{\log_2}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\epsi}{\epsilon}
+\newcommand{\val}{\operatorname{val}}
+{\color{ink}\sffamily\bfseries\fontsize{24}{28}\selectfont
+Exact residues of binary prime sums\par}
+\smallskip
+{\sffamily\color{graytext}signozian \enspace / \enspace Research on Erd\H os Problem 251\par}
+\medskip
+
+Choose $m$ of the first $N$ primes in increasing order $q_1,\ldots,q_m$. Their binary numerator is
+\[
+                       W=\sum_{j=1}^m 2^{m-j}q_j.
+\]
+For $m\ge2$ this integer is odd. How many different choices give a prescribed odd residue, all the way down to the last binary digit?
+
+\begin{claimbox}
+\textbf{An exact threshold.}
+Let $m/N\to t$ with $0<t<\tet=0.77290780478065\ldots$. Every odd class modulo $2^m$ is attained by at least
+\[
+                          2^{N(h(t)-t)-o(N)}
+\]
+choices, uniformly in the class. They can even share one exact integer numerator. Here $h$ is binary entropy and $h(\tet)=\tet$. Above the threshold an exponentially small fraction of the odd classes can occur.
+\end{claimbox}
+
+\includegraphics[width=\linewidth]{capacity.pdf}
+
+For the unedited prime series the missing estimate remains at zero. Two-word comparisons below have either no hits or a prescribed exponential rate. Determining which scales have no hits would decide the original question. \textbf{Erd\H os Problem 251 remains open.}
+
+\pg{What is counted}
+
+We start at $p_0=2$. For a word of integers $y_1,\dots,y_m$ let $W$ be its Horner numerator, starting at zero and updating by $w\mapsto2w+y_j$. Its value is $W2^{-m}$. Write
+\[
+ S=\sum_{j\ge0}2^{-j-1}p_j,\qquad
+ T_i=\sum_{j\ge0}2^{-j-1}p_{i+j},\qquad P_i=2^iS-T_i .
+\]
+Thus $P_i$ is the numerator of the first $i$ unedited primes. The statement in \hyperref[refs]{[1]} concerns $2S$, equivalent to $S$ for irrationality.
+
+A mask is a selection of positions, retaining the order and closing ranks. For $1\le\ell\le m\le N$ put
+\[
+ F_{N,m,\ell}(z)=\#\{m\text{-subsets of the first }N\text{ primes}:
+                               W\equiv z\pmod{2^\ell}\}.
+\]
+Write $\mathcal W_{N,m}$ for the set of exact integer numerators. The reference class is $P_N$ modulo $2^\ell$. We count a selection once, regardless of whether other selections have the same integer numerator.
+
+Entropy is in bits, $h(t)=-t\bits t-(1-t)\bits(1-t)$, with continuous endpoint values. Logs without a subscript are natural. We use
+\[
+    \tet\in(1/2,1),\qquad h(\tet)=\tet,\qquad
+    \cc=\frac{\tet}{1-\tet}=3.403497879\ldots .
+\]
+The root is unique on this interval by strict decrease of $h(t)-t$.
+
+The earlier study \hyperref[refs]{[2]} finds the same threshold for an interval of values of infinite sublists. Here we require congruences and exact integer equality in finite words. All digits through the final place are prescribed here.
+
+\pg{Full resolution and the reference atom}
+\label{full}
+
+\begin{theorem}\label{main}
+Suppose $m/N\to t\in(0,1)$ and $\ell=m$. Define
+\[
+ g(t)=
+ \begin{cases}
+      h(t)-t &0\le t\le1/2,\\
+      1-t    &1/2\le t\le1 .
+ \end{cases}
+\]
+The maximum of $F_{N,m,m}$ has logarithm in bits $N g(t)+o(N)$. The same exponent holds at $P_N$ itself. For $t<\tet$, the minimum over odd residues has logarithm $N(h(t)-t)+o(N)$. Every such residue has this lower bound even on a single integer lift. For $t>\tet$ the number of occupied classes is $2^{Nh(t)+o(N)}$.
+\end{theorem}
+
+\includegraphics[width=\linewidth]{laws.pdf}
+
+The two extremal exponents first diverge at $t=1/2$. For $1/2<t<\tet$, knowing only the total number of subsets and the number of possible residues gives the correct minimum exponent, while the reference residue has an exponentially larger multiplicity.
+
+At $t=\tet$ the occupied set still has size $2^{m-o(N)}$. If $m-\tet N=O(1)$, the binomial count bounds its fraction among odd residues by $O(N^{-1/2})$. We make no general coverage claim under a bare convergence assumption at equality.
+
+\pg{A point fixed by the original problem}
+\label{point}
+
+Keep all labels beyond $N$ in the original infinite list. A mask of the first $N$ primes with numerator $W$ and $m$ retained entries then has value $X=(W+T_N)2^{-m}$. For every positive odd integer $d$,
+\begin{equation}
+  d2^{m-\ell}X - d2^{N-\ell}S = d\,\frac{W-P_N}{2^\ell}.
+  \label{rotation}
+\end{equation}
+It follows that the scaled edited list agrees with the unedited phase modulo one if and only if $W\equiv P_N\bmod 2^\ell$. If $dS$ is dyadic, this phase is zero as soon as $N-\ell$ exceeds the preperiod.
+
+For example, at least $\binom{N-\ell}{N-m}$ masks always reach the reference class. Simply leave the last $\ell$ primes untouched. At $m=\ell$ that estimate is one. Theorem~\ref{main} gives the sharp exponential rate even at this resolution.
+
+\begin{claimbox}
+\textbf{The distinction at zero.}
+The reference residue is unconditionally as large as the largest residue to exponential order. Multiplication by an odd number permutes the residue classes. Whether the reference lands at zero depends on the unedited phase $d2^{N-\ell}S$. The congruence count by itself leaves that phase undetermined.
+\end{claimbox}
+
+In the last part we compare two edited words with different retained lengths. Their common continuation leaves a single arithmetic condition on an integer made from the first $e^2+10e$ primes. That condition has no adjustable denominator. Its long gaps are equivalent to irrationality.
+
+\pg{A counting obstruction for any list}
+\label{obstruct}
+
+Let $e=N-m$ and suppose $\ell\le m$. The final $\ell$ retained labels form an $\ell$-subset of the last $e+\ell$ inputs. Conversely any such subset can be preceded by the first $m-\ell$ inputs. The residue modulo $2^\ell$ depends only on these last $\ell$ retained labels. Consequently
+\begin{equation}
+        \#\{z:F_{N,m,\ell}(z)>0\}\le \binom{e+\ell}{\ell}.
+        \label{cap}
+\end{equation}
+Here and in support counts $z$ runs once over the residue ring.
+
+Write $L_{N,m}$ for the maximum number of consecutive odd integers in $\mathcal W_{N,m}$. A run of $2^{\ell-1}$ such integers includes every odd class. Hence
+\[
+   \binom{e+\ell}\ell< 2^{\ell-1}\quad\Longrightarrow\quad
+                       L_{N,m}<2^{\ell-1}.
+\]
+This part holds for any integer list. The Lean proof in \texttt{OddRun} includes the suffix projection.
+
+\para{A logarithmic correction.}
+Let $e\to\infty$. When $m\ge\cc e$, the bound gives
+\[
+ \bits L_{N,m}\le \cc e-\frac{\bits e}{2\bits(2\tet)}+O(1).
+\]
+In fact at $\ell=\cc e$ the entropy main term in $\bits\binom{e+\ell}\ell-\ell$ vanishes. Its derivative in $\ell$ there is $-\bits(2\tet)$. On shifts of order $\log e$ the quadratic remainder is $o(1)$, while Stirling's correction is $-\frac12\bits e+O(1)$. Take $\ell$ a sufficiently large constant above the indicated adjusted point. This yields an upper bound for any lists whose outputs are odd. A matching logarithmic correction from below is not known.
+\pg{Prime segments and local counting}
+\label{segment}
+
+We will also use segments much shorter than the initial list. Set $G=\log N$. Besides the initial $N$ primes, we allow any contiguous segment of $n$ inputs among the first $N$ with
+\begin{equation}
+              N^{0.525}/G^B\le n\le N                              \label{short}
+\end{equation}
+for fixed $B$. Uniform means that a claimed error tends to zero along every such sequence, with the declared limits on proportions.
+
+\para{Arithmetic input.}
+For every fixed $A,B'>0$, intervals of length $H\ge X^{0.525}/(\log X)^{B'}$ in $[X/2,X)$ contain
+\begin{equation}
+       \gg \frac{H}{\varphi(q)\log X}                              \label{AP}
+\end{equation}
+primes in each reduced class modulo $q\le(\log X)^A$. We use Theorem 2.3 of Alweiss and Luo \hyperref[refs]{[3]}. Take $z=\max(X^{0.525},H)$ in part (iii), bounding one progression error by the entire error sum. Its modulus limit includes every such $q$ eventually. Choose the log saving greater than $A+B'+3$. Part (ii) supplies the long comparison mean and part (i) gives the prime lower bound. The lower constant can be chosen absolute, with an onset depending on $A,B'$.
+
+For a segment ending near rank $N$ the prime number theorem puts its right endpoint near scale $N G$. The span of $n$ ranks is $O(nG)$ by \eqref{AP} with $q=1$. Fixed positive fractions of the ranks also have span $\gg nG$ by the ordinary interval upper sieve. For a segment ending earlier apply the same argument with the final rank as the overall scale. Its logarithm is comparable to $G$ by \eqref{short}. If the segment occupies a fixed positive fraction of that scale, the prime number theorem alone suffices for these span bounds.
+
+\pg{An elementary tuple bound}
+\label{tuple}
+
+Use $s=\floor{\bits G}$ and a block of $O(s)$ successive prime labels within one of the segments of Section~\ref{segment}. We may omit the first $o(n)$ positions if needed to make the starting primes exceed a small fixed power of $n$, for instance all labels below $\sqrt n$. Give a common anchor at the prime immediately before the block. Work on span $H_0=Gs^{12}$.
+
+For $j$ specified offsets relative to this anchor, let $\mathcal E$ be an event in the integer box $[1,\ceil{H_0}]^j$. If $P$ is its proportion there, the number of actual starts satisfying the event and the span bound is
+\begin{equation}
+                         \le n\,2^{O((j+1)\log s)}P .                 \label{box}
+\end{equation}
+All but $O(ns^{-11})$ starts meet the span bound by telescoping. Shifting over $O(s)$ extra ranks costs a negligible number of endpoints.
+
+To prove \eqref{box} keep only specifications with distinct nonzero offsets. Apply the elementary square of \hyperref[refs]{[4]}, Sections 15--16, to $j+1$ required primes. Use sieving primes above $2(j+1)$ through $n^{1/(1000(j+1))}$, avoiding the divisors of the differences. The product of the nonzero differences has logarithm $O(s^3)$, so the cost of the omitted reciprocal sum in the exponent is $O((j+1)\log s)$. Mertens' estimate and $\log n\asymp G$ give an upper bound
+\[
+               n G^{-j}2^{O((j+1)\log s)}
+\]
+per tuple in a physical interval of length $O(nG)$. The square with support $n^{1/8}$ has boundary cost $O(n^{1/2})$, absorbed by this bound. Multiplying by the box count gives \eqref{box}. This independent box is used only for counting possibilities.
+
+\pg{The local multiplicity estimate}
+\label{types}
+
+We prove an upper bound simultaneous in every residue. Partition the $n$ inputs into frames of length $f=\floor{s/2}$ and each frame into groups of length $b=\floor{\sqrt s}$. Treat incomplete pieces literally. Fix the retained count $v$ in every group. We call all these counts, together with the literal decisions, a type. There are $2^{o(n)}$ types.
+
+Write $P(t)=(h(t)-t)_+$. For a type with $r$ retained symbols, every residue modulo $2^r$ has at most
+\begin{equation}
+              2^{\sum_{\rm groups} b P(v/b)+o(n)}                   \label{type}
+\end{equation}
+masks. The same holds on every contiguous subsegment of macroscopic length. The analogous estimate without a prescribed residue uses $h$ in place of $P$ and follows by binomial counting.
+
+\Proof It suffices to read the frames from right to left. Once a later frame is known we can subtract its numerator and divide out its retained power of two. This determines the next required residue. Bad frames with total size $o(n)$ can be sent literally. In particular, \eqref{box} and the preceding span estimate allow us to ignore the oversized frames.
+
+Fix small $\xi,\delta>0$, $4\xi<1$. Within a frame read in the same order. With $a$ positions still to examine and $k$ keeps among them, stop if $k<\delta a$ or $k<b/\xi$. Charge all remaining patterns at their unrestricted type costs. In the first case the loss over \eqref{type} is at most $k<\delta a$. In the second, if the first test failed, $a=O_{\delta,\xi}(b)$. Incomplete groups at the far end can be sent first and removed. Their positions do not need to be sampled.
+
+\pg{Projecting the next group}
+\label{project}
+
+For every group before stopping, split its choices into classes of at most $\floor{2^{(1-4\xi)v}}$ masks in fixed order. Record all class indices and the terminal literal patterns in advance. The logarithm of the number of choices per class index is at most
+\[
+             bP(v/b)+4\xi v+O(1).
+\]
+The remaining family of full patterns at any active step has size at most $2^{(1-4\xi)k}$. The families, over all possible data, number at most $2^a$ since the remaining raw masks determine their own data.
+
+Number the remaining positions from the right. In each mask the coefficient of a kept symbol is $2^j$, where $j$ counts the previous keeps in this order. At an omission it is zero. If the restrictions to the next group of rows at a common residue have affine dimension at least $D$, use $D$ independent differences from a single reference. These $D+1$ rows give a nonsingular $D$-column minor on this group. Fix a deterministic choice. Its absolute determinant is bounded by
+\[
+                         (2D\,2^v)^D.
+\]
+The sum of each full difference row is zero because the keep counts agree, so subtracting the prime anchor changes no constraint.
+
+Freeze the nonpivot coordinates in the box. The remaining $D$ congruences have at most the absolute determinant many solutions modulo $2^k$ by the integer Smith normal form. Indeed each invariant factor permits at most its absolute value many choices of a coordinate. Since $2^k\le 2^f\le G^{1/2}$, the proportion of the integer box is at most $(4D\,2^{v-k})^D$. The possible rows in a family cost at most $2^{(D+1)(1-4\xi)k}$. The unknown common residue has disappeared from every difference.
+
+\pg{Counting first disagreements}
+\label{branches}
+
+Use $D=\ceil{C_{\delta,\xi}\log s}$. The last box estimate, the family union and \eqref{box} give at most
+\[
+        n\,2^{O(a\log s)+a+(1-4\xi)k(D+1)+D(v-k+\bits(4D))}
+\]
+exceptional starts. Since $a\le k/\delta$, $v\le b\le\xi k$ and $k\ge b/\xi$, choosing $C_{\delta,\xi}$ large leaves a bound of $n2^{-k\log s}$. This is sufficient to discard the affected frames even after summing all possible step lengths and counts. A segment partly intersecting a frame may use literal choices on that frame.
+
+At an ordinary step, different positions of first disagreement of two group patterns supply independent differences, since earlier coordinates agree and the differing coordinate has nonzero coefficient in exactly one row. All such differences lie in the span from a common reference. There are therefore fewer than $D$ possible branching positions. The bits of a pattern at those positions determine it. They cost $O(D)$ per group, or $o(n)$ in total. This completes the proof of \eqref{type} on first letting $n$ increase and then decreasing $\xi,\delta$. \End
+
+\begin{corollary}\label{upper}
+For $m/n\to t\in[0,1]$, the multiplicity of any prescribed numerator or any prescribed residue modulo $2^m$ is at most $2^{ng(t)+o(n)}$.
+\end{corollary}
+\Proof The function $g$ of Theorem~\ref{main} is the least concave majorant of $P$. Indeed the tangent to $h(t)-t$ at $1/2$ is $1-t$, joining that point to $(1,0)$. Sum \eqref{type} over types and apply concavity. \End
+
+We will also use a homogeneous type with all group proportions within $1/b$ of a prescribed rate, up to rounding of the total. The largest multiplicity in this type is bounded by $2^{nP(t)+o(n)}$. The type itself contains $2^{nh(t)+o(n)}$ masks by Stirling's formula.
+\pg{Transferring an interval with multiplicity}
+\label{pass}
+
+Fix $0<v<\tet$. This section strengthens the interval argument of \hyperref[refs]{[2]}, Sections 3--12. We detail the change needed to count all choices reaching a point, and the localization to \eqref{short}.
+
+On a segment of $n$ inputs use blocks of
+\[
+ b=\floor{c\log G},\qquad c=\frac{1}{100(1+\log 2)},\qquad
+                       M=b^{12}.
+\]
+Here $b$ is the input block length, independent of the group size in Section~\ref{types}. There is a common count $L=vb+o(b)$ of outputs per good block. Put
+\[
+                     W_G=G\exp(-(c\log G)^{9/10}).
+\]
+This tends to infinity.
+
+\begin{lemma}\label{passlemma}
+Fix $\kappa>0$ sufficiently small in terms of $v$. Except for $o(n/b)$ starts, each block of $b$ primes has the following property. Given any continuation interval of length at least $W_G$, one obtains an entrance interval of length $W_G$. For every $x$ in the entrance interval at least
+\[
+                   2^{b(h(v)-v-\kappa/2)-o(b)}
+\]
+distinct choices with $L$ retained primes leave $2^L x-P$ in the continuation interval, where $P$ is their numerator.
+\end{lemma}
+
+The proof uses only the same finite block estimates as \hyperref[refs]{[2]}. Every occurrence of that study's counting comparison has the form \eqref{box}, now with $O(b)$ positions, box size $\ceil{G M}$ and cost $2^{O(j\log b)}$. This follows by the same argument since $b\asymp s$, and the excluded proportion for the span is $O(b^{-11})$. All constants can be fixed for the chosen $v,\kappa$ and the fixed $B$ in \eqref{short}.
+
+\pg{Densities at two resolutions}
+\label{smoothing}
+
+For clarity, we spell out the previous estimates and their use. Measure offsets from the preceding prime, in units of $G$. Use groups of $u=\ceil{b^{1/3}}$ positions, each keeping $\floor{vu}$, and reserve $K=\ceil{b^{2/5}}$ consecutive positions for one more kept label. The reserve occupies an exponent $r=5b^{4/5}+O(u+1)$ in the normalized sum. The number of ordinary complete groups is $\floor{(b-K)/u}$. Ignore leftover positions.
+
+Use independent uniform selections at the specified counts and put the reserve contribution temporarily equal to zero with its exponent occupied. Denote the resulting probability by $\mu$ and its Fourier transform by $\phi$. Put $k_0=\ceil{b^{4/5}}$, $\delta_c=2^{-2k_0}$ and $\delta_f=2^{-L-\kappa b/2}$. For a smooth nonnegative function $\psi$ supported on $[-1,1]$ with integral one, let $\psi_\delta(x)=\psi(x/\delta)/\delta$. The estimates in \hyperref[refs]{[2]}, Sections 6--10, give for $f=\mu*\psi_{\delta_f}$ and $F=\mu*\psi_{\delta_c}$,
+\begin{align}
+ \int |f-F|^2 &\le \exp(-c_1 k_0/(\log b)^4),\nonumber\\
+ \int |F|^2 &\le \exp(O(b^{2/3}(\log b)^2)). \label{smooth}
+\end{align}
+The exceptional count is $o(n/b)$. These estimates are for actual prime offsets.
+
+In brief, the upper bound for prefix energy uses the independent minor count and \eqref{box}. On the frequency range $2^{k-1}\le |t|\le2^k$, $k_0\le k\le L+\kappa b$, the surplus beyond the estimated prefix permits contraction by $\exp(-c_2 k/(\log b)^4)$ from independent groups. The prefix cost is $\exp(O(b^{2/3}(\log b)^2))$. Plancherel and rapid decay beyond the final range give \eqref{smooth}. These are the only Fourier estimates imported from that study.
+
+\pg{From density to many distinct masks}
+\label{reserve}
+
+The support of $F$ lies in an interval of length $C M$. At least half of its mass lies where $F\ge1/(2CM)$. The second bound of \eqref{smooth} and Cauchy--Schwarz show that this set has length at least $\exp(-O(b^{2/3}(\log b)^2))$.
+
+Split the line into intervals of length $\Lambda=16 M2^{-r}$. On each meeting this set, $F\ge1/(4CM)$ throughout, since $\|F'\|_\infty\ll2^{4k_0}$ and $r\ge5k_0$ with the reserve placed by rounding up. By the first bound of \eqref{smooth}, some such interval has a relative fraction at most
+\[
+                       \exp(-c_3 k_0/(\log b)^4)
+\]
+where $f<1/(8CM)$. This positive threshold, in place of merely excluding zero density, is the change needed for multiplicity.
+
+Fix a net of spacing at most $\delta_f$ in the middle half. For one net point $x$ and one possible reserve offset $y$, let $z=x-2^{-r}y/G$. If
+\[
+ \mu([z-2\delta_f,z+2\delta_f])
+               <\frac{\delta_f}{8CM\|\psi\|_\infty},
+\]
+the whole mesh cell of width $2^{-r}/G=o(\delta_f)$ centered at $z$ has $f<1/(8CM)$. The cells for $1\le y\le\ceil{GM}$ are disjoint up to endpoints and cover an aggregate length at least $\Lambda/16$ inside the chosen interval.
+
+In the counting box, conditional on all ordinary coordinates, the fraction of choices missing the required mass is consequently exponentially small. Raise to the $K$th power for all reserved coordinates and take a union over $\exp(O(b))$ net points. The factor $K k_0\ge b^{6/5}$ absorbs the $2^{O(b\log b)}$ cost in \eqref{box}.
+
+\pg{Passing to the entrance of a block}
+\label{entrance}
+
+At each remaining start, every point of the middle half of the chosen interval admits one fixed reserve choice and at least
+\[
+    2^{b h(v)-o(b)}\frac{\delta_f}{8CM\|\psi\|_\infty}
+       =2^{b(h(v)-v-\kappa/2)-o(b)}
+\]
+ordinary masks giving error at most $3\delta_f$. The additional $\delta_f$ accounts for passage from the nearest net point. The initial factor is the cardinality of the uniform ordinary family, by Stirling.
+
+Return to absolute coordinates. Adding the geometric contribution of the common anchor translates every selected sum by the same amount. Multiplying distances by $G$ and adding a continuation interval at scale $2^{-L}$ absorbs the full error, since
+\[
+                    6G\,2^{-\kappa b/2}\le W_G\le G\Lambda/2
+\]
+for large $G$. Center the construction on the midpoint of the given continuation interval, using a subinterval of length $W_G$ if necessary. Trim the entrance to the same length. This proves Lemma~\ref{passlemma}. \End
+
+\para{Iteration.}
+Across any finite sequence of good blocks the lower multiplicities multiply. At each entry value each available mask determines a new value for the next block, exactly within its allowed interval. Any two different choices before going further already differ in a retained position. One can omit unused blocks entirely, without consuming any output powers. At most $o(n)$ ranks are lost by skipping exceptional blocks, even when the start of the partition is chosen after examining the labels, since only $o(n/b)$ starts of any kind were exceptional.
+
+To finish a finite numerator construction we need a last interval on which the remaining letters can meet an exact odd integer condition. The next argument supplies this interval on every segment in \eqref{short}.
+\pg{A terminal interval of exact odd integers}
+\label{terminal}
+
+Let $G_0=\log X$. We work in an interval in $[X/2,X)$ with length at least $4H$, where $H\ge X^{0.525}/G_0^{B'}$ for fixed $B'>0$.
+
+\begin{lemma}\label{oddterminal}
+There is a fixed integer $k$ such that one can choose disjoint ordered prime windows $I_{k-1}<\cdots<I_0$ of lengths $H/2^j$ for $I_j$, with centers $w_j$. Write $M_0=\sum_{j<k}2^j w_j$. Then every odd integer $M$ with $|M-M_0|\le H/10$ equals
+\[
+                       \sum_{j=0}^{k-1}2^j r_j,\qquad r_j\in I_j
+\]
+with all $r_j$ prime. In fact the conclusion holds for any placement with the indicated lengths and separation. All sufficiently large fixed $k$ are permissible.
+\end{lemma}
+
+The weights $2^j$ and the reciprocal lengths give the same physical width to every weighted summand. We prove the lemma using \eqref{AP}, the upper sieve and elementary Fourier estimates. The number $k$ is fixed before increasing $X$.
+
+Take any one window $I$ of length $D$ and center $w$. Let $Q$ be a fixed even modulus, and split $I$ into $J$ equal subintervals. In each subinterval give equal total mass $1/(J\varphi(Q))$ to each reduced class, distributed uniformly among the primes in it. The lower bound \eqref{AP} remains valid on all these subintervals by allowing a larger fixed log loss. The probability $\sigma$ obtained this way satisfies
+\begin{equation}
+                         \max_n \sigma(n)\ll G_0/D.                  \label{atom}
+\end{equation}
+The constant is independent of $k,Q,J$. The threshold on $X$ may depend on them.
+
+\pg{Contraction away from two arcs}
+\label{contract}
+
+Write $e(t)=\exp(2\pi\mathrm i t)$ here and $\phi(t)=\sum_n\sigma(n)e(tn)$. For $q\mid Q$, $(a,q)=1$ and $|\xi|\le1/D$,
+\begin{equation}
+ \phi(a/q+\xi)=\frac{\mu(q)}{\varphi(q)}e(w\xi)
+                     \frac{\sin(\pi D\xi)}{\pi D\xi}+O(1/J).         \label{major}
+\end{equation}
+Here $\mu(q)$ is the M\"obius function. The reduced classes project uniformly, and the exponential with frequency $\xi$ varies by $O(1/J)$ per subinterval. Integrating the latter over $I$ gives the displayed factor.
+
+For absolute $\rho<1$ and $Q_0$, whenever $Q_0\mid Q$ and $J$ is sufficiently large we have
+\begin{equation}
+        \operatorname{dist}(t,\tfrac12\ZZ)\ge1/D
+                             \quad\Longrightarrow\quad|\phi(t)|\le\rho .
+        \label{decay}
+\end{equation}
+By Dirichlet approximation write $t=a/q+\xi$, $(a,q)=1$, $q\le D^{1/4}$ and $|\xi|\le2/(qD^{1/4})$. Fix a small absolute $\zeta>0$. For any interval of length $U\gg\zeta qD^{1/4}$ the Brun--Titchmarsh inequality gives an upper bound $O(U/(\varphi(q)G_0))$ per reduced class, since $\log(U/q)\gg G_0$.
+
+For $q$ larger than a suitable fixed $q_0(\zeta)$, split $I$ into subintervals of lengths comparable to $\zeta qD^{1/4}/10$, with drift at most $\zeta$ on each. A condition $\|tn-\beta\|<\zeta$ then allows at most $4\zeta\varphi(q)+O(\tau(q))=O(\zeta\varphi(q))$ reduced classes on each, by inclusion-exclusion. Here $\tau(q)$ is the divisor count. Summing gives $O(\zeta D/G_0)$ possible primes.
+
+\pg{An absolute fourth moment}
+\label{fourth}
+
+For $q\le q_0$ and $|\xi|D\ge1$, fix one reduced class at a time. The same condition places the physical variable in intervals of length $2\zeta/|\xi|$ with total length $O(\zeta D)$ even after padding the two partial intervals. The progression bound applies to each one and gives the same total estimate on summing over classes.
+
+In these two cases \eqref{atom} now puts at most half the probability in any such arc, for a sufficiently small fixed $\zeta$. Rotate the mean to the positive real axis. Its real part is bounded by $(1+\cos(2\pi\zeta))/2<1$. Finally choose $Q_0$ divisible by all positive integers up to $q_0$. If $q\le q_0$ and $|\xi|D<1$, condition \eqref{decay} excludes $q=1,2$. For the others \eqref{major} gives modulus at most $1/2+O(1/J)$. This proves \eqref{decay}.
+
+We also have the absolute bound
+\begin{equation}
+                      \int_0^1|\phi(t)|^4\,dt\ll 1/D.               \label{fourth-eq}
+\end{equation}
+Indeed the left side is $\sum_h(\sum_n\sigma(n)\sigma(n+h))^2$. The term at zero is $O(G_0^2/D^2)$. For $0<|h|\le D$ the square sieve on $n,n+h$ through $D^{1/200}$, skipping divisors of $h$, together with \eqref{atom} gives
+\[
+ \sum_n \sigma(n)\sigma(n+h)\ll
+           \frac1D\prod_{\substack{p\mid h\\p>2}}(1-1/p)^{-2}.
+\]
+The square boundary cost $O(D^{1/2})$ in the unweighted count is negligible. Squared singular factors have bounded mean by expansion over squarefree odd divisors and convergence of $\prod_{p>2}(1+((1-1/p)^{-4}-1)/p)$. This proves \eqref{fourth-eq}.
+
+\pg{Fourier inversion on the terminal word}
+\label{invert}
+
+Place the $k$ windows as in Lemma~\ref{oddterminal}. Their lengths sum to less than $2H$. Use $Q=2^k Q_0$, and take $J$ sufficiently large after choosing $k$. The probability of representing $M$ by independent choices from the weighted windows is
+\[
+                \int_0^1 e(-M t)\prod_{j<k}\phi_j(2^j t)\,dt .
+\]
+Remove arcs of radius $1/H$ around $a/2^k$ modulo one. Off these arcs every factor satisfies \eqref{decay}, since closeness to a half-integer would put $t$ within a removed arc. Leave the first four factors for H\"older's inequality and use \eqref{fourth-eq} with invariance under integer dilation. The total contribution off the arcs is $O(\rho^{k-4}/H)$.
+
+On the removed arcs other than those at $0,1/2$, the first factor is $O(1/J)$ by \eqref{major} since the reduced denominator is divisible by four. These arcs cost $O(2^k/(HJ))$. The integral on the zero arc is
+\[
+    \int_{-1/H}^{1/H}e((M_0-M)t)
+             \left(\frac{\sin(\pi Ht)}{\pi Ht}\right)^k dt
+                + O(k/(HJ)).
+\]
+Its main real part is $\gg1/(H\sqrt{k})$. The cosine is positive throughout, the sine quotient is nonnegative and the subinterval $|t|\le c_1/(H\sqrt k)$ already contributes the bound for a small absolute $c_1>0$. The arc at $1/2$ contributes exactly the same by odd parity.
+
+Take $k$ large enough to make the off-arc bound smaller than a quarter of the main term, then take $J$ large enough for the remaining errors. Positivity proves Lemma~\ref{oddterminal}. \End
+
+The last word in particular realizes every odd numerator in a normalized interval of length $H/(5\cdot 2^k)$, much greater than any fixed power of $\log X$.
+
+\pg{Exact mesh coverage}
+\label{exactcover}
+
+\begin{theorem}\label{mesh}
+On any segment of $n$ consecutive primes as in \eqref{short}, retain $m$ labels with $m/n\to t\in(0,\tet)$. For each $\ep>0$, for all sufficiently large $N$, there is one common interval of length at least $W_G$ in normalized units such that every odd $Z$ with $Z/2^m$ in the interval has at least
+\[
+                             2^{n(h(t)-t-\ep)}
+\]
+representations as an exact integer numerator.
+\end{theorem}
+
+\Proof Choose $v>t$ sufficiently close to $t$, below $\tet$. Reserve a sufficiently small positive fraction of the input ranks at the right end so that the remaining fraction times $v$ exceeds $t$. The reserve has a subinterval of physical width $\gg nG$ by the prime upper bound of Section~\ref{segment}. Use the final half of the reserve for Lemma~\ref{oddterminal}, leaving room before it for a short fixed remainder. The windows can all be chosen in one dyad, reducing the implied width by a fixed factor if needed.
+
+On the earlier input choose $\floor{(m-k)/L}$ good blocks of Lemma~\ref{passlemma}, in order. There is room since $L=vb+o(b)$ and the total loss to bad blocks is $o(n)$. Drop all unused labels. Between these blocks and the terminal word keep a fixed sequence of
+\[
+                        w=m-k-L\floor{(m-k)/L}<L
+\]
+additional labels, with numerator $P$. The terminal word supplies its normalized interval $J$ from Section~\ref{invert}. Pass $(P+J)/2^w$ backwards through the ordinary blocks. Its length is still greater than $W_G$ since $w=O(\log G)$. This yields the claimed entrance interval.
+
+\pg{The last bit is prescribed}
+\label{oddmesh}
+
+Given an odd mesh point $Z/2^m$ in the entrance interval, use the ordinary choices of Section~\ref{entrance}. At the last word we have some $z\in J$. For each resulting ordinary numerator $P'$,
+\[
+                  2^k z=Z-2^{w+k}P'-2^kP .
+\]
+The right side is an odd integer. This is precisely the condition for the terminal representation, even though $z$ was reached by real interval arguments. Distinct ordinary masks give distinct full masks. The logarithm in bits of their count, divided by $n$, is at least
+\[
+                  \frac{t}{v}\big(h(v)-v-\kappa/2\big)-o(1).
+\]
+Let $v$ approach $t$ from above and choose $\kappa$ small. This proves Theorem~\ref{mesh}. \End
+
+\para{Every odd residue.}
+For each prescribed odd $R\bmod 2^m$, the normalized values of all integer lifts form a progression of spacing one. The interval has length tending to infinity. It contains one of these values, so the exact lower bound holds on a single lift. The proof in \texttt{MeshTransfer} checks the multiplication of counts across a transfer and the parity of the residual. The lift to every odd residue is in \texttt{LiftInterval}.
+
+\para{Location.}
+In a macroscopic segment, the interval can be chosen at distance $o(N\log N)$ from its starting prime when the ordinary blocks are taken in their earliest available order. The first $\ceil{(\log N)^2}$ retained primes then lie within $o(N)$ ranks of the start. This follows from the aggregate $o(N)$ discarded ranks and fixed positive density on each good block. Their normalized values are within $o(N\log N)$ of the starting prime by the prime number theorem. The remaining geometric contribution is negligible. This estimate is uniform on the macroscopic portions used below.
+\pg{Completing the full-resolution bounds}
+\label{proofmain}
+
+For $0<t<\tet$, Theorem~\ref{mesh} gives the lower bound at every odd residue. The raw count $\binom Nm$ divided by $2^{m-1}$ gives the matching upper on the minimum. At $t\le1/2$ this already matches the maximum exponent of Corollary~\ref{upper}.
+
+For $t>1/2$ put $e=N-m$. Retain the final $m-e$ primes exactly. From the preceding $2e$ primes retain $e$ so that their numerator is congruent to the corresponding complete prefix modulo $2^e$. This target is odd. By Theorem~\ref{mesh} at retention one half, the number of choices is at least $2^{e-o(N)}$. Appending $m-e$ fixed letters multiplies the difference by $2^{m-e}$. Thus the resulting residue is the unedited $P_N$ modulo $2^m$, with the full upper exponent $1-t$.
+
+For $t\ge\tet$ choose a homogeneous type as in Section~\ref{branches}. It contains $2^{Nh(t)+o(N)}$ masks and no residue has multiplicity within that type above $2^{o(N)}$, since $P(t)=0$. The support count therefore has the asserted exponent. This completes Theorem~\ref{main}. \End
+
+\begin{claimbox}
+The lower at the reference residue is uniform even when all the inputs are prime labels in a segment as short as \eqref{short}. Exact agreement of the low bits can persist in very large families. Exponential estimates at a freely chosen residue do not force a saving at the reference point.
+\end{claimbox}
+
+The next result separates the effects of the retained length and the number of low bits tested. It includes regimes in which the maximum, the minimum among all odd residues and the total number of represented residues have different leading terms.
+
+\pg{The full range of grid depths}
+\label{coarse}
+
+Use $n$ inputs as in Section~\ref{segment}, retaining $m=n-e$. Write
+\[
+ \frac{e}{n}\to\beta\in(0,1),\qquad
+ \frac{\ell}{n}\to\lambda>0,\qquad
+      \ell\le m,\qquad A=1-\lambda,\qquad p=1-\beta.
+\]
+Thus $0<\beta\le A$. Use $F$ for the multiplicity modulo $2^\ell$ in this segment and $P_{\rm full}$ for its unedited numerator. Put
+\[
+ \begin{split}
+ L(\alpha)&=(A-\alpha)\,h\!\left(\frac{\beta-\alpha}{A-\alpha}\right),\\
+ U(\alpha)&=(\lambda+\alpha)\,h\!\left(\frac{\lambda}{\lambda+\alpha}\right),
+                 \quad 0\le\alpha\le\beta .
+ \end{split}
+\]
+A term with zero length is zero by continuity.
+
+\begin{theorem}\label{maximum}
+Both $\bits\max_z F(z)$ and $\bits F(P_{\rm full})$, divided by $n$, tend to
+\[
+ \begin{cases}
+     A h(\beta/A) & 2\beta\le A,\\
+     A            & A\le 2\beta\le1,\\
+     h(\beta)-\lambda & 1\le2\beta .
+ \end{cases}
+\]
+\end{theorem}
+
+\Proof Set $v=m-\ell$. Split a word at the $v$th keep. If $k$ drops remain, the prefix can be chosen in $\binom{v+e-k-1}{v-1}$ ways for $v>0$. For $v=0$ the only value is $k=e$, with one empty prefix. The remaining $k+\ell$ positions must supply the prescribed $\ell$-digit residue. At $k/n\to\alpha$ the prefix contributes rate $L(\alpha)$. Estimate the suffix by Corollary~\ref{upper} at its own retention.
+
+\pg{Optimizing the split}
+\label{opt}
+
+The upper rate from the suffix is $\alpha$ when $\alpha\le\lambda$, and $U(\alpha)-\lambda$ thereafter. At the reference these rates are attained. For $k\le\ell$, keep the last $\ell-k$ labels and choose $k$ of the preceding $2k$ with the required unedited residue. This supplies $2^{k-o(n)}$ choices at a positive limiting $k/n$ by Theorem~\ref{mesh}. At $k/n\to0$ just keeping the actual final $\ell$ suffices. For $k\ge\ell$ the whole suffix is available at retention at most one half, and the lower works for every odd target.
+
+The number of possible splits is at most $n+1$. On the first branch the derivative of $L(\alpha)+\alpha$ is
+\[
+                     \bits\frac{2(\beta-\alpha)}{A-\alpha}.
+\]
+On the second branch the derivative of $L(\alpha)+U(\alpha)-\lambda$ is
+\[
+                \bits\frac{(\beta-\alpha)(\lambda+\alpha)}
+                                  {(A-\alpha)\alpha}.
+\]
+The branches join with the same slope. The maximizing $\alpha$ is respectively $0$, $2\beta-A$ or $\beta\lambda/(1-\beta)$ in the three ranges of Theorem~\ref{maximum}. Substitution proves the formula. When $v/n\to0$ the optimizer is $\beta$ and one may simply take $k=e$. At a shared boundary, rounding to feasible integers changes no rate. \End
+
+\para{Endpoint interpretation.}
+In the first regime a completely retained suffix already attains the optimal exponent. In the second regime a flexible part at retention one half increases the exponent while the very last ranks can remain fixed. In the third regime the exponent is the total log count minus the precision. We next check that every odd class attains that exponent in the third regime.
+
+\pg{The smallest multiplicity}
+\label{minimum}
+
+Write $\alpha_0=\lambda(1-\tet)/\tet$. When $\beta<\alpha_0$, the support has size $2^{n U(\beta)+o(n)}$, an exponentially small fraction of the $2^\ell$ classes. Indeed it is precisely the residue support on the last $e+\ell$ inputs with $\ell$ keeps. Apply Theorem~\ref{main} to that suffix. At equality the support exponent is still $\lambda$, and the Stirling obstruction of Section~\ref{obstruct} applies.
+
+\begin{theorem}
+When $\beta>\alpha_0$, $\bits\min_{z\ {\rm odd}}F(z)$ divided by $n$ tends to
+\[
+                \begin{cases}
+                   h(\beta)-\lambda & p\le\tet,\\
+                   L(\alpha_0) & p\ge\tet.
+                \end{cases}                                      \tag{*}
+\]
+For every fixed tolerance the same rate holds within that tolerance on all but an exponentially small fraction of odd residues.
+\end{theorem}
+
+\Proof At $\alpha>\alpha_0$ the suffix has retention strictly below the critical density. For every odd residue we have the lower rate $L(\alpha)+U(\alpha)-\lambda$. The maximizing unconstrained split is $\alpha=\beta\lambda/(1-\beta)$, feasible in the closure precisely for $p\le\tet$. Otherwise approach $\alpha_0$ from above, where $U(\alpha_0)=\lambda$. When $v/n\to0$ take $k=e$ as before.
+
+For the opposite bound, throw away the targets hit with some $k/n<\alpha_0-\ep$. There are at most $2^{n U(\alpha_0-\ep)+o(n)}$ such residues, since the prefix has no effect on the residue and $U$ is increasing. This is exponentially smaller than $2^\ell$ for each sufficiently small fixed $\ep>0$. Count the remaining raw masks over the remaining splits. Averaging over odd residues and applying Markov's inequality gives the upper rate $\sup_{\alpha\ge\alpha_0-\ep}(L+U)-\lambda$ up to arbitrary positive slack. Decrease $\ep$ to conclude. \End
+
+\pg{How close to the bottom can we prescribe a sum?}
+\label{bottom}
+
+Take the first $N$ primes, $m/N\to t\in(0,1)$, and $V=N\log N$. The absolute minimum numerator is $P_m$. We record a uniform fact about its neighborhood that uses no entropy threshold.
+
+\begin{proposition}
+Fix $B,C>0$. Every odd integer $Z$ with
+\[
+             V^{0.525}/(\log V)^B\le Z-P_m\le C V
+\]
+belongs to $\mathcal W_{N,m}$ for all sufficiently large $N$.
+\end{proposition}
+
+\Proof Put $\Delta=Z-P_m$. Take $k$ fixed, sufficiently large for Lemma~\ref{oddterminal}, and also large enough that $C/(2^k-1)<(1-t)/10$. Keep the first $m-k$ primes. The remaining requested numerator
+\[
+            M=Z-2^k P_{m-k}
+\]
+is odd. Its weighted mean location is
+\[
+       X_0=\frac M{2^k-1}
+              =p_m+\frac{\Delta}{2^k-1}+o(\Delta).
+\]
+Indeed all of the final $k$ original labels are within $o(\Delta)$ of $p_m$ by \eqref{AP} at an increased fixed log loss. For $\Delta\asymp V$ the prime number theorem also suffices.
+
+Choose the disjoint windows of Lemma~\ref{oddterminal} in a neighborhood of $X_0$ with scale $H=c_k\Delta$. Translate them together so their weighted center is exactly $M$. The translation is bounded by the original diameter if the initial configuration straddles $X_0$. With $c_k$ sufficiently small, every window is above $p_{m-1}$ and below $p_{N-1}$. Use the lemma at the comparable physical scale, allowing a larger fixed log loss. This provides the remaining $k$ labels. \End
+
+No corresponding claim holds down to the first odd integer above $P_m$ in general. The next possible numerator after $P_m$ is $P_m+g_{m-1}$, by coordinatewise order, where $g_i=p_{i+1}-p_i$.
+\pg{An interval above the unedited value}
+\label{moving}
+
+Take $m/N\to t\in(0,1)$ and $0\le\theta<t$. Fix $0<c_1<c_2$ and integers $a_N\ge0$ with $a_N/N\to\theta$. Consider the odd numerator targets
+\begin{equation}
+                   c_1 2^{-a_N}\le Z/2^m-S\le c_2 2^{-a_N}.
+                   \label{annulus}
+\end{equation}
+Set $u=(t-\theta)/(1-\theta)$. This is the effective retention after a forced initial segment.
+
+\begin{theorem}\label{approach}
+If $u<\tet$, every target in \eqref{annulus} has at least
+\[
+              2^{N(1-\theta)(h(u)-u)-o(N)}
+\]
+representations. The exponent is sharp for the minimum and for all but an exponentially small fraction of the targets at each fixed tolerance. When $u>\tet$ the proportion represented is exponentially small. At $\theta=0$ the lower statement includes every fixed compact interval of values strictly above $S$ when $t<\tet$.
+\end{theorem}
+
+\Proof If a competing list first omits the original prime at index $j<m$, its normalized numerator increases over that of the first $m$ primes by at least $2^{-j-1}$. Since $T_m2^{-m}=o(2^{-a_N})$, every solution keeps the first $a_N-O(1)$ positions whenever this number is positive. There are at most $2^{N(1-\theta)h(u)+o(N)}$ remaining patterns by binomial counting. The number of targets has logarithm $N(t-\theta)+o(N)$. This gives the upper assertions, including the exponential bound on the exceptional fraction via Markov's inequality.
+
+The pointwise lower requires both an exact end and control of the real value at the beginning. We use two separated groups of adjustable primes.
+
+\pg{Joining the prescribed beginning}
+\label{join}
+
+Let $x=Z/2^m$ and fix small $\epsilon>0$. Choose $l$ such that
+\[
+          \epsilon V\le \Delta=2^l(x-S)<2\epsilon V,\qquad
+          V=N\log N.
+\]
+Then $l=a_N+O(\log V)$, and the required value after keeping the first $l$ primes is $A=2^l x-P_l=T_l+\Delta$. By the prime number theorem $T_l/V\to\theta$, also when $\theta=0$. For the latter case the first $O(\log N)$ tail labels are $o(V)$ and the remaining terms are negligible by polynomial growth.
+
+Begin a middle segment just above $Z_0=A+\epsilon V/4$. For sufficiently small $\epsilon$ there are $(1-\theta-O(\epsilon)+o(1))N$ input primes left, by the prime number theorem. We want $m-l-k$ keeps in this segment, reserving a fixed $k$ places in the output before it. Its retention is within $O(\epsilon)+o(1)$ of $u$, hence below $\tet$. Theorem~\ref{mesh} gives an interval $I$ of length $W_G$ located at $Z_0+o(V)$. Use the location assertion of Section~\ref{oddmesh}. All estimates are uniform in the given targets by compactness of the range of the limiting retention rates.
+
+Choose $y\in I$ so that $M=2^k A-y$ is an odd integer. Use $k$ large enough for Lemma~\ref{oddterminal}. The center $M/(2^k-1)$ is
+\[
+               A-\frac{\epsilon V}{4(2^k-1)}+o(V).
+\]
+There is a fixed positive margin on the scale of $V$, both to $p_{l-1}$ and to $Z_0$. Place the ordered windows in this margin and translate them together to achieve the prescribed center as in Section~\ref{bottom}. Lemma~\ref{oddterminal} gives a connector with exact numerator $M$.
+
+\pg{Keeping the arithmetic exact}
+\label{exactmiddle}
+
+After the connector the required value is $y$. We have
+\[
+              2^{m-l-k}y=Z-2^{m-l}P_l-2^{m-l-k}M.
+\]
+This is an odd integer. Thus the exact mesh conclusion of Theorem~\ref{mesh} applies at the reached point. The number of representations has log rate per initial input at least
+\[
+                 (1-\theta)(h(u)-u)-o_{\epsilon\to0}(1)
+\]
+after sending $N$ to infinity and decreasing the loss parameter in that theorem. Let $\epsilon$ decrease to prove Theorem~\ref{approach}. \End
+
+\para{An omitted initial label.}
+The same proof works if the original list starts at any fixed $p_j$, replacing $S$ by $T_j$. One may also remove a bounded number of final available positions before doing the construction. These fixed changes affect neither the rate nor the parity at the final mesh. Both variants will be used for the two-word test.
+
+\para{The macroscopic range.}
+If $t<\tet$, every odd $Z$ with
+\begin{equation}
+          y_1 \le \frac{Z}{2^m V}\le y_2,\qquad
+                0<y_1<y_2<1-t/\tet                              \label{bulk}
+\end{equation}
+is attained for all sufficiently large $N$. Indeed set $A=Z/2^m$, omit the initial fixed prefix of the preceding argument, and start the middle segment just above $A+\epsilon V/4$. Its retention remains below $\tet$ uniformly for small $\epsilon$. The connector windows now lie strictly inside $(0,A+\epsilon V/4)$ because $A\ge y_1 V$. The same exact identity with $l=0$ finishes the construction.
+
+These claims concern integer numerators of truncated sums. Passing from $Z/2^m$ to an infinite value adds a terminal contribution whose fractional displacement matters at the original endpoint.
+
+\pg{Longest unbroken runs}
+\label{runs}
+
+\begin{theorem}
+For $m/N\to t\in(0,1)$ one has
+\begin{align}
+       \frac{\bits L_{N,m}}{N} &\longrightarrow
+                               \min\{t,\cc(1-t)\}, \label{run-exp}\\
+       \frac{2 L_{N,m}}{2^m N\log N} &\longrightarrow
+                               (1-t/\tet)_+ . \label{run-span}
+\end{align}
+When $e=N-m=o(N)$ and $e\ge N^{0.525}/(\log N)^B$ for fixed $B$ one has $\bits L_{N,m}\sim\cc e$.
+\end{theorem}
+
+\Proof Section~\ref{obstruct} gives the upper exponential estimate in the region $\cc e\le m$, by testing $\ell$ just above $\cc e$ or using the logarithmic correction there. The range $W\le2^m p_{N-1}$ gives the other bound. For the lower choose $\ell$ below both $m$ and $\cc e$, approaching the smaller value in the limit of the proportions. Keep the first $m-\ell$ primes and apply Theorem~\ref{mesh} to the final $e+\ell$ with $\ell$ keeps. The prefix merely translates the run by a multiple of $2^\ell$. The same proof in the sparse regime takes $\ell/e$ approaching $\cc$ from below. This proves \eqref{run-exp} and the last assertion.
+
+For \eqref{run-span}, the lower is \eqref{bulk}. To bound the top part of any run, fix $y>\max(0,1-t/\tet)$ with $y<1$. In any target at normalized height at least $y V$, at most a constant number of retained labels can be below $(y-\delta)V$ for fixed small $\delta>0$. Otherwise geometric decay of the remaining weights and $p_{N-1}\sim V$ put its value below $yV$. The remaining input fraction is at most $1-y+\delta+o(1)$, so its retention exceeds $\tet$ or is impossible. The number of such choices is exponentially smaller than $2^m$ by binomial counting, even including the polynomial number of choices for the initial labels. Let $y$ decrease to the claimed limit. \End
+\pg{A comparison with neither word unedited}
+\label{pair}
+
+For an integer $e\ge3$ put $M=e^2+10e$. Take the first $M$ primes and two omission sets $A,B$ among the first $4e$ input positions. Impose
+\[
+ |A|=2e,\quad 0\in A,\qquad
+ |B|=3e,\quad 0\notin B,\quad 4e-1\in B .
+\]
+Thus both lists lose a positive proportion of the editable prefix. The first retained prime differs between them. Keep the entire remaining suffix of $M-4e$ primes. Let $Y_A,Y_B$ be the finite values divided by their respective powers of two, after closing ranks. Count ordered pairs satisfying
+\begin{equation}
+                  |Y_A-Y_B|\le 2^{-e^2-2e}.                         \label{pairtest}
+\end{equation}
+Call this count $H_e$. The test is centered at the difference zero and uses no candidate denominator.
+
+\begin{theorem}\label{pairlaw}
+Put $\gamma=2+4h(1/4)=5.245112497\ldots$. The following assertions hold.
+\begin{enumerate}[label=(\roman*)]
+\item At all sufficiently large indices either $H_e=0$ or $\bits H_e=\gamma e+o(e)$, uniformly on the nonzero indices.
+\item If $S$ is rational with odd denominator part $D$, then eventually $H_e>0$ precisely at the multiples of $\ord_D(2)$, with $\ord_1(2)=1$.
+\item If $S$ is irrational there are arbitrarily large $a$ for which $H_e=0$ simultaneously at every $a<e\le\floor{a^2/6}$.
+\end{enumerate}
+\end{theorem}
+
+Consequently, the existence of arbitrarily long runs of zeros in this count is equivalent to the original irrationality assertion. The question is whether the actual counts have such runs.
+
+\pg{The shared suffix leaves one integer}
+\label{scalar}
+
+Let $S_M=P_M/2^M$ be the unedited finite value and set
+\[
+ W=P_{4e},\qquad T=2^{4e}S_M-W,\qquad
+                          q_e=2^{4e}(2^e-1).
+\]
+Write $P,Q$ for the edited numerators of the first $4e$ inputs under $A,B$ respectively. All three of $W,P,Q$ are odd. The exact identity is
+\begin{align*}
+  2^{2e}(Y_B-Y_A)
+         &=2^e Q-P+(2^e-1)T\\
+         &=q_e S_M-K,\\
+  K      &=P-2^e Q+(2^e-1)W .
+\end{align*}
+Thus $K$ is even. Every hit in \eqref{pairtest} requires
+\begin{equation}
+                |q_e S_M-K|\le2^{-e^2},
+                 \qquad K\in2\ZZ.                                  \label{signal}
+\end{equation}
+This is the \emph{signal}. It involves just one known integer $P_M$ after clearing the denominator. The even $K$ is unique whenever it exists.
+
+At such a signal the pairs satisfy
+\[
+                   2^e Q=P+(2^e-1)W-K .
+\]
+The right side divided by $2^e$ must be an odd integer, or equivalently
+\begin{equation}
+                   P\equiv 2^e-(2^e-1)W+K\pmod{2^{e+1}} .           \label{left}
+\end{equation}
+This is an odd class. Given any longer numerator $P$ in this residue, the shorter one is determined. The rest of the proof counts both types of choices for this particular, potentially exceptional, residue.
+
+\pg{Why the count jumps to exponential size}
+\label{jump}
+
+With $4e$ inputs, $2e$ keeps and $\ell=e+1$, Theorem~\ref{maximum} gives at most $2^{3e+o(e)}$ choices of $A$ at the specified class \eqref{left}. For each of these the exact $Q$ has at most $2^{(4h(1/4)-1)e+o(e)}$ choices of $B$ by Corollary~\ref{upper}. This is the required upper bound.
+
+For the lower, omit the first prime and retain the next $l=\ceil{4\bits(e+2)}$ primes in the longer word. Their known prefix disappears modulo $2^{e+1}$, since $2e-l\ge e+1$ eventually. On the remaining $4e-1-l$ inputs demand exactly $2e-l$ keeps. The minimum formula in Section~\ref{minimum} gives at least $2^{3e-o(e)}$ choices satisfying \eqref{left}, for every odd class. Their normalized values obey
+\[
+                             P/2^{2e}=T_1+o(1)
+\]
+uniformly, by the fixed initial labels and the bound $p_{4e}=O(e\log e)$.
+
+For every one of these choices, \eqref{signal} implies
+\[
+              Q/2^e=P/2^{2e}-(2^e-1)T/2^{2e}+O(2^{-e^2-2e})
+                         =T_1+o(1).
+\]
+Enforce the first prime $p_0$ in the shorter list. The remaining odd target $Q'=Q-2^{e-1}p_0$ has $Q'/2^{e-1}\to 2T_1-p_0>T_1$. Apply Theorem~\ref{approach} on $p_1,\dots,p_{4e-2}$ with $e-1$ keeps, whose limiting retention is $1/4$. This leaves $p_{4e-1}$ omitted and yields at least $2^{(4h(1/4)-1)e-o(e)}$ shorter lists for each $P$. Multiplying proves part (i) and the eventual sufficiency of \eqref{signal}.
+
+\pg{Periodicity or long gaps}
+\label{gaps}
+
+The uniform prime growth bound $T_M\le100(M+2)^2$ gives
+\[
+             q_e|S-S_M|\le100(M+2)^2 2^{5e-M}=o(2^{-e^2}).
+\]
+When $S$ has reduced denominator $2^j D$, $D$ odd, for every large $e$ with $D\mid 2^e-1$ the number $q_e S$ is even integral. Otherwise it is at distance at least $1/D$ from every integer for all large $e$. This proves part (ii).
+
+If $a<b\le a^2/6$ are two sufficiently late signals, then
+\[
+           |S-K_e/q_e|\le 2^{1-e^2}/q_e,\qquad e=a,b .
+\]
+The integer $K_a q_b-K_b q_a$ has absolute value at most
+\[
+                   2^{1-a^2+5b}+2^{1-b^2+5a}<1 .
+\]
+The two rational approximations coincide. If every sufficiently late integer $a$ had a signal at some $a<b\le a^2/6$, iterating from a single late signal would keep the same rational approximation forever. Its error tends to zero. The limit is rational, proving (iii). \End
+
+\para{Two further consequences.}
+If $S$ is irrational but has infinitely many signals, $S$ is Liouville. Indeed $q_e<2^{5e}$, while the accuracy beats every prescribed power eventually, and reduced denominators cannot stay bounded.
+
+The same dichotomy gives a frequency test. Rationality gives a limiting positive frequency of hits $1/\ord_D(2)$. Irrationality implies zero lower frequency by the quadratic gaps, even if upper frequency were positive. This avoids any requirement of ordinary digit normality.
+\pg{Finite residue counts}
+\label{counts}
+
+The companion tables use exact integer arithmetic. When a new input $p$ becomes available, each old mask may skip it or replace its numerator $W$ by $2W+p$ and increase the retained count by one. Reducing modulo $2^\ell$ at each step is exact. There are 378 records in \texttt{residues.csv}. For all input lengths up to 16 used in the table the recurrence is also compared with direct enumeration.
+
+\includegraphics[width=\linewidth]{coverage.pdf}
+
+For the first 24 primes, all 4,096 odd classes at length 13 occur, the least often one occurring 14 times. At length 14 exactly 12 of the 8,192 classes are absent. The threshold describes fixed limiting retention, so finite coverage at any one length is not predicted by that number alone.
+
+At $N=40$ and $m=\ell=18$ the table counts $113{,}380{,}261{,}800$ masks. The minimum, reference and maximum counts are respectively
+\[
+                      208{,}065,\qquad 2{,}034{,}811,\qquad 2{,}140{,}497 .
+\]
+The reference need not be a maximizer at finite length.
+
+The table \texttt{profiles.csv} retains the whole integer. With 12 of the first 28 primes the longest run has 42,935 successive odd numerators, from 15,041 through 100,909. The file \texttt{lifts.csv} checks the suffix split and multiplicity transfer on 32 choices of starts and lengths.
+
+\pg{Tests with a common continuation}
+
+For $3\le e\le96$ the finite data in \texttt{pairs.csv} have no hit on the genuine primes. For $e>7$ this is checked by failure of the necessary signal \eqref{signal}, using the nearest even numerator. The largest horizon in the table is 10,176 prime labels. We make no inference from this range about arbitrarily long gaps.
+
+For $3\le e\le7$ we also test the comparison with the first $4e$ prime labels followed by the odd progression
+\[
+                 p_{4e},\quad p_{4e}+2,\quad p_{4e}+4,\ \ldots
+\]
+through the same horizon. This controlled input has rational infinite value. The finite positive counts below verify the other branch of the implementation. The progression is synthetic.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$e$ & Horizon & True primes & Progression after the prefix\\
+\midrule
+3 & 39 & 0 & 12\\
+4 & 56 & 0 & 1,229\\
+5 & 75 & 0 & 71,166\\
+6 & 96 & 0 & 1,998,400\\
+7 &119 & 0 &59,440,819\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For each row through $e=7$, we count using the requested residue in \eqref{left}. Independently we reconstruct the two full integer numerators from the common suffix and count by matching the unique possible longer numerator at each shorter one. For $e\le4$ a third calculation examines every pair of distinct numerical prefix values with its multiplicity.
+
+\pg{What Lean checks}
+\label{lean}
+
+The 20 modules use namespace \texttt{Peak251}. The joint checker builds the statement of \hyperref[refs]{[1]} from its pinned revision. The finite lemmas do not postulate the irrationality of the original series.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.4\linewidth}p{.55\linewidth}@{}}
+\toprule
+Declaration & Verified result\\
+\midrule
+\texttt{final\_symbols}, \texttt{support} & Suffix selection and support bound\\
+\texttt{consecutive\_bound} & Necessary binomial inequality for an odd run\\
+\texttt{mesh\_transfer}, \texttt{lifted} & Exact point transfer and integer lift\\
+\texttt{compose\_fills} & Multiplication of counts on consecutive blocks\\
+\texttt{phase\_iff}, \texttt{at\_zero} & The reference residue and grid relation\\
+\texttt{pair\_code}, \texttt{witness\_signal} & Integer cancellation and even parity\\
+\texttt{signal\_period}, \texttt{pinned\_signal} & Period under rationality and exact signal criterion\\
+\texttt{no\_pairs\_of\_irrational} & Quadratic gaps under irrationality\\
+\texttt{dichotomy} & Upper and lower counts from the finite inputs\\
+\texttt{pair\_iff} & Pair criterion given eventual input supply\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The analytic estimates, prime distribution theorems, asymptotic multiplicities and verification of those inputs are paper arguments. The signal equivalence has no supply hypothesis. The pair equivalence in Lean retains one, described next. Neither statement asserts that the actual prime sequence has the required gaps.
+
+\pg{The remaining arithmetic question}
+\label{refs}
+
+In the Lean definition \texttt{Supplies}, the longer prefix must reach every required odd residue with its value within $1/4$ of $T_1$. The shorter prefix must realize each exact odd numerator whose value is within $1/2$ of $T_1$. The first assertion follows from the fixed initial segment and minimum estimate in Section~\ref{jump}. The second uses Theorem~\ref{approach} after keeping 2. Indeed the new lower endpoint is $2(T_1-1/2)-2>T_1$, since $T_1>3$.
+
+\begin{claimbox}
+At a late success the comparison has its full predicted exponent. To prove irrationality it would suffice to force arbitrarily long intervals on which this exponent cannot be attained at zero. The count alone at a prescribed compatible residue cannot give this saving. Section~\ref{jump} supplies exponentially many pairs whenever \eqref{signal} holds.
+\end{claimbox}
+
+\para{Sources.}
+\begin{enumerate}[label={[\arabic*]},itemsep=5pt]
+\item \href{https://www.erdosproblems.com/251}{Erd\H os Problems 251} and the \href{https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/251.lean}{Lean statement}, revision \texttt{9097e2f90e66}.
+\item \href{https://github.com/signozian/open-math-agents/tree/ee8d76e123861bb364f543fdbd9440f846f5ac29/research/erdos251/prime-erasures}{Which values can ordered prime subsequences attain?} Sections 3--12, especially the prefix energy, two smoothing scales and reserved position.
+\item \href{https://arxiv.org/pdf/1707.05437#page=8}{Alweiss and Luo, Bounded gaps between primes in short intervals}, Theorem 2.3. We use its lower minorant and progression estimate, with all moduli and interval lengths in the stated range.
+\item \href{https://github.com/signozian/open-math-agents/tree/ee8d76e123861bb364f543fdbd9440f846f5ac29/research/erdos251/punctured-zero}{Zero tests with a missing label}. Sections 15--16 give the elementary square. The earlier finite grid files also supply the polynomial prime tail bound.
+\end{enumerate}
+\end{document}
