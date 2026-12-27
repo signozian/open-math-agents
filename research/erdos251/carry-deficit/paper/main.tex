@@ -1,0 +1,959 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=28mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}\usepackage{needspace}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath,microtype,booktabs,array,xcolor,enumitem,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{14273B}
+\definecolor{accent}{HTML}{006862}
+\definecolor{graytext}{HTML}{516478}
+\definecolor{pale}{HTML}{EFF7F5}
+\hypersetup{linkcolor=accent,urlcolor=accent,citecolor=accent,pdftitle={Exact zero counts for the prime series},pdfauthor={signozian}}
+\newcommand{\EE}{\mathbb E}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{graytext}ERD\H OS 251 \quad / \quad NUMBER THEORY}
+\fancyhead[R]{\small\sffamily\color{graytext}RESEARCH NOTE \quad 27 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{graytext}signozian \quad\textbar\quad Exact zero counts for the prime series}
+\fancyfoot[R]{\small\sffamily\color{graytext}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\Large}{\thesection}{.65em}{}
+\titleformat{\subsection}{\color{accent}\sffamily\bfseries\large}{\thesubsection}{.7em}{}
+\titlespacing{\section}{0pt}{11pt}{6pt}
+\titlespacing{\subsection}{0pt}{9pt}{5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 1pt}
+\setlist{nosep,leftmargin=1.6em}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\A}{\mathcal A}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\clubpenalty=10000
+\widowpenalty=10000
+\newtcolorbox{claimbox}{colback=pale,colframe=accent,boxrule=0pt,leftrule=2pt,arc=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,before skip=6pt,after skip=6pt}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\para}[1]{\par\textbf{#1}\quad}
+\renewcommand{\arraystretch}{1.22}
+\linespread{1.23}\raggedbottom
+\emergencystretch=1.4em
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\pg}[1]{\clearpage\section{#1}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\Proof}{\textbf{Proof.}\enspace}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\End}{\hfill$\square$}
+\begin{document}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\tet}{t_*}
+\newcommand{\cc}{c_*}
+\newcommand{\bits}{\log_2}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\epsi}{\epsilon}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cir}[1]{\left\|#1\right\|}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\maj}{\mathfrak M}
+\newcommand{\divider}{\par{\color{accent}\rule{\linewidth}{.5pt}}\par}
+\newcommand{\obs}{\mathcal C}
+\newcommand{\base}{\mathcal B}
+\newcommand{\sym}{\mathfrak S}
+\newcommand{\ctr}[2]{\left[#1\right]_{#2}}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\nn}{\mathcal N}
+\newcommand{\away}{\operatorname{dist}}
+\newcommand{\cw}{\mathrm{cw}}
+
+{\color{ink}\sffamily\bfseries\fontsize{24}{29}\selectfont
+Exact zero counts for the binary\\prime series\par}
+\smallskip
+{\sffamily\color{graytext}signozian \enspace / \enspace Research on Erd\H os Problem 251\par}
+
+For the primes $2=p_0<p_1<\cdots$, put $S=\sum_{i\ge0}p_i\,2^{-i-1}$. We count exact zeros of an integer expression on consecutive prime gaps. The observed number of equal gap pairs gives an upper bound. Rationality would force equality from some scale onwards.
+
+\begin{claimbox}
+\textbf{A finite theorem verified in Lean.}
+At each integer scale
+\[
+                      3\cdot10^{15}\le Q\le16\cdot10^{15}
+\]
+one common interval of $Q$ successive ranks works for \emph{every} base multiplier from $1$ through $2^{1000}$. The proportion of the upper bound attained, averaged over the further multipliers in Section~\ref{test}, differs from $1/2$ by less than $1/(2\cdot10^9)$.
+\end{claimbox}
+
+\includegraphics[width=\linewidth]{levels.pdf}
+
+We obtain an exact limiting dichotomy by taking a second, much shorter average. The lower limit of the proportion is one for rational $S$ and one half for irrational $S$. A separate test reads only the parity of a signed residue modulo an odd prime.
+
+\divider
+\textbf{Erd\H os Problem 251 remains open.}
+One strict loss on unbounded scales with the prescribed base would prove irrationality. The interval above is finite. The argument does not require an assumption of randomness or normality of the prime sequence.
+
+\pg{The arithmetic experiment}\label{test}
+Let $g_i=p_{i+1}-p_i$ and let $W(i,k)$ be the Horner numerator of $k$ consecutive gaps. Define
+\[
+ W(i,k)=\sum_{0\le j<k}2^{k-1-j}g_{i+j},\qquad
+ T_i=\sum_{j\ge0}2^{-j-1}g_{i+j},\qquad A_i=p_i+T_i .
+\]
+Then $A_i=2^iS-P_i$ with the prime prefix numerator $P_i$. We have
+\[
+              2T_i=g_i+T_{i+1},\qquad
+              2^k T_i=W(i,k)+T_{i+k}.
+\]
+The declaration in \hyperref[refs]{[1]} asks for irrationality of $2S$.
+
+Take an integer $Q\ge32$ and put $K=6Q$, $V=2^K$, $U=2^Q$, $M=4U$. Choose an integer $1\le a\le2^{3Q}$. In the test $t$ runs over the integers from $1$ to $M$ and $m=at$. Form
+\begin{align}
+ z_i&=\floor{2mW(i,K)/V+1/2},\qquad
+ R_i=2mW(i,K)-Vz_i,\notag\\
+ D_i&=R_{i+1}-2R_i.                                             \label{digits}
+\end{align}
+Ties in the nearest integer go to the larger integer. These data use only finite integer operations. Equivalently $z_i=\floor{(4mW(i,K)+V)/(2V)}$.
+
+For a window $I=[r,r+Q)$ of integer ranks with $0\le r\le15Q$, count ordered pairs in $I^2$, including the diagonal. Write
+\begin{align}
+ B&=\#\{(i,j):g_{i+K}=g_{j+K}\},\notag\\
+ C_t&=\#\{(i,j):D_i-2m g_{j+K}=0\},\qquad
+          \rho(Q,r,a)=\frac{\sum_{t=1}^M C_t}{MB}.              \label{counts}
+\end{align}
+The denominator is positive since $B\ge Q$. For a single $t$ we use the fraction $C_t/B$. The reference $B$ does not depend on $a$ or $t$.
+\pg{An exact upper bound at zero}\label{main}
+Use $f(Q)$ for the largest factorial at most $1+\floor{\bits Q}$. It is a positive integer at most $Q$ and is eventually divisible by every given positive integer. We refer to $a$ in Section~\ref{test} as the base multiplier to distinguish it from $t$.
+
+\begin{theorem}\label{loss}
+For every allowed choice the successful pairs in \eqref{counts} are exactly the pairs with equal terminal gaps and even $z_{i+1}$. Thus $C_t\le B$. The following are equivalent.
+\begin{enumerate}[label=(\roman*),itemsep=4pt]
+\item $S$ is irrational.
+\item For arbitrarily large $Q$ there are a window $I$, a base $a$ divisible by $f(Q)$ and a $t$ with $C_t<B$.
+\item For arbitrarily large $Q$, the single prescribed base $a=f(Q)$ admits a window and one multiplier $t$ with $16C_t\le15B$.
+\item For arbitrarily large powers of two $Q$, every $1\le a\le2^{3Q}$ admits a window on which, for every $i\in I$, at least $M/16$ of the $t$ give odd $z_{i+1}$. In particular $\rho(Q,r,a)\le15/16$ there.
+\end{enumerate}
+If $S$ is rational, then for every sufficiently large $Q$, every allowed base divisible by $f(Q)$ gives exact equality throughout all the windows and for all the multipliers $t$.
+\end{theorem}
+
+\para{Logical scope.}
+The weak condition (ii) requires just one missing pair at each of an unbounded set of scales. The stronger (iv) uses all the base multipliers, with the choice of window allowed to depend on the base. The finite theorem on the first page has its own stronger order of quantifiers. Its window is common to the indicated bases.
+
+The proof of Theorem~\ref{loss} uses only polynomial growth of the prime labels. The sharper numerical theorem also uses an elementary rank bound, together with the prime certificates from \hyperref[refs]{[2]}.
+
+\pg{The last gap and the signed carry}\label{carry}
+Throughout $i\le16Q$ the previously verified estimate $0\le T_j\le100(j+2)^2$ gives
+\[
+          T_{i+K}\le57600Q^2,\qquad g_{i+K}\le2T_{i+K}.
+\]
+Since $m\le4\cdot2^{4Q}$, $Q^2\le2^Q$ and $2764800<2^{32}$, we obtain
+\begin{equation}\label{accuracy}
+  12mT_{i+K}<V,\qquad 4m g_{i+K}<V,\qquad
+  0\le mT_i-\frac{m W(i,K)}{V}<\frac1{12}.
+\end{equation}
+
+\para{The only possible carries.}
+The shift formula
+\[
+ W(i+1,K)=2W(i,K)-Vg_i+g_{i+K}
+\]
+yields the exact equality
+\begin{equation}\label{carryid}
+     D_i=2m g_{i+K}-V k_i,\qquad k_i=z_{i+1}-2z_i+2m g_i .
+\end{equation}
+Here $|R_i|\le V/2$, so $|D_i|\le3V/2$. Using $0<2m g_{i+K}<V/2$ we get $|k_i|<2$, hence $k_i\in\{-1,0,1\}$. Because $k_i\equiv z_{i+1}\pmod2$, it vanishes exactly for even $z_{i+1}$.
+
+Any $2m g_{j+K}$ is also strictly between zero and $V/2$. Equality with $D_i$ in \eqref{carryid} forces $k_i=0$ and $g_{i+K}=g_{j+K}$. The converse follows from the same identity. This gives the unconditional upper.
+
+\para{Rational saturation.}
+If $S$ is rational of denominator $d$, then $d\mid f(Q)$ for large $Q$. When $f(Q)\mid a$, every $mT_i$ is integral. Equation \eqref{accuracy} gives $z_i=2mT_i$ throughout, including at the one additional rank needed for $D_i$. The reference is attained exactly. This proves (ii)$\Rightarrow$(i).
+
+\pg{One common set of scales}\label{bands}
+We need an observation about any real number, with $\|x\|$ denoting distance to the nearest integer.
+
+\begin{lemma}\label{band}
+For an irrational $x$ there are arbitrarily large dyadic $Q$ such that every integer $1\le a\le2^{3Q}$ admits $n\in[Q,16Q]$ with
+\[
+                            \|2^n a x\|\ge1/3 .
+\]
+\end{lemma}
+
+\Proof If this fails at a given $Q$, choose an exceptional $a$. The nearest integers to $2^i a x$ for $Q\le i\le16Q$ double exactly. Indeed the next integer differs from twice the previous one by less than $1/3+2/3=1$ in absolute value. Taking the first nearest integer $z$ gives
+\[
+             \left|x-\frac{z}{a2^Q}\right|<2^{-16Q},
+             \qquad a2^Q\le 2^{4Q}.
+\]
+If every sufficiently late dyad fails, the two approximants at successive dyads $Q,2Q$ coincide. Otherwise their difference is at least $2^{-12Q}$ by clearing denominators, too large for the sum of the errors. Thus one fixed rational tends to $x$, a contradiction. \End
+
+\includegraphics[width=\linewidth]{band.pdf}
+
+For the selected base $a$ use $x=S$ and take $I=[n-Q,n)$. We now propagate the visit to every starting rank in the diagram. No simultaneous constraints on the actual prime labels at these different ranks will be needed. The propagation takes place in the multiplier $t$.
+
+\pg{Four choices for a positive loss}\label{four}
+For $i\in I$ put $y=a2^{i+1}S$ and $h=2^{n-i-1}$. We have $1\le h\le U$ and $\|hy\|\ge1/3$. For every $1\le t\le U$, at least one of
+\begin{equation}\label{fourset}
+                         t,\quad t+h,\quad 2t,\quad 2(t+h)
+\end{equation}
+has value $k$ with $\|ky\|\ge1/3$. To see this, if $\|v\|$ and $\|2v\|$ are both below $1/3$, the same nearest integer argument gives $\|v\|<1/6$. Failure at all four choices would put $ty$ and $(t+h)y$ both within $1/6$ of integers, contrary to $\|hy\|\ge1/3$.
+
+All four maps in \eqref{fourset} are injective as functions of $t$, and their values are in $[1,4U]$. Consequently at least $U/4=M/16$ different multipliers satisfy the required inequality. For each of them the distance from $ak T_{i+1}$ to an integer is also at least $1/3$. Its approximation in \eqref{accuracy} has error strictly below $1/12$, so its double rounds to an odd integer. This is exactly the symbol $z_{i+1}$ at multiplier $k$.
+
+Write $n_v=\#\{i\in I:g_{i+K}=v\}$ and $m_i=\#\{1\le t\le M:z_{i+1}\text{ odd}\}$. The formula in Section~\ref{carry} now reads
+\begin{equation}\label{partition}
+       B=\sum_v n_v^2,\qquad
+       \sum_t C_t=\sum_{i\in I} n_{g_{i+K}}(M-m_i).
+\end{equation}
+The lower bound on every $m_i$ proves (iv) and the stated ratio. Averaging in $t$ gives (iii). As $B>0$, (iii) implies (ii). This completes Theorem~\ref{loss}. \End
+
+\begin{claimbox}
+The argument would also apply if each equal-gap pair were given a fixed nonnegative weight before the multiplier is varied. It gives the same relative loss separately at every left index with positive reference weight. This observation is a mathematical extension of the unweighted formal statements.
+\end{claimbox}
+\pg{What the long prime block certifies}\label{long}
+\begin{theorem}\label{halfth}
+For every integer $3\cdot10^{15}\le Q\le16\cdot10^{15}$ the following conclusions hold.
+\begin{enumerate}[label=(\alph*),itemsep=3pt]
+\item Every $1\le a\le2^{1120}$ admits a window with the pointwise loss of Theorem~\ref{loss}(iv). In particular it admits a single $t$ with $16 C_t\le15B$.
+\item There is a common window for all $1\le a\le2^{1000}$ on which
+\begin{equation}\label{halfclaim}
+                   |\rho(Q,r,a)-1/2|<\frac{1}{2\cdot10^9}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\para{Input from an earlier certificate.}
+Let $j$ be the zero-based rank of the prime $1000000029292284271$. In \hyperref[refs]{[2]}, the consecutive run of $2304$ primes starting here is checked in Lean. The rank and tail bounds used below are
+\[
+  16\cdot10^{15}\le j\le41125901746842624,\qquad
+  0\le A_{j+2304}\le2^{63}.
+\]
+Write $P$ for the numerator on those prime labels, using labels rather than differences for this calculation. Thus $2^{2304}A_j=P+A_{j+2304}$. The natural numbers $b,c$ recorded as \texttt{multiplier} and \texttt{upperInteger} in that certificate satisfy, with $V_0=2^{2304}$,
+\[
+        b(P+2^{63})<V_0 c,\qquad
+        2^{1120}V_0 c<V_0+2^{1120}bP .
+\]
+Both sides are integers. Put $\tau=c-b A_j$. Retaining a unit margin in each comparison yields
+\begin{equation}\label{interval}
+              1\le V_0\tau,\qquad 2^{1120}V_0\tau+1\le V_0 .
+\end{equation}
+These margins are recomputed from the actual word in \texttt{RemoteVisits.lean}.
+
+\pg{A uniform finite visit}\label{visit}
+For every $1\le a\le2^{1120}$, equation \eqref{interval} gives
+\[
+                2^{-2304}\le a\tau\le1-2^{-2304}.
+\]
+Since $bA_j=c-\tau$ and $A_j=2^j S-P_j$,
+\[
+   2^{-2304}\le\|a\tau\|=\|ab2^j S\|\le b\|a2^j S\| .
+\]
+The direct integer bound $2^{2304}b\le2^{4096}$ therefore implies
+\[
+                         \|a2^j S\|\ge 2^{-4096}.
+\]
+Some $0\le v\le4096$ now satisfies $\|a2^{j+v}S\|\ge1/3$. Otherwise the nearest integers double exactly for $4096$ steps, contrary to this initial bound. The entire interval from $j$ through $j+4096$ is in $[Q,16Q]$ at every scale in Theorem~\ref{halfth}. Section~\ref{four} proves part (a).
+
+\para{Common window for part (b).}
+Now take
+\[
+                 r=j-Q,\qquad I=[j-Q,j),\qquad E=2^{112}.
+\]
+The rank bracket places the window inside the permitted band. At $i\in I$ define
+\begin{equation}\label{slope}
+                         y_i=\frac{aW(i+1,K)}{V}.
+\end{equation}
+The odd outcomes are exactly the visits of $\{t y_i\}$ to $[1/4,3/4)$. We show that except for the first $4096$ possible left indices, their proportion is within $1/(2E)$ of one half. We then control the effect of the exceptional positions in the actual weighted expression \eqref{partition}.
+
+Every base through $2^{1000}$ uses this same $I$. We can guarantee such uniformity because the original certificate is one-sided, with a small positive difference of explicitly bounded size.
+
+\pg{Counting by a translated half turn}\label{turn}
+\begin{lemma}\label{step}
+Suppose $M\ge1$, $E>0$ and $y$ real. Let $d\ge0$ and $z$ be integers with
+\[
+            \frac12\le z-dy\le\frac12+\frac1{4E},
+                    \qquad 4E d\le M.
+\]
+If $m$ of the points $\{t y\}$ for $1\le t\le M$ belong to $[1/4,3/4)$, then $E|2m-M|\le M$.
+\end{lemma}
+
+\Proof For any real $\alpha$ put
+\[
+   J_\alpha(v)=\floor{v+\alpha+1/2}-\floor{v+\alpha},
+     \qquad F(t)=\floor{ty+\alpha+1/2}.
+\]
+The function $J_{1/4}$ counts the lower boundary $1/4$ and excludes the upper boundary $3/4$. The function $J_{3/4}$ is its complement. Since $dy-z\le-1/2$ we have
+\[
+           J_\alpha(ty)\le F(t)-F(t+d)+z.
+\]
+The sum of the first two terms simplifies exactly, even if the two intervals overlap. Thus
+\begin{align*}
+ \sum_{t=1}^M J_\alpha(ty)
+    &\le Mz+\sum_{t=1}^d\big(F(t)-F(t+M)\big)\\
+    &\le Mz+d(1-My)\\
+    &= M(z-dy)+d\le M/2+M/(2E).
+\end{align*}
+This applies to both $m$ and $M-m$. \End
+
+\para{Obtaining a half turn.}
+Suppose $\delta=z_0-d_0y$ satisfies $1/n\le\delta\le1/(4E)$ with $n$ a positive integer and $4E n d_0\le M$. Take the least positive $k$ with $k\delta\ge1/2$. Then $k\le n$, and $(kz_0,kd_0)$ satisfies the lemma's requirements for $(z,d)$. This argument needs a lower bound on the displacement to keep the translated boundary short.
+
+\pg{One certificate for every slope}\label{transfer}
+Fix $a\le2^{1000}$, $a>0$. For $i\in I$ set $h=j-(i+1)$. The exact gap identity gives
+\[
+                 2^h T_{i+1}=W(i+1,h)+A_j-p_j .
+\]
+With $d_0=b2^h$ and $z_0=a(c+b(W(i+1,h)-p_j))$ it follows that
+\begin{equation}\label{transferid}
+              z_0-d_0 y_i = a\tau+d_0(aT_{i+1}-y_i).
+\end{equation}
+Both terms are nonnegative. We will use the following small list of integer inequalities, checked in \texttt{AnchorStep.lean}.
+\begin{equation}\label{numerics}
+ \begin{aligned}
+    8E\,2^{1000}&\le2^{1120},&
+     8E\,2^{1000}b&\le2^{4096},&
+              E 2^{2304} b&\le2^{4096}.
+ \end{aligned}
+\end{equation}
+The first inequality and \eqref{interval} show that $a\tau$ lies between $2^{-2304}$ and $1/(8E)$. For the second term apply \eqref{accuracy} with enlarged base $8Eab$ and additional multiplier $2^h$. This is permitted by the second inequality in \eqref{numerics} and $h<Q$. It yields
+\[
+                 0\le8E d_0(aT_{i+1}-y_i)<1/12<1 .
+\]
+In particular the right side of \eqref{transferid} is in $[2^{-2304},1/(4E)]$.
+
+If $i\ge r+4096$, then $4096+h\le Q$. The last comparison in \eqref{numerics} gives
+\[
+       4E\,2^{2304}d_0\le4\cdot2^{4096+h}\le4\cdot2^Q=M.
+\]
+Apply the last paragraph of Section~\ref{turn} with $n=2^{2304}$, and then Lemma~\ref{step}. We have proved the pointwise bound
+\begin{equation}\label{localhalf}
+                       E |2m_i-M|\le M
+             \qquad (r+4096\le i<r+Q).
+\end{equation}
+\pg{The weight of the exceptional ranks}\label{exceptional}
+The $Q$ terminal gaps are consecutive. Their sum is at most $2^{66}$. Indeed their final prime has rank at most $22Q$ since $r+Q\le16Q$. The elementary Chebyshev bound of \texttt{Remote251.rank\_bound} in the proof prerequisites gives, if that prime were at least $2^{66}$,
+\[
+             2^{66}\le66(22Q+2)+1 .
+\]
+Even at $Q=16\cdot10^{15}$ the right side is too small.
+
+Since $2^{67}<50000Q$, at least $Q/2$ of the terminal gaps are below $50000$. By Cauchy--Schwarz, using the notation in \eqref{partition},
+\[
+             B=\sum_v n_v^2\ge \frac{Q^2}{4\cdot50000}
+                         \ge (5\cdot10^{12})^2 .
+\]
+Each $n_v^2$ is at most $B$. A single left rank therefore carries weight $n_{g_{i+K}}/B\le1/(5\cdot10^{12})$.
+
+Let $H_0=5\cdot10^{12}\le E$. On the regular ranks we have $H_0 |M-2m_i|\le M$ by \eqref{localhalf}. We always have $|M-2m_i|\le M$. The sum over the at most $4096$ exceptions adds at most $4096 MB$ after applying the preceding weight bound. Thus
+\[
+       H_0\left|2\sum_{t=1}^M C_t-MB\right|\le4097 MB .
+\]
+Since $4097<5000$, dividing gives \eqref{halfclaim}, completing Theorem~\ref{halfth}. \End
+
+\begin{claimbox}
+\textbf{Scope of the numerical work.}
+The large-scale estimate follows by arithmetic from the local block, its certified terminal error and the rank bracket. It applies even though the number of multipliers in a single test can exceed $2^{10^{15}}$. The calculations in the next sections also permit checks at shorter, fully enumerable scales.
+\end{claimbox}
+\pg{Counting the full multiplier range}\label{scan}
+At $Q=512$ the range already contains $2^{514}$ multipliers. Exact summation of the parity test avoids visiting them individually. With $u=aW(i+1,K)$ let
+\[
+              F(n,v,b,c)=\sum_{0\le t<n}\floor{(bt+c)/v}.
+\]
+Since the parity of a nonnegative integer $z$ is $z-2\floor{z/2}$, the exact number of odd symbols at this left rank is
+\[
+             F(M,2V,4u,4u+V)-2F(M,4V,4u,4u+V).
+\]
+The two standard floor sums are evaluated by the Euclidean algorithm. Dividing out the integral parts of $b/v$ and $c/v$ removes a linear and a constant term. With $0\le b,c<v$, write $bn+c=vq+w$ with $0\le w<v$. If $q=0$ the remaining sum is zero. Otherwise $b>0$ and transposition gives
+\[
+                         F(n,v,b,c)=F(q,b,v,w).
+\]
+Indeed for each $1\le j\le q$ we count $t<n$ with $bt+c\ge jv$. Their number is $\floor{(v(q-j)+w)/b}$.
+
+\includegraphics[width=\linewidth]{scaleplot.pdf}
+
+{\small\color{graytext}For each $Q$ the ordinate is $-\log_{10}\max_r|\rho(Q,r,f(Q))-1/2|$. Only the graphic uses logarithms of the final ratios. The underlying tests and comparisons are exact.}
+
+\pg{The smaller verified scales}\label{tables}
+At each of nine scales we evaluated every $0\le r\le15Q$. The base $f(Q)$ is six on this range. These $25\,689$ windows all satisfy $16\sum C_t\le15 MB$. In every window even the first slot $t=1$ satisfies $16 C_1\le15 B$.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$Q$ & Windows & $r$ at minimum & $r$ at maximum & Max.\ error\\
+\midrule
+32&481&456&464&$5.631\cdot10^{-10}$\\
+48&721&714&636&$3.516\cdot10^{-14}$\\
+64&961&736&612&$6.064\cdot10^{-19}$\\
+96&1441&8&1043&$3.359\cdot10^{-28}$\\
+128&1921&6&633&$5.100\cdot10^{-38}$\\
+192&2881&1938&1746&$1.206\cdot10^{-56}$\\
+256&3841&1937&1681&$6.601\cdot10^{-76}$\\
+384&5761&2237&1623&$3.005\cdot10^{-114}$\\
+512&7681&235&1795&$1.131\cdot10^{-152}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The two middle columns are the minimizing and maximizing starts for the ratio using the entire multiplier range. The final column bounds its largest absolute deviation from $1/2$, rounded upwards. For each move of the window, \eqref{partition} requires only updating the counts and sums in the entering and leaving gap classes.
+
+\para{Controls.}
+The script \texttt{tests/control.py} checks both exact boundary conventions. It compares the floor recurrence against direct sums at small moduli, and tests the full signed identities on the primes and on a list with constant gaps. The latter list has $g_i=2$, so its true gap tail is always two and the reference is attained in the controls.
+
+\para{Two kinds of verification.}
+The table is an external arithmetic calculation. In contrast, Theorem~\ref{halfth} at the large scales is proved directly in Lean from the certified block. The two checks use the same mathematical definition of the test.
+
+\pg{A universal lower limit of one half}\label{liminf}
+Return to $M=4\cdot2^Q$. For sufficiently large $Q$ set
+\[
+ H=2^{\floor{(\bits Q)/16}},\qquad F=(4H+1)!,
+        \qquad a_k=F^k\quad(1\le k\le H).
+\]
+We have $\bits a_H=O(H^2\log H)=o(Q^{1/4})$, so the bases are allowed. Form
+\[
+    \rho_*(Q,r)=\frac1H\sum_{k=1}^H\rho(Q,r,a_k),\qquad
+    u_Q=\min_{0\le r\le15Q}\rho_*(Q,r).
+\]
+In Theorem~\ref{halfth}'s finite range $H=8$ and $(33!)^8<2^{1000}$. In particular $u_Q<1/2+1/(2\cdot10^9)$ throughout that entire interval.
+
+\begin{theorem}\label{limit}
+Unconditionally $1/2-o(1)\le u_Q\le1$. Moreover
+\[
+       \liminf_{Q\to\infty}u_Q
+        =\liminf_{s\to\infty}u_{2^s}
+        =\begin{cases}
+             1&S\text{ rational},\\
+             1/2&S\text{ irrational}.
+         \end{cases}
+\]
+The unrestricted integer lower limit has the same value if one fixes $r=0$ throughout.
+\end{theorem}
+
+For the rational case note that $F$ is eventually divisible by every fixed denominator. Section~\ref{carry} gives exact equality for all sufficiently large $Q$.
+
+\para{A rotation estimate.}
+Let $P_M(y)$ be the fraction of $1\le t\le M$ with $\{ty\}\in[1/4,3/4)$. Suppose $H\ge2$, $H\mid M$, $H^2\le M$. Then
+\begin{equation}\label{rotation}
+       \min_{1\le h\le H}\|hy\|>H/M
+       \quad\Longrightarrow\quad |P_M(y)-1/2|\le5/H .
+\end{equation}
+All minima over $h$ here and below run over integers.
+
+\pg{A short average of multiples}\label{uniform}
+To prove \eqref{rotation}, pigeonhole the first $M/H+1$ multiples of $y$, starting at zero, in $M/H$ equal bins. Choose a reduced fraction $u/v$ with $v\le M/H$ and $|vy-u|\le H/M$. The hypothesis gives $v>H$.
+
+On each group of $v$ consecutive indices the points are within $H/M$ of the corresponding translate of the complete $v$-grid. Indeed start at the true phase of the first point in the group and use step $u/v$. An enlargement or contraction at the two ends of the target interval bounds the discrepancy by $2H/M+2/v$ on the group. The final incomplete group costs at most $v/M$. This proves \eqref{rotation}.
+
+\para{No exceptional input to the lower bound.}
+For an arbitrary real $y$ we claim
+\[
+                 H^{-1}\sum_{k=1}^H P_M(F^k y)\le1/2+6/H .
+\]
+Call $k$ exceptional if its summand exceeds $1/2+5/H$. If there is a first such $k_0$, some $1\le h\le H$ has $\|hF^{k_0}y\|\le H/M$. Since $h\mid F$, all subsequent phases have distance at most $F^H H/M<1/(2H)$ from an integer for large $Q$. Their distances are multiplied by $F$ at each step after $k_0+1$, with no wrapping.
+
+At any further exceptional $k$ we must have
+\[
+                   1/(4M)\le\|F^k y\|\le H/M .
+\]
+The lower estimate uses the existence of one hit, and the upper uses \eqref{rotation} with the absence of wrapping for the first $H$ multiples. Because $F>4H$, at most one such further index is possible. The two exceptional summands together cost at most $1/H$ of excess over the reference half in the average.
+
+Applying this result with $y=W(i+1,K)/V$ gives an average odd proportion at most $1/2+6/H$ at every left rank. Formula \eqref{partition} now proves the uniform lower bound in Theorem~\ref{limit}, without a prime distribution hypothesis.
+
+\pg{Attainment for every irrational input}\label{attainment}
+For irrational $x$, arbitrarily large integers $j$ satisfy
+\begin{equation}\label{protected}
+                  \min_{1\le v\le2^{j^{1/4}}}\|v2^j x\|
+                                      >2^{-2j^{1/4}} .
+\end{equation}
+Otherwise choose approximants $z_j/(v_j2^j)$ from the failures for every sufficiently large $j$. The integer $2v_{j+1}z_j-v_jz_{j+1}$ has absolute value bounded by
+\[
+      2\cdot 2^{(j+1)^{1/4}-2j^{1/4}}+
+             2^{j^{1/4}-2(j+1)^{1/4}}=o(1).
+\]
+Hence the approximants agree eventually, forcing $x$ rational.
+
+Take $x=S$ and such a $j$. Let $Q=j$ or take the greatest power of two at most $j$. Set $r=j-Q$. For $1\le h,k\le H$ we have $hF^k\le2^{j^{1/4}}$ eventually. For all $r+\ceil{4j^{1/4}}\le i<j$ the resulting lower bound is
+\begin{align*}
+ \left\|hF^k\frac{W(i+1,K)}{V}\right\|
+    &\ge 2^{-2j^{1/4}-j+i+1}
+         - 2^{j^{1/4}}57600Q^2 2^{-6Q}\\
+    &>H/M .
+\end{align*}
+Here the factor $2^{j-i-1}$ moves the true phase forward to the protected index, and the second term covers the actual terminal gap tail. Consequently \eqref{rotation} shows that each regular odd frequency is within $5/H$ of one half.
+
+The exceptional ranks have total weight at most $\ceil{4j^{1/4}}/\sqrt B=O(Q^{-1/4})$ because $B\ge Q$ and $n_v^2\le B$. Thus the same window works for every base in the average and its ratio tends to $1/2$. The choice $Q=j$ gives $r=0$, while the dyadic choice proves the result for $u_{2^s}$. \End
+
+The lower bound and the attainment argument together locate the two possible limits. To turn this into a proof for the primes one still needs an estimate below the upper value one on arbitrarily late scales.
+\pg{A smaller deterministic set of multipliers}\label{sparse}
+For a fixed tolerance the full arithmetic experiment can be replaced, for the purpose of detecting a deficit, by a list with only linearly many multipliers. This is a separate construction. It uses larger individual multipliers than those of Section~\ref{test} but stays inside the total size bound needed for \eqref{accuracy}.
+
+Fix an integer $16\le A\le Q$, now an accuracy parameter, and put $D=2^{2Q}$. In this section $e(x)=\exp(2\pi\mathrm i x)$. We allow repeated entries of a sampling list, with the uniform measure on its indices.
+
+\begin{theorem}\label{lin}
+There is a deterministic list of $O(QA^3)$ integers $1\le t\le D$ such that for every real $y$ satisfying
+\begin{equation}\label{nonres}
+                 D\|h y\|\ge4A \quad(1\le h\le A^3),
+\end{equation}
+the fraction of the list with $\{ty\}\in[1/4,3/4)$ differs from one half by $O((1+\log A)/A)$. The list can be constructed in time polynomial in $Q,A$, measured in bit operations.
+
+Any list ensuring even one such visit for every $y$ satisfying \eqref{nonres} has at least $Q-O(\log A)$ members. The lower bound holds also when the inputs are restricted to the dyadic grid of spacing $2^{1-6Q}$.
+\end{theorem}
+
+The constants in the upper estimates are absolute. Thus for a sufficiently large fixed $A$ the order in $Q$ is optimal for this universal requirement. No lower bound on the size of a list specific to the primes follows.
+
+\para{Application.}
+For irrational $S$ there are arbitrarily late dyadic $Q$ with one window on which every $a\le 2^{Q/4}$ and every left rank has odd frequency within $O((1+\log A)/A)$ of one half on the list. In particular a fixed sufficiently large $A$ gives a strict deficit. For rational $S$, the denominator-clearing base still has exact saturation from some scale onwards.
+
+\pg{Averaging over short prime moduli}\label{smallprimes}
+Take $P=100AQ$. Use the primes $P<p\le2P$ uniformly. For each such $p$ let $l=(p-1)/2$, and independently choose $a_1,a_2$ uniformly in $[1,l]$ and $u$ uniformly in $[1,A^2]$. Set
+\[
+                  v=a_1+a_2,\qquad t=\floor{vD/p}+u .
+\]
+For large $Q$ these are in $[1,D]$, since $v\le p-1$ and $D/p>A^2$.
+
+Let $1\le h\le A^3$ and $\delta=\|h y\|$. For $\delta\ge1/A$ the normalized geometric sum in $u$ gives $|\EE e(hty)|\le 1/(2A)$. Otherwise replace the floor by its argument after replacing $hy$ by the nearest signed residue $\alpha$. The change in the exponential is at most $2\pi/A$.
+
+Write $d_p=\away(D\delta,p\ZZ)$. The mean over the two independent indices has modulus at most
+\[
+                  \min(1,4/d_p^2),
+\]
+with the bound one at $d_p=0$. Indeed each factor is a normalized geometric sum bounded by $\min(1,p/(2l d_p))$.
+
+For $1\le w\le A$, every prime with $d_p\le w$ divides one of at most $2w+2$ positive integers within $w$ of $D\delta$. The lower bound in \eqref{nonres} excludes zero. Each of these integers is at most $D$ and has at most $(\log D)/\log P$ different prime factors above $P$. There are at least $P/(2\log P)$ primes in our range for large $Q$, by the prime number theorem. Thus
+\[
+                  \pr(d_p\le w)\ll(1+w)/A .
+\]
+Split into $d_p\le1$, the dyadic ranges from one to $A$ and the tail $d_p>A$. The bound $4/d_p^2$ makes the total $O(1/A)$. We conclude that before reducing the list,
+\[
+                  |\EE e(hty)|\ll1/A \qquad(1\le h\le A^3).
+\]
+
+\pg{Reducing the sample at each prime}\label{compress}
+Use the same length $m=\ceil{C A^2\ceil{\bits(2P)}}$ at every prime, with a sufficiently large absolute integer $C$. We choose $m$ triples $(a_1,a_2,u)$ so that the mean of
+\begin{equation}\label{testfunc}
+               e\big(v\theta+(u-\{vD/p\})\alpha\big)
+\end{equation}
+differs from the full mean by at most $1/A$ for every $\theta\bmod1$ and $|\alpha|\le1/2$. The braces denote the fractional part. With $\alpha$ the nearest signed representative of $hy$ and $\theta=D\alpha/p$, this is exactly $e(hty)$, including the floor.
+
+Take a rectangular mesh with spacings at most $1/(1000 A p)$ and $1/(1000 A(A^2+1))$. For each of the polynomially many mesh points approximate real and imaginary parts to $1/(100A)$ by dyadic rationals. Include both signs of each coordinate. Subtract the mean over all candidate triples for each test, denoting the resulting rational tests by $v_b(x)$, where $x$ runs over candidate triples. Each test has mean zero and modulus at most three.
+
+Begin with weights $w_b=1$ and put $\lambda=1/(1000A)$. At each step choose a triple $x$ minimizing $\sum_b w_b v_b(x)$, breaking ties lexicographically. The minimum is nonpositive by averaging. Replace each $w_b$ by $w_b(1+\lambda v_b(x))$. The sum of the weights never increases. Since $\log(1+z)\ge z-z^2$ for $|z|\le1/2$, for every test
+\[
+             \frac1m\sum_{j=1}^m v_b(x_j)
+                \le\frac{\log(\#\text{tests})}{m\lambda}+9\lambda
+                \le\frac1{8A}
+\]
+for sufficiently large $C$. The log count is $O(\log P)$. The rounding errors and the two derivative bounds $4\pi p,4\pi(A^2+1)$ on the difference of the complex means leave the required accuracy $1/A$ on the whole rectangle. The length over all primes is $O((P/\log P)m)=O(QA^3)$.
+\pg{Discrepancy and construction cost}\label{fejer}
+The calculation in Section~\ref{compress} is a bit algorithm. The mesh can consist entirely of rationals. Reduce all arguments to one turn before trigonometric approximation. The alternating arctangent series for $\pi/4$ and the usual sine and cosine series suffice in polynomial time at the stated accuracy. Use one dyadic rounding denominator for all mesh tests. Subtracting their exact finite means then uses a common denominator with the extra factor $l^2 A^2$.
+
+Each update multiplies by a rational with a common polynomial bit-length denominator, so the lengths of all numerators and denominators grow at most linearly in the polynomial step count times a polynomial bit bound. The choice rule involves only exact finite comparisons. Finding the primes by trial division and enumerating all mesh tests and candidate triples is polynomial in $Q,A$. The integer $D$ requires only $2Q+1$ bits.
+
+\para{From moments to the middle half.}
+The compressed list still satisfies $|\EE e(hty)|\ll1/A$ in the tested range of $h$. Put $J=A^3$ and use the Fej\'er kernel on the circle,
+\[
+                  \mathcal K(x)=\frac1J\left|\sum_{k=0}^{J-1}e(kx)\right|^2 .
+\]
+This nonnegative polynomial has integral one and all coefficients bounded by one. Its Fourier frequencies satisfy $|h|<J$. By the geometric sum bound $\mathcal K(x)\le1/(4J\|x\|^2)$ its mass at $\|x\|\ge1/A$ is at most $A/(2J)$.
+
+Enlarge and contract the middle half by $1/A$ at each end, and convolve the resulting indicators with $\mathcal K$. The two smoothed functions, with additive errors of $A/(2J)$, bound the original half-open indicator from above and below. Each interval has Fourier coefficients at nonzero $h$ of modulus at most $1/(\pi|h|)$. Taking the means gives error
+\[
+                O\left(A^{-1}+\frac1A\sum_{1\le h<J}\frac1h\right)
+                     =O((1+\log A)/A).
+\]
+This proves the claimed upper estimate of Theorem~\ref{lin}.
+
+\pg{Why a linear number is needed}\label{lowerlist}
+Choose a prime $J$ with $D/(16A)<J\le D/(8A)$, using Bertrand's postulate at the floor of the lower endpoint. Then $J>A^3$ at large $Q$. Each $v/J$ with $1\le v<J$ satisfies
+\[
+                       D\|hv/J\|\ge D/J\ge8A
+                      \quad(1\le h\le A^3).
+\]
+For any proposed $t_1,\ldots,t_n$, form the $J$ points with coordinates $\{t_i u/J\}$, where $0\le u<J$. Divide each coordinate into four equal half-open arcs. If $4^n<J$, two points occupy the same box. Their positive index difference $v$ gives $\|t_i v/J\|<1/4$ for every $i$. Thus even a single required visit forces $n\ge(\bits J)/2=Q-O(\log A)$.
+
+The distance of these values from the quarter boundaries is at least $1/(4J)$. Rounding $v/J$ to the grid of spacing $2^{1-6Q}$ changes the tested multiples by at most $D2^{-6Q}=2^{-4Q}$, so all still miss. Also $8A-D A^3 2^{-6Q}>4A$, retaining \eqref{nonres}. Such dyadic inputs are realized modulo one by words of $6Q$ even positive gaps taking just the values two and four. Indeed the half gaps are one plus free binary digits. This is a statement about the universal requirement. \End
+
+\para{Applying the list to the prime words.}
+If $S$ is irrational then at arbitrarily late $j$ we have $\min_{1\le v\le 2^{3j/8}}\|v2^j S\|>2^{-2j/5}$. The proof is exactly the consecutive comparison of Section~\ref{attainment} since $3/8<2/5$. Take $Q$ the largest power of two at most $j$ and use $r=j-Q$. For every $i\in I$, $1\le a\le2^{Q/4}$ and $1\le h\le A^3$ we have $ha\le2^{3j/8}$ eventually and
+\[
+   D\|h y_i\|\ge 2^{Q-2j/5}-2^{2Q+3j/8}57600Q^2 2^{-6Q}>4A .
+\]
+Here $j<2Q$, so the first term grows exponentially. This proves the application to \eqref{slope}. Since $at\le2^{9Q/4}$, the original carry bounds still hold.
+\pg{One bit at an odd prime modulus}\label{prime}
+We give a second exact zero comparison. It has no multiplier average. Let $Q$ be a large positive integer, $L=2f(Q)$, $G=\log Q$ and $\mathcal P=\{p:Q<p\le2Q,\ p\text{ prime}\}$. An unsubscripted $p$ denotes the chosen modulus. Let $\ctr u m$ denote the representative in $[-m/2,m/2)$ of an integer $u$ modulo $m$.
+
+For $p\in\mathcal P$ put $h=p-1$ and define
+\begin{align}
+    Y_{i,p}&=\ctr{L W(i,h)}p,\notag\\
+    Z_{i,p}&=2Y_{i,p}-Y_{i+1,p}+L g_{i+h}.                     \label{primeobs}
+\end{align}
+Write $J=[Q,16Q]\cap\ZZ$. Use independent uniform $i,j\in J$ in the following two probabilities, so each is a finite integer count divided by $|J|^2$:
+\[
+     R_Q^*=\pr(g_i=g_j),\qquad C_{Q,p}^*=\pr(Z_{i,p}-L g_j=0).
+\]
+Let $\epsilon_p$ be the fraction of $i\in J$ for which $Y_{i+1,p}$ is odd.
+
+\begin{theorem}\label{primal}
+Uniformly at all large scales and all $p\in\mathcal P$ we have
+\begin{align}
+    R_Q^*&\asymp 1/G,\qquad C_{Q,p}^*\le R_Q^*,\notag\\
+         c\epsilon_p^3&\le1-C_{Q,p}^*/R_Q^*\le C\sqrt{\epsilon_p}     \label{freqloss}
+\end{align}
+for positive absolute constants $c,C$. In particular strict inequality is equivalent to even a single odd outcome.
+
+For rational $S$, equality holds at all sufficiently large scales and all tested primes. For irrational $S$, every prime modulus has strict loss at arbitrarily late common dyadic scales. Further, at arbitrarily late integer scales at least nine tenths of the prime moduli have a common fixed positive lower bound on their relative loss.
+\end{theorem}
+
+\pg{The prime-modulus carry}\label{fermat}
+The prime number theorem with logarithmic savings gives
+\[
+          L\max_{Q\le i\le20Q}(g_i+T_i)=o(Q).
+\]
+Indeed for any fixed $D>0$, use the prime number theorem with a sufficiently high logarithmic saving at the endpoints of an interval $[x,x+x/(\log x)^D]$ to find a prime inside for large $x$. Thus $g_i\ll_D p_i/(\log p_i)^D$. For $T_i$ sum through the first $\ceil{10\log Q}$ terms and bound the rest by polynomial growth. Here $L=O(\log Q)$. The same argument works with $L$ bounded by any fixed power of $\log Q$.
+
+Since $2^h\equiv1\bmod p$, the shifted word equation gives
+\begin{equation}\label{fermc}
+        Y_{i+1,p}=2Y_{i,p}+L(g_{i+h}-g_i)-p k_{i,p}
+\end{equation}
+for an integer $k_{i,p}$. The two centered residues have absolute value at most $(p-1)/2$. Since $L|g_{i+h}-g_i|<p/2$ eventually, $|k_{i,p}|<2$. In particular, $Y_{i+1,p}$ is odd exactly when $k_{i,p}\ne0$. Equation \eqref{primeobs} takes the simple form
+\[
+                     Z_{i,p}=L g_i+p k_{i,p}.
+\]
+If the carry is nonzero the observed value is odd, so it cannot equal $L g_j$. If it vanishes, the test holds exactly for equal gaps.
+
+\para{Relation to the real orbit.}
+Set $M_p=(2^{p-1}-1)/p$. This is an integer. By the gap identity in Section~\ref{test},
+\begin{equation}\label{primeorbit}
+      \frac{Y_{i,p}}p\equiv
+         L M_p 2^i S+\frac Lp(T_i-T_{i+h})\pmod 1 .
+\end{equation}
+For rational $S$ of denominator $d$, eventually $2d\mid L$. Then $Y_{i,p}=L(T_i-T_{i+h})$ exactly, by the uniform estimate on these terms. These numbers are even. This proves rational saturation.
+
+\pg{Bounding the reference from both sides}\label{reference}
+We give the moment estimates needed for \eqref{freqloss}. For each fixed integer $l\ge2$ and $b_v=\pr(g_i=v)$ at a uniform $i\in J$ we have
+\begin{equation}\label{moments}
+                \sum_{v>0} b_v^l\ll_l G^{1-l}.
+\end{equation}
+The same estimates hold on $[Q,2Q)$. We recall the only sieve input used here and in the inverse argument below. The elementary pair upper bound as derived in \hyperref[refs]{[3]}, Sections 7--8, gives
+\[
+ b_v\ll G^{-1}\sym(v),\qquad
+       \sym(v)=\prod_{\substack{\ell\mid v\\\ell>2\ \mathrm{prime}}}
+                         (1+1/(\ell-2)).
+\]
+Indeed each occurrence has two primes at separation $v$ in an interval of size $O(QG)$ by the prime number theorem. Discarding consecutiveness can only increase the upper count. The bound holds through the entire possible range of $v$.
+
+Every fixed power of $\sym$ has bounded mean on initial intervals. Expand it into squarefree divisor terms with nonnegative multiplicative coefficients $c_\ell=O_l(1/\ell)$ at odd primes. Averaging divisibility gives the convergent upper product $\prod_\ell(1+c_\ell/\ell)$.
+
+Now the mean gap is $O(G)$ by telescoping. The contribution in \eqref{moments} from $v\le G$ follows immediately. On $2^aG<v\le2^{a+1}G$ with $a\ge0$, we have $\sum b_v\ll2^{-a}$ and $\sum b_v^{4l}\ll_l2^aG^{1-4l}$. H\"older interpolation gives
+\[
+     \sum b_v^l\ll_l
+      (2^{-a})^{3l/(4l-1)}
+      (2^aG^{1-4l})^{(l-1)/(4l-1)} .
+\]
+The sum over $a$ converges with the required power of $G$.
+
+At least half the mass is carried by gaps $\le C_0G$ for an absolute $C_0$. Cauchy--Schwarz therefore gives the matching lower $R_Q^*=\sum b_v^2\gg1/G$.
+
+\pg{How a single odd outcome affects the count}\label{odd}
+Fix $p$ and let $a_v=\pr(g_i=v,\ Y_{i+1,p}\text{ odd})$, so $a_v\le b_v$ and $\sum a_v=\epsilon_p$. The exact reduction of Section~\ref{fermat} yields
+\[
+                    R_Q^*-C_{Q,p}^*=\sum_v b_v a_v.
+\]
+For the upper bound apply Cauchy--Schwarz with
+$\sum b_v^2 a_v\le\sum b_v^3\ll G^{-2}$. For the lower assume $\epsilon_p>0$. At least $\epsilon_p/2$ of the missing mass occurs at gaps through $C_0G/\epsilon_p$, by the same mean bound. Hence
+\[
+              \sum_v b_v a_v\ge\sum_v a_v^2
+                          \gg\epsilon_p^3/G.
+\]
+Division by $R_Q^*$ proves \eqref{freqloss}.
+
+\para{All prime moduli at the same scales.}
+Assume $S$ irrational. At the dyadic scales of Lemma~\ref{band}, for every $p\in\mathcal P$ take the integer $L M_p$, eventually at most $2^{3Q}$. For some $i\in[Q,16Q]$ we have
+\[
+                        \|2^i L M_p S\|\ge1/3 .
+\]
+If $Y_{i+1,p}$ were even, then its half divided by $p$ would have distance at most $1/4$ from the nearest integer. But from \eqref{primeorbit} with $i+1$ in place of $i$, division by two determines the correct phase modulo one: the discarded multiple of $p$ in $L W(i+1,h)-Y_{i+1,p}$ is even times $p$, since $p$ is odd and both terms are even. Therefore
+\[
+              Y_{i+1,p}/(2p)\equiv L M_p 2^i S+o(1)\pmod1.
+\]
+This contradicts the last display. Thus every tested prime admits a strict loss at these same scales. Only the positive-density strengthening of Theorem~\ref{primal} remains.
+\pg{Why many prime moduli must contribute}\label{inverse}
+We give the inverse argument because the positive-proportion assertion does not follow from the existence of individual hits. This part uses the elementary upper sieve for a pair, in addition to the prime number theorem.
+
+\begin{lemma}\label{inv}
+For every irrational $x$ there is an absolute $\kappa>0$ such that at arbitrarily large integer $Q$, at least nine tenths of the primes in $\mathcal P$ satisfy
+\[
+            \frac1Q\sum_{n=Q}^{16Q}\|2^n M_p L x\|>\kappa .
+\]
+\end{lemma}
+
+We will show that if more than one tenth violate the bound at every large $Q$, then $x$ has a rational approximation constant across an interval of ranks, with compatible approximations at successive $Q$.
+
+\para{Two observations about a set of shifts.}
+Let $\mathcal A\subseteq\mathcal P$ have $\gg Q/G$ primes with a fixed positive implied constant. Put $h_p=p-1$ and let $\nu$ be uniform on their shifts. With $\tilde\nu(v)=\nu(-v)$, we have
+\begin{equation}\label{energy}
+              \sum_{d\ne0}(\nu*\tilde\nu)(d)^2\ll Q^{-1}.
+\end{equation}
+Indeed a nonzero difference $d$ has $O(QG^{-2}\sym(|d|))$ representations by the pair sieve, and the squared singular weight has bounded mean. Cauchy--Schwarz gives $\gg Q$ distinct positive differences. Hence two differ by a bounded positive integer $h$. In other words, there are sums of two shifts $r_1>r_2$ with $r_1-r_2=h=O(1)$.
+
+For any finite set $F$ of integers, \eqref{energy} also gives
+\begin{equation}\label{conv}
+       \|\nu*\one_F\|_{\ell^2}^2
+             \le |F|/|\mathcal A|+O(Q^{-1/2}|F|^{3/2}).
+\end{equation}
+Expand the square. For nonzero differences apply Cauchy--Schwarz and use $\sum_d |F\cap(F+d)|^2\le |F|^3$. The same estimate holds for $\tilde\nu$.
+
+\pg{A common list of orbit points}\label{list}
+For the current $Q$ write $y=Lx$, $\theta_n=\{2^n y\}$ and $\psi_{p,n}=\{2^n M_p y\}$. Suppose the set of primes with
+\[
+                       \sum_{n=Q}^{16Q}\|\psi_{p,n}\|\le\kappa Q
+\]
+has size at least $|\mathcal P|/10$. Take this set as $\mathcal A$. The prime number theorem gives the size required for \eqref{energy}. All constants below can be fixed absolutely.
+
+In the binary expansion for each such prime there are at most $4\kappa Q$ adjacent digit changes at the given starts. A change requires distance at least $1/4$ from an integer. We use terminating zeros if there is a choice of expansion. Fix $\lambda>0$ so small that $120h_2(\lambda)<10^{-5}$, where $h_2$ is binary entropy, and take $l=\ceil{120\bits Q}$.
+
+Except at $O(\kappa Q/\lambda)$ starts in $[Q,16Q-l]$ the next $l$ digits have at most $\lambda l$ changes, by summing over windows. There are at most $2\sum_{j\le\lambda l}\binom{l}{j}\le Q^{.0001}$ such words for large $Q$. Thus a \emph{single} list of that size approximates all $\psi_{p,n}$ within $Q^{-120}$ on the circle outside the stated exceptions per prime.
+
+Take $r_1,r_2$ from Section~\ref{inverse}. For $n\in[5Q,15Q]$, expand
+\[
+            2^n(2^h-1)y=2^{n-r_2}(2^{r_1}-2^{r_2})y.
+\]
+If $r=h_p+h_{p'}$ use
+\begin{equation}\label{twosums}
+           2^r-1=2^{h_p}p'M_{p'}+pM_p .
+\end{equation}
+There are four terms with coefficients at most $2Q$ at ranks between $n-r_2$ and $n+h$. They lie in the permitted range. Taking all $2^h-1$ inverse images costs a bounded factor. We obtain a common list of size at most $Q^{.001}$ for $\theta_n$, at accuracy $Q^{-110}$, outside $O(\kappa Q/\lambda)$ positions.
+
+\pg{Rational approximation at many ranks}\label{approxs}
+Let $J_0=[5Q,15Q]$. At indices $n,n+h_p\in J_0$ we have
+\[
+                 p\psi_{p,n}\equiv\theta_{n+h_p}-\theta_n\pmod1.
+\]
+If the three lists are accurate, denote the approximants to $\theta_n,\theta_{n+h_p},\psi_{p,n}$ by $a,b,c$. Then $\|pc-(b-a)\|\le Q^{-108}$. There are at most $Q^{.0021}$ different triples in all. Discard every prime occurring in a triple used by fewer than $Q^{.99}$ different primes. This removes at most $Q^{.9921}=o(Q/G)$ primes.
+
+For any remaining triple two of its primes differ by some $1\le d\le2Q^{.01}$. Subtraction gives $\|dc\|\le2Q^{-108}$. Thus each remaining $\psi_{p,n}$ is within $Q^{-105}$ of a rational of denominator at most $Q^{.02}$, with $O(\kappa Q/\lambda)$ exceptions per prime among the indicated ranks.
+
+Apply \eqref{twosums} again, choosing the four primes among the retained ones. At $n\in J_1=[9Q,14Q]$, the ranks and partners needed for these four terms lie in $J_0$. The product of the four denominators is at most $Q^{.08}$, and division by $2^h-1$ costs a bounded factor. Lifting from the circle to the line gives
+\begin{equation}\label{good}
+       |2^n y-U_n|\le Q^{-100},\qquad
+         U_n\in\mathbb Q,\quad\operatorname{den}(U_n)\le Q^{.1}
+\end{equation}
+outside $O(\kappa Q/\lambda)$ ranks. The rational in \eqref{good} is unique. Call these ranks regular.
+
+For each retained prime, apart from $O(\kappa Q/\lambda)$ starts with $n,n+h_p\in J_1$, both ranks are regular and
+\begin{equation}\label{modrise}
+                        U_{n+h_p}\equiv U_n\pmod p.
+\end{equation}
+Indeed $2^{n+h_p}y-2^ny=p2^n M_p y$. Insert the three rational approximations. The discrepancy has absolute value $O(Q^{-100})$ and denominator at most $Q^{.22}$, so it vanishes. All denominators are prime to $p$.
+\pg{Changes of the rational approximation}\label{changes}
+At regular sites write $V_n=2^{-n}U_n$. Two regular sites at distance at most $90\bits Q$ have equal $V$ values. Indeed multiplying the earlier $U$ by the intervening power of two preserves the denominator bound, with error at most $Q^{-10}$, and rational spacing applies.
+
+A value of $V$ cannot recur after a different value. If two regular endpoints agree, use the common rational at an intermediate regular point. It meets the denominator bound by the left endpoint and the approximation bound by the right one. Uniqueness proves the assertion.
+
+Extend the first value to the left boundary, and elsewhere continue each value to the next regular site. Mark changes $i$ with $V_i\ne V_{i+1}$. There are at most $O(\kappa Q/(\lambda\log Q))$ since changes require long stretches of exceptional sites. Suppose there is a change in $[11Q,12Q]$.
+
+Let the gaps between changes be $d_j$, and put
+\[
+             B_0=\eta Q,\quad
+             V(t)=t+\sum_j\min(d_j,t),\qquad
+             m(t)=1+\#\{j:d_j>t\}.
+\]
+Here $\eta>0$ is a small absolute constant, and $\kappa$ will be taken sufficiently small after $\eta,\lambda$. For the least dyadic integer $t_0\ge\log Q$ we have $V(t_0)\le B_0/4$. Take the largest dyadic $t_*$ with $V(t_*)\le B_0$. Since $V(2t)-V(t)\le t m(t)$ and $V(2t_*)>B_0$,
+\begin{equation}\label{scales}
+     \sum_{t_0\le t\le t_*}^{\rm dyadic} t m(t)\ge3B_0/4,
+                \qquad t m(t)\le V(t)\le B_0 .
+\end{equation}
+
+At each scale cluster the changes, cutting at distances greater than $t$. Each cluster runs from its first change $a$ to its last $b-1$. The sum of widths $b-a$ is at most $V(t)$. There are $m=m(t)$ clusters, and the one containing the assumed central change is a distance greater than $t$ from both boundaries of $J_1$.
+
+\pg{Disjoint comparison intervals}\label{margins}
+Delete clusters within $t$ of either boundary. At most two are lost, and the central cluster remains. At least $m/3$ therefore remain. Delete also widths exceeding $12B_0/m$, losing at most $m/12$. For each of the remaining $\ge m/4$ clusters use the two equal-size sets
+\begin{align*}
+             I^-&=\{a-j:t/5\le j<t/3\},\\
+             I^+&=\{b+j:t/5\le j<t/3\}
+\end{align*}
+of integer sites. Every one of these sets has size comparable to $t$. All of them across all scales are disjoint. At one end of a gap this follows from the ratio $5/3<2$ between the two distances defining the strip. Strips at opposite ends are disjoint because the gap is longer than either contributing scale. The exterior margins at the two ends of $J_1$ have the same one-sided property. Thus their union $E_0$ has size $\gg B_0$ by \eqref{scales}.
+
+Let $m_*=m(t_*)$ and take $F_0$ to be all integer sites within $20B_0/m_*$ of any change. The final clusters have total width at most $B_0$, so $|F_0|\ll B_0$. Each chosen cluster width is at most $12B_0/m_*$, and each scale is at most $B_0/m_*$.
+
+Shift the entire interval of a selected cluster and its two margins by $\sigma h_p$, with $\sigma=1$ for $a\le11.5Q$ and $\sigma=-1$ otherwise. This remains inside $J_1$ since $h_p\le2Q$ and $\eta$ is sufficiently small. If the translated interval contains a change, every translated margin site lies in $F_0$.
+
+For a uniform margin site and a uniform retained prime, the probability of landing in $F_0$ is at most
+\[
+       \frac{\|\nu*\one_{F_0}\|_2+\|\tilde\nu*\one_{F_0}\|_2}
+                  {\sqrt{|E_0|}}\ll\eta^{1/4}+o(1)
+\]
+by \eqref{conv} for the retained primes. The probability of a failure of regularity or \eqref{modrise} with the indicated sign is $O(\kappa/(\lambda\eta))$, counting the two signs separately.
+\pg{A common nonzero numerator}\label{product}
+Take $\eta$ small, then $\kappa$ small compared with $\lambda\eta$. There is one selected cluster for which at least half the retained primes have no translated change and have a good comparison in each margin. To see this, sample a cluster proportional to the size of its two margins, then a site there uniformly. A translated change costs the entire probability of this cluster and prime. A missing comparison on one margin costs at least half. The preceding two small bounds prove the claim.
+
+On the two margins the original values $V^-,V^+$ are constant and distinct by the no-return property. For each such prime take the two comparison sites $n_1<n_2$, one on each margin. The shifted sites share a constant value of $V$. By \eqref{modrise} we obtain
+\[
+       U_{n_2}-2^{n_2-n_1}U_{n_1}
+             =2^{n_2}(V^+-V^-)\equiv0\pmod p.
+\]
+Since two is a unit, the same divisibility is valid at any fixed one of the good pairs for all these primes. That fixed difference has nonzero reduced numerator of size at most $Q^{.2}(1+2^{2B_0})$ by \eqref{good}, as the distance between margins is at most $2B_0$. The product of the primes dividing it is at least $\exp(c_1 Q)$ for an absolute $c_1>0$. This is impossible with $\eta$ small.
+
+It follows that $V$ is constant on $[11Q,12Q]$ whenever the exceptional set of primes is this large. At least nine tenths of that interval are regular. If this held at all large integer $Q$, take a rank regular at both $Q$ and $Q+1$ in the overlap. The two rational approximations to $2^n x$ after dividing $U_n$ by the respective $L$ have denominators at most $(Q+1)^{1.1}$ and errors $O(Q^{-100})$. They coincide, so the constants $V/L$ coincide and converge to $x$. This proves Lemma~\ref{inv}. \End
+
+Finally \eqref{primeorbit} transfers the lower average to $|Y_{i,p}|/p$ with mean error $O(LG/Q)$. By \eqref{fermc},
+\[
+   |Y_{i,p}|\le |Y_{i+1,p}|-|Y_{i,p}|+L|g_{i+h}-g_i|+p|k_{i,p}|.
+\]
+The first difference telescopes. Division by $p|J|$ after summation gives a positive lower bound for $\epsilon_p$. Apply \eqref{freqloss} to conclude Theorem~\ref{primal}. \End
+
+\pg{A separate parity test proved in Lean}\label{guard}
+The raw modulus calculation has used a uniform bound on the unobserved gap heights. A version with only a logarithmic number of additional gaps avoids that requirement in the formal proof.
+
+Set $w=4(\floor{\bits Q}+1)$ and $h=p-1$. For each $1\le j\le Q$ use
+\[
+     m=j f(Q) M_p,\qquad
+     z=\floor{2m\frac{W(i,h+w)}{2^{h+w}}+1/2}
+                  \quad (Q\le i\le16Q).
+\]
+The bit to test is the parity of $z$.
+
+\begin{theorem}\label{guardth}
+The pinned assertion is equivalent to an odd result at some $p,j,i$ on unbounded scales $Q$. It is also equivalent to arbitrarily large dyadic $Q$ at which \emph{every} tested $p,j$ admits at least one such $i$.
+\end{theorem}
+
+\Proof The inequality $m p\le Q^2 2^h$ gives $m\le Q2^h$ and $m\le2^{3Q}$ at $Q\ge4$. For $Q\ge10^6$ the polynomial bound and $2^w\ge Q^4$ give
+\[
+       0\le mT_i-m W(i,h+w)/2^{h+w}
+                   \le 57600Q^3/2^w < 1/12 .
+\]
+Here $i+h+w+2\le24Q$. The visit from Lemma~\ref{band} again gives an odd symbol under irrationality. Under rationality $m T_i$ is integral at all late scales. The same inequality gives an even symbol. Bertrand's postulate ensures that the range of moduli is nonempty. \End
+
+At $j=1$ the two parity tests are related by a small real error, so rounding near a boundary could change individual outcomes. The comparison need not hold uniformly up to $j=Q$. Theorem~\ref{guardth} is formalized in \texttt{ParityCriterion.lean}. Theorem~\ref{primal}, including the positive proportion, is a paper result.
+
+\pg{Prime-modulus counts}\label{primecounts}
+We tested every modulus and every start in \eqref{primeobs} on five dyads. All $11\,687$ prime moduli exhibited strict loss. The comparisons cover $7\,633\,317\,287$ choices of a modulus and starting rank. For the full second index $j$ the count uses the exact multiplicity of the required gap value.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$Q$ & Primes & Gap pairs & Minimum ratio & Maximum ratio\\
+\midrule
+4096&464&328681589&.493199&.506906\\
+8192&872&1241283921&.494477&.505133\\
+16384&1612&4698488921&.496172&.503947\\
+32768&3030&17838974827&.496871&.503152\\
+65536&5709&67815816623&.497907&.502047\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\includegraphics[width=\linewidth]{primeplot.pdf}
+
+The ratio is $C_{Q,p}^*/R_Q^*$. The endpoints above are rounded to six decimals. In the numerical range $L=12$. At each scale the program verifies $2L\max g_i<Q$ over all required ranks. It computes the first signed value directly, then uses \eqref{fermc} and checks the final value again from the full word.
+
+On the largest dyad the fraction of odd outputs at each prime modulus is between $.49836$ and $.50191$. These numerical values are near one half. Theorem~\ref{primal} does not assert that limiting proportion. The sharp half estimates earlier in the paper concern a different average over the multipliers $t$.
+\pg{Two lengths with a common endpoint}\label{anchor}
+Another comparison uses only a single consecutive list of gaps at each rank, with no averaging over multipliers. Let $N\le i<2N$, $b=4(\floor{\bits N}+1)$, $L=2f(N)$, and $b+1\le r\le7N$. Here $r$ denotes length. Form one signed integer
+\begin{equation}\label{anchorint}
+ \begin{aligned}
+    D_i={}&2\ctr{L W(i,r)}{2^r-1}
+                -\ctr{L W(i+1,r-1)}{2^{r-1}-1}\\
+            &-\ctr{L W(i,r)}{2^b}.
+ \end{aligned}
+\end{equation}
+Both of the first two words end at the same terminal rank. The second word is determined by the first numerator and the initial gap. The third term discards a short residue at the right end.
+
+\begin{theorem}\label{diagonal}
+Let $C_{N,r}$ and $B_N$ count ordered pairs $(i,j)$ with $D_i=D_j$ and $g_i=g_j$, respectively, including the diagonal. Uniformly over the indicated lengths, for all sufficiently large $N$,
+\[
+                       N\le C_{N,r}\le B_N\asymp N^2/\log N.
+\]
+If $S$ is rational then $D_i=L g_i$ and $C_{N,r}=B_N$ eventually throughout. If $S$ is irrational, there are arbitrarily large dyadic $N$ on which $C_{N,r}=N$ simultaneously at all $6N\le r\le7N$.
+\end{theorem}
+
+Thus even one strict loss at arbitrarily large scales is enough. On the irrational branch the loss can reach the entire off-diagonal.
+
+\para{An entropy consequence.}
+On the uniform rank interval the collision entropy of $D_i$ is $-\bits(C_{N,r}/N^2)$. Both that entropy and Shannon entropy are at least $\bits\log N-O(1)$. Under rationality both are $\bits\log N+O(1)$ by the mean gap bound. Under irrationality both equal $\bits N$ on the common long lengths just stated. These conclusions follow by Jensen's inequality and the usual comparison of a nonnegative integer variable of bounded mean with a geometric distribution.
+
+\pg{Why equality determines a gap}\label{anchorp}
+Let $V_{i,r}$ be the nearest integer to $LW(i,r)/(2^r-1)$. The denominator is odd, so there is no tie. Since
+\[
+          \frac{LW(i,r)}{2^r-1}
+                    = LT_i+\frac{L(T_i-T_{i+r})}{2^r-1},
+\]
+the difference between $V_{i,r}$ and $L T_i$ is at most one for large $N$, by the quadratic bound. The same applies at $i+1,r-1$.
+
+Now reduce \eqref{anchorint} modulo $2^b$. Since $r-1\ge b$ and
+$W(i,r)-W(i+1,r-1)=2^{r-1}g_i$, this yields
+\[
+        D_i\equiv2V_{i,r}-V_{i+1,r-1}=L g_i+e_i
+                    \pmod {2^b},\qquad |e_i|\le3 .
+\]
+The last quantity on the right has magnitude below $2^{b-1}$ for large $N$. Hence equality of $D_i,D_j$ forces $L|g_i-g_j|\le6$ and thus equality of the gaps. This proves the exact upper. The size of $B_N$ follows from Section~\ref{reference}.
+
+If $S$ is rational then $L T_j$ is integral at all ranks for sufficiently large $N$. The three residues in \eqref{anchorint}, before applying the coefficients, are exactly
+\[
+             L(T_i-T_{i+r}),\qquad L(T_{i+1}-T_{i+r}),\qquad
+                              -L T_{i+r}.
+\]
+They are in the required centered ranges. This proves $D_i=L g_i$.
+
+\para{Separation.}
+If $S$ is irrational, then for arbitrarily late dyads $N$ the points $2L2^i S\bmod1$ for $N\le i<2N$ have all distances greater than $2^{-5N}$. Otherwise every late dyad has a rational approximation of denominator $2L 2^i(2^a-1)$ with $1\le a$, $i+a<2N$, and error at most $2^{-6N}$. For $N$ and $2N$ these denominators have a common multiple bounded by $4 L_N L_{2N}2^{5N}$, since the larger power of two absorbs the smaller. Thus successive approximants coincide for large $N$, forcing a rational limit.
+
+\pg{The diagonal on long inputs}\label{anchortable}
+By expanding the two long residues with their integer quotients, and using $2^b\le16 N^4$, we get
+\[
+ \frac{D_i}{2^{r-1}}
+     \equiv4LT_i-LT_{i+1}+O(N^4 2^{-r})
+     \equiv2L2^i S+O(N^4 2^{-r})\pmod1 .
+\]
+The final step uses $2T_i-T_{i+1}=g_i$. At $r\ge6N$ the error is $o(2^{-5N})$. Hence the $D_i$ are all distinct on the dyads of Section~\ref{anchorp}. This proves Theorem~\ref{diagonal}. \End
+
+\para{Finite comparisons.}
+The following data are computed independently with exact integers. The last five columns show $C_{N,r}$ at the indicated lengths. The reference count includes all equal-gap pairs, and the diagonal consists of exactly $N$ of these.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$N$ & $B_N$ & $b+1$ & $b+4$ & $b+8$ & $b+16$ & $6N$\\
+\midrule
+128&2734&1000&254&136&128&128\\
+256&9012&3632&830&274&256&256\\
+512&35282&13900&2426&636&512&512\\
+1024&126104&47522&8150&1470&1024&1024\\
+2048&465530&179736&27868&3826&2052&2048\\
+4096&1686072&634374&99258&10738&4116&4096\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The actual count at $6N$ is the diagonal in all six examples. The linear control with $g_i=2$ gives $C_{N,r}=B_N=N^2$ on the tested scales. The computation checks equality of the input gaps on every collision, as well as the correction bound.
+
+\begin{claimbox}
+In the earlier finite theorem the comparison uses a common multiplier list. Here every rank supplies a single integer. Counting all pairs at one prescribed integer difference gives another way of testing for a strict deficit.
+\end{claimbox}
+\pg{What Lean checks}\label{formal}
+The $33$ new modules are in the namespace \texttt{Carry251}. They use the pinned revision in \hyperref[refs]{[1]} and import earlier studies in the same research tree. The declarations below identify the principal conclusions.
+\begin{itemize}[itemsep=6pt]
+\item \texttt{good\_scales} proves Lemma~\ref{band} for any irrational real. Theorems \texttt{single\_iff} and \texttt{full\_iff} prove the two versions of the guarded parity test of Theorem~\ref{guardth}.
+\item \texttt{Scale.match\_iff} proves the exact arithmetic classification in \eqref{carryid}. Theorems \texttt{Scale.upper}, \texttt{Scale.gain} and \texttt{rational\_saturation} give the numerical bound, the relative improvement and exact attainment.
+\item \texttt{drop\_iff}, \texttt{strict\_iff} and \texttt{gain\_iff} prove the equivalences of Theorem~\ref{loss}. The weak deficit is expressed by the sum over $t$ falling below $MB$. Since every $C_t\le B$, this is exactly condition (ii).
+\item \texttt{protected\_word} reuses the checked block of \hyperref[refs]{[2]} to obtain the explicit margins in \eqref{interval}. Theorems \texttt{whole\_range}, \texttt{certified\_gain} and \texttt{certified\_strict} give the finite visits and Theorem~\ref{halfth}(a).
+\item \texttt{common\_window} proves \eqref{localhalf}. The section on exceptional ranks culminates in \texttt{certified\_half}, the full statement \eqref{halfclaim} with the common interval chosen before the base.
+\end{itemize}
+
+The proofs require no external prime tables or conjectural inputs. The axiom audit allows only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The open declaration is used for its type alone.
+
+Theorems~\ref{limit}, \ref{lin}, \ref{primal} and \ref{diagonal} are mathematical proofs in this paper. Their auxiliary numerical tables are reproducible outside Lean.
+
+\pg{Reproduction and sources}\label{refs}
+Build the cited checkout with Lean 4.33.1. Then run \texttt{lean/check-lean.sh} with the path to that checkout, preserving the sibling directories in the research tree. The parent script \texttt{check-research.py} performs the combined build. The two scripts check $129$ selected declarations locally and $457$ research modules in the joint import, respectively.
+
+Use \texttt{tests/check-all.sh} with Python 3.10 or later and assertions enabled for the integer checks, including the complete floor-sum and common-endpoint tables and selected prime-modulus rows. Run \texttt{tests/check-prime.sh} with a C++17 compiler to reproduce all prime-modulus records. The generating programs use no network input. The display plots are derived from the tables by \texttt{paper/chart.py} using ReportLab.
+
+\begin{enumerate}[label={[\arabic*]},leftmargin=2em,itemsep=10pt]
+\item \href{https://www.erdosproblems.com/251}{Erd\H os Problem 251} and
+\href{https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/251.lean\#L34}{Formal Conjectures, statement 251}, revision beginning \texttt{9097e2f90e66}. The conventional series has initial weight one half. The formal series has initial weight one.
+
+\item \href{https://github.com/signozian/open-math-agents/tree/e827fe74f297cefbffd0bb02848ffb209f8514b0/research/erdos251/positive-collisions}{Positive collisions for the binary prime series}. The long block, its prime proofs, the rank limits and the original two numerical inequalities are in \texttt{LongRun}, \texttt{RankBracket}, \texttt{EndpointCeiling} and \texttt{ClosedBound}. The present proof preserves both unit margins.
+
+\item \href{https://github.com/signozian/open-math-agents/tree/4d934fdb406a790a463c3df476217feffc0fdf91/research/erdos251/local-shifts}{Local shifts of the binary prime series}. Sections 7--8 give the elementary upper sieve used for the pair estimates. In the two-site calculation a coincident residue at an odd prime changes the factor $1-2/\ell$ to $1-1/\ell$, with ratio $1+1/(\ell-2)$.
+\end{enumerate}
+
+\divider
+\textbf{The outstanding estimate.}
+It remains to prove a strict loss at arbitrarily late scales on the original unedited primes. Neither a finite range nor a model distribution of the phases can substitute for that statement.
+\end{document}
