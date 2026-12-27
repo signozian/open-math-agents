@@ -1,0 +1,834 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=28mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}\usepackage{needspace}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath,microtype,booktabs,array,xcolor,enumitem,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{14273B}
+\definecolor{accent}{HTML}{006862}
+\definecolor{graytext}{HTML}{516478}
+\definecolor{pale}{HTML}{EFF7F5}
+\hypersetup{linkcolor=accent,urlcolor=accent,citecolor=accent,pdftitle={Positive collisions for the prime series},pdfauthor={signozian}}
+\newcommand{\EE}{\mathbb E}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{graytext}ERD\H OS 251 \quad / \quad NUMBER THEORY}
+\fancyhead[R]{\small\sffamily\color{graytext}RESEARCH NOTE \quad 27 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{graytext}signozian \quad\textbar\quad Positive collisions for the prime series}
+\fancyfoot[R]{\small\sffamily\color{graytext}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\Large}{\thesection}{.65em}{}
+\titleformat{\subsection}{\color{accent}\sffamily\bfseries\large}{\thesubsection}{.7em}{}
+\titlespacing{\section}{0pt}{11pt}{6pt}
+\titlespacing{\subsection}{0pt}{9pt}{5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 1pt}
+\setlist{nosep,leftmargin=1.6em}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\A}{\mathcal A}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\clubpenalty=10000
+\widowpenalty=10000
+\newtcolorbox{claimbox}{colback=pale,colframe=accent,boxrule=0pt,leftrule=2pt,arc=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,before skip=6pt,after skip=6pt}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\para}[1]{\par\textbf{#1}\quad}
+\renewcommand{\arraystretch}{1.22}
+\linespread{1.23}\raggedbottom
+\emergencystretch=1.4em
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\pg}[1]{\clearpage\section{#1}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\Proof}{\textbf{Proof.}\enspace}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\End}{\hfill$\square$}
+\begin{document}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\tet}{t_*}
+\newcommand{\cc}{c_*}
+\newcommand{\bits}{\log_2}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\epsi}{\epsilon}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cir}[1]{\left\|#1\right\|}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\maj}{\mathfrak M}
+\newcommand{\divider}{\par{\color{accent}\rule{\linewidth}{.5pt}}\par}
+\newcommand{\remd}[2]{\left[#1\right]_{#2}}
+\newcommand{\om}{\mathcal E}
+\newcommand{\cf}{\mathcal F}
+\newcommand{\dx}{\delta}
+\newcommand{\anglew}{\mathcal D}
+\newcommand{\textfile}[1]{{\small\ttfamily #1}}
+{\color{ink}\sffamily\bfseries\fontsize{23}{27}\selectfont
+Positive collisions for the\\binary prime series\par}
+\smallskip
+{\sffamily\color{graytext}signozian \enspace / \enspace Research on Erd\H os Problem 251\par}
+\medskip
+
+Write $p_0=2,p_1=3,\ldots$ for the consecutive primes. Put
+\[
+                      S=\sum_{i\ge0}\frac{p_i}{2^{i+1}}.
+\]
+Two short lists of consecutive primes give an integer test for irrationality. Success at arbitrarily large ranks would suffice. The test requires no proposed denominator, approximation to $S$ or enumeration of earlier primes.
+
+\begin{claimbox}
+\textbf{A finite theorem in Lean.}
+If $S=u/(2^e d)$ with $u\in\ZZ$, $e\ge0$ integral and $d$ a positive integer, then
+\[
+                 e>16\cdot10^{15}\quad\text{or}\quad d>2^{1120}.
+\]
+In particular, the reduced denominator of either $S$ or $2S$, if rational, exceeds $2^{1120}$. The proof checks the primality and spacing of the numerical inputs in the kernel.
+\end{claimbox}
+
+\includegraphics[width=\linewidth]{gap.pdf}
+
+The same question admits a positive test at exactly zero modulo one, using two finite sets of deletions. The largest possible exponential rate of its solution count is achieved along a subsequence if $S$ is irrational.
+
+\divider
+\textbf{Erd\H os Problem 251 remains open.}
+Two explicit occurrences and a denominator bound leave the unbounded occurrence problem unresolved.
+
+\pg{One test on two short lists}\label{short}
+Prime ranks start at zero. Put $A_i=\sum_{j\ge0}p_{i+j}2^{-j-1}$. Use the Horner numerator
+\[
+ W(i,k)=\sum_{0\le j<k}2^{k-1-j}p_{i+j},\qquad P_k=W(0,k).
+\]
+Thus $A_i=2^i S-P_i$ and $2^k A_i=W(i,k)+A_{i+k}$. For integers $a$ and $Q>0$, $\remd aQ$ is the unique residue in $[0,Q)$. Write $\|x\|$ for the distance from $x$ to the nearest integer.
+
+At rank $n\ge1$ use
+\[
+ w=4(\floor{\bits n}+1),\qquad Q=2^w .
+\]
+Take distinct ordered ranks $i,j$ satisfying
+\begin{equation}\label{pairat}
+      \max(i,j)=n,\qquad 2\min(i,j)\ge n .
+\end{equation}
+Calculate
+\[
+                    D=\remd{W(i,w)-W(j,w)}Q .
+\]
+An ordered pair passes if
+\begin{equation}\label{positive}
+                 Q\le 2nD\le 9Q .
+\end{equation}
+The test uses only integer arithmetic. Distinct occurrences of the same numerical value count with their own ranks.
+
+\begin{theorem}\label{first}
+The following statements are equivalent.
+\begin{enumerate}[label=(\roman*)]
+\item $S$ is irrational.
+\item There are arbitrarily large $n$ with a passing pair.
+\end{enumerate}
+If $n\ge20000$ gives a passing pair and $S$ is rational of reduced denominator $d$, then $n\le5d$.
+\end{theorem}
+
+The equivalence, including the normalization of the pinned statement at $2S$ in \hyperref[references]{[1]}, is \texttt{Collision251.short\_test}. It has no input about the distribution of short prime gaps. The finite restriction on $d$ is \texttt{late\_hit\_bound} in the same namespace.
+
+\pg{The unedited comparison}\label{shortproof}
+Write
+\[
+              \delta(i,j,z)=(2^i-2^j)S-z,\qquad z\in\ZZ .
+\]
+For $k=z-P_i+P_j$, we have
+\begin{align}
+ Q\delta(i,j,z)&=W(i,w)-W(j,w)-Qk \notag\\[-2pt]
+               &\quad + A_{i+w}-A_{j+w}.                      \label{identity}
+\end{align}
+As $z$ ranges over the integers, so does $k$. The earlier quadratic bound, proved in \texttt{Zero251.tail\_height}, gives
+\[
+            0\le A_u\le100(u+2)^2.
+\]
+In particular, since $w\le4n$ and $Q\ge n^4$, for $n\ge20000$ we have
+\begin{equation}\label{error}
+        4n|A_{i+w}-A_{j+w}|\le19600n^3\le Q.
+\end{equation}
+This uses only $i,j\le n$. Each of the nonnegative tails is at most $100(7n)^2$.
+
+\Proof Suppose \eqref{positive} holds. Choose $z$ so that the integer part on the right in \eqref{identity} equals $D$. Then
+\[
+              \tfrac14\le n\delta(i,j,z)\le \tfrac{19}4\le5.
+\]
+If $S$ has denominator $d$, every strictly positive such difference is at least $1/d$. This proves the bound and excludes unbounded occurrences for each rational $S$.
+
+Conversely, a pair as in \eqref{pairat} with
+\begin{equation}\label{narrow}
+                   1\le n\delta(i,j,z)\le4
+\end{equation}
+produces \eqref{positive}. Indeed the integer divided by $Q$ in \eqref{identity}, after scaling by $n$, lies between $3/4$ and $17/4$. The integer is already the least nonnegative residue. The construction of such pairs for every irrational input occupies the next page.
+
+\pg{Moving a gap to the desired size}
+For an irrational real $x$ all $\{2^i x\}$ are distinct. The braces denote the fractional part. Take any large $m$ and divide $[0,1)$ into $m$ half-open equal intervals. Two of the $m+1$ points at ranks $m,\ldots,2m$ fall in the same interval. Order them so that
+\[
+ \delta=(2^i-2^j)x-z\in(0,1/m)
+\]
+for some integer $z$. Put $n_0=\max(i,j)$. Then $n_0\delta<2$.
+
+Advance both ranks by the least $t\ge0$ with
+\[
+                       (n_0+t)2^t\delta\ge1.
+\]
+Such a $t$ exists by strict positivity. At $t=0$ the value is less than two. Otherwise the preceding value is below one and the ratio is $2(n_0+t)/(n_0+t-1)\le4$. Thus at $n=n_0+t$ we have
+\[
+    1\le n\big((2^{i+t}-2^{j+t})x-2^t z\big)\le4 .
+\]
+The ranks still satisfy \eqref{pairat}. Setting $x=S$ proves \eqref{narrow} at $n\ge m$ and finishes Theorem~\ref{first}. \End
+
+\begin{claimbox}
+A very small initial gap may require a very long advance. No estimate of that time is necessary for unbounded occurrence. The proof uses a strictly positive difference at the starting ranks. Equal phases would remain equal throughout.
+\end{claimbox}
+
+\para{One finite consequence.}
+Fix $m\ge20000$. If no success occurs at any $n\ge m$, the initial $m+1$ phases from $m$ through $2m$ cannot be distinct. The same argument with this one fixed $m$ proves it. A repetition produces a denominator dividing $2^j(2^{i-j}-1)$ for some $m\le j<i\le2m$. This conclusion assumes absence on the whole infinite interval.
+
+We next give two explicit occurrences. One uses \eqref{positive}. The other leads directly to an identity in three additional primes.
+\pg{Two pairs of consecutive prime blocks}\label{examples}
+Each row specifies the two starting primes $p_i,p_j$. Every sample initially uses $256$ consecutive primes starting at each of those values. A later extension of the first block gives the stronger denominator result.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Test & $p_i$ & $p_j$\\
+\midrule
+First & $1000000029292284271$ & $1000000029978558881$\\
+Second & $1000000045694617081$ & $1000000045724493337$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\includegraphics[width=\linewidth]{run.pdf}
+
+For each row $i<j$ and $n=j$. The elementary rank bracket in Section~\ref{ranks} holds for all four starting indices. It permits just three possible lengths for \eqref{positive}, namely $216,220,224$. The first pair passes the test throughout this entire bracket. For example, at $w=220$ we get
+\[
+ D=84949431347678810582309802855340344071887274791634.
+\]
+Using the full $256$ labels at each end yields a direct enclosure
+\begin{equation}\label{two-values}
+\begin{aligned}
+ 5.04151\cdot10^{-17}&<\{(2^i-2^j)S\}<5.04153\cdot10^{-17} &&\text{(first)},\\
+ 1.36767\cdot10^{-14}&<\{(2^i-2^j)S\}<1.36769\cdot10^{-14} &&\text{(second)} .
+\end{aligned}
+\end{equation}
+Indeed reduce the two $256$-letter numerators by subtraction modulo $2^{256}$. Add and subtract $100(10^{18}+46\cdot10^9+2)^2$ before dividing by $2^{256}$. Each resulting interval is interior to $(0,1)$. The last displayed decimals are rounded outwards.
+
+\pg{Ranks without a prime-counting table}\label{ranks}
+Suppose $10^{18}\le p_i\le 10^{18}+46\cdot10^9$. Then
+\begin{equation}\label{range}
+                16\cdot10^{15}\le i\le41125901746842624 .
+\end{equation}
+The lower bound is the consequence of the elementary Chebyshev inequality in \texttt{LocalShift251.lower\_rank} from \hyperref[references]{[2]}. At $x=10^{18}$ use
+\[
+           \pi(x)\log x\ge x\log 2-\log(x+1)
+\]
+and $x+1\le2^{60}$, together with $\pi(p_i)=i+1$.
+
+For any positive integer $v$, separate the primes up to $2^{50}$ and bound the others by their logarithms. The elementary inequality $\vartheta(v)\le v\log4$ yields
+\[
+           50\pi(v)\le 50\cdot2^{50}+2v.
+\]
+Apply this with $v=p_i$. The hypotheses for \eqref{pairat} and even $63j\le64i$ follow from $j-i\le p_j-p_i$ and the width of the entire input interval. In particular the formal check never has to count every prime below $10^{18}$.
+
+\para{Optional exact ranks.}
+The four zero-based ranks in increasing order are
+\[
+\begin{array}{rr}
+24739954994494600,&24739955011050185,\\
+24739955390238439,&24739955390959883.
+\end{array}
+\]
+Here we add the counts strictly between $10^{18}$ and each label, obtained by a separate segmented sieve, to $\pi(10^{18})=24739954287740860$ from \hyperref[references]{[3]}. The two differences, $16555585$ and $721444$, do not require the external constant.
+
+The shorter numerical checker in Section~\ref{factorial} also obtains a stronger lower bracket from factorials alone. The weaker \eqref{range} is sufficient for every closed Lean theorem in this study.
+
+\pg{A right endpoint for all small denominators}\label{dual}
+\begin{theorem}\label{bound}
+Write $S=u/(2^e d)$ with $e\in\NN$, $u\in\ZZ$, $d\in\NN$ and $d>0$. Then
+\[
+           16\cdot10^{15}<e\qquad\text{or}\qquad 2^{1120}<d .
+\]
+Consequently each of $S$ and $2S$, if rational, has reduced denominator exceeding $2^{1120}$.
+\end{theorem}
+\Proof For $i\ge e$, $dA_i=d(2^i S-P_i)$ is an integer. Thus any positive integer $B$ admitting $a,c\in\NN$ with
+\begin{equation}\label{sep}
+                      0<c-aA_i<1/B
+\end{equation}
+satisfies $d>B$. Multiplying the middle difference by $d$ gives a strictly positive integer. This argument uses no assumption that $d$ is odd or that the initial representation is reduced.
+
+Take the first index in Section~\ref{examples} and use the entire extended run. Write
+\[
+   k=2304,\quad W=W(i,k),\quad Q=2^k,\quad H=2^{63},\quad B=2^{1120}.
+\]
+We will prove $0\le A_{i+k}\le H$. Our two finite comparisons are
+\begin{equation}\label{dualint}
+           a(W+H)<Qc,\qquad BQc<Q+B a W .
+\end{equation}
+Since $QA_i=W+A_{i+k}$, they imply \eqref{sep}. Both comparisons are checked by ordinary integer reduction in \texttt{ClosedBound.lean}. The rank bound \eqref{range} now gives the alternative. For the last statement use $e=0$ if starting from a reduced fraction for $S$, and $e=1$ if starting from one for $2S$. \End
+
+\para{Size of the exclusion.}
+The right endpoint $2^{1120}$ is approximately $1.42428\cdot10^{337}$. The certificate constrains the odd part separately whenever all powers of two have already been absorbed by the chosen rank.
+
+\pg{How to reconstruct the certificate}\label{recon}
+First consider $j=i+2304$. We have $j+64\le42\cdot10^{15}$. For every $t\le42\cdot10^{15}$ we have $p_t<2^{62}$, since $p_t\ge2^{62}$ would imply
+\[
+                       2^{62}\le62(t+2)+1
+\]
+by \texttt{Remote251.rank\_bound}. Hence
+\[
+  2^{64}A_j=W(j,64)+A_{j+64}
+            \le (2^{64}-1)2^{62}+100(42\cdot10^{15}+2)^2
+            \le 2^{64}H .
+\]
+This proves the needed estimate for the true continuation without specifying any prime following the extended word.
+
+\para{An exact recipe for $a,c$.}
+Form $W$ by starting at zero and applying $v\mapsto2v+p$ on the consecutive primes from $1000000029292284271$ through $1000000029292378643$, inclusive. Start with
+\[
+             (u,v)=(W,Q),\qquad (r,s,c,a)=(0,1,1,0).
+\]
+While $v>0$ take $h=\floor{u/v}$ and make the simultaneous assignments
+\[
+     (u,v)\gets(v,u-hv),\qquad
+     (r,s,c,a)\gets(c,a,hc+r,ha+s).
+\]
+Stop at the first pair $c,a$ satisfying \eqref{dualint}. These are the usual continued fraction convergents to $W/Q$. The selected $a$ has $1118$ binary digits. Its full decimal expansion and that of $c$ are in \texttt{ClosedBound.lean}, and \texttt{tests/dual.py} reconstructs them.
+
+\begin{claimbox}
+The search method does not enter the proof of the inequality. Only the final integers, the two strict comparisons and the verified prime interval are used. For an arbitrary longer input no assertion is made that the search will keep finding larger bounds.
+\end{claimbox}
+\pg{The verification of consecutive primes}\label{lucas}
+Across the four samples and the extension the proof checks $3072$ consecutive labels in four separate runs. The first four short samples account for $41104$ intervening composite integers. The extension uses another $81752$, including the boundary with the first sample. There are $122856$ proper divisor checks in total.
+
+\para{Positive certificates.}
+The $13341$ distinct supplied Lucas certificates cover the labels, the additional primes used below and their recursive dependencies, apart from $2$. Each uses a complete factorization of $p-1$ into previously certified primes and a base $a$ with
+\[
+      a^{p-1}\equiv1\pmod p,\qquad
+      a^{(p-1)/q}\not\equiv1\pmod p\quad(q\mid p-1,\ q\text{ prime}).
+\]
+These tests imply primality by the Lucas criterion. For $k<2^t$ compute a modular power recursively, reducing
+\[
+         b(t+1,k)=b(t,\floor{k/2})^2a^{k\bmod2}\pmod p
+\]
+at each step, with $b(0,0)=1$. The proof in \texttt{PrimeTrees.lean} relates this computation to exponentiation in $\ZZ/p\ZZ$. The inputs satisfy $p<2^{64}$, so depth $64$ suffices.
+
+\para{Negative certificates.}
+For each integer $v$ strictly between adjacent proposed primes the checker verifies $1<r<v$ and $v\bmod r=0$ for a supplied divisor $r$. Induction then shows that the lists beginning at the rank of each first label are exactly the consecutive primes. The $2304$-letter numerator is assembled using
+\[
+           W(i,k+l)=2^l W(i,k)+W(i+k,l).
+\]
+All eight joins also check the intervening composite integers.
+
+The separate Python checker factors no input at verification time. For the four short runs it independently excludes composites by small divisors or Fermat witnesses. It also verifies the recorded Lucas trees using modular powers and greatest common divisors.
+
+\pg{A stronger elementary rank estimate}\label{factorial}
+For the optional computations we use $X=10^{18}$ and $v=X-10$, a multiple of $30$. Consider the quotient
+\[
+              C=\frac{v!\,(v/30)!}{(v/2)!\,(v/3)!\,(v/5)!}.
+\]
+For $t=\floor{v/q^j}$ the contribution of $q^j$ to the exponent of a prime $q$ in $C$ is
+\[
+              t-\floor{t/2}-\floor{t/3}-\floor{t/5}+\floor{t/30}.
+\]
+It is $30$-periodic in $t$ and in $\{0,1\}$ by a finite check. Each prime contributes at most $\log v$ to $\log C$. Bounding $\log(k!)$ by the integral of $\log t$ from $1$ to $k$, with an upper error of $\log k$, gives
+\begin{align*}
+       \pi(v)\log v&\ge \log C\\
+       &\ge v\left(\frac{\log2}2+\frac{\log3}3+
+                     \frac{\log5}5-\frac{\log30}{30}\right)
+                    -1-3\log v .
+\end{align*}
+The right side is greater than $22\cdot10^{15}\log X$. For reproducibility the checker uses, at $y\ge1$ and $z=(y-1)/(y+1)$,
+\[
+    0\le\log y-2\sum_{j=0}^{100}\frac{z^{2j+1}}{2j+1}
+                       \le\frac{2z^{203}}{203(1-z^2)} .
+\]
+This proves $i>22\cdot10^{15}$ at all four starting labels. On paper the same lower endpoint therefore works in Theorem~\ref{bound}. We keep \eqref{range} in the closed Lean statement.
+
+\para{Why both bounds appear.}
+For all four blocks the larger lower bound puts $np_n$ between $2^{114}$ and $2^{115}$ and hence fixes a single length in Section~\ref{three}. The Lean proof covers both lengths allowed by the original wider rank bracket.
+\pg{An exact comparison of finite deletions}\label{defects}
+Let $E$ be any finite set of ranks, $e=|E|$, and $S_E$ the value obtained by deleting those ranks and closing up the sequence. Given any $N$ with $E\subset[0,N)$, denote the Horner numerator of the $N-e$ retained primes by $P_N(E)$. The unmodified continuation gives
+\[
+ S_E=2^{-(N-e)}(P_N(E)+A_N).
+\]
+Define the defect of $E$ by
+\begin{equation}\label{defeq}
+            \anglew(E)=2^eS-S_E
+                   =\frac{P_N-P_N(E)}{2^{N-e}}.
+\end{equation}
+The second expression is dyadic and independent of $N$ once $N$ contains the mask. A collision of two masks means
+\begin{equation}\label{match}
+               \anglew(E)-\anglew(F)\in\ZZ .
+\end{equation}
+In particular, for $f=|F|$ the actual values then satisfy
+\begin{equation}\label{link}
+           S_E-S_F=(2^e-2^f)S-z,\qquad z\in\ZZ .
+\end{equation}
+
+\para{One more retained prime.}
+Use endpoint lengths $e+b$ and $f+b-1$ for the masks. Thus the retained counts are $b,b-1$, respectively. Write $U,V$ for the two retained numerators. Multiplication by $2^b$ and reduction modulo $2^b$ show that \eqref{match} is exactly
+\begin{equation}\label{two-word}
+ W(e,b)-2W(f,b-1)\equiv U-2V\pmod {2^b}.
+\end{equation}
+The full prefixes preceding $e$ and $f$ in the unedited numerators cancel modulo $2^b$. This is \texttt{Collision251.full\_mod}.
+
+\para{Positive separation.}
+When $e\ne f$, any family of such collisions with $0<S_E-S_F\to0$ would prove irrationality by \eqref{link}. On the rational branch every positive difference in \eqref{link} is at least the reciprocal of the reduced denominator. We next prescribe $U,V$ so that a successful comparison always has the required sign at late ranks.
+
+\pg{Two retained primes versus one}\label{three}
+For sufficiently large $n$ put
+\[
+ b=\floor{\bits(np_n)}-9,\qquad Q=2^b,\qquad r=b-2 .
+\]
+Consider distinct ordered $e,f$ with $\max(e,f)=n$ and $|e-f|\le n/64$. Calculate the odd integer
+\begin{equation}\label{residue}
+             D=\remd{W(e,b)-2W(f,b-1)}Q .
+\end{equation}
+
+\begin{theorem}\label{testtwo}
+The following statements are equivalent.
+\begin{enumerate}[label=(\roman*)]
+\item $S$ is irrational.
+\item At arbitrarily large $n$, a pair has
+\begin{equation}\label{good}
+                      1.2p_n\le D\le2.1p_n .
+\end{equation}
+\item At arbitrarily large $n$ a pair passes \eqref{good} and also
+\begin{equation}\label{triple}
+                       D=2x+y-2z
+\end{equation}
+for primes $x,y,z$ whose ratios to $p_n$ belong to $(.79,.81)$, $(.91,.93)$ and $(.18,.70)$, respectively.
+\end{enumerate}
+Every sufficiently late success in (ii) gives $\asymp n^2/\log n$ such triples. Each triple yields an exact collision.
+\end{theorem}
+
+Indeed retain the first $r$ primes literally in both masks. In the remainder of the two prefixes of lengths $e+b$ and $f+b-1$, retain just $x,y$ and just $z$, respectively. Their ranks are available by the prime number theorem and the strict margins above. Then $U=4P_r+2x+y$ and $V=2P_r+z$, so \eqref{triple} implies \eqref{two-word}. All primes beyond the indicated cutoffs are retained.
+
+For fixed $n,e,f$, counting triples with both restrictions gives zero or order $n^2/\log n$. This count has only three free labels even though the numbers of deletions themselves tend to infinity.
+
+\pg{The unequal lengths and the sign}\label{correction}
+The analogue of \eqref{identity} now contains the correction
+\[
+                     C=2A_{f+b-1}-A_{e+b}.
+\]
+For a suitable integer $z_0$ we have the exact equation
+\begin{equation}\label{corr}
+                 D=Q\delta(e,f,z_0)+C.
+\end{equation}
+Conversely, for any integer $z_0$ the right side is an integer congruent to $D$ modulo $Q$. We use $z_0$ for the phase integer here, reserving $z$ for the third prime.
+
+The prime number theorem gives $p_i\sim i\log i$ and $A_i\sim i\log i$. For the latter split the sum at $\ceil{4\bits i}$. The initial labels are asymptotic to $p_i$ uniformly. The remaining contribution is negligible by the quadratic estimate in Section~\ref{shortproof}. Since $b=O(\log n)$ and $63n/64\le e,f\le n$, uniformly
+\[
+          \frac{C}{p_n}=\frac{2f-e}{n}+o(1)
+                    \in[.96,1.03]\quad\text{eventually}.
+\]
+This also holds if neither $e$ nor $f$ equals $n$.
+
+\para{From a hit to a true difference.}
+The scale satisfies
+\begin{equation}\label{scale}
+                 512 Q\le np_n<1024 Q .
+\end{equation}
+A hit in \eqref{good} now forces $0<\delta(e,f,z_0)\le1200/n$. For a represented triple the exact value difference is $(D-C)/Q$ by the original continuations, so the sign holds in \eqref{link} itself.
+
+\para{From irrationality to a hit.}
+Start the pigeonhole argument at the $m+1$ indices from $100m$ to $101m$. The first positive difference $\delta$ has $n_0\delta\le101$. Advance both ranks by the least $t$ with $(n_0+t)2^t\delta\ge256$. At $n=n_0+t$ the product is at most $520$, since the last ratio is at most $2.02$. The ranks still meet the separation restriction. By \eqref{scale},
+\[
+         1/4\le Q2^t\delta/p_n\le520/512 .
+\]
+Adding the correction puts the resulting integer in $[1.2p_n,2.1p_n]$ and hence in $[0,Q)$ for large $n$. This proves (i)$\Leftrightarrow$(ii).
+
+\pg{Supplying the three primes}\label{circle}
+We include the analytic argument for the implication (ii)$\Rightarrow$(iii). It also proves the wider interval needed later. Use $X=p_n$ and assume $D$ odd. In units of $X$, use the following open boxes and closed target intervals.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$x/X$ & $y/X$ & $z/X$ & $D/X$\\
+\midrule
+$(.79,.81)$ & $(.91,.93)$ & $(.18,.70)$ & $[1.2,2.1]$ \\
+$(.79,.81)$ & $(.91,.93)$ & $(.08,.74)$ & $[1.1,2.3]$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+In the first row $(2x+y-D)/(2X)$ lies between $.195$ and $.675$. In the second it lies between $.095$ and $.725$. Thus throughout the $x,y$ rectangle the required $z$ is interior by a fixed margin.
+
+Write $e(t)=\exp(2\pi\mathrm i t)$ in this calculation. For a physical interval $I$ let $F_I(t)=\sum_{p\in I}(\log p)e(tp)$, over primes. The logarithmically weighted count equals
+\[
+  \int_0^1 F_{I_x}(2t)\,F_{I_y}(t)\,F_{I_z}(-2t)\,e(-Dt)\,\dd t .
+\]
+Fix a sufficiently large constant $B$ and put $L=(\log X)^B$. Use arcs $|t-a/q|\le L/X$ with $q\le L$ and $(a,q)=1$ on the circle. They are disjoint for large $X$.
+
+Outside the arcs, the classical minor arc estimate in \hyperref[references]{[4]}, Proposition 18, gives $F_{I_y}(t)\ll X(\log X)^{-4}$ for $B$ sufficiently large. Apply the contrapositive form there with $\delta=(\log X)^{-4}$. A larger sum would give $q\ll(\log X)^{O(1)}$ with $\|qt\|\ll X^{-1}(\log X)^{O(1)}$, putting $t$ on one of the arcs after increasing $B$. Higher prime powers contribute $O(X^{1/2}\log^2 X)$. Parseval bounds the product of the other two $L^2$ norms by $O(X\log X)$. The contribution outside the arcs is therefore $o(X^2)$, uniformly in $D$.
+\pg{No exceptional odd targets}\label{localfactors}
+On an arc $t=a/q+\beta$, set $q_s=q/(q,s)$. The major arc estimate in \hyperref[references]{[4]}, Proposition 24, gives for $s=1,2,-2$,
+\[
+ F_I(st)=\frac{\mu(q_s)}{\varphi(q_s)}\int_I e(s\beta u)\,\dd u
+                            +O_A(X(\log X)^{-A}).
+\]
+Here one first chooses $B$ and then uses that estimate with extra logarithmic saving to absorb $q+2Xq|\beta|$. The total arc length is $O(L^3/X)$, so the cumulative error is $o(X^2)$ for large enough $A$.
+
+The series factor after extending the major arcs is
+\[
+ \sum_{q\ge1} c_q(D)\frac{\mu(q)}{\varphi(q)}
+                 \left(\frac{\mu(q_2)}{\varphi(q_2)}\right)^2
+        =2\prod_{\ell>2\ {\rm prime}}
+              \left(1-\frac{c_\ell(D)}{(\ell-1)^3}\right),
+\]
+where $c_q(D)$ is the sum of $e(aD/q)$ over reduced $a\bmod q$. The factor $2$ follows from $D$ odd. For odd primes, $c_\ell(D)$ equals $\ell-1$ or $-1$ according as $\ell$ divides $D$ or not. Absolute convergence is uniform by comparison with the product of $1+(\ell-1)^{-2}$. The lower product using $1-(\ell-1)^{-2}$ is strictly positive. In particular extending from $q\le L$ costs $o(1)$ in the series, uniformly.
+
+Each real integral factor is $O(\min(X,1/|\beta|))$. Extending from $|\beta|\le L/X$ to the line costs $O(X^2/L^2)$ after summing. Fourier inversion gives the value
+\[
+       \frac12\int_{I_x}\int_{I_y}
+                \one_{I_z}\!\left(\frac{2x+y-D}{2}\right)\,\dd y\,\dd x
+              =\frac{|I_x||I_y|}{2}.
+\]
+This proves a weighted count of order $X^2$ in either row. All prime variables are comparable with $X$. Removing the three log weights gives $\asymp X^2/(\log X)^3\asymp n^2/\log n$, as claimed. \End
+
+\pg{The second finite occurrence}\label{triplehit}
+In the second pair of Section~\ref{examples}, $e=i$ and $f=j$ give $b=105$ by Section~\ref{factorial}. The actual residue is
+\[
+  D=1554795787248469027
+\]
+and satisfies the identity
+\begin{align*}
+   D&= 2\cdot800000000000000119\\
+    &\quad+920000000000000467\\
+    &\quad-2\cdot482602106375765839 .
+\end{align*}
+These three primes lie in the required locations. The finite calculation verifies them with the same Lucas procedure that verifies the original lists. There are more than $b-2$ certified primes below the smallest of the three. Their labels also precede the two late input windows. Thus the retained masks described in Section~\ref{three} are legitimate. Their true separation is the second positive displacement in \eqref{two-values}, by \eqref{corr}. Indeed both terminal tails are at most $2^{63}$ by the same calculation as in Section~\ref{recon}. Thus $|(D-C)/Q|<1/2$, so the small positive representative is the true difference.
+
+\para{The other possible length.}
+Using only \eqref{range}, the length might instead be $104$. The formal check handles that case by the separate equality
+\begin{align*}
+ 1277397916501421963
+   &= 2\cdot800000000000000119\\
+   &\quad+920000000000000119\\
+   &\quad-2\cdot621301041749289197 .
+\end{align*}
+The first pair also admits a three-prime identity at a different chosen length, $113$, with residue $1523541322156558775$. This is an extra calculation outside the prescribed scale of Theorem~\ref{testtwo}.
+
+\para{Formal scope.}
+The closed statement \texttt{outer\_occurrence} supplies the second example of (iii) including the prime locations. In the general equivalence \texttt{three\_primes\_iff} the limiting correction estimate and the existence of triples are explicit hypotheses. Sections~\ref{correction}--\ref{localfactors} supply their mathematical proofs. The first equivalence, \texttt{short\_test}, has neither hypothesis.
+
+\pg{Many partners for the same reference}\label{star}
+Let $H(n)$ be nondecreasing with $1\le H(n)\le n$, $H(n)\to\infty$ and $H(n+1)/H(n)\to1$. Take
+\[
+       b=\floor{\bits(H(n)p_n)}-9,\qquad Q=2^b .
+\]
+This time use distinct ordered pairs $e,f$ both in $[n-\floor{n/64},n]$ with no requirement that either equals $n$. Form the same $D$ as in \eqref{residue}. Test
+\begin{equation}\label{batch}
+                         1.1p_n\le D\le2.3p_n .
+\end{equation}
+
+\begin{theorem}\label{partners}
+For rational $S$ the test \eqref{batch} eventually has no successes. For irrational $S$, arbitrarily large $n$ admit one fixed rank in one fixed slot of the ordered pair and at least $n/(20H(n))$ different partners in the other slot. Each such pair gives $\asymp n^2/\log n$ genuine triples in the second row of Section~\ref{circle}.
+\end{theorem}
+
+\Proof The rational exclusion follows from \eqref{corr}, since the correction is still between $.96p_n$ and $1.03p_n$ for all large $n$. Each positive difference is $O(1/H(n))$.
+
+\para{Preventing exceptionally long delays.}
+For every irrational $x$ there are arbitrarily large $N$ for which all distinct phases $\{2^j x\}$, $N\le j\le2N$, have circular distances greater than $2^{-5N}$. Otherwise at each large $N$ we could choose
+\[
+          \left|x-\frac{u_N}{2^i-2^j}\right|\le2^{-5N},
+                    \qquad N\le j<i\le2N .
+\]
+The denominators at $N,N+1$ have product below $2^{4N+2}$. Distinct rationals with these denominators are farther apart than the sum of their errors. Thus all sufficiently late approximants coincide and $x$ is rational. This proves the asserted supply of $N$.
+
+\pg{Advancing an entire group}\label{advance}
+Choose such an $N$ for $x=S$, put $L=\floor{N/100}$ and $n_0=N+L$. Divide the unit interval into $\ceil{H(n_0)/128}$ equal half-open bins. Some bin contains $K$ phases among the ranks $N,\ldots,n_0$ with
+\[
+ K\ge\frac{L+1}{\ceil{H(n_0)/128}}\ge\frac{1.24N}{H(n_0)}
+\]
+for large $N$. Here $128/100>1.24$, and $H(n_0)\le1.01N$, so there are at least two points. Their diameter $D_0$ in the real interval satisfies
+\[
+                   2^{-5N}<D_0\le128/H(n_0).
+\]
+Let $Q(n)$ denote the scale in Section~\ref{star}. Choose the first $t\ge0$ for which
+\[
+               2^tD_0Q(n_0+t)/p_{n_0+t}\ge .30.
+\]
+At $t=0$ this is at most $1/4$. At $t=5N$ it exceeds $.30$ for large $N$, because $Q(n)/p_n>H(n)/1024$. Eventually $Q(n+1)\le2Q(n)$ by the ratio assumption and the prime number theorem. Hence the quantity at the first crossing lies in $[.30,1.20]$.
+
+Put $n=n_0+t$. The lifted diameter $2^t D_0$ is $o(1)$. One of the two extreme points has at least $K/2$ of the points at distance at least half the diameter, by dividing at the midpoint. Use this endpoint as the reference, ordering every pair in the same direction by the larger lifted value first. The resulting positive differences $\delta$ satisfy
+\[
+                       .15\le Q(n)\delta/p_n\le1.20.
+\]
+After adding the correction, the integer in \eqref{corr} lies in $[1.11p_n,2.23p_n]$ and is the least residue. The advanced ranks lie in the requested band and $n\le7N$. Thus $K/2\ge n/(20H(n))$. The second row of the three-prime calculation completes the proof. \End
+\pg{Counting all collisions in two windows}\label{bulk}
+An exact test on larger masks also gives an exponential counting law. Now put $r=2\floor{\bits n}$ and $L=2r$. Sum over distinct $e,f\in[\ceil{n/2},n]$ with $\max(e,f)=n$. For each such ordered pair require
+\begin{align*}
+ &|E|=e,\quad r\in E,\quad E\subset[r,r+2e),\\
+ &|F|=f,\quad F\subset[r+L,r+e+f-1).
+\end{align*}
+All rank intervals here and below are intersected with $\NN$. There are no deletions outside the displayed sets.
+
+\includegraphics[width=\linewidth]{mask.pdf}
+
+Let $C_n$ count the resulting pairs $(E,F)$ satisfying \eqref{match}. Let $U,V$ now denote just the retained numerators in the two intervals beginning at $r$ and ending at $r+2e$ and $r+e+f-1$, including the $L$ mandatory labels for $F$. They have lengths $e,e-1$. For large $n$, condition \eqref{match} is precisely
+\begin{equation}\label{bulkmod}
+  W(r,2e)-U-2W(r,e+f-1)+2V\equiv0\pmod {2^{r+e}}.
+\end{equation}
+Indeed the pre-$r$ contribution from the full numerators is $2^e(2^e-2^f)P_r$, divisible by $2^{r+e}$ once $\min(e,f)\ge r$. The retained prefix contributions cancel exactly.
+
+\begin{theorem}\label{rate}
+If $S$ is rational, then $C_n=0$ eventually. If $S$ is irrational, then
+\[
+                \limsup_{n\to\infty}\frac{\bits(1+C_n)}{n}=3.
+\]
+Along a sequence on the irrational branch, a single type $(e,f)$ has at least $2^{e-o(n)}$ partners $E$ for every admissible $F$.
+\end{theorem}
+
+\pg{The sign and the maximum possible count}\label{bulkup}
+First, deletion of rank $r$ alone gives
+\[
+ S_E-S\ge2^{-r}(A_{r+1}-A_r)\ge2^{-r}.
+\]
+The final inequality uses the integer spacing of all prime labels. For any $e$ deletions after the first $r$ labels, the $j$th surviving label from that cut cannot exceed $p_{r+e+j}$ for $j\ge0$. Applying this comparison to each mask gives
+\begin{align*}
+ S_F-S&\le2^{-r-L} A_{r+L+f}=o(2^{-r}),\\
+ S_E-S&\le2^{-r} A_{r+e}\ll(\log n)/n .
+\end{align*}
+We used $2^r\asymp n^2$ and $A_u\ll(u+1)\log(u+2)$. Thus every counted pair at late ranks has strictly positive true difference tending uniformly to zero. Equation \eqref{link} proves the rational assertion.
+
+\para{Two earlier estimates.}
+We give the precise inputs from the finite prime word study \hyperref[references]{[5]}. Let $m/N\to1/2$, $V_N=N\log N$ and let $h(t)$ be binary entropy. The largest number of ordered $m$-subsets of the first $N$ prime labels in any one numerator class modulo $2^m$ is at most $2^{N/2+o(N)}$. Here a subset is read in increasing order. This is the maximum in Theorem 1 of that study.
+
+The second input concerns the interior of the actual integer range. Write $\rho_*=.7729078\ldots$ for the unique root of $h(t)=t$ in $(1/2,1)$. For an odd target $Z$ with
+\[
+        \frac{Z}{2^m V_N}\longrightarrow y,\qquad
+                      0<y<1-\frac1{2\rho_*},
+\]
+the lower log count per input label is at least
+\begin{equation}\label{bulkfunction}
+                (1-y)h\!\left(\frac1{2(1-y)}\right)-\frac12.
+\end{equation}
+One may forbid the first $o(N)$ input labels. The justification of the precise rate and this last detail follows next.
+
+\pg{Using the interior estimate at a small height}\label{interior}
+The macroscopic range argument of \hyperref[references]{[5]}, Section 27 under the heading \emph{The macroscopic range}, uses a fixed number of initial connector primes and an interval theorem for the remaining input. We recall how its count is retained. With $A=Z/2^m$ and $\epsilon>0$ small, begin the middle segment just beyond $A+\epsilon V_N/4$. Its length is
+\[
+             (1-y-\epsilon/4+o(1))N .
+\]
+Reserve a sufficiently large fixed number $k$ of output letters for the connector. The middle retention tends to $t=1/(2(1-y-\epsilon/4))<\rho_*$. The exact interval conclusion there gives log multiplicity per middle input at least $h(t)-t$ up to an arbitrarily small loss. It prescribes the reached point when the scaled numerator is odd.
+
+The entrance interval is at $A+\epsilon V_N/4+o(V_N)$. Choose a point $v$ in it such that $M=2^k A-v$ is an odd integer. The interval length tends to infinity. The prescribed connector average $M/(2^k-1)$ differs from $A$ by
+\[
+                 -\frac{\epsilon V_N}{4(2^k-1)}+o(V_N).
+\]
+The ordered prime windows for that connector are therefore strictly inside the available interval with fixed macroscopic margins. In particular they can avoid any first $o(N)$ labels. The remaining numerator is $Z-2^{m-k}M$, odd as required. On first passing to the limit in $N$ and then decreasing the two losses, the middle count gives \eqref{bulkfunction}. Compactness gives the same lower bound with the minimum over any compact range of $y$ in the indicated interior.
+
+\para{Upper bound for Theorem~\ref{rate}.}
+For fixed $e,f,F$, \eqref{bulkmod} fixes $U$ modulo $2^e$. Apply the first input to $N=r+2e$ and $m=e$ by treating all ranks before $r$ as unavailable for $U$. Thus there are at most $2^{e+o(n)}$ partners. There are at most $2^{2n}$ choices of $F$ and $2n$ types. This gives the unconditional upper bound of three.
+\pg{A common type for all later masks}\label{bulklow}
+Suppose $S$ irrational. Fix $0<\eta<1/4$. At the ranks $m,\ldots,m+\floor{\eta m}$ the same pigeonhole argument gives a positive difference at most $1/\floor{\eta m}$. Write $n_0$ for the larger rank. At the first simultaneous advance $t$ with $(n_0+t)2^t\delta\ge1$, rename the two ranks $e,f$, and put $n=\max(e,f)$. The initial bound and the last step give
+\begin{equation}\label{gapbulk}
+ \min(e,f)\ge(1-\eta)n,\qquad
+         1/n\le\delta'=(2^e-2^f)S-z\le 4/(\eta n).
+\end{equation}
+These ranks can be arbitrarily large.
+
+Fix any one allowed $F$. Seek $S_E=S_F+\delta'$. Equation \eqref{defeq} shows that the required total retained numerator for $E$ is
+\[
+                U_0=P_{r+2e}-2^{r+e}(\anglew(F)+z).
+\]
+This is an odd integer. Indeed the denominator of $\anglew(F)$ divides $2^{r+e-1}$ and the last prime of $P_{r+2e}$ is odd. The request after the $r$ mandatory labels is $U=U_0-2^e P_r$, with
+\begin{align*}
+     v=\frac U{2^e}
+       &= A_r+2^r(\delta'+S_F-S)-2^{-e} A_{r+2e}\\
+       &\asymp_\eta n .
+\end{align*}
+The estimate holds uniformly in $F$ by \eqref{gapbulk}, $2^r\asymp n^2$ and Section~\ref{bulkup}. Thus $v$ exceeds $p_{r+1}$ eventually but is $o(e\log e)$.
+
+\para{Maintaining the first deletion.}
+Drop rank $r$. Keep the next $l$ prime labels literally, with $l$ least such that $2^l v\ge\epsilon V_{2e}$ for a small fixed $\epsilon>0$. Then $l=O_\eta(\log\log n)$ for fixed $\epsilon$, and
+\[
+ \epsilon V_{2e}\le2^l v<2\epsilon V_{2e},
+       \qquad W(r+1,l)\le2^l p_{r+l}=o(V_{2e}) .
+\]
+
+\pg{Recovering the full exponential rate}\label{full}
+The remaining target for $m'=e-l$ keeps is the odd integer
+\[
+              Z=U-2^{e-l}W(r+1,l) .
+\]
+Its normalized location $Z/2^{m'}=2^l v-W(r+1,l)$ lies between $\epsilon V_{2e}/2$ and $2\epsilon V_{2e}$ for large $n$. The usable labels are exactly those in $[r+l+1,r+2e)$. Apply Section~\ref{interior} with $N=r+2e$ and the first $r+l+1=o(N)$ positions excluded. We have $m'/N\to1/2$ and $V_N/V_{2e}\to1$.
+
+For each fixed small $\epsilon$, the lower rate is at least the minimum of \eqref{bulkfunction} over $[\epsilon/3,3\epsilon]$. It tends to $1/2$ as $\epsilon$ decreases to zero. Taking $n$ to infinity first, this gives at least $2^{e-o(n)}$ admissible partners $E$ for each $F$. All realize precisely the true value $S_F+\delta'$ with the actual prime continuation.
+
+The number of $F$ masks of this type is
+\[
+              \binom{e+f-1-L}{f}\ge 2^{2(1-\eta)n-o(n)} .
+\]
+Indeed both $f$ and $e-1-L$ are at least $(1-\eta)n-O(\log n)$, and $\binom{a+b}a$ is nondecreasing in each variable. Consequently the limsup is at least $3(1-\eta)$ for each fixed $\eta$. Let $\eta$ decrease to zero and use the previous upper bound. Choosing successive large instances with losses tending to zero gives the simultaneous partner conclusion of Theorem~\ref{rate}. \End
+
+\begin{claimbox}
+The residual target after the first deletion has sublinear height relative to $V_{2e}$. A fixed positive height fraction $y$ in \eqref{bulkfunction} would give a strictly smaller exponent. The short literal prefix is taken before the interior estimate in order to recover the full rate.
+\end{claimbox}
+\pg{A metric calculation for the short test}\label{metric}
+We give a reference calculation for Section~\ref{short}. No randomness assumption about the primes enters Theorems~\ref{first}--\ref{rate}. Here the only random variable is a single point $x$, uniform on $[0,1)$. The points $U_j=\{2^j x\}$ all come from this same $x$.
+
+Let $R=2^s$. For $R\le n<2R$ put
+\[
+ Y_n=\#\left\{i:\ceil{n/2}\le i<n,\quad
+              \frac1{2n}\le\|U_i-U_n\|\le\frac9{2n}\right\}.
+\]
+Since the upper threshold is less than $1/2$ for $n>9$, each contributing pair has exactly one passing orientation. The empirical law assigns mass $1/R$ to $Y_n$ for each of these $R$ ranks.
+
+\begin{theorem}\label{metricth}
+For Lebesgue almost every $x$, as $s\to\infty$ the empirical law converges to the Poisson distribution of mean four, and the empirical mean tends to four. In particular
+\[
+       \frac1R\#\{R\le n<2R:Y_n>0\}\longrightarrow1-\exp(-4).
+\]
+For the same full-measure set of $x$ these conclusions hold under arbitrary perturbations of each point on the circle by at most $C/R^2$, for every fixed $C$.
+\end{theorem}
+
+In the prime test $U_i$ at $x=S\bmod1$ is replaced by $W(i,w)/2^w\bmod1$. The point error from $A_{i+w}/2^w$ is at most $100(i+w+2)^2/2^w=O(R^{-2})$. Thus this theorem would predict a precise limit if one could place the specific input $S$ in the full-measure set. Such membership is unproved and is much stronger than the individual hits needed for Theorem~\ref{first}.
+
+\para{Proof strategy.}
+For the first moment we exploit a common-divisor bound for pairs of integer frequencies. For the full empirical law we control overlaps of binary digit intervals, conditioning on one or two reference blocks.
+
+\pg{The first moment and its variance}\label{variance}
+Each pair tests $(2^n-2^i)x$ modulo one in two intervals of total length $8/n$. Each frequency is a nonzero integer. Thus
+\[
+            \EE Y_n=\floor{n/2}\frac8n=4+O(1/n).
+\]
+For two positive integer frequencies $M\ge N$ put $g=\gcd(M,N)$. Conditioned on $Mx\bmod1$, the point $Nx\bmod1$ is uniform on a translate of a grid of $M/g$ points. Indeed $x$ is uniformly distributed among the $M$ inverse images, with each grid value reached $g$ times. Consequently for two unions of at most two intervals $I,J$ the covariance of the respective indicators is at most
+\[
+                         4|I|g/M
+\]
+in absolute value, by counting grid points in $J$.
+
+For our two frequencies write $M=2^i(2^a-1)$, $N=2^j(2^b-1)$. We may now allow either ordering. The Euclidean algorithm gives
+\[
+         g=2^{\min(i,j)}(2^{\gcd(a,b)}-1).
+\]
+When $a=b$, the ratio $g/\max(M,N)$ equals $2^{-|i-j|}$, summable over $j$. Otherwise the ratio is at most $2^{1-D}$ with
+\[
+           D=\max(i+a,j+b)-\min(i,j)-\gcd(a,b).
+\]
+We have $D\ge |i-j|$. Also $D\ge\max(a,b)/2$, because the greatest common divisor is at most half the larger of two unequal positive integers. In particular $D\ge |i-j|/2+b/4$. The sum over all $j,b$ is again bounded by an absolute constant for fixed $i,a$.
+
+Each interval length is $O(1/R)$ and there are $O(R^2)$ choices of the first pair. Summing the covariances and dividing by $R^2$ yields
+\[
+                    \operatorname{Var}\left(\frac1R
+                       \sum_{n=R}^{2R-1}Y_n\right)\ll R^{-1}.
+\]
+This proves the first-moment claim almost surely by Chebyshev and summability over dyadic $R$.
+
+\pg{The distribution of the number of partners}\label{law}
+Fix $0\le z\le1$ with $0^0=1$. For one test rank $n$, or two ranks $n,k$ separated by more than $2L$, keep just the first
+\[
+                         L=\ceil{5\bits R}
+\]
+binary digits of each point. Each modification changes a pair indicator with probability $O(2^{-L})$ by uniformity at its nonzero frequency. In the one- or two-rank experiment the entire error is $O(R2^{-L})$. Remove all earlier candidates whose indices are within $L-1$ of either reference rank. This costs $O(L/R)$ in probability.
+
+The remaining earlier digit blocks are disjoint from the reference blocks. Condition on the latter. Each comparison with reference $n$ has probability $p_\alpha=8/n+O(2^{-L})$ by counting on the fine binary grid. Comparisons using disjoint earlier blocks are independent under this conditioning. In particular each indicator $X_\alpha$ is independent of the whole family outside its overlap neighborhood $D_\alpha$ and itself.
+
+For $0\le t\le1$, the conditional means satisfy
+\begin{align}
+ \left|\EE\prod_\alpha(1-tX_\alpha)
+              -\prod_\alpha(1-tp_\alpha)\right|
+ &\le \sum_\alpha\sum_{\beta\in D_\alpha}
+             (\EE X_\alpha X_\beta + p_\alpha p_\beta).         \label{product}
+\end{align}
+To see this, order the tests and telescope, with random factors on the left of the changing factor and scalar mean factors on the right. In each term delete the preceding neighbors from the random product. The expectation against $X_\alpha-p_\alpha$ now vanishes by independence. Restoring those factors changes the product by at most the sum of the preceding neighboring indicators. This proves \eqref{product}.
+
+\para{Averaging the error.}
+There are $O(RL)$ overlapping pairs. Their joint probabilities averaged over the references are $O(R^{-2})$. For different references, instead condition on the earlier digit blocks. The two reference blocks are now independent and uniform, giving the bound directly.
+
+\pg{Overlaps at a common reference}\label{common}
+For two distinct tests at one reference, both successes require that their earlier truncated points lie within $9/n$ of one another. Their full points would then be within $9/n+2^{1-L}$. Since the earlier ranks differ, uniformity of their full difference gives probability $O(1/R)$ for this necessary event on the truncated points. Given the two earlier digit blocks the independent reference must still fall in an interval union of grid probability $O(1/R)$. This proves the asserted joint bound even for overlapping earlier blocks.
+
+Taking $t=1-z$ in \eqref{product}, the total error after averaging is $O(L/R)$. For each reference the sum of the $p_\alpha$ is $4+O(L/R)$ and the sum of their squares is $O(1/R)$. Expansion of the logarithm of the scalar product thus gives
+\begin{align*}
+           \EE z^{Y_n}&=\exp(4(z-1))+O(L/R),\\
+           \EE z^{Y_n+Y_k}&=\exp(8(z-1))+O(L/R)
+                              &&(|n-k|>2L).
+\end{align*}
+Pairs of nearby reference ranks cost $O(L/R)$ in the second moment by the trivial bound one. Therefore
+\[
+  \EE\left[\left(\frac1R\sum_{n=R}^{2R-1} z^{Y_n}
+                  -\exp(4(z-1))\right)^2\right]\ll\frac{\log R}{R}.
+\]
+This is summable over dyads. Take the almost sure conclusion simultaneously at all rational $z\in[0,1)$. The mean bound supplies tightness. The generating functions identify every subsequential limit as Poisson with mean four.
+
+\para{Robustness.}
+Point errors of size $C/R^2$ can change an indicator only if the original difference is within $2C/R^2$ of one of its four boundaries. The expected number of susceptible pairs on the dyad is $O_C(1)$. Markov's inequality and summability imply that almost surely there are $o(R)$ such pairs. This bound is uniform in all perturbations. Taking the intersection over positive integral $C$ proves Theorem~\ref{metricth}. \End
+\pg{Counts on the original prime sequence}\label{sample}
+We computed every pair in Theorem~\ref{first} for $2^{10}\le n<2^{20}$. In each dyad let $A$ be the number of ranks $n$ with a passing pair, and $P$ the total number of passing ordered pairs. The last column is the largest number of successes at any one rank.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$R$ & $w$ & $A$ & $P$ & $P/R$ & Maximum\\
+\midrule
+1024 &44&1013&4121&4.024&15\\
+2048 &48&2000&8271&4.039&13\\
+4096 &52&4018&16401&4.004&14\\
+8192 &56&8024&33391&4.076&15\\
+16384 &60&16045&65446&3.995&14\\
+32768 &64&32170&131718&4.020&16\\
+65536 &68&64300&261685&3.993&18\\
+131072 &72&128647&524197&3.999&15\\
+262144 &76&257247&1046078&3.990&16\\
+524288 &80&514797&2097507&4.001&18\\
+\bottomrule
+\end{tabular}
+\end{center}
+\includegraphics[width=\linewidth]{metric.pdf}
+
+{\small\color{graytext}Solid curves show the prime data. The dashed lines are the limits in Theorem~\ref{metricth} for a uniform initial point. Each vertical scale shows a narrow range around its reference value.}
+
+At the last scale $A/R=98.1897\ldots\%$, close to the metric limit $98.1684\ldots\%$. The actual finite values cannot establish convergence. The lower bound of $20000$ in the denominator implication is separate from the definition of the integer test used in all rows.
+
+\pg{Reproduction and independent controls}\label{repeat}
+The directory \texttt{tests} includes the finite inputs. Run \texttt{tests/check-all.sh} with standard Python 3.10 or later and assertions enabled. The source package includes \texttt{lean} next to \texttt{tests}, as required by the generation checks.
+
+\para{Remote samples.}
+The initial data files are \texttt{second.json} for the first pair and \texttt{witness.json} for the second. The optional lower-length triple has its extra dependencies in \texttt{additional.json}. The remaining files store proper divisors and the $2048$-prime extension. The first prime in \texttt{extension.json} is the preceding endpoint, included to check the intervening integers.
+
+\para{Reconstructing Lean input.}
+The script \texttt{materialize.py} verifies exact agreement of the generated Lean declarations with the supplied data. It checks the divisor positions even at the joins. The separate script \texttt{dual.py} reconstructs the integers in \eqref{dualint}. Ordinary verification does not require SymPy. It is an optional dependency for the discovery scripts \texttt{generate.py} and \texttt{extend.py}.
+
+\para{Rank offsets.}
+Run \texttt{tests/check-ranks.sh} for the independent segmented sieve with a C++17 compiler. Each odd composite up to the last reference label has in this range a prime divisor at most $1000000100$. The sieve carries forward the first unused odd multiple of each such prime from one segment to the next. The resulting counts are compared byte for byte with \texttt{ranks.csv}.
+
+\para{Pair enumeration.}
+At the fixed dyadic width $w$ the program computes the words backwards using
+\[
+       W(i,w)=2^{w-1}p_i+\big(W(i+1,w)-p_{i+w}\big)/2.
+\]
+It sorts the residues and examines all clockwise differences up to $9Q/(2R)$, including the wrap at zero. This contains every successful pair. It then checks the exact rank and integer inequalities. At $R=512$ a direct quadratic enumeration agrees for the actual primes and for the two control lists $2i+1$ and $2i^2+1$. The linear list has no successes there.
+
+\pg{Formal statements and outstanding steps}\label{lean}
+The $54$ new Lean modules use \texttt{Collision251}. These are the principal results and their exact scope.
+\begin{itemize}[itemsep=5pt]
+\item \texttt{short\_test} proves the equivalence of the pinned target and unbounded success in \eqref{positive}. It is unconditional.
+\item \texttt{match\_diff}, \texttt{full\_mod} and \texttt{triple\_match} give \eqref{link}, \eqref{two-word} and the sufficient numerator identity.
+\item \texttt{interval\_iff} takes \texttt{Envelope}, the eventual correction bound in Section~\ref{correction}. The theorem \texttt{three\_primes\_iff} additionally takes \texttt{Ternary}, the stated representation property. The asymptotic prime estimates are mathematical inputs proved on paper.
+\item \texttt{short\_occurrence} and \texttt{outer\_occurrence} prove the two finite occurrences in the rank bracket \eqref{range} without assuming those asymptotic inputs or an external prime-counting constant.
+\item \texttt{long\_occurrence} proves the strict inequality \eqref{sep} with $B=2^{1120}$ at a rank satisfying \eqref{range}. Theorems \texttt{denominator\_split}, \texttt{conventional\_denominator} and \texttt{pinned\_denominator} give Theorem~\ref{bound} and its two normalization consequences.
+\end{itemize}
+
+The formal checks use Lean 4.33.1 and the pinned revision of Formal Conjectures in \hyperref[references]{[1]}. The axiom reports permit only propositional extensionality, classical choice and quotient soundness. The imported declaration supplies the target type. The research proofs do not apply the open assertion itself.
+
+Theorems~\ref{partners}, \ref{rate} and \ref{metricth} are paper results. The finite counting experiment is an integer computation outside the kernel. One outstanding sufficient condition is to prove a single success in \eqref{positive} above each prescribed rank, without assuming irrationality. Even the existence of those successes on an arbitrarily sparse unbounded sequence would suffice.
+
+\pg{Sources and verification paths}\label{references}
+\begin{enumerate}[label={[\arabic*]},leftmargin=2em,itemsep=12pt]
+\item \href{https://www.erdosproblems.com/251}{Erd\H os Problem 251} and
+\href{https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/251.lean\#L34}{Formal Conjectures, problem 251}. The revision starts with \texttt{9097e2f90e66}. The statement indexes the primes from zero with initial weight one.
+
+\item \href{https://github.com/signozian/open-math-agents/tree/4d934fdb406a790a463c3df476217feffc0fdf91/research/erdos251/local-shifts}{Local shifts of the binary prime series}. The proof of \texttt{lower\_rank} and the separate factorial calculation give the rank estimates used here. The prerequisite studies include \texttt{Remote251} for prime tails and \texttt{Zero251} for polynomial bounds.
+
+\item \href{https://www.fungrim.org/topic/Prime_numbers/}{Fungrim, Prime numbers}. See the table of $\pi(10^n)$ at $n=18$. Only the optional absolute ranks in Section~\ref{ranks} use this entry.
+
+\item \href{https://terrytao.wordpress.com/2015/03/30/254a-notes-8-the-hardy-littlewood-circle-method-and-vinogradovs-theorem/}{T. Tao, 254A, Notes 8, The Hardy--Littlewood circle method and Vinogradov's theorem}. Propositions 18 and 24 provide the two exponential sum estimates. Sections~\ref{circle} and \ref{localfactors} give the adaptation to the coefficients $2,1,-2$ and the uniform boxes used here.
+
+\item \href{https://github.com/signozian/open-math-agents/tree/be41e81f302b5fa003092e71801c4a98975baa9b/research/erdos251/exact-residues}{Exact residues of binary prime sums}. The maximum count at retention one half and the interior construction for full integer numerators enter Theorem~\ref{rate}. The unbounded-occurrence criterion of Theorem~\ref{first} and the closed denominator proof are independent of those estimates.
+\end{enumerate}
+\divider
+The source package contains all numerical witnesses needed for the Lean proofs. The optional sieve and the finite rank experiment can each be repeated independently.
+\end{document}
