@@ -1,0 +1,789 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=28mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}\usepackage{needspace}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath,microtype,booktabs,array,xcolor,enumitem,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{14273B}
+\definecolor{accent}{HTML}{006862}
+\definecolor{graytext}{HTML}{516478}
+\definecolor{pale}{HTML}{EFF7F5}
+\hypersetup{linkcolor=accent,urlcolor=accent,citecolor=accent,pdftitle={Moving returns to zero for the binary prime series},pdfauthor={signozian}}
+\newcommand{\EE}{\mathbb E}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{graytext}ERD\H OS 251 \quad / \quad NUMBER THEORY}
+\fancyhead[R]{\small\sffamily\color{graytext}RESEARCH NOTE \quad 28 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{graytext}signozian \quad\textbar\quad Moving returns to zero}
+\fancyfoot[R]{\small\sffamily\color{graytext}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\Large}{\thesection}{.65em}{}
+\titleformat{\subsection}{\color{accent}\sffamily\bfseries\large}{\thesubsection}{.7em}{}
+\titlespacing{\section}{0pt}{11pt}{6pt}
+\titlespacing{\subsection}{0pt}{9pt}{5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{9pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 1pt}
+\setlist{nosep,leftmargin=1.6em}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\A}{\mathcal A}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\clubpenalty=10000
+\widowpenalty=10000
+\newtcolorbox{claimbox}{colback=pale,colframe=accent,boxrule=0pt,leftrule=2pt,arc=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,before skip=6pt,after skip=6pt}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\para}[1]{\par\textbf{#1}\quad}
+\renewcommand{\arraystretch}{1.22}
+\linespread{1.46}\raggedbottom
+\emergencystretch=1.4em
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\pg}[1]{\clearpage\section{#1}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\Proof}{\textbf{Proof.}\enspace}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\End}{\hfill$\square$}
+\input{totals.tex}
+\begin{document}
+\newcommand{\nrm}[1]{\left\|#1\right\|}
+\newcommand{\bl}[1]{{\color{accent}#1}}
+\newcommand{\least}[1]{\min_{1\le q\le #1}}
+\newcommand{\bs}{B_*}
+\newcommand{\ad}{\mathcal H}
+\newcommand{\Hi}{\mathsf H}
+\newcommand{\lo}{\mathsf L}
+\newcommand{\cost}{\mathcal R}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\peak}{\theta_*}
+\newcommand{\subpeak}{\theta_2}
+\newcommand{\trial}[1]{\textsf{\color{graytext}#1}}
+
+{\color{ink}\sffamily\bfseries\fontsize{25}{30}\selectfont
+Moving returns to zero\\for the binary prime series\par}
+\smallskip
+{\sffamily\color{graytext}signozian \enspace / \enspace Research on Erd\H os Problem 251\par}
+
+How close to an integer can the first $h$ multiples of a number come? We measure that distance in units of $1/h$. At each step we double the number. The permitted height $h$ may increase along the orbit.
+
+\begin{claimbox}
+For any nondecreasing unbounded sequence of positive integer heights $H_n$, a real number $x$ is irrational exactly when
+\[
+ 49H_{n+5}\least{H_n}\nrm{q\,2^n x}\ \ge\ 22
+\]
+at arbitrarily large $n$. The five-step shift needs no bound on the rate of growth of the heights.
+\end{claimbox}
+
+For the actual prime sum we determine the first change in the smallest possible maximum over a finite orbit. The height path may be chosen after seeing all the positions.
+
+\includegraphics[width=\linewidth]{threshold.pdf}
+
+\textbf{Status.} Lean checks the criterion and both finite levels. Irrationality of the original prime sum remains open. A separate large computation is described with its verification requirements.
+
+\pg{The question and the normalizations}
+
+Let $p_0=2,p_1=3,p_2=5,\ldots$ be the increasing primes. Put
+\[
+  S=\sum_{i\ge0}\frac{p_i}{2^{i+1}},\qquad
+  X=\sum_{i\ge0}\frac{p_i}{2^i}=2S.
+\]
+The \href{https://www.erdosproblems.com/251}{original question} asks whether $S$ is irrational. The
+\href{https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/251.lean\#L34}{pinned formal statement} uses $X$. Multiplication by two and division by two preserve rationality, so either question implies the other.
+
+For any real $y$, let $\nrm y=\min_{a\in\ZZ}|y-a|$. At integer height $h\ge1$ define
+\[
+  \cost_h(y)=h\least h\nrm{qy}.
+\]
+Thus $\cost_h(y)>1/2$ means that none of the first $h$ positive multiples lies in the closed arc of radius $1/(2h)$ around zero. Every height can yield a different first return.
+
+\para{Three different assertions}
+The moving-height theorem below applies to arbitrary rotations. Sections~\ref{gaprule} and~\ref{decision} give an equivalent test on a logarithmic number of consecutive prime gaps. Sections~\ref{finite}--\ref{proofcut} solve a finite optimization for $X$ using the first $82\,025$ actual primes. The final counting experiment uses a longer independently computed word.
+
+\para{What would decide the question}
+An unbounded sequence of positive outcomes of the gap test would prove the pinned statement. The test only uses integers. There is no density or independence assumption in its equivalence. The missing point is to prove the unbounded sequence of outcomes for these specific primes.
+
+\pg{Why the height looks five positions ahead}
+
+\begin{theorem}\label{main}
+Suppose $H_0,H_1,\ldots$ are positive integers, nondecreasing and unbounded. For every real $x$ the following are equivalent.
+\begin{enumerate}
+\item $x$ is irrational.
+\item There are arbitrarily large $n$ at which
+\[
+         49 H_{n+5}\least{H_n}\nrm{q\,2^n x}\ \ge\ 22.          \tag{1}
+\]
+\end{enumerate}
+\end{theorem}
+
+For rational $x=a/d$, taking $q=d$ makes the minimum zero as soon as $H_n\ge d$. On the irrational side the difficulty is that a different rational approximation can be used at each position.
+
+\begin{corollary}\label{slow}
+If $H_{n+1}/H_n\to1$ as well, then
+\[
+ \limsup_{n\to\infty}\cost_{H_n}(2^n x)\ \ge\ \frac{22}{49}
+ \qquad\text{for every irrational }x .
+\]
+\end{corollary}
+Indeed, $H_{n+5}/H_n$ is a product of five factors tending to one. The bound holds even for very slowly increasing integer heights.
+
+\para{Method}
+Write all proposed approximations in lowest terms. When successive fractions represent exact doubling, only two cases arise. A nonzero determinant will be called a \emph{jump}. We track a linear combination of the denominators on both sides of a jump. This rules out two successive halvings between jumps. Once that is known, the next pair of denominators always falls within the five-position allowance. The argument proves a lower bound and leaves the optimal universal constant open.
+
+\pg{A jump has determinant one in absolute value}
+
+Assume $x$ is irrational and (1) fails for all late $n$. Drop a finite initial interval and set $y_n=2^n x$ with the corresponding shift of indices. Choose reduced fractions $a_n/d_n$ satisfying
+\[
+  1\le d_n\le H_n,\qquad
+  0<|e_n|<\frac{22}{49 H_{n+5}},\qquad e_n=d_n y_n-a_n .
+\]
+Reducing a fraction decreases or preserves both the denominator and the absolute error. The error cannot vanish by irrationality.
+
+The determinant at $n$ is
+\[
+ \Delta_n=d_n a_{n+1}-2d_{n+1}a_n
+      =2d_{n+1}e_n-d_n e_{n+1}.
+\]
+The two terms on the right have absolute values strictly below $44/49$ and $22/49$. Thus a nonzero determinant is $1$ or $-1$. Its sign is that of $e_n$ and is opposite to that of $e_{n+1}$, since a difference of numbers of the same sign and magnitudes below one has magnitude below one. At a jump the old denominator is odd.
+
+For a zero determinant the new fraction equals twice the old one. In lowest terms the only possibilities are
+\[
+\begin{array}{c|ccc}
+  &d_{n+1}&a_{n+1}&e_{n+1}\\ \hline
+ d_n\ \text{odd} & d_n & 2a_n & 2e_n\\
+ d_n\ \text{even}&d_n/2&a_n&e_n .
+\end{array}
+\]
+In particular the signs are unchanged and the magnitudes cannot decrease. There are infinitely many jumps because $|e_n|\to0$ while $e_n\ne0$. At successive jumps the determinant signs alternate.
+
+\trial{Lean}\quad \code{MovingPoint}, \code{SameSlope}, \code{JumpSign}, \code{MovingTrace}, \code{JumpBounds}.
+
+\pg{The exact parameters between jumps}
+
+Write $n_j$ for the increasing sequence of jump positions. For the $j$th jump use the notation
+\[
+ \begin{array}{c|cc}
+    & n_j & n_j+1\\ \hline
+    \text{denominator}& q_j & r_j\\
+    \text{numerator}& a & p\\
+    \text{absolute error}& E_j & F_j
+ \end{array}
+ \qquad B_j=H_{n_j+1}.
+\]
+For one transition suppress $j$. A prime mark on a symbol refers to the next jump. Its old numerator and new numerator will be $a'$ and $p'$. Between these jumps let $b$ be two raised to the number of halvings and $c$ two raised to the number of doublings at fixed denominator. Then
+\[
+  r=bq',\qquad a'=cp,\qquad E'=cF,\qquad
+  n_{j+1}-n_j=1+\log_2 b+\log_2 c.                              \tag{2}
+\]
+The balance of the two signed errors gives
+\[
+                2r E+q F=1,\qquad 49qF>5 .                     \tag{3}
+\]
+In particular $22q>5 B_j$, so $q_j\to\infty$. Since $r\le B_j\le B_{j+1}$ and $22q'>5B_{j+1}$, we have $b<22/5$. Also $49B_j F>5$ and $49B_j cF<22$, so $c<22/5$. Both factors are in $\{1,2,4\}$.
+
+At any $i\le n_j+5$ use the upper bounds for $E$ and $E'$ in (3). This yields
+\[
+             49 c H_i < 44c r+22q .                              \tag{4}
+\]
+We can always take $H_i=B_j$. If either $b\le2$ or $c\le2$, (2) also permits $H_i=B_{j+1}$.
+
+\pg{An odd coefficient controls the next pair}
+
+Let $\sigma$ be the signed unit determinant at a jump. Alternation at the following jump gives
+\[
+     q p-2r a=\sigma,\qquad q'p'-2r'c p=-\sigma .
+\]
+Addition and $r=bq'$ show that $q'$ divides $p(2c r'-q)$. As $q'$ is coprime to $cp$, it is coprime to $p$. Thus
+\[
+             A=\frac{2c r'-q}{q'},\qquad k=2bc-A
+\]
+are integers. Both are odd since $q,q'$ are odd. Their role is to turn the change of denominator into the identity
+\[
+                   2c(r'-r)=q-kq'.                              \tag{5}
+\]
+
+When (4) can be used at $B_{j+1}$, (5) gives
+\[
+ \begin{aligned}
+ 49c B_{j+1} &< 44c r+22q\\
+              &= 44c r'+22kq'\\
+              &\le 44c B_{j+1}+22kq' .
+ \end{aligned}
+\]
+Consequently $5c B_{j+1}<22kq'$ and $k\ge1$ in these cases. We have yet to justify this conclusion if both factors equal four.
+
+\para{The key distinction}
+Zero determinants preserve the same rational approximation after scaling. The unit determinant at a jump limits the new denominators even when the previous approximant ceases to qualify. Equations (2)--(5) retain the information about intermediate reductions.
+
+\trial{Lean}\quad \code{JumpIndices}, \code{FlatInterval}, \code{AlternateJump}, \code{ChangeData}, \code{JumpSequence}.
+
+\pg{A weight that cannot remain small}
+
+Put $W_j=2r_j+q_j$. We claim
+\[
+                      11 W_j>27 B_j                              \tag{6}
+\]
+at every jump. If $c=1$, then $k\ge1$ by the preceding calculation. In this case (5) reads $W_{j+1}=W_j+(1-k)q'\le W_j$.
+
+For $c\ge2$, (4) and $r\le B_j$ imply $22q>5c B_j$. Hence
+\[
+  W_j=\left(2r+\frac qc\right)+\left(1-\frac1c\right)q
+       >\frac{49+5(c-1)}{22}B_j \ge \frac{27}{11}B_j .
+\]
+If (6) ever failed, the first rule and monotonicity of the heights would force it to keep failing, with $W$ nonincreasing forever. This contradicts the divergence of $q_j$.
+
+Now $b=4$ would give $q'=r/4\le B_{j+1}/4$. This would yield
+$W_{j+1}\le(9/4)B_{j+1}$, contradicting (6). We have proved $b\in\{1,2\}$ throughout. In particular $k\ge1$ at every jump.
+
+\para{There must be a switch}
+If $b$ takes the same value at two successive jumps, (5) implies
+\[
+       2bc\,q_{j+2} = q_j+(2bc-k)q_{j+1}
+            \le 2bc\max(q_j,q_{j+1}).
+\]
+An eventually constant $b$ would keep the denominators bounded. There is therefore an index with $b_{j-1}=1,\ b_j=2$.
+
+\trial{Lean}\quad \code{FirstWeight} proves (6). The contraction and the existence of the indicated switch are in \code{SwitchEvent}.
+
+\pg{The switch is impossible}
+
+Fix the index just obtained. Put $H=B_{j+1}$ and continue to omit the subscript $j$. Since $q'=r/2$, (6) at the next jump and $r'\le H$ imply
+\[
+                r>\tfrac{10}{11}H.
+\]
+At the preceding jump $r_{j-1}=q$. Equation (5), $k_{j-1}\ge1$ and $c_{j-1}\ge1$ give $2r\le H+q$. Thus $q>9H/11$.
+
+If $k\ge3$, then
+\[
+ W_{j+1}=2r+\frac r2+\frac{q-kr/2}{c}
+ \ \le\ \left(\frac52-\frac{1}{2c}\right)H
+ \ \le\ \frac{19}{8}H .
+\]
+For the first inequality replace $k$ by three and use the positive coefficient of $r$ and the bounds $q,r\le H$. This contradicts (6). Hence the positive odd integer $k$ is one. The inequality $5cH<22q'\le11H$ now gives $c\le2$ since $c$ is a power of two.
+
+Finally $q-r/2>0$. Equation (5) yields
+\[
+        r'\ \ge\ r+\frac{q-r/2}{4}
+          =\frac78r+\frac14q
+          >\left(\frac{70}{88}+\frac{18}{88}\right)H=H.
+\]
+This contradicts the allowed height and proves Theorem~\ref{main}. \End
+
+\para{Why strictness matters}
+The last two fractions add to exactly one. The proof rules out eventual strict failure of (1). It permits equality at a successful rank.
+
+\trial{Lean}\quad \code{SwitchLimit} and \code{MovingEscape} complete this argument.
+\pg{Returning to the consecutive prime gaps}\label{gaprule}
+
+Write $g_i=p_{i+1}-p_i$. Use the Horner numerator $P_0=0$ and $P_{i+1}=2P_i+p_i$. Define
+\[
+  T_i=2^i S-P_i,\qquad U_i=T_i-p_i.
+\]
+The first is the weighted tail beginning at rank $i$. The second is nonnegative. Subtracting successive expressions gives
+\[
+  U_{i+1}=2U_i-g_i,\qquad
+  2^n X=U_{n+1}+P_{n+1}+p_{n+1}.                                 \tag{7}
+\]
+The last two terms on the right of the second identity are integers. For every integer $q$ the distance of $q2^n X$ to the integers equals that of $qU_{n+1}$.
+
+For a starting rank $i$ and length $k$ put
+\[
+  W(i,0)=0,\qquad W(i,k+1)=2W(i,k)+g_{i+k}.
+\]
+Then $2^k U_i=W(i,k)+U_{i+k}$. We use the elementary bound
+\[
+            0\le U_j\le 100(j+2)^2 .                                \tag{8}
+\]
+For example, the bound $p_j\le17(j+2)^2$ from the prime-count estimate in \code{Remote.lean} gives
+$T_j\le17(j+2)^2+34(j+2)+51$, which implies (8).
+
+\para{Input size}
+$W(i,k)$ is an integer determined by $k+1$ consecutive primes beginning at $p_i$. Earlier primes are unnecessary after the starting rank has been specified. No prime may be deleted inside the block.
+
+\trial{Lean}\quad \code{PrimeDeparture} proves the transfer to $U_{n+1}$. The identities for gap words come from the earlier \code{window-sieve} study.
+
+\pg{An integer decision at a single rank}\label{decision}
+
+Take $M=H_n$, $B=H_{n+5}$ and any integer $R\ge1$. Define the positive length
+\[
+        k=5\bigl(1+\floor{\log_2(n+B+R+256)}\bigr)+24 .
+\]
+For each $1\le q\le M$, put $u_q=q W(n+1,k)\bmod 2^k$ with the nonnegative remainder convention. The answer is positive when every such $q$ satisfies
+\[
+   (22R-1)2^k < 49RB\min\{u_q,2^k-u_q\}.                         \tag{9}
+\]
+
+\begin{theorem}\label{discrete}
+For any nondecreasing unbounded positive integer $H_n$ and any positive integer choices $R=R_n$, the pinned statement holds if and only if (9) is positive at arbitrarily large ranks.
+\end{theorem}
+
+\Proof Put $l=1+\floor{\log_2(n+B+R+256)}$. Then
+$n+1+k+2\le 7\cdot2^l$ and $M,B,R\le 2^l$. By (8),
+\[
+ 49RBM\, U_{n+1+k}\le 240100\,2^{5l}<2^k .
+\]
+Changing $U_{n+1}$ to $W(n+1,k)/2^k$ therefore alters the distance of each multiple by less than $1/(49RB)$.
+
+At a successful rank in (1) this proves (9). Conversely, if $X=a/d$ is rational, eventually $M\ge d$ and the true distance for $q=d$ is zero. The same error bound makes (9) false at this multiple since $22R-1>1$. \End
+
+\begin{claimbox}
+In \code{PinnedGrid26.lean} the declaration \code{pinned\_decision} takes $H_n=R_n=n+1$. Its Boolean test uses
+$k=5(1+\floor{\log_2(3n+263)})+24$ consecutive gaps.
+\end{claimbox}
+
+\pg{A finite optimization with no prescribed heights}\label{finite}
+
+Fix $N=65\,536$. For every positive integer $B$ define
+\[
+ \Lambda(B)=\min_{1\le h_0\le\cdots\le h_{N-1}\le B}
+          \ \max_{0\le n<N}\cost_{h_n}(2^n X).
+\]
+All extrema are attained since all choices are finite. A path bounded at the final position can be continued constantly, so the same problem can be phrased with globally bounded nondecreasing functions on $\NN$.
+
+\begin{theorem}\label{sharp}
+There is an explicit integer $\bs$ with $2^{1007}<\bs<2^{1008}$ such that
+\[
+ \Lambda(B)=
+ \begin{cases}
+  \peak=\nrm{2^{57478}X},&1\le B<\bs,\\
+  \subpeak=\nrm{2^{34674}X},&\bs\le B\le2^{2048}.
+ \end{cases}
+\]
+Every admissible path reaches at least the first value exactly when $B<\bs$.
+\end{theorem}
+
+Lean checks the following strict enclosures. If the entry is $t$ and its value is $v$, then $t<10^{34}v<t+1$.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Value & Integer part after scaling by $10^{34}$\\
+\midrule
+$\peak$ & \texttt{4999989950471019005418497619058760}\\
+$\subpeak$ & \texttt{4999951434626879604422674557798022}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Knowing these digits alone would leave open which path controls the maximum. The certificate below handles the minimum over every allowed path as well.
+
+\trial{Lean}\quad \code{Minimax26}, \code{UpperPaths}, \code{ExactCeiling}.
+
+\pg{The input interval and the two peaks}
+
+Use $W=P_{82025}$ and $D=2^{38}$. The kernel-verified prefix in
+\href{https://github.com/signozian/open-math-agents/tree/c19eb196d68b9da165bea0a21bc2345099f3e188/research/erdos251/principal-quotients}{the earlier prime-word study}
+gives $W\le2^{82025}S\le W+D$. At any $0\le n<N$, set
+\[
+              m_n=2^{82024-n},\qquad y_n=2^nX .
+\]
+Then $W\le m_n y_n\le W+D$. The same integer numerator works at every rank, with a change of the scale $m_n$.
+
+\para{The full interval}
+The distance of $y_n$ from an integer can approach $1/2$ only near a half-integer. The $18$ bits following the first fractional bit of $W/m_n$ are
+\[
+      \floor{W/2^{82024-n-19}}\bmod 2^{18}.
+\]
+The test in \code{PeakBits} finds only one possible constant window, at $n=57478$. At every other rank the residue is between $1$ and $2^{18}-2$ inclusive. The uncertainty $D/m_n$ then gives
+$\nrm{y_n}<0.4999989$. At the exceptional rank the exact value is $\floor{W/m_n}+1-y_n$, with the digits of Theorem~\ref{sharp}.
+
+\para{The earlier part}
+Restrict to $0\le n<57478$ and take $16$ bits following the first fractional bit. The only possible constant window is at $34674$. At all other ranks in this part, $\nrm{y_n}<0.499994$. This proves that $\subpeak$ is the unique maximum in the earlier part.
+
+Both scans use one bitwise union and one intersection of shifted words. For example the first union uses the shifts $0$ through $17$ of $\floor{W/2^{16470}}$. Among its low $65536$ positions only position $8057$ is zero. The intersection has all these positions zero.
+
+\pg{A pair of neighboring fractions forces a height increase}
+
+Suppose $a/b<c/d$ have positive denominators with $bc-ad=1$. If
+\[
+                   by-a>w,\qquad c-dy>w,\qquad w\ge0,
+\]
+then $|ty-z|>w$ for every integer $z$ and $1\le t<b+d$.
+
+Indeed, put $i=ct-dz$ and $j=bz-at$. Then
+\[
+   t=bi+dj,\qquad ty-z=i(by-a)-j(c-dy).
+\]
+The integers $i,j$ cannot both be positive since $t<b+d$. They cannot both be nonpositive since $t>0$. The claim follows by using the positive coefficient on one side and the nonpositive coefficient on the other.
+
+Now consider a current lower bound $l\ge1$ for the height at rank $n$, and abbreviate $m=m_n$. The two tests
+\[
+ \begin{split}
+       2l(am)+m &< 2l(bW),\\
+       2l d(W+D)+m &< 2l(cm)
+ \end{split}                                                     \tag{10}
+\]
+give the preceding claim with $y=y_n$ and $w=1/(2l)$. If $b+d>l$, every height $h\in[l,b+d)$ has $\cost_h(y_n)>1/2$. A path keeping all its observed values at most $1/2$ must therefore have $h_n\ge b+d$. Monotonicity passes that lower bound to every later position.
+
+The proof uses integer inequalities for the whole input interval. In particular, it does not require a computed continued fraction of the midpoint to persist under every tail perturbation.
+
+\trial{Lean}\quad \code{AdjacentBarrier} proves the identity and the separation. \code{RaisedBound} instantiates (10).
+
+\pg{How to certify the path that attains the decrease}
+
+An increase of the lower bound at a position can be followed by another increase at the same position. To advance to the next position while specifying an actual path, we instead supply a witness for a short return. Take $h=l$ at the current rank, choose $1\le q\le l$, and write $t=qW\bmod m$. Check
+\[
+       t+qD<m,\qquad
+       10^6 l\min\{t+qD,m-t\}<499994\,m.                         \tag{11}
+\]
+The first inequality prevents the interval from crossing an integer. Either endpoint estimate in the second inequality is valid on the full interval. Thus $\cost_l(y_n)<0.499994$.
+
+The list of instructions consists of pairs of natural numbers.
+\begin{center}
+\begin{tabular}{@{}p{.20\linewidth}p{.71\linewidth}@{}}
+\toprule
+Pair & Operation\\
+\midrule
+$(b,d)$, $d>0$ & Compute $a=\floor{bW/m}$ and $c=\floor{dW/m}+1$. Check (10), the unit determinant and $b+d>l$. Replace $l$ by $b+d$.\\
+$(q,0)$, $q>0$ & Check (11), assign this rank height $l$ and advance one position.\\
+$(0,0)$ & Skip the current rank. This operation is allowed only when proving a lower bound.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\para{Composition}
+A panel transfers the initial lower bound to the ending one. Without skips it also provides a monotone path with the stated small values on its half-open interval. Two adjacent panels concatenate because the first path never exceeds the second panel's initial height.
+
+\trial{Lean}\quad \code{PathCheck}, \code{WaitingBound}, \code{HeightPath}, \code{PathProof}.
+
+\pg{The two certificates}\label{cutoff}
+
+The later certificate starts at rank $57478$ with lower height two. Its $2345$ increases occur at $2102$ distinct ranks. There are $8058$ advances with (11), one for every remaining rank. The final lower bound is the following exact integer $\bs$. Concatenate the groups in reading order.
+\begin{center}
+\small\ttfamily
+22552975 39555896 71215302 90528224 97899513 07903730\\
+84246813 20208638 23140831 13165586 67166718 62045922\\
+14296016 97498461 46309960 86111548 23940456 02687109\\
+24691027 64008390 79003782 97775349 49564372 99515107\\
+68840707 74478897 93825481 68213587 23021549 69618176\\
+61323373 73437165 32615755 99341919 20399909 63855639\\
+26537961 21216320
+\end{center}
+
+The earlier certificate starts at $34674$ with lower height two. Its $4711$ increases on $4247$ distinct ranks force a final lower bound above $2^{2048}$ by rank $51011$. It uses $16337$ skips. The curves below sample the bit lengths of the two certified bounds every $64$ ranks and at exit.
+
+\includegraphics[width=\linewidth]{trajectories.pdf}
+
+The files \code{EarlyPath.lean} and \code{LatePath.lean} join the panel groups. All $31\,451$ instructions are checked in the Lean kernel.
+
+\pg{Proof of the exact transition}\label{proofcut}
+
+\Proof We first impose a ceiling $B<\bs$. If the height at rank $57478$ equals one, the observed value there is $\peak$. If the height there is at least two, avoiding every value above $1/2$ forces a height at least $\bs$ by the later certificate. This violates the ceiling. Thus the maximum is always at least $\peak$, and the constant height-one path attains it by the full scan.
+
+Suppose next that $\bs\le B\le2^{2048}$. If the height at rank $34674$ is one, the observed value is $\subpeak$. Otherwise the earlier certificate forces a value above $1/2$, since the height cannot exceed $2^{2048}$. In either case we have the lower bound $\subpeak$.
+
+For the upper bound take height one up to and including rank $57477$. The maximum on this part is $\subpeak$. At every subsequent position use the height assigned by (11) in the later certificate. The resulting path is nondecreasing and never exceeds $\bs$. Its remaining values are below $0.499994<\subpeak$. This proves both plateaus.
+
+Finally this same path stays strictly below $\peak$ for every ceiling $B\ge\bs$, even beyond $2^{2048}$. The first transition is therefore sharp without any further ceiling restriction. \End
+
+\begin{claimbox}
+The result describes the first $65\,536$ positions of the infinite sum. For a rational step $a/d$, any unbounded height schedule ultimately admits the fixed multiplier $d$. No finite interval of ranks rules out this later behavior.
+\end{claimbox}
+
+\para{Independent arithmetic}
+The separate verifier reconstructs $W$ using an ordinary sieve, checks the crossed products directly after removing the integer part, and reproduces both digit strings and the two maximum locations.
+\pg{Counting how often a path must leave the small arc}\label{counter}
+
+Our second finite question counts positions instead of optimizing the single largest value. Fix an integer interval of heights $[L,U]$. A position $n$ is \emph{separated} at $h$ when
+\[
+   \cost_h(y_n)>1/2,\qquad y_n=2^n X.
+\]
+For the large experiment $L=2^{16}$ and $U=2^{32}$. We want the smallest possible number of separated positions over all nondecreasing paths with heights in this interval.
+
+Let $A_n$ consist of the heights giving $\cost_h(y_n)\le1/2$. Define $F_i(b)$ as the largest number of visits to the sets $A_n$ in the first $i$ positions by a nondecreasing path with heights at most $b$. At the start $F_0(b)=0$. For $L\le b\le U$ the recurrence is
+\[
+ F_{i+1}(b)=\max\left(\{F_i(b)\}\ \cup\
+                \{1+F_i(a):a\in A_i,\ a\le b\}\right).          \tag{12}
+\]
+Indeed, at a rewarded position its chosen height bounds every previous one. Any path realizing the old optimum can be continued at its last height, and any earlier path bounded by $a$ can end with a new entry $a$. The desired number is $N-F_N(U)$.
+
+\para{Lower endpoint}
+An equivalent formulation allows heights below $L$ and gives them no reward. Raise them to $L$ to obtain an admissible path without losing any reward. This explains the zero initial cap permitted in the abstract Lean statement.
+
+\trial{Lean}\quad \code{MarkerBest} identifies the dynamic optimum with an actual schedule. It writes the list in reverse time, so the test function on list indices is nonincreasing.
+
+\pg{Computing the recurrence without a height table}
+
+Each $F_i$ is nondecreasing and integer valued. Store the multiset of positions at which it increases, with multiplicity equal to the size of each increase. Then $F_i(b)$ counts the markers at or below $b$.
+
+For a single interval $[a,b]$ of rewarded heights, the update at cap $s\ge a$ is
+\[
+       F(s)\longmapsto\max\{F(s),1+F(\min(s,b))\}.
+\]
+It adds one at all heights from $a$ up to, but excluding, the first marker strictly above $b$. Equivalently, insert one marker at $a$ and remove one copy of that next marker, if it exists.
+
+\includegraphics[width=\linewidth]{markers.pdf}
+
+Process disjoint intervals in decreasing order of their lower endpoints. When an interval $[a,b]$ is reached, every count at or below $b$ is still the original one. Thus this implements (12) with at most one reward at the new position, even when the row has many intervals.
+
+\para{Independent reverse calculation}
+Reverse both the positions and the height order. At $[a,b]$ insert $b$ and delete one copy of the last marker strictly below $a$, if present. This time the intervals are processed in increasing order. The final optimum is unchanged by this bijection between paths.
+
+\trial{Lean}\quad \code{MarkerCount} handles the two multiset updates with or without deletion. \code{MarkerSweep} checks the order of the disjoint intervals.
+
+\pg{Finding all the rewarded intervals in one row}
+
+Start with a rational $Y/Q\in[0,1]$ and use distance to the nearest integer. Set the initial error magnitudes to $Q$ and $\min(Y,Q-Y)$, with corresponding denominators $0$ and $1$. Write $f,e$ for the current successive errors and $p,q$ for the corresponding denominators. For $e>0$ one Euclidean step is
+\[
+   a=\floor{f/e},\qquad r=p+a q,\qquad g=f-ae .
+\]
+The minimum of $|tY-zQ|$ over integers $z$ and $1\le t\le h$ is $e$ for all $q\le h<r$.
+
+To see this, use the consecutive vectors of the current and next approximants. Their determinant has absolute value one, hence every integer vector is an integer combination of them. Their signed errors have opposite signs or the latter is zero. If the denominator lies strictly between zero and $r$, the coefficient of the current vector is nonzero. The two coefficients cannot both be positive or both be negative. Thus the absolute errors add without cancellation and their sum is at least $e$. The current vector gives equality. When $e=0$, all subsequent heights admit an exact return.
+
+For each resulting interval intersected with $[L,U]$, the rewarded heights satisfy $h e\le Q/2$. A single integer division cuts out an initial subinterval. In the forward program $r e+q g=Q$ keeps every product $h e$ below $Q$. The next denominator is capped beyond the range of interest.
+
+\para{Reverse reader}
+The independent calculation starts at $0/1$ and $1/1$. Add as many multiples of the closer neighbor to the other as one Euclidean division permits. This gives the same successive minimum values through a pair of lower and upper bounds, traversed in the opposite chronological order.
+
+\pg{Precision of the two passes}
+
+Use $m=2^{32}+256$ primes. Write $W_m=P_m$ and let $z_n$ denote the fractional part of $2^n S$ for $1\le n\le 2^{32}$. These are the positions $0$ through $2^{32}-1$ for $X$.
+
+The estimate for the prime count at $2^{40}$ gives
+\[
+ \pi(2^{40})\ge\frac{2^{40}\log 2-\log(2^{40}+1)}{40\log 2}
+   \ge \frac{2^{40}-41}{40}>m+128.
+\]
+The next $128$ primes after the word are therefore at most $2^{40}$. The polynomial bound gives $T_{m+128}<2^{72}$. Splitting at those $128$ terms yields $0\le T_m<2^{41}$, checked in \code{PrimeWordGuard}.
+
+For $s\le191$, the discarded tail beyond the word changes the scaled angle $2^s z_n$ by less than $2^{s+41-256}<1$, modulo an integer multiple of $2^s$. Dropping further bits adds less than one unit. The forward reader uses the lower endpoint of this interval at $s=127$, refining a whole row at $s=191$ when necessary. The reverse reader takes the midpoint of a two-unit interval at $s=124$ and refines at $s=188$.
+
+A change of angle by $\delta$ changes $\cost_h$ by at most $h^2|\delta|$. Thus a guard of $2U^2$ scaled units suffices for the first reader and $U^2$ for the second. Both check the last height on the lower side of each cut and the first on the upper side when present. At high precision an unresolved comparison aborts the run.
+
+\para{Scope}
+The proof of the tail bound is independent of the correctness of the large prefix file. Its construction and the two passes are external computations.
+
+\pg{The large finite sample}\label{sweep}
+
+For the first $2^{32}$ positions and $2^{16}\le h_n\le2^{32}$ the minimum number of separated positions is
+\[
+                   \boxed{\ \TotalSeparated\ }\qquad
+                   (\TotalPercent\%).
+\]
+The two programs use the same $536\,870\,944$-byte fractional word. The independent descending prime enumeration in the preceding study counts $4\,294\,967\,552$ primes through $104\,484\,808\,427$. The reproduction script checks the count, the high part and the file digest.
+
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Number of positions & From the beginning & From the end\\
+\midrule
+\ResultRows
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each entry optimizes a new schedule over that row's interval. For the last column the positions retain their original order in the mathematical question. The implementation reverses both indices and heights. Only the last row compares two computations of the same sample.
+
+\para{Precision checks}
+The forward pass sent \FrontRefined\ rows to its longer calculation. The reverse pass sent \BackRefined. Different starting precisions give different counts. Direct small checks cover $1\,054\,208$ height cells and two deliberately near-tied input words. Each reader used its longer precision at thirteen positions of each such word.
+
+\trial{Data}\quad \code{optimum.csv}, \code{reverse.csv}, \code{frontier.cpp}, \code{reversed.cpp}.
+\pg{Supplement on slowly changing heights}\label{five}
+
+This supplement gives a stronger constant under a local regularity assumption. Its proof is on paper. The file \code{segments.py} checks the finite rational comparisons used below.
+
+\begin{theorem}\label{slowest}
+Let $H_n$ be nondecreasing and unbounded. Suppose that for each fixed $C>0$,
+\[
+         H_{n+\ceil{C\log H_n}}/H_n\longrightarrow1.              \tag{13}
+\]
+For irrational $x$ we have
+\[
+            \limsup_{n\to\infty}\cost_{H_n}(2^nx)\ge 5/11 .
+\]
+\end{theorem}
+
+Condition (13) includes every nondecreasing unbounded sequence with bounded increments. To prove the theorem, assume the limsup is smaller and choose $L=2+\gamma$, with $1/5<\gamma<5/22$, for which the limsup is strictly below $1/L$. By (13), at all late positions the minimum distance is then strictly below $1/(L H_{n+9})$.
+
+Use the same jump notation as in (2)--(5). The replacement of $49/22$ by $L$ preserves the unit determinant argument. Equations (2), (3) with its balance identity, and (5) give
+\[
+ q>\gamma cB_j,\quad b,c\le4,\quad
+ 2r+q/c> L B_{j+1},\qquad k\ge1.                                 \tag{14}
+\]
+Indeed $2r+q/c>L H_{n_j+9}$ follows from $E'=cF$. Hence $c<1/\gamma$ and $q'>\gamma B_{j+1}$ gives $b<1/\gamma$. As both are powers of two, the jumps are at most five positions apart. Substituting (5) now gives $kq'>\gamma c B_{j+1}$.
+
+\pg{A second weight, read in reverse}
+
+The forward argument for (6) gives $W_j=2r_j+q_j>(2+2\gamma)B_j$. Consequently $b\le2$. Moreover, $b$ takes both values infinitely often by the same two-step bound as before.
+
+Introduce $V_j=2E_j+F_j$. The balance identities at successive jumps and (5) imply
+\[
+      2E_j=2E_{j+1}+(F_{j+1}-kF_j)/b .                           \tag{15}
+\]
+To verify this, substitute $r=bq'$ and $E'=cF$ and subtract the two balance equations. When $b=1$, (15) gives $V_j\le V_{j+1}$. When $b=2$, we have $q'\le B_{j+1}/2$. Thus
+$2E'+F'/2\ge1/B_{j+1}$ and $E'<1/(LB_{j+1})$ give
+\[
+                   V_{j+1}>\frac{2+2\gamma}{L B_{j+1}}.
+\]
+Monotonicity of $B_j$ propagates this inequality to all sufficiently late jumps. Since $E<1/(LB_j)$ and $F=E'/c$, it excludes $c=4$.
+
+If $k\ge3$, (5) would give
+\[
+  W_{j+1}
+     \le 2r+q/c+(1-3/c)r/b\le \tfrac94 B_j .
+\]
+The last bound follows by substituting the four choices $b,c\in\{1,2\}$, using $r,q\le B_j$. It contradicts the lower bound for $W_{j+1}$. Hence $k=1$. The factor $c$ also takes both values infinitely often, since for a constant $c$ equation (5) would preserve $q+2cr$, while $q_j\to\infty$.
+
+\pg{Four linear maps}
+
+Use the four letters $A=(1,1)$, $B=(1,2)$, $E=(2,1)$, $F=(2,2)$ for the pair $(b,c)$. A letter $B$ is distinct from the indexed height $B_j$. The same convention distinguishes letters $E,F$ from the two indexed errors.
+
+Write
+\[
+ T_{b,c}(u,v)=\left(\frac vb,\frac{u}{2c}+
+                           \left(1-\frac1{2bc}\right)v\right),
+ \qquad [x,y]=x_1y_1+2x_2y_2.
+\]
+By (5) and (15),
+\[
+ X_j=(q_j,r_j),\quad Y_j=(F_j,E_j),\qquad
+ X_{j+1}=T_{b,c}X_j,\quad Y_j=T_{c,b}Y_{j+1}.
+\]
+The two maps are adjoint for the displayed form and $[X_j,Y_j]=1$.
+
+On a fixed finite word at late times divide forward vectors by a common height $H$ within the word and multiply backward vectors by $LH$. In the limit all coordinates lie in $[0,1]$ and the pairing is $L$. Formally, for any word that recurs infinitely often, extract a convergent subsequence of these bounded normalized vectors. Equation (13) permits the common scale. At each input $(u,v)$ on the forward path,
+\[
+       u+2v\ge 2+2\gamma,\qquad 2v+u/c\ge L.                     \tag{16}
+\]
+The same arguments apply to the reversed word with $B,E$ exchanged. The second inequality in reverse follows from $q'\le B_{j+1}/b$ and the balance identity at the next jump. These limiting arguments are used only for contradictions with a strict numerical margin. Longer words will have their scale specified separately.
+
+\pg{Restricting the runs of \texorpdfstring{$A$}{A}}
+
+The map $T_A$ preserves $W=u+2v$ and multiplies $D=u-v$ by $-1/2$. At an $E$ input the next second coordinate is $(5W+D)/12$.
+
+A run $A^m$ just before $E$ has bounded length. Use the height at the output of this $E$ for normalization. All earlier forward coordinates in the run are at most one, so $W\le(12+2^{-m})/5$ by the output cap. At the same output $W>2+2\gamma>12/5$. The reversed argument bounds any $A$ run immediately after $B$ by scaling errors with $L$ times the height at the $B$ input.
+
+Here are three consequences for $m\ge1$.
+\begin{enumerate}[itemsep=6pt]
+\item After $E$ or $F$, a run $A^m$ cannot end just before $B$ or $F$. On the height scale at the end of the run the input is at most $(1/2,1)$ coordinatewise. Every $T_A^m$ is a convex combination of $T_A,T_A^2$, by their eigenvalue representation. At its output $2v+u/2\le17/8<L$, contradicting the next letter.
+\item The word $BA^m E$ is impossible, including $m=0$. A bounded common scale suffices. At the $B$ output we have $W=(5/2)v+u/2\ge L+v/2$ in terms of the input coordinates. Also $v\ge(L-1/2)/2$. But at the $E$ input, its preceding $b=1$ and its own output cap give
+\[
+                       v\le(1+u)/2,\quad u/2+3v/4\le1 .
+\]
+These imply $W\le17/7$, contradicting the preceding lower bound.
+\end{enumerate}
+
+\pg{The restriction at a mixed endpoint}
+
+\begin{enumerate}[start=3]
+\item The word $FA^m E$ with $m\ge1$ is impossible. Use a common scale, which is valid by the bound on $m$. At the $A$ run input we have $u\le1/2$, and $W\le17/7$ by conservation and the $E$ cap. Thus the forward vector is dominated coordinatewise by a point of the segment joining
+\[
+                   R=(3/7,1),\qquad S_0=(1/2,27/28).
+\]
+At that same position the backward vector $(a,b')$ obeys $b'\le(1+a)/2$ from $A$ and $a/4+7b'/8\le1$ from the preceding $F$. It is dominated by a point of the segment
+\[
+                 P_0=(9/11,10/11),\qquad Q=(1,6/7).
+\]
+The largest pairing of two segment endpoints is $167/77<11/5$. The pairing is increasing in each nonnegative coordinate and affine in each vector separately. This contradicts its value $L$. Reversal excludes $BA^m F$.
+\end{enumerate}
+
+Thus every sufficiently late maximal run of $A$ has either two $B$ neighbors or two $E$ neighbors. An infinite final run is impossible by the change of both factors. In particular $A$ and $F$ cannot touch.
+
+\para{A useful convexity rule}
+Both $T_A$ and $T_F$ have simple eigenvalue one and a second eigenvalue $\lambda$ of modulus less than one, respectively $-1/2$ and $-1/8$. Every power of a fixed map has the form $P+\lambda^j(I-P)$ for its spectral projection $P$. For $j\ge d$, $\lambda^j$ lies between $\lambda^d$ and $\lambda^{d+1}$. This proves all the convex-combination assertions used here.
+
+\pg{The compulsory transition}
+
+Both $B$ and $E$ occur infinitely often. To see the first claim, suppose there are no more $B$ letters. Then there are arbitrarily late $F$ letters. Take a maximal $b=2$ block containing an $F$ and consider its first $F$ run, starting at $j$ with length $m$. The block begins with at least one $E$, since $A$ cannot touch $F$. The $F$ run ends immediately before $E$.
+
+Use $H=B_{j+1}$, $x=X_j/H$ and $y=LH Y_{j+m}$. The forward input $x$ is dominated by the segment $R,S_0$ because the first $E$ input has $W\le17/7$ and $E$ preserves $W$. The backward input $y$ is dominated by $P_0,Q$ since the next $c=1$. All forward vectors needed through $j+1$ have coordinates at most $H$. All needed backward vectors at indices at least $j$ have coordinates below $1/(LH)$, by the initial nine-step margin. This comparison allows arbitrarily long runs.
+
+Writing $T=T_F$, we get
+\[
+ L=[T^m x,y]\le
+ \max_{\substack{a\in\{R,S_0\},\,b'\in\{P_0,Q\}\\ d\in\{1,2\}}}
+               [T^d a,b']=169/77<11/5.
+\]
+Reversing the calculation for the last $F$ run in a $c=2$ block excludes the absence of $E$. At its endpoints the same scale $H=B_{j+1}$ works with the two segments exchanged.
+
+There are consequently arbitrarily late occurrences of $B$, then $E$, with neither of these letters in between. The restrictions just proved imply that the intervening word consists of $m\ge1$ copies of $F$.
+
+\pg{Bounding the length of the transition}
+
+Use $x,y,H$ as before for this $F$ run. At the forward input, the preceding $B$ gives $v\le(1+3u)/4$. Its own $F$ gives $u/4+7v/8\le1$. Thus $x$ is dominated by the segment joining $P=(25/29,26/29)$ to $Q=(1,6/7)$. Reversing from the following $E$ gives the same bound on $y$.
+
+The following rational comparisons bound $[T^m x,y]$ by checking the endpoints of the two segments.
+\begin{center}
+\begin{tabular}{@{}cr@{}}
+\toprule
+$d$ & Maximum of $[T^d a,b']$ for $a,b'\in\{P,Q\}$\\
+\midrule
+1 & $1833/841$\\
+2 & $1851/841$\\
+3 & $255/116$\\
+4 & $59169/26912$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $m\ge3$ use the convexity rule for $T^3,T^4$. Only the second entry exceeds $11/5$, so the transition must be $BFFE$. At $m=2$ the maximum with $b'=Q$ is $445/203<11/5$. Therefore
+\[
+       11/5 < [T^2 x,P]=u/2+(229/116)v .                         \tag{17}
+\]
+It follows that
+\[
+               40/9 < u+4v\le129/29 .
+\]
+Indeed the upper bound holds at both endpoints of the segment. If $u+4v\le40/9$, then $u\le1$ gives an upper bound $9187/4176<11/5$ in (17).
+
+\pg{The increase after the two \texorpdfstring{$F$}{F} steps}
+
+In original units put $\Psi(q,r)=q+4r$. The maps $T_B$ and $T_F$ preserve it. Keep the common scale $H=B_{j+1}$ at the first $F$. At the ensuing $E$ input set $\delta=(q-r/2)/H$. Direct calculation gives
+\[
+      \delta=(2u-v)/128,\qquad 3/500<\delta<9/1000 .
+\]
+For the lower estimate use (17) and $v\le26/29$ to deduce $u>3617/4205$. For the upper one use $u\le1$ to deduce $v>(17/10)(116/229)$.
+
+Until the $b=2$ block ends, each step multiplies $\delta$ by $-1/(4c)$. Each $E$ increases $\Psi/H$ by the current signed $\delta$, and each $F$ preserves it. Thus the total possible magnitude of the subsequent corrections is at most a third of the first gain. After the initial $E$ and through the end of this block,
+\[
+  \frac{129}{29}<\frac{40}9+\frac1{250}
+       < \frac{\Psi}{H} < \frac{129}{29}+\frac3{250}<\frac{67}{15}.  \tag{18}
+\]
+
+There are only $O(\log H)$ more steps in the block, since the nonzero integer $2q-r$ contracts in absolute value by a factor of at least four at each step. Condition (13) shows that the heights encountered are $H(1+o(1))$. At the next $b=1$ input $|\delta|<9/4000$. Using
+\[
+                 W/H=(5\Psi/H+4\delta)/9
+\]
+gives $W/H>17/7$ with a fixed positive margin. That next letter cannot be $A$, since such a run would end before an $E$ and preserve $W$, violating its input bound $17/7+o(1)$.
+
+\pg{The restart contradiction}
+
+The next letter must be $B$. A run of $B$ has length $O(\log H)$ since $q-r$ is multiplied by $-1/4$ at each step. This integer cannot vanish at late jumps because $q,r$ are coprime and tend to infinity. Condition (13) again keeps the heights within $H(1+o(1))$. Since $B$ preserves $\Psi$, (18) continues to hold.
+
+An $E$ cannot follow $B$ directly. An $F$ following $B$ is excluded by the upper bound $u+4v\le129/29$ at every $F$ with a $B$ predecessor. The strict margin in (18) absorbs the $o(1)$ change of scale.
+
+If $A$ follows the run of $B$, the backward vector at their boundary obeys
+\[
+              b'\le (1+a)/2,\qquad a/2+3b'/4\le1
+\]
+in the limiting coordinates $(a,b')$. It is dominated by the segment from $(5/7,6/7)$ to $(1,2/3)$. With $x=(u,v)$ at that boundary, $u\le1$ and $u+4v\le129/29+3/250$. The two endpoint products, each strictly below $11/5$, are
+\[
+       \frac{5u+12v}{7}=\frac{3(u+4v)+2u}{7},
+       \qquad u+\frac{4v}{3}=\frac{(u+4v)+2u}{3}.
+\]
+This contradicts the pairing identity. All restarts have been excluded, proving Theorem~\ref{slowest}. \End
+
+\para{Scope for the prime sum}
+For $H_n=n+1$, irrationality would force the limsup to be at least $5/11$. Eventual zero would hold for a rational value. The supplement does not prove which side holds for $X$.
+\pg{Verification and reproduction}
+
+The study directory is \code{research/erdos251/moving-returns}. Its Lean files use the pinned formal-conjectures checkout at revision
+\href{https://github.com/google-deepmind/formal-conjectures/commit/9097e2f90e66d2f6244209cb1c07f7120d17ec53}{\code{9097e2f90e66}} with Lean 4.33.1. Keep the previous studies as siblings. With the checkout path in the variable \code{FC}, run
+\begin{verbatim}
+./lean/check-lean.sh "$FC"
+python3 ../check-research.py "$FC"
+./tests/check-all.sh
+./tests/check-sweep.sh
+./paper/build.sh
+\end{verbatim}
+
+\para{Formal scope}
+The individual driver rebuilds $112$ prerequisites and $57$ current modules. It requires $157$ named axiom reports. The joint driver imports the pinned statement and all $750$ research modules. In particular, the two values and the integer at the transition in Theorem~\ref{sharp} require no external numerical hypothesis.
+
+\para{Arithmetic checks}
+The smaller driver independently reconstructs the prime word used at the two peaks. It regenerates all nineteen Lean files for the height paths and compares their bytes. The two long counts use C++17 with 64-bit \code{unsigned long}, 128-bit unsigned integers and GMP. The long driver checks the input digest, runs both traversals and compares their full tables with the supplied CSV files.
+
+\para{What remains}
+The exact moving-height criterion and the Boolean prime-gap test are equivalences. The numerical intervals end at specified ranks. The supplement is a mathematical proof on paper. The article has not undergone external peer review, and the full irrationality assertion remains open.
+
+\end{document}
