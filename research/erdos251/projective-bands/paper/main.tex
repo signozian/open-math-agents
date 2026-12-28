@@ -1,0 +1,1006 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=28mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}\usepackage{needspace}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath,microtype,booktabs,array,xcolor,enumitem,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{14273B}
+\definecolor{accent}{HTML}{006862}
+\definecolor{graytext}{HTML}{516478}
+\definecolor{pale}{HTML}{EFF7F5}
+\hypersetup{linkcolor=accent,urlcolor=accent,citecolor=accent,pdftitle={Four prime prefixes and a test at zero},pdfauthor={signozian}}
+\newcommand{\EE}{\mathbb E}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{graytext}ERD\H OS 251 \quad / \quad NUMBER THEORY}
+\fancyhead[R]{\small\sffamily\color{graytext}RESEARCH NOTE \quad 28 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{graytext}signozian \quad\textbar\quad Four prime prefixes}
+\fancyfoot[R]{\small\sffamily\color{graytext}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\Large}{\thesection}{.65em}{}
+\titleformat{\subsection}{\color{accent}\sffamily\bfseries\large}{\thesubsection}{.7em}{}
+\titlespacing{\section}{0pt}{11pt}{6pt}
+\titlespacing{\subsection}{0pt}{9pt}{5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 1pt}
+\setlist{nosep,leftmargin=1.6em}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\A}{\mathcal A}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\clubpenalty=10000
+\widowpenalty=10000
+\newtcolorbox{claimbox}{colback=pale,colframe=accent,boxrule=0pt,leftrule=2pt,arc=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,before skip=6pt,after skip=6pt}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\para}[1]{\par\textbf{#1}\quad}
+\renewcommand{\arraystretch}{1.22}
+\linespread{1.23}\raggedbottom
+\emergencystretch=1.4em
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\pg}[1]{\clearpage\section{#1}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\Proof}{\textbf{Proof.}\enspace}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\End}{\hfill$\square$}
+\begin{document}
+\newcommand{\nrm}[1]{\left\|#1\right\|}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\R}{R_n}
+\newcommand{\M}{M_n}
+\newcommand{\X}{X_n}
+\newcommand{\he}{h_n}
+\newcommand{\et}{\eta_n}
+\newcommand{\bits}{\log_2}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cp}{\mathrm{cap}}
+\newcommand{\ssize}{\operatorname{size}}
+\newcommand{\blue}[1]{{\color{accent}#1}}
+{\color{ink}\sffamily\bfseries\fontsize{24}{29}\selectfont
+Four prime prefixes\\and a test at zero\par}
+\smallskip
+{\sffamily\color{graytext}signozian \enspace / \enspace Research on Erd\H os Problem 251\par}
+
+We study the original unedited sums of consecutive primes with binary weights. One positive observation in a prescribed interval of multipliers, repeated at arbitrarily large lengths, is equivalent to irrationality. The converse question can be asked using any prescribed center and either parity of the multiplier.
+
+\begin{claimbox}
+If the test fails, each finite sum has an unusually accurate rational approximation of small denominator. Four consecutive failures preserve a cross ratio exactly. On a sufficiently long interval of failures there can be only one approximating fraction at all the interior indices.
+\end{claimbox}
+
+The proof combines a determinant estimate with the odd numerator of each finite sum. The resulting obstruction is quantitative. A changing sequence of approximants in a window beginning at $n$ cannot survive more than $\log_2(n\log n)+O(1)$ steps.
+
+\includegraphics[width=\linewidth]{measurements.pdf}
+
+We give a separate lattice computation that tests every length from 64 to $2^{24}$. The integer checks imply the displayed error bound uniformly, including at zero. Lean checks both directions of the irrationality criteria, and separately the implications of the finite certificates.
+
+\textbf{Status.} Proving infinitely many positive observations for the full prime sequence remains open.
+
+\pg{The unedited test}
+Use the increasing enumeration $p_0=2,p_1=3,\ldots$ of all primes. Put
+\[
+ \begin{aligned}
+ S&=\sum_{j\ge0}p_j2^{-j-1},&
+ T_i&=\sum_{j\ge0}p_{i+j}2^{-j-1},\\
+ P_i&=\sum_{j<i}2^{i-j-1}p_j,&
+ \X&=P_{2n}/4^n=S-4^{-n}T_{2n}.
+ \end{aligned}
+\]
+The current formal statement asks whether $2S$ is irrational [1]. Each $X_n$ uses the first $2n$ primes, with no deletion or reordering. We set
+\begin{equation}
+ \R=2^n,\quad \he=p_{2n+6},\quad
+ \M=\R \he^4,\quad \et=\frac1{8\R}.
+ \label{params}
+\end{equation}
+Write $\nrm{x}=\dist(x,\ZZ)$. The primary test at index $n$ asks whether
+\begin{equation}
+      \text{some } m\in [\M,2\M)\cap\ZZ
+                \text{ satisfies }\quad \nrm{m\X}\le\et.
+      \label{signal}
+\end{equation}
+
+\begin{theorem}\label{main}
+The following assertions are equivalent.
+\begin{enumerate}
+\item $S$ is irrational.
+\item The test \eqref{signal} succeeds at arbitrarily large $n$.
+\item At arbitrarily large $n$, for every interval of $2M_n$ consecutive nonnegative integers, every real center $v$ and either prescribed parity, some $m$ of that parity in the interval satisfies $\nrm{mX_n-v}\le\eta_n$.
+\end{enumerate}
+\end{theorem}
+
+There are no numerical hypotheses in this theorem. The finite searches and their formal implications appear separately in Section~\ref{computation}. The positive tests of the preceding study [2] involved terminal words and families of masks. Here the object being multiplied is always the ordinary partial sum.
+
+\pg{What a long string of failures means}
+Call a rational $y_i=a_i/q_i$ a witness at $i$ if
+\begin{equation}
+    1\le q_i\le16 R_i,\qquad |q_i X_i-a_i|\le1/M_i.
+    \label{witness}
+\end{equation}
+A reduced fraction can always be used. It is useful that the next result does not require reduced witnesses.
+
+\begin{theorem}\label{finite}
+Take $10^{12}\le n$ and $n+3\le j$. If every test \eqref{signal} fails from $n$ through $j$, one can select a witness at every one of these indices. For \emph{any} such selection, either all interior values $y_{n+1},\ldots,y_{j-1}$ agree or
+\begin{equation}
+            4^{j-n-2}\le385^2 h_n h_{j-1}.
+            \label{length}
+\end{equation}
+\end{theorem}
+
+\includegraphics[width=\linewidth]{geometry.pdf}
+
+The threshold $10^{12}$ is a convenient explicit constant for the proof. It is unrelated to the range of the numerical test.
+
+By the prime number theorem $h_n\asymp n\log n$. First apply \eqref{length} to a subinterval ending by $2n$ if necessary. A strict interior increase forces strict increases throughout the window, as shown below. Hence the length of any changing window satisfies
+\[
+        j-n\le\log_2(n\log n)+O(1).
+\]
+Theorem~\ref{finite} itself needs only the elementary lower bound $p_i\ge i+2$. A second finite estimate using just the starting rank appears in Section~\ref{early}.
+\pg{Getting a witness from an empty interval}
+Dirichlet's elementary pigeonhole argument at cutoff $\M$ gives $1\le q\le \M$ and an integer $a$ with
+\[
+                 |q\X-a|\le 1/(\M+1).
+\]
+If $q\ge16\R$, take a multiple $m=bq$ in $[\M,\M+q)$. Then
+\[
+             |m\X-ba|\le b/(\M+1)<2/q\le\et.
+\]
+Failure of \eqref{signal} therefore gives a witness.
+
+A similar implication holds if even one of the intervals, centers and parity classes in part 3 of Theorem~\ref{main} fails. Approximate $2\X$ by a reduced fraction $a/q$ with $q\le\M$ and
+\[
+                     |2\X-a/q|\le1/(q(\M+1)).
+\]
+If $q\le8\R$, then $a/(2q)$ gives \eqref{witness}. Otherwise consider the first $q$ members of the given parity in the specified interval. Their phases have initial value $m_0\X$ and increment $2\X$. Replace the increment by $a/q$, keeping the initial value unchanged. The resulting grid of spacing $1/q$ is within $1/(\M+1)$ of the original phases pointwise. Every center is within
+\[
+                  1/(2q)+1/(\M+1)<1/(8\R)
+\]
+of at least one phase. We used $\M\ge16\R$, valid even at the smallest inputs. This contradicts the specified failure.
+
+\para{Why the lower endpoint matters.}
+Dirichlet's argument always gives a hit of the original tolerance at some $m\le8\R$. When $S$ is rational the first successful multipliers can stay bounded. The interval in \eqref{signal} moves away from that initial part of the search.
+
+\pg{The rational obstruction}
+Suppose $dS$ is integral with $d\ge1$. We have the elementary estimates
+\[
+ 2\le T_i\le100(i+2)^2,\qquad h_n\le 1700n^2\quad(n\ge1).
+\]
+Indeed $p_i\le17(i+2)^2$ by the Chebyshev comparison used in [2]. A geometric summation gives the first bound. Put $\cp(n)=100(2n+2)^2$. Eventually
+\[
+                   16d h_n^4\,\cp(n)\le2^n .
+\]
+On the interval $\M\le m<2\M$, the truncation error obeys
+\begin{equation}
+       \eta_n< m(S-X_n),\qquad d m(S-X_n)\le1/8.
+       \label{overshoot}
+\end{equation}
+The first inequality uses $m\ge2^n$ and $T_{2n}\ge2$. The second uses the preceding polynomial estimate.
+
+If $|mX_n-z|\le\eta_n$ for $z\in\ZZ$, then
+\[
+             0<d(mS-z)<2dm(S-X_n)\le1/4.
+\]
+The middle expression is an integer. This proves eventual failure of the single test on the rational alternative.
+
+For the stronger test take $0\le m<2M_n$ and choose $v=1/(2d)$. Then $mS$ belongs to the grid with spacing $1/d$ and the shift $m(S-X_n)$ is bounded above by $1/(8d)$. The target is at distance at least $3/(8d)$ modulo one from every $mX_n$, exceeding $\eta_n$ eventually. Either parity fails.
+
+\begin{claimbox}
+The unresolved direction for the actual primes is the production of hits. Up to this point we have used rationality only as a source of a fixed grid. The next argument shows why an indefinitely changing family of small grids cannot give the same obstruction.
+\end{claimbox}
+
+\pg{Integer differences}
+Take four successive witness indices beginning at $n$. For $n\le i<j\le n+3$ define
+\[
+       D_{ij}=q_iq_j(y_j-y_i)=q_i a_j-q_j a_i,\qquad
+       H_{ij}=q_iq_j(X_j-X_i).
+\]
+The exact changes of the partial sum are
+\begin{equation}
+  X_{i+1}-X_i=\frac{A_i}{4^{i+1}},\qquad
+                   A_i=2p_{2i}+p_{2i+1}.
+                   \label{increments}
+\end{equation}
+Write $h=h_n$ and $B'_{ij}=4^{n+3}(X_j-X_i)$. These are positive integers bounded by $144h$, since the increment at each step after clearing is at most $16\cdot3h$. By the denominator budget in \eqref{witness},
+\begin{equation}
+       0<H_{ij}\le36\,864h,\qquad
+              |D_{ij}-H_{ij}|\le 256/h^4 .
+              \label{errors}
+\end{equation}
+For the latter estimate use
+\[
+    |D_{ij}-H_{ij}|\le q_j/M_i+q_i/M_j .
+\]
+Each term is at most $128/h^4$ because the difference in indices is at most three. In particular all $D_{ij}$ are nonnegative at the stated threshold.
+
+For two pairs in the four rows, with abbreviated subscripts $s,t$, the product error satisfies
+\[
+    h^4\,|D_sD_t-H_sH_t|
+        \le 256(36\,864+37\,120)h<20\,000\,000h .
+\]
+This follows by adding and subtracting $D_s H_t$. No estimate for the difference of two prime gaps is involved.
+\pg{An equality of integers}
+In a window of four points write $0,1,2,3$ for the offsets from $n$. The following identity is exact.
+\begin{equation}
+        B'_{01}B'_{23}H_{02}H_{13}
+          =B'_{02}B'_{13}H_{01}H_{23}.
+          \label{formalratio}
+\end{equation}
+Expanding either side gives the same four differences and the common factor $4^{2(n+3)}q_0 q_1 q_2 q_3$ in local notation. Replacing both $H$ factors on either side by the corresponding $D$ factors changes that side by at most
+\[
+           (144h)^2\,20\,000\,000h^{-3}
+               =414\,720\,000\,000/h<1/2.
+\]
+The strict inequality follows from $h\ge10^{12}$. The two new expressions are integers within distance strictly less than one. They are equal.
+
+Dividing out the common scaling gives the following form without any division by a difference. With $x,y,z,w$ the four successive $X$ values and $a,b,c,d$ the four successive witness values,
+\begin{equation}
+ (y-x)(w-z)(c-a)(d-b)
+       =(z-x)(w-y)(b-a)(d-c).
+ \label{cross}
+\end{equation}
+
+\para{Propagation of strict increases.}
+The first four values increase strictly, and the other four are nondecreasing by \eqref{errors}. If $b<c$, the left side is positive. The right side then forces $a<b$ and $c<d$. Thus any strict increase between two interior indices propagates in both directions throughout the window.
+
+This is the place where four observations matter. Three pairs of distinct points always admit a fractional linear transformation. The fourth pair tests whether that transformation still applies.
+
+\pg{The fractional linear rule}
+In the strictly increasing case choose integer coefficients $A,B,C,D$ with $CB-AD\ne0$ such that
+\begin{equation}
+                  X_i(Ay_i+B)=Cy_i+D
+                  \label{frame}
+\end{equation}
+holds on the first three rows. For example, keep the notation of \eqref{cross} and put
+\[
+ U=(y-x)(c-a),\qquad V=(z-x)(b-a).
+\]
+For a variable $t$ take the linear forms
+\[
+        L(t)=U(t-b)-V(t-c),\qquad
+        J(t)=zU(t-b)-yV(t-c).
+\]
+Then $xL(a)=J(a)$, $yL(b)=J(b)$, $zL(c)=J(c)$. The denominators are nonzero. In particular $L(a)=(z-y)(b-a)(c-a)>0$ and $L(b)=V(c-b)>0$. The distinct first two images force a nonzero determinant. Clear all the rational coefficients by one common multiplier.
+
+For any two incidences of \eqref{frame} we have
+\[
+   (X_j-X_i)(Ay_i+B)(Ay_j+B)=(CB-AD)(y_j-y_i).
+\]
+No denominator $Ay_i+B$ can vanish at an incidence. Applying the displayed identity to the first three pairs of data in \eqref{cross} yields
+\[
+  (CB-AD)(b-a)(c-a)(c-b)
+                  \bigl(w(Ad+B)-(Cd+D)\bigr)=0.
+\]
+Thus the fourth pair is also an incidence of \eqref{frame}. Repetition gives one rule independent of the end of the window.
+
+Conversely, clearing the four linear denominators shows that \eqref{cross} holds for \emph{any} four increasing indices on the same rule. This includes two widely separated pairs. That extra freedom gives the length bound.
+
+\pg{An odd numerator at every cut}
+If all late rows were strictly increasing, \eqref{frame} would hold throughout a ray. At each late index,
+\[
+        X_i=\frac{C a_i+D q_i}{A a_i+B q_i}.
+\]
+The denominator is nonzero and has magnitude $O(q_i)=O(2^i)$ since $y_i\to S$. But $P_{2i}$ is odd, so $X_i$ has exact denominator $4^i$. This contradiction rules out an infinite changing sequence.
+
+Consequently, if witnesses exist at every sufficiently large index then they must stabilize. Indeed, a strict increase anywhere after the initial edge would propagate forever. By \eqref{witness} the common value must be $S$, so $S$ would be rational.
+
+\begin{claimbox}
+At arbitrarily large indices on the irrational alternative there is no witness at all. By the elementary rotation argument at each such index the single test succeeds, as does the stronger test for every shift and both parities.
+\end{claimbox}
+
+Conversely the rational obstruction proved earlier rules out either conclusion at all sufficiently late indices. This completes Theorem~\ref{main}. \End
+
+\para{Scope of the argument.}
+We did not assume independence of prime gaps or any prime tuple conjecture. The proof uses monotonicity, growth, integrality and oddness of the actual inputs. These properties by themselves do not rule out the constant branch. For example the increasing labels $2,3,5,7,9,11,\ldots$ give the rational sum $7/2$. This comparison changes the input sequence and makes no assertion about the true primes.
+
+\pg{Two pairs bound the length}
+For arbitrary indices $i<j<k<l$ on the rule, set
+\[
+                    B_{ij}=4^j(X_j-X_i).
+\]
+All these integers are positive and odd. Their formula is $P_{2j}-4^{j-i}P_{2i}$. When \eqref{cross} is cleared with the new, individually chosen powers it reads
+\[
+    4^{k-j} B_{ij}B_{kl}D_{ik}D_{jl}
+           =B_{ik}B_{jl}D_{ij}D_{kl}.
+\]
+The two odd factors on the right can be cancelled for divisibility by powers of two. Hence
+\begin{equation}
+                        4^{k-j}\mid D_{ij}D_{kl}.
+                        \label{divisor}
+\end{equation}
+This uses the odd numerator of \emph{both} differences crossing the gap from $j$ to $k$.
+
+Take the indices $n,n+1,j-1,j$ of Theorem~\ref{finite}, with $j-n\ge3$. The two endpoint determinants are positive integers if there is an interior rise. For each adjacent pair the main term is bounded by
+\[
+ H_{i,i+1}\le 16^2\,2^{2i+1} A_i/4^{i+1}
+                            \le384h_i.
+\]
+The absolute perturbation is at most $40/h_i^4$ by the two denominator estimates. Therefore $D_{i,i+1}\le385h_i$ on the stated range. The product bound in \eqref{divisor} yields exactly \eqref{length}. This proves Theorem~\ref{finite}. \End
+
+\para{Interior qualification.}
+A rise at an exterior edge alone need not propagate by the sign argument. The theorem concerns equality on the interior and uses both extreme points only when some interior increase is present.
+\pg{A bound from the initial rank alone}
+\label{early}
+For an alternative estimate write $E_i=256\cp(i)+32$ and
+\begin{equation}
+                  J_n=256 A_n E_n E_{n+1}.
+                  \label{budget}
+\end{equation}
+If the interval from $n$ through $j$ has a strict interior rise, then
+\begin{equation}
+                           2^{j-n}\le J_n .
+                           \label{price}
+\end{equation}
+Using the quadratic estimates on primes and tails gives $J_n=O(n^6)$.
+
+\Proof For every witness pair $r<s$,
+\[
+ D_{rs}\le 2^{s-r} E_r.
+\]
+Indeed use $X_s-X_r\le 4^{-r}T_{2r}$ and the two upper bounds in \eqref{witness}. The errors cost at most $16(2^{s-r}+2^{r-s})$.
+
+Use the four indices $n,n+1,n+2,j$. In \eqref{divisor} the gap between the middle indices would be only one. Instead keep the exact identity in the form
+\[
+ B_{n+2,j}\,U=B_{n+1,j}\,V,\quad
+ U=4A_n D_{n,n+2} D_{n+1,j},\quad
+ V=B_{n,n+2} D_{n,n+1}D_{n+2,j}.
+\]
+The two long words differ by $4^{j-n-2} A_{n+1}$. Thus $U-V>0$ and, by oddness of $B_{n+2,j}$, this positive difference is divisible by $4^{j-n-2}$. We get
+\[
+     4^{j-n-2}\le U
+        \le16 A_n E_n E_{n+1}2^{j-n},
+\]
+which proves \eqref{price}. \End
+
+This estimate does not require $h_{j-1}$. The multiplier lengths and the initial three prime-pair increments determine its entire budget.
+
+\pg{Transferring precision to the initial denominator}
+Suppose $n\ge10^{12}$, $j\ge n+3$, all tests from $n$ to $j$ fail and $2^{j-n}>J_n$. There is a positive integer $q$ with
+\begin{equation}
+ q\le16\cdot 2^{n+1},\qquad
+               2^{j-1}\nrm{q S}\le16\cp(j-1)+1.
+               \label{transfer}
+\end{equation}
+Indeed take the common reduced fraction on the interior. Its denominator satisfies the smaller bound from $n+1$ while the error can be read at $j-1$. With $i=j-1$,
+\[
+    2^i q|S-y_i|
+       \le q2^{-i}T_{2i}+2^i/M_i\le16\cp(i)+1 .
+\]
+The Lean proof takes the smaller of two available denominators. It does not need to compute the reduced fraction.
+
+\para{A consequence of a single accurate comparison.}
+If at some upper denominator limit $Q\ge16\cdot2^{n+1}$ one knows $\nrm{bS}>d_0$ for $1\le b\le Q$, then any $j$ satisfying
+\[
+    2^{j-n}>J_n,\qquad (16\cp(j-1)+1)2^{1-j}\le d_0
+\]
+and $j\ge n+3$ must have at least one success in $[n,j]$. This deduction works directly at zero.
+
+For example, [2] supplies $Q=2^{1\,195\,376\,640}$ and $d_0=2^{-7\,654\,605\,056}$ from its integer checks. The threshold $10^{12}$ of the explicit four-point argument is above the corresponding starting indices. The next section shows how to replace it on the range relevant to numerical comparisons.
+\pg{A smaller starting threshold}
+The explicit constants in the formal proof were chosen for simplicity. In the paper argument we can use individually cleared differences and require only $n\ge2^{23}$. As in Section 6 use local offsets from $n$. Clearing \eqref{cross} against the true differences would give
+\[
+        4 A_n A_{n+2}D_{02}D_{13}
+                     = B_{02}B_{13}D_{01}D_{23}.
+\]
+We show this equality directly. With $D$ replaced by $H$ it is exact by expansion. For an adjacent pair and a pair at distance two the bounds respectively are
+\[
+ \begin{array}{c|ccc}
+       j-i & B_{ij} & H_{ij} & |D_{ij}-H_{ij}|\\
+       \hline
+       1 & \le3h & \le384h & \le40/h^4\\
+       2 & \le15h & \le960h & \le68/h^4 .
+ \end{array}
+\]
+For example $B_{02}=4A_n+A_{n+1}$ and $H_{02}\le64B_{02}$.
+For the left product the perturbation is at most
+\[
+         36h^2(2\cdot960+68)h\cdot68/h^4=4\,866\,624/h.
+\]
+For the right product it is at most
+\[
+         225h^2(2\cdot384+40)h\cdot40/h^4=7\,272\,000/h.
+\]
+The sum is less than one since $h\ge2n+8$ and $n\ge2^{23}$. Both sides are integers, so equality follows. All later arguments proving \eqref{length} and \eqref{transfer} apply with this smaller threshold.
+
+At every $2^{23}\le n\le1\,195\,376\,635$, the indicated value of $Q$ now suffices. For instance, $j=7\,654\,605\,200$ meets the scale conditions in the preceding section. This uses the external survey of [2]. It is a bound on where to find at least one success, without specifying a multiplier.
+
+\pg{Counting by translates}
+\label{computation}
+For the finite count we use any integer starting point $a$ and any real center $v$. From $[\hspace{.05em}a,a+M_n)$ retain the multipliers of a fixed parity. Write $b=a$ or $a+1$ for the first such multiplier. We count
+\[
+ C_n(b,v)=\#\{0\le i<M_n/2:\ \nrm{(b+2i)X_n-v}\le\eta_n\}.
+\]
+The predicted count for one parity at a uniform phase is $h_n^4/8$.
+
+\begin{theorem}\label{counts}
+The integer checks described below imply that for every $64\le n\le 2^{24}$, every $b\in\ZZ$ and every $v\in\RR$,
+\begin{equation}
+     2^{26}\left|8 C_n(b,v)-h_n^4\right|<h_n^4.
+     \label{rate}
+\end{equation}
+The same relative bound holds for both parities combined with central value $h_n^4/4$.
+\end{theorem}
+
+\includegraphics[width=\linewidth]{rates.pdf}
+
+The plot shows lower bounds on the binary logarithm of the reciprocal relative error, grouped by the last index in each dyadic block. Green points use continued fractions. Dark points use the lattice computation. The jump between the two sets reflects the change in method.
+
+The formal implication of the two families of arithmetic checks is \texttt{RateChecks.uniform} and \texttt{RateChecks.both}. The next sections describe the hypotheses, the proofs and the external certificates. The proof covers arbitrary target endpoints, even when a point lands exactly on a boundary.
+
+\pg{The normalized lattice}\label{latticepage}
+At every $n$ define
+\begin{equation}
+  \LL_n=\left\{\left(q/R_n,\,R_n(qX_n-z)\right):q,z\in\ZZ\right\}.
+  \label{lattice}
+\end{equation}
+Writing $r=qP_{2n}-4^n z$, each point is $(q,r)/R_n$. The lattice has covolume one. We need just two independent columns in the rectangle
+\begin{equation}
+          |x|\le\frac{h_n^4}{4D},\qquad |y|<\frac1{4D},
+                   \qquad D=338\,000\,000.
+                   \label{precise}
+\end{equation}
+Their integer coordinates prior to division by $R_n$ obey
+\[
+       4D |q|\le M_n,\qquad 4D |r|<R_n,\qquad
+                  r\equiv qP_{2n}\pmod{4^n}.
+\]
+These are all integer checks. The computation supplies this stronger rectangle at every rank above $2^{14}$ in Theorem~\ref{counts}.
+
+\para{Rounding.}
+Express a target point in the real span of the two columns and round both coefficients to the nearest even integers. The coefficient errors are at most one. Taking the target $(0,R_n t)$ gives, for every real $t$, integers $j,z$ satisfying
+\begin{equation}
+    |j|\le b_0=\floor{M_n/(4D)},\qquad
+           |2jX_n-t-z|<u=\frac1{2R_nD}.
+           \label{translation}
+\end{equation}
+Indeed the first integer coordinate is even, hence $2j$, and the two input columns give the required vertical bound.
+
+A weaker rectangular condition $|x|\le h_n^3/4$, $|y|\le1/(4h_n)$ suffices to hit every target in every interval of $2R_nh_n^3$ consecutive multipliers with either parity. Translate a target by a fixed point of the required parity before rounding, and center the interval horizontally. The horizontal error is at most $R_n h_n^3/2$ in multipliers and the phase error at most $1/(2R_nh_n)\le\eta_n$.
+\pg{A discrete covering argument}
+Put $M=M_n$, $R=R_n$, $J=M/2$ and $K=4DR$. The $K$ translates $t=i/K$ for $0\le i<K$ suffice. Fix the starting multiplier $b$ of one parity and write $x_a=(b+2a)X_n-v$. Let $C=C_n(b,v)$.
+
+For each translate choose $j,z$ by \eqref{translation}. Every $a\in[0,J)$ meeting the original closed test yields an index $a+j\in[-b_0,J+b_0)$ meeting the translated half-open test
+\[
+                x_{a+j}-t\bmod 1\in[-\et-u,\et+u).
+\]
+This map is injective. Conversely every index $a\in[b_0,J-b_0)$ meeting the translated half-open test with radius $\et-u$ gives an original successful index $a-j$. No endpoint convention is lost since the translation error is strict.
+
+A half-open arc of length $L/K$ with integer $0\le L\le K$ contains exactly $L$ points of a translated $K$-grid. This follows by lifting to a half-open interval of length $L$ on the real line and reducing its integers modulo $K$. The two arc lengths in grid units are $D+4$ and $D-4$. Summing the two injections over the grid and counting by index gives
+\begin{equation}
+           (J-2b_0)(D-4)\le KC\le(J+2b_0)(D+4).
+           \label{sandwich}
+\end{equation}
+Since $2b_0\le J/D$ and $JD/K=h_n^4/8$, the relative error is at most
+\[
+                     \frac5D+\frac4{D^2}<2^{-26}.
+\]
+This proves the estimate from the columns, without probabilistic assumptions or integration over the lattice. The strict inequalities in \eqref{precise} are justified by the recorded upper bounds on each dyadic block.
+
+\pg{How to update the basis}
+The initial normalized basis can be the identity matrix. For each step \eqref{increments} gives the exact update
+\begin{equation}
+  B_{n+1}=\tfrac12 U_n B_n V_n,\qquad
+  U_n=\begin{pmatrix}1&0\\ A_n&4\end{pmatrix},
+              \qquad V_n\in\mathrm{GL}_2(\ZZ).
+              \label{update}
+\end{equation}
+Here $B_n$ denotes a basis matrix, distinguished by its single subscript from a word difference $B_{ij}$. The left transformation is fixed by the prime labels. The right transformation may be any integer matrix of determinant $1$ or $-1$. In unnormalized coordinates the left action sends
+\[
+                 (q,r)\mapsto(q,4r+A_nq).
+\]
+It preserves the required congruence and multiplies the covolume by four. It thus takes one integer lattice onto the next.
+
+\para{Choice of right transformations.}
+At the new index use the squared norm $x^2+h_{n+1}^8 y^2$. Gauss reduction in this metric is ordinary two-dimensional reduction after multiplying the second coordinate by $h_{n+1}^4$. Its natural coordinate sizes at covolume one are $h_{n+1}^2$ and $h_{n+1}^{-2}$. This suggests the rectangle. The reduction is run on an approximate matrix. The verification needs only the unimodular changes and checks the inequalities on the true basis, so the choices need not coincide with an exact reduction rule.
+
+\para{A computational difficulty.}
+Retaining each entry as an exact numerator over $2^n$ at every index would require repeatedly handling integers of length comparable to $n$. We instead pass down a controlled number of high bits over each interval. The products of all left matrices and all right matrices over a completed interval are kept exactly for use at its parent.
+
+\pg{The first calculation}
+For a binary block of $m$ consecutive steps, $m$ a power of two, the incoming matrix $C$ is integral and differs entrywise from the true incoming basis multiplied by $2^{d(m)}$ by at most one, where
+\[
+                      d(m)=2m+256(1+\log_2 m).
+\]
+At the root the incoming matrix is the identity multiplied by the specified power. For a split into halves of length $s=m/2$, put $\delta=d(m)-d(s)=m+256$. Round $C/2^\delta$ to nearest integers for the first half. This preserves the unit error bound.
+
+Let $U,V$ be the exact left and right products over the first half. At the middle point the second input is obtained by rounding
+\[
+                           U C V / 2^{s+\delta}.
+\]
+With $\|A\|_\infty$ here denoting the largest absolute entry, the propagated error before rounding is at most $4\|U\|_\infty\|V\|_\infty/2^{s+\delta}$. Every split verifies that this is at most $1/2$. This proves the input invariant for the second half too. Products of the completed halves are returned in reverse chronological order on the left and chronological order on the right, as \eqref{update} requires.
+
+\para{The leaf check.}
+For $m=1$ the update has denominator $2^{259}$. The numerator $U C V$ has entrywise error at most $4\|U\|_\infty\|V\|_\infty$. Add this quantity to every absolute entry before testing the rectangle. The producer records an integer upper bound in millionths on
+\[
+       \max_{\text{two columns}}\left(\frac{4|x|}{h_n^3},\,4h_n|y|\right).
+\]
+The table in \texttt{bases.csv} lists the largest rounded bound in each dyadic group along with its first attaining index. Every individual leaf from 64 onwards is checked.
+\pg{Independent verification}
+The second program reads the right matrices and checks their determinants. It computes every prime again by a segmented sieve of all integer positions. The producer uses an odd-only sieve on a single larger range. Both use 64-bit unsigned arithmetic for label indices and GMP for arbitrary precision.
+
+For $m\ge2$ the reader takes $s=\ceil{m/3}$ steps on the left and the remaining $v=\floor{2m/3}$ steps on the right. Write $g(m)$ for the number of iterations of $t\mapsto\floor{2t/3}$ needed to reach one. The scale exponent is $3m+320(1+g(m))$. This time rounding is downward and the allowed entrywise error is two. At a left child, dropping at least one bit before downward rounding preserves this bound.
+
+Over $s$ steps the exact left product has the form
+\[
+                      U=\begin{pmatrix}1&0\\ a&4^s\end{pmatrix},
+                      \qquad a\ge0.
+\]
+For the verification let $C_1(V)$ be the larger of the absolute column sums of the cumulative right product. A two-unit error changes any entry of $UCV$ by at most $2(a+4^s)C_1(V)$. Before dividing and rounding for the second child the verifier checks that this bound is at most the scaling divisor. It uses the same estimate for the single-step errors in its own leaf comparisons.
+
+The two complete tables agree. Since both use rigorous upper bounds, exact agreement of their rounded values is an additional observation. The proof does not require identical rounding decisions. The stream also passes an exact reconstruction using all digits of the first 8\,192 steps in Python.
+
+The final prime needed for the heights is at zero-based index $33\,554\,438$. It equals $645\,155\,311$. The main survey ends after $16\,777\,216$ transitions. The right-matrix stream has $1\,252\,237\,661$ bytes and was regenerated for the repeat run.
+
+\pg{Numerical margins}
+Let $\epsilon$ be the maximum recorded fraction in a group, after division by one million. We obtained
+\[
+            |x|\le \epsilon h_n^3/4,\qquad
+            |y|\le\epsilon/(4h_n).
+\]
+The simple comparison $D\epsilon<h_n$ implies \eqref{precise}. Use the preceding group's final height $h_{\rm old}$ as a lower bound on the entire next group.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Last $n$&$h_{\rm old}$&$10^6\epsilon$&First maximum\\
+\midrule
+32\,768&386\,153&1\,140&18\,028\\
+65\,536&821\,753&540&49\,754\\
+131\,072&1\,742\,647&319&68\,144\\
+262\,144&3\,681\,253&445&234\,966\\
+524\,288&7\,754\,203&297&280\,526\\
+1\,048\,576&16\,290\,149&134&800\,308\\
+2\,097\,152&34\,136\,183&41&1\,301\,986\\
+4\,194\,304&71\,378\,689&35&3\,619\,182\\
+8\,388\,608&148\,948\,229&94&4\,241\,191\\
+16\,777\,216&310\,248\,413&47&11\,357\,566\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, the first row checks $338\,000\,000\cdot1\,140<386\,153\cdot10^6$. This is the tightest comparison in the table. The weaker condition of the last paragraph of Section~\ref{latticepage} holds throughout the full measured range $64\le n\le2^{24}$.
+
+For the plot in Section~\ref{computation} we retain the individual margins. The same argument as \eqref{sandwich} gives the upper error $5\epsilon/h_{\rm old}+4(\epsilon/h_{\rm old})^2$. For this variant take rational $D$ increasing to $h_{\rm old}/\epsilon$ from below and multiply the grid size by a common denominator. Its reciprocal rounded down is at least $67\,746\,140$ in these groups. The formal comparison uses the single fixed $D$ throughout.
+\pg{The smaller ranks}
+For $64\le n\le2^{14}$ we use a count via continued fractions. The following elementary estimate is enough.
+
+\begin{lemma}\label{blockcount}
+Let $a/q$ be reduced with $q>0$ and $|\alpha-a/q|\le1/q^2$. In any $q$ consecutive iterates of the rotation of step $\alpha$, the count in any closed arc of radius $0\le r\le1/2$ differs from $2qr$ by at most two.
+\end{lemma}
+
+\Proof Absorb the starting point into a real phase $y$. Compare $j\alpha+y$, $0\le j<q$, with the exact $q$-grid
+\[
+                j\,a/q + y + \frac{q-1}2(\alpha-a/q).
+\]
+Each displacement is at most $(q-1)/(2q^2)<1/(2q)$. Thus the true count is bounded above by the number of grid points in the expanded half-open arc of length $\ceil{2qr+1}/q$. If the length exceeds one, use the trivial upper bound $q$ instead. The lower comparison uses the half-open arc of length $\floor{2qr-1}/q$, or zero if the numerator is negative. The elementary grid count proves both inequalities, including endpoints. \End
+
+For either parity of multipliers the step is $2X_n$ and the number of terms is $J=M_n/2$. The denominator of $2X_n$ is $2^{2n-1}$, which exceeds $J$ at each of these indices. Divide $J$ greedily into convergent denominators. If $k$ blocks are used, counting repetitions, the absolute discrepancy in $C_n(b,v)$ is at most $2k$. The relative discrepancy is at most $16k/h_n^4$.
+
+Every comparison in the small-rank table \texttt{arcs.csv} satisfies
+\[
+                          2^{26}\cdot16k<h_n^4.
+\]
+The smallest reciprocal bound rounded down is $69\,681\,978$, at $n=74$, $h_n=907$, $k=607$. This proves Theorem~\ref{counts} under the reported checks. \End
+\pg{A direct comparison on the actual sums}
+A separate calculation evaluates the count by ordinary Euclidean floor sums, with no lattice reduction. Set $W=P_{2n}$, $Q=4^n$, $J=M_n/2$. For an integer starting multiplier $b$ and a rational phase $u/v$, $v>0$, take
+\[
+        d=v\,2^{n-3},\qquad a=2Wv,\qquad c=bWv-uQ.
+\]
+The count of multipliers $b+2j$, $0\le j<J$, at the target is
+\[
+   \sum_{0\le j<J}
+      \left(\floor{\frac{aj+c+d}{vQ}}
+               -\floor{\frac{aj+c-d-1}{vQ}}\right).
+\]
+The decrement by one includes the lower endpoint. In the zero test take $b=M_n$ and $M_n+1$. Some exact counts follow.
+
+\begin{center}
+\begin{tabular}{r@{\qquad}rr}
+\toprule
+$n$ & Even multipliers & Odd multipliers\\
+\midrule
+64 & 41\,922\,641\,582 & 41\,922\,641\,583\\
+3\,072 & 1\,736\,525\,403\,287\,451\,147 & 1\,736\,525\,403\,287\,451\,145\\
+4\,096 & 6\,259\,328\,146\,604\,356\,876 & 6\,259\,328\,146\,604\,356\,855\\
+8\,192 & 132\,887\,087\,985\,203\,458\,066 & 132\,887\,087\,985\,203\,458\,185\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The table in \texttt{signals.csv} has 203 rows, each with both counts and four more at translated phases. The program also tests the rational comparison list of Section 8 at the corresponding widths computed from its labels. All six counts on that list vanish at every sampled index.
+
+\para{Controls.}
+The floor algorithm agrees with direct enumeration at smaller indices on both inputs. The separate test \texttt{rows.py} checks 29\,260 four-point identities from rational transformations of actual small prefixes. Perturbing the fourth output destroys each identity, as expected.
+
+\pg{Long runs of accurate counts}
+\label{mu}
+The next statements concern the asymptotic behavior of the same count. They do not use the finite survey.
+
+For an irrational real $\alpha$ let $\mu(\alpha)$ denote the supremum of the exponents $\nu$ with $|\alpha-a/q|<q^{-\nu}$ for infinitely many reduced fractions of positive denominator. We include the possibility $\mu(\alpha)=\infty$.
+
+Fix $c,\theta>0$ such that $10c+4\theta<1$. Call a rank $n$ accurate if, uniformly for every starting point and every real center, the counts for each parity have relative error at most $n^{-\theta/2}$ from $h_n^4/8$. We can alternatively call it successful if just \eqref{signal} holds. For either definition of a good rank, put
+\[
+ \begin{aligned}
+   \ell_N&=\floor{c\log_2 N},\\
+   L_N&=\sup\{K/N:K\in\NN,\ K\ge N,\ [N,K]\text{ has no run}\\
+       &\hspace{43mm}\text{of }\ell_N\text{ consecutive good ranks}\}.
+ \end{aligned}
+\]
+We consider only $N$ large enough that $\ell_N\ge2$.
+
+\begin{theorem}\label{ratelaw}
+If $S$ is irrational, arbitrarily late runs of accurate ranks of the indicated logarithmic length exist. For either version of goodness,
+\[
+                           \limsup_{N\to\infty} L_N=\mu(S)-1.
+\]
+If $S$ is rational, the good ranks eventually stop and $L_N=\infty$ eventually.
+\end{theorem}
+
+The choice $c=0.08$, $\theta=0.04$ is one example. The theorem uses small constants to make a four-point comparison exact while permitting gaps between selected indices.
+
+\pg{What a failed count supplies}
+At each sufficiently large index $i$ failing accuracy, there is a reduced fraction $y_i=a_i/q_i$ with
+\begin{equation}
+  q_i\ll 2^i i^\theta,\qquad
+              q_i|X_i-y_i|\ll 2^{-i}i^{\theta-4}.
+              \label{approx}
+\end{equation}
+The same follows for failure of the single test. Indeed accuracy implies success for large $i$.
+
+To see the estimate take a Dirichlet approximation with denominator $q\le Q=\floor{M_i/i^\theta}$ and error at most $1/(qQ)$. Suppose $q>2^i i^\theta$. On a block of $b=q/\gcd(q,2)$ successive multipliers of one parity, the rational step $2a/q$ generates a full translated $b$-grid. Replacing the step by $2X_i$ perturbs each point by at most $2/Q$. The count error in this block is $O(1+b/Q)=O(1)$. The target length is $1/(4R_i)$.
+
+The last incomplete block contributes at most the count on one more full block. Thus the error relative to the expected count over $M_i/2$ terms is
+\[
+                 O(R_i/b + b/M_i)=O(i^{-\theta}).
+\]
+This is eventually smaller than $i^{-\theta/2}$, uniformly in the parity, center and shift. It would prove accuracy. Therefore $q\le2^i i^\theta$ and \eqref{approx} follows.
+
+\para{A useful distinction.}
+The estimate uses a separate Dirichlet fraction for each failed rank. The denominator need not have any relation to its neighbors at this stage. We obtain this relation from the exact integer differences of the ordinary prime prefixes.
+
+\pg{Four separated failures}
+Assume $K\ge(1+\delta)N$ for some fixed $\delta>0$, $K=O(N)$, and no $\ell_N$ consecutive good ranks in $[N,K]$. List the bad indices in increasing order. Every spacing is at most $\ell_N$ and each end is within $\ell_N$ of a bad index.
+
+For two such indices $i<j$ write $s=j-i$ and $G=N\log N$. From \eqref{increments} and \eqref{approx},
+\[
+  B_{ij}\ll G4^s,\qquad 0<H_{ij}\ll G N^{2\theta}2^s,\qquad
+  |D_{ij}-H_{ij}|\ll N^{2\theta-4}2^s.
+\]
+In particular the adjacent determinants in this list are nonnegative for large $N$.
+
+Consider four successive bad indices $i<j<k<l$ with spacings $a,b,d$. For the exact equality
+\[
+          4^b B_{ij}B_{kl}H_{ik}H_{jl}
+                         = B_{ik}B_{jl}H_{ij}H_{kl}
+\]
+the change on replacing $H$ by $D$ on either side is bounded by
+\[
+               O\left(G^3 N^{4\theta-4}2^{3a+4b+3d}\right)=o(1).
+\]
+For example, on the left the two short words and the prefactor cost $O(G^2 2^{2a+2b+2d})$. The product error costs $O(G N^{4\theta-4}2^{a+2b+d})$. The other side has the same exponents. The result follows from $10c+4\theta<1$.
+
+We may therefore apply exactly the same propagation argument. An interior change would imply that all witness values in the list are strictly increasing. Apply \eqref{divisor} to the first and last pairs of bad indices. The gap between the pairs is $\gg_\delta N$, whereas the two determinants are polynomially bounded. This is impossible. Hence all the interior bad indices share one rational number.
+\pg{Reading the exponent}
+Write the common interior fraction as $a/q$ in lowest terms. Apply \eqref{approx} first at the second bad index and then at the penultimate one. We obtain
+\[
+            q\le 2^{N+O(\log N)},\qquad
+            q|S-a/q|\le 2^{-K+O(\log N)}.
+\]
+The second inequality includes the terminal error $O(qK\log K\,4^{-K+O(\log N)})$. The first bound and $K\ge(1+\delta)N$ make this contribution admissible.
+
+For irrational $S$ the denominators escape to infinity on any such sequence of windows. Consequently $\mu(S)\ge 1+\limsup K/N$. Since failure to contain a run descends to every shorter interval, we may apply this argument at any bounded ratio below the upper limit, even if the latter is infinite. This proves the required upper bound for $\limsup L_N$.
+
+For the opposite inequality fix $2<\nu<\mu(S)$. For a reduced approximant with $|S-a/q|<q^{-\nu}$ and a small fixed $\ep>0$, $2\ep<\nu-2$, take
+\[
+           (1+\ep)\log_2 q\le n\le(\nu-1-\ep)\log_2 q.
+\]
+Every $m$ of \eqref{signal} then satisfies
+\[
+ m|X_n-a/q|\ll n^{O(1)}
+                    \left(2^n q^{-\nu}+2^{-n}\right)=o(1/q).
+\]
+A hit forces $q\mid m$ and hence
+\[
+                   \left|(S-a/q)-4^{-n}T_{2n}\right|
+                            \le\frac{4^{-n}}{8h_n^4}.
+\]
+At most one index can satisfy this inequality, since the centers $4^{-n}T_{2n}$ have consecutive ratio tending to $1/4$ and the relative radii tend to zero. This precludes every run of at least two. Take the ratio of the two rank endpoints, let $\ep$ decrease to zero and then let $\nu$ increase to $\mu(S)$. At $\mu(S)=2$ the lower bound one holds by definition.
+
+\pg{Why logarithmic runs must occur}
+It remains to justify existence of long runs even if $\mu(S)$ is infinite. Suppose for contradiction that from some point on, every interval $[N,2N]$ has no run of $\ell_N$ accurate ranks. The preceding argument gives a common reduced fraction in the interior of every such list of failed ranks. Use the same fractions at common indices throughout.
+
+Compare the intervals starting at $N$ and $N+1$. Their overlap has length comparable to $N$. Every subinterval of the overlap of length $\ell_N$ contains a failure, so the two lists share an interior failure. Their fractions coincide. By induction one rational works forever, and \eqref{approx} then forces $S$ to be rational. This proves the remaining assertion of Theorem~\ref{ratelaw}. \End
+
+\begin{corollary}
+The following statement is equivalent to the original conjecture. For arbitrarily large $N$, some run of $\floor{0.08\log_2 N}$ consecutive indices in $[N,2N]$ satisfies, simultaneously for every starting multiplier $b$ and every phase $v$,
+\[
+              |8 C_n(b,v)-h_n^4|\le n^{-0.02} h_n^4.
+\]
+\end{corollary}
+
+The forward direction is Theorem~\ref{ratelaw}, and the converse follows because the error is eventually less than the main term, giving positive hits at zero. This criterion compares the same observable as the survey but with an error tolerance tending to zero.
+
+\para{What the survey cannot show.}
+The computations verify much smaller errors on the indicated finite interval. However, a finite first segment of a nondecreasing list can be followed by an arithmetic progression with rational binary sum. Control of the complete prime input beyond every fixed rank remains essential.
+
+\pg{A second observable with one denominator}
+For each $n$ let $b_n$ be the least positive integer such that
+\[
+                          \nrm{b_n X_n}\le 1/M_n .
+\]
+This integer exists by Dirichlet's theorem. It has a simple rate spectrum.
+
+\begin{theorem}
+If $S$ is irrational then the subsequential limits of $\log_2 b_n/n$ form exactly
+\[
+                              [1/(\mu(S)-1),\,1].
+\]
+At infinite exponent the left endpoint means zero. For rational $S$ the sequence $b_n$ eventually equals its reduced denominator.
+\end{theorem}
+
+\Proof We have $b_n\le M_n$ and $\log_2 M_n=n+O(\log n)$. For any fixed $\delta>0$, if $b_n\le2^{(1-\delta)n}$, the nearest fraction $a/b_n$ satisfies
+\[
+                     |S-a/b_n|\ll 2^{-n}/b_n
+\]
+by the polynomial tail bound. This fraction is reduced by minimality. Irrationality implies that these denominators escape to infinity, giving the lower endpoint bound by the definition of $\mu(S)$.
+
+For $1<v<\mu(S)-1$ choose $v+1<\nu<\mu(S)$ and approximants $|S-a/b|<b^{-\nu}$ in lowest terms. Take $n=\floor{v\log_2 b}$. Then
+\[
+                 b|X_n-a/b|\le b^{1-\nu}+b4^{-n}T_{2n}
+                                =o(1/M_n).
+\]
+So $b$ qualifies. A smaller qualifying denominator would give a different fraction. Clearing both denominators would yield a positive integer at most $2b/M_n<1$. Thus $b_n=b$ and every interior exponent is attained in the limit. The cluster set is closed. If $\mu=2$, the bounds alone give convergence to one.
+
+Finally, for rational $S$ the reduced denominator qualifies eventually since $M_n4^{-n}T_{2n}\to0$. No smaller one can persist by rational separation. \End
+\pg{A smaller search using the least multiplier}
+\label{least}
+The interval of Theorem~\ref{main} has the advantage that one can test it directly and obtain numerous hits. Here is a second result for the original tolerance in which the upper endpoint is only $8R_n$. The lower endpoint moves down by a subpower factor.
+
+Take $n\ge2$, put $g_n=\log_2 n$ and let
+\[
+                   B_n^*=2^{6g_n^{2/3}} .
+\]
+Write $m_n$ for the least positive multiplier satisfying $\nrm{m_nX_n}\le\eta_n$. Dirichlet approximation always gives $m_n\le8R_n$.
+
+\begin{theorem}\label{subpower}
+The following are equivalent.
+\begin{enumerate}
+\item $S$ is irrational.
+\item At arbitrarily late indices one has $m_n>R_n/B_n^*$.
+\item At arbitrarily late indices there is at least one hit with
+\[
+                           R_n/B_n^* < m\le 8 R_n.
+\]
+\end{enumerate}
+\end{theorem}
+
+For rational $S$ of denominator $d$, the shift $m(S-X_n)$ tends uniformly to zero on the proposed range. It also exceeds $\eta_n$ there eventually, since $T_{2n}/B_n^*\to\infty$. This rules out all such hits. Thus the nontrivial step is to show that irrationality forces the second condition.
+
+The proof extends the four-row comparison to a growing number of columns. The decisive fact about the primes here is that on some long enough blocks the \emph{variation} of $T_{2n}$ is much smaller than $B_n^*$ even though $T_{2n}$ itself is much larger.
+
+\pg{A block with slowly varying tails}
+Suppose instead that $S$ is irrational and the second assertion of Theorem~\ref{subpower} fails. At all sufficiently late $i$ choose reduced $y_i=a_i/q_i$ with
+\begin{equation}
+      q_i\le2^i/B_i^*,\qquad
+                   q_i|X_i-y_i|\le 2^{-i}/8.
+                   \label{cheap}
+\end{equation}
+Consecutive $y_i$ are nondecreasing since $D_{i,i+1}$ is an integer within $O(1/B_i^*)$ of a positive real. A late equality gives $q_i=q_{i+1}$ and, by \eqref{increments},
+\[
+                        q_i\ll 2^i/(i\log i).
+\]
+With this smaller bound at $i+1$ and \eqref{cheap} at $i+2$, the next determinant is $O(1/B_i^*)$, hence also zero. Induction would make $S$ rational. Therefore the sequence is eventually strictly increasing.
+
+Take a large integer $N$ and set
+\[
+ g=\log_2 N,\quad B=2^{6g^{2/3}},\quad
+ H=\ceil{g^4},\quad d=\ceil{g^{1/3}/3},\quad w=4d+2.
+\]
+There exists $N\le n\le 2N$ such that
+\begin{equation}
+           0\le T_{2(n+H)}-T_{2n}\ll g^5 .
+           \label{slow}
+\end{equation}
+Indeed the tails are increasing. Summing the left side over $n$ leaves at most $H$ final terms of size $O(N\log N)$ after cancellation.
+
+Keep $T=T_{2n}$ fixed throughout this block. Then every $n\le i\le n+H$ satisfies
+\[
+                 X_i=S-4^{-i}T+O(g^5 4^{-i}).
+\]
+The cost of the last term after multiplying by $q_i$ is $O(2^{-i}g^5/B)$, which is $o(2^{-i})$. This is the gain from the hypothesis on the least multiplier.
+
+\pg{Exact interpolation on a short window}
+In any $w$ consecutive rows beginning at $t$ inside this block put $z_i=4^{t-i}$. Form the $2d+2$ columns with entries
+\[
+                    q_i z_i^j,\qquad a_i z_i^j,
+                    \qquad 0\le j\le d.
+\]
+Each maximal minor has denominator dividing $4^{(w-1)d(2d+2)}$. In the second group subtract $S$ times the matching first column. For $j<d$ also add $4^{-t}T$ times the first column of degree $j+1$. These operations preserve all maximal minors, even though the coefficients used to estimate them are real.
+
+The first $d+1$ columns now have entries of magnitude at most $2^{t+w}/B$. The $d$ corrected columns of the second group have entries $O(2^{-t})$ by \eqref{cheap} and \eqref{slow}. The last column has entries $O(2^{-t}Ng/B)$, including its uncorrected term from $T$.
+
+The base-two logarithm of the bound on any minor multiplied by the common denominator is at most
+\[
+ \begin{aligned}
+  &2(w-1)d(2d+2)+g-6(d+2)g^{2/3}
+                 +O(d^2+d\log(2d)+\log g)\\
+  &\hspace{16mm}=\left(\frac{16}{27}+1-2+o(1)\right)g .
+ \end{aligned}
+\]
+Here the error includes the factorial from the determinant expansion. The coefficient of $g$ is negative. Thus every such minor vanishes.
+
+There are rational polynomials $P,Q$ of degrees at most $d$, not both zero, such that $P(z_i)+Q(z_i)y_i=0$ on the window. The polynomial $Q$ cannot vanish identically, since then $P$ would have more than $d$ roots. Hence a rational function of degree at most $d$ gives all but at most $d$ outputs on this window.
+
+\pg{Agreement and coefficient size}
+Replace each local variable $z_i$ by $4^{t-n}x_i$ with $x_i=4^{n-i}$. Adjacent windows share $4d+1$ samples. Even after removing the possible $d$ exceptions on each side, there are at least $2d+1$ common evaluations. Clearing the two denominators gives a polynomial of degree at most $2d$ with that many zeros. Thus one rational function gives the outputs wherever the local equations determine them. It is nonconstant by strict increase.
+
+For $i\ge n+2$ make the same change of output throughout,
+\[
+      Y_i=\frac{D_{n+1,i}}{D_{n,i}}
+       =\frac{q_{n+1}}{q_n}\frac{y_i-y_{n+1}}{y_i-y_n}.
+\]
+This fractional linear change is invertible. At regular points $Y_i$ is again a nonconstant rational function of degree at most $d$ in $x_i$. For any $i=n+j$ in the block with $j\ge2$,
+\begin{equation}
+                     \operatorname{ht}(Y_i)\ll Ng\,2^j,
+                     \label{Yheight}
+\end{equation}
+where the height uses the maximum absolute reduced numerator and denominator. This follows directly from \eqref{cheap} and $0<X_{n+j}-X_n\le4^{-n}T_{2n}$ by bounding the two integer determinants.
+
+In the first window at least $3d$ regular points remain after ignoring the first two rows. Choose any $2d+1$ of them. A nonzero pair of integer polynomials $U,V$ of degree at most $d$ for the equation $U(x_i)=Y_iV(x_i)$ can be chosen with coefficient bit lengths $O(d(g+wd+\log d))=O(g^{4/3})$. Indeed clear each row by the denominator of $Y_i$ and by $4^{jd}$, then take minors of a maximal independent subsystem. The bounds follow from \eqref{Yheight}. As above $V$ cannot be the zero polynomial. Cross multiplication proves that $U/V$ represents the same function as on the whole block.
+\pg{The deep index contradiction}
+Let $B'=2^{O(g^{4/3})}$ bound the coefficient magnitudes of $U,V$. Take a regular index $i=n+j$ in the final window, so $j\ge H/2$ for all large $N$. At $x=4^{-j}$ each nonzero polynomial of degree at most $d$ with such coefficients is its first nonzero monomial times $1+O(dB'x)$. Indeed the leading nonzero coefficient at zero is an integer of magnitude at least one. Both $U,V$ are nonzero as polynomials.
+
+If $U/V$ has a pole at zero, then $|Y_i|\gg4^j/B'$, impossible by \eqref{Yheight}. Otherwise its limiting value $r$ at zero is rational of height at most $B'$. Nonconstancy and the same first-monomial argument applied to the numerator after subtracting $r$ give
+\[
+           0<|Y_i-r|\le 2^{O(g^{4/3})}4^{-j}.
+\]
+But distinct rationals of heights at most $O(Ng\,2^j)$ and $B'$ are separated by at least $2^{-O(g^{4/3})}2^{-j}$. Since $j\gg g^4$, these bounds contradict one another. This completes Theorem~\ref{subpower}. \End
+
+\para{What the lower cutoff does.}
+For each fixed $\delta>0$ one has $B_n^*<n^\delta$ eventually. Thus on the indicated subsequence even the least successful multiplier exceeds $2^n/n^\delta$. The argument uses the actual positive increasing prime list through the height and local-variation estimates. It does not assume distribution in tuples or that the series is normal in any base.
+\pg{A sharper coefficient in the lower cutoff}
+\label{sharpfactor}
+The coefficient 6 in Theorem~\ref{subpower} can be replaced by
+\[
+                     C=(9/2)^{1/3}=1.65096\ldots .
+\]
+We give the arithmetic refinement separately to distinguish the elementary rank argument from the improved determinant estimate. No optimality claim about the true cutoff is intended.
+
+Repeat the proof with $B=2^{C g^{2/3}}$, the same $H$, and $m=d+1$ the nearest integer to $(3g/4)^{1/3}$. In each window of $2m$ consecutive indices starting at $t$ form the square matrix
+\[
+         q_{t+j}x_j^r,\qquad a_{t+j}x_j^r,\qquad
+         x_j=4^{-j},\quad 0\le r\le d,\quad 0\le j<2m.
+\]
+Let $\mathcal D$ denote its determinant. Over permutations of the list $0,0,1,1,\ldots,d,d$ let $J_+$ and $J_-$ be the maximum and minimum of $\sum j r_j$. The rearrangement inequality gives
+\[
+                J_+-J_-=\sum_{r=0}^d r(8r-4d)
+                            =\tfrac23 d(d+1)(d+2).
+\]
+
+By direct expansion $4^{J_+}\mathcal D$ is integral. There is also the odd divisor
+\begin{equation}
+             A_d^2,\qquad
+             A_d=\prod_{r=1}^d(4^r-1)^{d+1-r}.
+             \label{odddiv}
+\end{equation}
+Indeed expand by the two groups of columns. Each subdeterminant is a product of row coefficients times a Vandermonde determinant on $m$ distinct dyadic points. The odd numerator of the latter has factors $4^{j_b-j_a}-1$ for every pair of selected indices $j_a<j_b$.
+
+\pg{The odd divisor and the real bound}
+In the polynomial $\prod_{a<b}(u^{j_b-j_a}-1)$ the exponent of the cyclotomic polynomial $\Phi_l(u)$ counts the pairs of indices in the same class modulo $l$. For any $m$ indices this exponent is at least the value for $0,\ldots,m-1$. Indeed the sum of $\binom{k}{2}$ over class sizes $k$ is minimized by sizes differing by at most one. This proves polynomial divisibility by the product for consecutive indices. Evaluate at four. Both groups contribute the divisor $A_d$, and multiplication by powers of two does not remove an odd factor. Thus \eqref{odddiv} follows. Moreover
+\[
+                  2\log_2 A_d=\tfrac23 d(d+1)(d+2)+O(d).
+\]
+The correction uses the convergent sum of $|\log_2(1-4^{-r})|$.
+
+Now perform the same real column operations as before. After taking out each $x_j^r$, the first-group entry bound is $2^{t+j}/B$, the corrected bound is $2^{-t-j}(1/8+O(g^5/B))$ and the last-column bound is $O(2^{-t-j}Ng/B)$. Each term has cancelling powers of $2^t$. The factors $2^{\pm j}$ together cost at most $2^{m^2}$, by giving positive signs to the largest $m$ indices. All the $x_j$ factors together are at most $4^{-J_-}$. If $\mathcal D\ne0$, the logarithm in bits of the nonzero integer $4^{J_+}|\mathcal D|/A_d^2$ is therefore at most
+\[
+        g+\tfrac23(m^3-m)+m^2-C(m+1)g^{2/3}
+                              +O(m\log m+\log g).
+\]
+Put $c=(3/4)^{1/3}$, so $C=2c^2$. At $m=cg^{1/3}+O(1)$ the leading coefficient $1+2c^3/3-Cc$ is zero. Rounding costs $O(g^{1/3})$ in those terms because $2c^2-C=0$. The coefficient of $g^{2/3}$ is $c^2-C<0$. The bound tends to $-\infty$, proving vanishing.
+
+\pg{Why the shorter windows suffice}
+The resulting relation has the form $P(x_j)+Q(x_j)y_{t+j}=0$. If $Q$ vanishes at $e$ of the sampled positions it is still a nonzero polynomial, and all these $e$ roots are also roots of $P$. Cancel the common factors. The resulting degrees are at most $d-e$, with at least $2d+2-e$ valid evaluations.
+
+Two neighboring windows with $e,e'$ excluded points have at least $2d+1-e-e'$ common evaluations. After rescaling the argument the degree of the cross product is at most $2d-e-e'$. This proves identity of the functions on the two windows. Strict increase still rules out a constant function.
+
+For coefficient size use the first $8d+8$ rows of the long block. In each of four disjoint short windows there are at least $d+2$ regular rows. Discarding the first two rows still leaves more than $2d$ usable points for the projective output $Y_i$. The previous height argument applies, with the same order $O(g^{4/3})$ for coefficient bit lengths. A regular evaluation in the last window contradicts \eqref{Yheight} as before. This proves the refinement. \End
+
+\begin{claimbox}
+The improved assertion is about the least multiplier of the unedited sum at tolerance $2^{-n-3}$. It gives a necessary and sufficient test for irrationality. It supplies no unconditional sequence of indices where that least multiplier crosses the stated bound.
+\end{claimbox}
+\pg{Measuring the two lower cutoffs}
+We repeated the basis calculation with the ordinary Euclidean norm in the normalized coordinates \eqref{lattice}. This provides a separate comparison with the lower-cutoff tests. At each tested index the first column $(x,y)$ is primitive and satisfies $|x|,|y|\le2$, as verified by interval arithmetic. For an integer $k\ge3$ consider the rectangle
+\[
+                         |x'|\le2^{-k},\qquad |y'|\le1/8 .
+\]
+Any lattice point in this rectangle has absolute determinant at most $2\cdot2^{-k}+2/8<1$ against the first column. Hence that determinant vanishes. Since the first column is primitive, all such points are integer multiples of it. The first column cannot be vertical as the smallest nonzero vertical length is $2^n$.
+
+Consequently the rectangle contains a nonzero point if and only if the first column itself is inside. This is exactly the test $m_n\le 2^{n-k}$. Both recursions check the integer inequalities before comparing the data.
+
+At $2^{j-1}<n\le2^j$ use the three exponents
+\[
+ \floor{C(j-1)^{2/3}},\qquad
+ \ceil{Cj^{2/3}},\qquad
+ \floor{6(j-1)^{2/3}},
+             \qquad C=(9/2)^{1/3}.
+\]
+The third rectangle is empty at every measured index. Thus the original coefficient 6 passes at all $16\,777\,153$ indices. The first two enclose the improved threshold. They give $16\,776\,650$ definite successes, 185 definite failures and 318 cases requiring a more accurate comparison.
+
+The file \texttt{least.csv} records these comparisons in groups. For the 318 undecided rows the independent reader saves an enclosing interval for $|x|$ in units of $2^{-96}$. This is sufficient to settle every one of them.
+
+\pg{A comparison using only integer arithmetic}
+Write $a\le 2^{96}|x|\le b$ for an undecided row. Its vertical test has already passed. The remaining comparison, with a positive log on each side, is
+\[
+              2\left(\log_2(1/|x|)\right)^3
+                        \ \ge\ 9(\log_2 n)^2.
+\]
+This direction means $m_n$ is at most the cutoff. To avoid floating-point operations compute $\floor{D\log_2 z}$ for positive integers $z$ from the bit length of $z^D$ minus one. Use $z=a,b,n$ and powers of two $D$ starting at eight. The resulting enclosed comparison decides all 318 rows by $D=256$.
+
+\begin{claimbox}
+For $64\le n\le2^{24}$, exactly $16\,776\,869$ indices satisfy
+\[
+                     m_n>2^{\,n-C(\log_2 n)^{2/3}},
+\]
+and the other $284$ lie at or below the threshold. Here the strict and weak endpoints are part of the test.
+\end{claimbox}
+
+The calculation concerns the least multiplier, unlike \eqref{rate}, which counts many much larger multipliers in a single interval. The finitely many failures of the sharper test are entirely compatible with Theorem~\ref{subpower}. The theorem asks for successes on an unbounded set of ranks.
+
+The separate stream of unimodular changes for this test occupies $323\,708\,846$ bytes. The same two recursions are used. An independent direct Euclidean search on the first $2\,048$ indices checks the rounded brackets from rank 64 onward. These computations are external to Lean.
+\pg{Guide to the formal proofs}
+The new Lean declarations use the namespace \texttt{Projective251}. They build on the definitions of ordinary prime tails and finite truncations from [2] and [3].
+
+\begin{description}[leftmargin=0pt,labelsep=0pt,labelwidth=0pt,style=nextline,itemsep=6pt]
+\item[\texttt{four\_rows}, \texttt{Frame.extend}, \texttt{Frame.impossible}]
+These check the integer comparison, the propagation of a single implicit fractional linear rule and its contradiction with the true dyadic denominators.
+\item[\texttt{pinned\_band\_iff}, \texttt{sweep\_iff}]
+Both equivalences in Theorem~\ref{main} are checked against the exact type of the target declaration, with no numerical hypotheses.
+\item[\texttt{Strip.sharp\_constant}, \texttt{long\_strip\_price}]
+These contain \eqref{length} with the formal starting threshold $10^{12}$ and the transfer \eqref{transfer} under \eqref{price}. The improvement of the starting threshold is on paper.
+\item[\texttt{survey\_interval}, \texttt{sufficient}]
+The former uses \texttt{Survey23}, the weaker rectangle for the whole finite survey. The latter requires the two-column condition at arbitrarily late ranks, which is still unproved.
+\item[\texttt{RateChecks.uniform}, \texttt{RateChecks.both}]
+These prove the implications of the small-rank block lists and the tighter large-rank columns for every shift and center in Theorem~\ref{counts}. Both integer conditions are in the statements. The external arithmetic checks are described in Sections 16--20.
+\end{description}
+
+The asymptotic results beginning with Section~\ref{mu} and the second lattice survey for least multipliers are paper arguments and computations. No theorem treats a finite set of successful tests as a proof at all scales.
+
+\pg{Reproduction}
+Run \texttt{tests/check-all.sh} with Python 3.10 or newer and assertions enabled. It checks the margins and threshold classifications, reconstructs small cases, and compares exact counts for both the prime list and the rational control. It also rejects altered tables.
+
+For the full survey use \texttt{tests/check-bases.sh}. This requires a C++17 compiler with 64-bit unsigned long and GMP with its C++ interface. The script generates the two streams in a temporary directory and compares both sets of results with the supplied tables. The independent reader must reject the zero matrix. The SHA-256 digests of the streams used in the present calculation are as follows.
+
+\para{Weighted reduction.}
+\begin{center}
+\texttt{ce2ffe642f68d716c3dea380e05f2dc2}\\
+\texttt{1ad04b7c9ebfc0c186a2d7ef370f8e95}
+\end{center}
+
+\para{Ordinary Euclidean reduction.}
+\begin{center}
+\texttt{63d574207d8b844f9e534cce6bff8513}\\
+\texttt{07256dabfaba73e14a7a94a2cc09283b}
+\end{center}
+
+The stream encodes the four entries of each right matrix in row order. Each entry starts with its number of bytes of magnitude, with the high bit set for a negative integer. The magnitude is little-endian. Zero uses a single zero byte.
+
+Use Lean 4.33.1 with the revision in [1]. The driver \texttt{lean/check-lean.sh} takes the path of that checkout. It rebuilds 248 prerequisites and the 45 new modules with 178 selected axiom reports. The joint driver in the parent directory rebuilds the pinned statement and all 592 research modules. Neither check allows a research proof to use a placeholder or a new axiom.
+
+\pg{References}
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.2em,itemsep=10pt]
+\item \href{https://www.erdosproblems.com/251}{Erd\H os Problems, question 251} and the \href{https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/251.lean}{pinned formal statement}. The factor of two between the formulations has no effect on rationality.
+\item \href{https://github.com/signozian/open-math-agents/tree/3a110a7580abda8890a9725215a9b49372c1f925/research/erdos251/empty-intervals}{Empty multiplier intervals for the binary prime series}. Definitions of the finite terminal word, the underlying prime growth estimates, and the finite separation used in Section 11. The present tests use the empty mask throughout.
+\item \href{https://github.com/signozian/open-math-agents/tree/74e958034324c6afa02b2ac036fe4d95e0d7b030/research/erdos251/average-zero}{Uniform bounds at zero for the binary prime series}. Preliminary notation for rational grids and the general compressed prefixes.
+\end{enumerate}
+
+\begin{claimbox}
+The exact four-point argument excludes indefinitely changing witnesses. To settle the original problem one still has to exclude a single rational witness that persists at every sufficiently late index of the genuine prime list.
+\end{claimbox}
+
+The paper arguments have not undergone external peer review. The reproducible numerical tests and the formal equivalences have different scopes as described above.
+\end{document}
