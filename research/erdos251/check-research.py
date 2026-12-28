@@ -16,7 +16,7 @@ REV = '9097e2f90e66d2f6244209cb1c07f7120d17ec53'
 TARGET = 'FormalConjectures.ErdosProblems.251'
 STUDIES = ('window-sieve', 'marked-moments', 'one-gap', 'paired-positions',
            'weighted-tails', 'finite-transfer', 'divisor-spectrum', 'one-bit',
-           'divisor-weights', 'stable-words', 'hankel-sieve', 'joint-sieve', 'cluster-density', 'short-history', 'semiprime-words', 'prime-cantor', 'position-thresholds', 'position-reports', 'prime-thinning', 'prime-erasures', 'fixed-zero', 'critical-grid', 'punctured-zero', 'exact-residues', 'local-shifts', 'positive-collisions', 'carry-deficit', 'average-zero', 'empty-intervals', 'projective-bands', 'principal-quotients')
+           'divisor-weights', 'stable-words', 'hankel-sieve', 'joint-sieve', 'cluster-density', 'short-history', 'semiprime-words', 'prime-cantor', 'position-thresholds', 'position-reports', 'prime-thinning', 'prime-erasures', 'fixed-zero', 'critical-grid', 'punctured-zero', 'exact-residues', 'local-shifts', 'positive-collisions', 'carry-deficit', 'average-zero', 'empty-intervals', 'projective-bands', 'principal-quotients', 'critical-returns')
 PRINCIPAL = (
     'Dichotomy251.single_trial_iff', 'OneGap251.pinned_iff', 'RankClass251.pinned',
     'Cell251.target_frequency', 'Cell251.fixed_rule', 'Spectrum251.online_pinned',
@@ -25,6 +25,65 @@ PRINCIPAL = (
     'Divisor251.survivor_bound', 'Window251.weighted_code',
     'Window251.weighted_stability', 'Window251.true_word', 'Window251.pivot_pinned',
     'Hankel251.zero_free', 'Hankel251.coeff_eq', 'Hankel251.no_pole',
+    'Return251.Critical.small', 'Return251.Critical.shear', 'Return251.Critical.level_eq',
+    'Return251.line_exists', 'Return251.line_unique', 'Return251.Critical.half',
+    'Return251.Critical.of_half', 'Return251.Critical.make', 'Return251.Critical.onto',
+    'Return251.Critical.coordinates', 'Return251.Critical.injective', 'Return251.level_zero',
+    'Return251.Critical.level_mono', 'Return251.Critical.origin', 'Return251.Critical.positive',
+    'Return251.Critical.card', 'Return251.closed_iff', 'Return251.half_iff',
+    'Return251.Critical.exclusive', 'Return251.Critical.strict_exclusive', 'Return251.Critical.closed',
+    'Return251.Critical.opened', 'Return251.Critical.initial', 'Return251.Critical.initial_miss',
+    'Return251.exact_iff', 'Return251.Critical.zero_touch', 'Return251.Critical.exact_late',
+    'Return251.Critical.right_shift', 'Return251.Critical.left_shift', 'Return251.Critical.right_late',
+    'Return251.Critical.upper_count', 'Return251.Critical.lower_count', 'Return251.Critical.complete',
+    'Return251.Critical.return_levels', 'Return251.Critical.closed_on_return', 'Return251.aligned',
+    'Return251.rational_count', 'Return251.irrational_count', 'Return251.Critical.before',
+    'Return251.Critical.band', 'Return251.Critical.two', 'Return251.Critical.first_excess',
+    'Return251.Critical.criterion', 'Return251.number_floor', 'Return251.predicted',
+    'Return251.Critical.open_margin', 'Return251.Critical.aligned_hit', 'Return251.omit_last',
+    'Return251.Critical.strict', 'Return251.Critical.near_open', 'Return251.Critical.integral_margin',
+    'Return251.Critical.scaled_margin', 'Return251.primitive', 'Return251.from_signs',
+    'Return251.box_signs', 'Return251.pinned_critical', 'Return251.standard_critical',
+    'Return251.pinned_two_iff', 'Return251.pinned_first', 'Return251.below_denominator',
+    'Return251.pinned_range', 'Return251.Critical.rate_gap', 'Return251.Critical.approach',
+    'Return251.Critical.rate_upper', 'Return251.Critical.supremum', 'Return251.pinned_open_iff',
+    'Return251.Critical.isolate', 'Return251.Critical.unique_max', 'Return251.Critical.jump',
+    'Return251.reflected', 'Return251.reflect_closed', 'Return251.reflect_open',
+    'Return251.upper_price', 'Return251.negative_primitive', 'Return251.reflected_jump',
+    'Return251.jump_box', 'Return251.first_part', 'Return251.determinant_bound',
+    'Return251.short_determinant', 'Return251.triple_short', 'Return251.Spans.subset',
+    'Return251.pack_positive', 'Return251.joint_spans', 'Return251.joint_envelope',
+    'Return251.initial_envelope', 'Return251.room', 'Return251.Separated.hit',
+    'Return251.LowPrice.frequencies', 'Return251.lower_count', 'Return251.price_iff',
+    'Return251.LowPrice.uniform', 'Return251.LowPrice.all_if_hit', 'Return251.standard_price',
+    'Return251.pinned_price', 'Return251.standard_radii', 'Return251.pinned_radii',
+    'Return251.sharp_standard', 'Return251.sharp_pinned', 'Return251.standard_large',
+    'Return251.pinned_large', 'Return251.jump_bits', 'Return251.jump_double',
+    'Return251.standard_jump', 'Return251.pinned_jump', 'Return251.LowPrice.no_zero',
+    'Return251.Critical.sandwich', 'Return251.Critical.no_exception', 'Return251.pinned_measured',
+    'Return251.farey_exists', 'Return251.cleared', 'Return251.FareyTime.unit_error',
+    'Return251.FareyTime.coordinates', 'Return251.Critical.late', 'Return251.Critical.positive_time',
+    'Return251.Critical.positive_period', 'Return251.add_point', 'Return251.Critical.early',
+    'Return251.FareyTime.far', 'Return251.slope_fits', 'Return251.slope_identity',
+    'Return251.quotient_controls', 'Return251.zero_correction', 'Return251.positive_case',
+    'Return251.negative_case', 'Return251.farey_upper', 'Return251.copy_slope',
+    'Return251.FareyTime.maximizers', 'Return251.FareyTime.maximum', 'Return251.terminal_hit',
+    'Return251.terminal_count', 'Return251.terminal_best', 'Return251.Critical.rational_peak',
+    'Return251.exists_rate', 'Return251.Critical.least', 'Return251.Critical.ceiling',
+    'Return251.Critical.tight', 'Return251.Critical.unattained', 'Return251.Critical.factor_iff',
+    'Return251.pinned_factor_iff', 'Return251.factor_floor', 'Return251.low_reflect',
+    'Return251.best_reflect', 'Return251.supremum_interval', 'Return251.boxed_rate',
+    'Return251.critical_upper', 'Return251.decimal_guard', 'Return251.reflected_factor',
+    'Return251.first_arc', 'Return251.second_arc', 'Return251.first_digits',
+    'Return251.second_digits', 'Return251.pinned_ratio_iff', 'Return251.profile_peak',
+    'Return251.Jump.identity', 'Return251.Critical.positive_rate', 'Return251.best_closed_upper',
+    'Return251.best_open_upper', 'Return251.open_above', 'Return251.smaller_capture',
+    'Return251.rate_order', 'Return251.strict_order', 'Return251.left_limit',
+    'Return251.jump_positive', 'Return251.prime_digits', 'Return251.pinned_digits',
+    'Return251.pinned_jump_iff', 'Return251.small_neighborhood', 'Return251.Boundary.lower',
+    'Return251.Boundary.attained', 'Return251.Boundary.forces', 'Return251.standard_boundary',
+    'Return251.doubled_boundary', 'Return251.boundary_same', 'Return251.boundary_size',
+    'Return251.standard_denominator', 'Return251.pinned_denominator', 'Return251.extended_two_values',
     'Principal251.rep_step', 'Principal251.rep_bit', 'Principal251.stripe_bit',
     'Principal251.cover_bit', 'Principal251.small_factor', 'Principal251.candidate_bit',
     'Principal251.merge_eval', 'Principal251.Marks.low', 'Principal251.Marks.high',
@@ -529,6 +588,10 @@ def collect(root):
 def audit(log):
     reports = {}
     for line in log.splitlines():
+        clean = re.fullmatch(r"'([^']+)' does not depend on any axioms", line)
+        if clean:
+            reports[clean.group(1)] = set()
+            continue
         if 'depends on axioms' not in line:
             continue
         match = re.fullmatch(r"'([^']+)' depends on axioms: \[(.*)\]", line)

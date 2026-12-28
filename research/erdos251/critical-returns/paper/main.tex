@@ -1,0 +1,883 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=28mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}\usepackage{needspace}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath,microtype,booktabs,array,xcolor,enumitem,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{14273B}
+\definecolor{accent}{HTML}{006862}
+\definecolor{graytext}{HTML}{516478}
+\definecolor{pale}{HTML}{EFF7F5}
+\hypersetup{linkcolor=accent,urlcolor=accent,citecolor=accent,pdftitle={Critical radii for the binary prime series},pdfauthor={signozian}}
+\newcommand{\EE}{\mathbb E}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{graytext}ERD\H OS 251 \quad / \quad NUMBER THEORY}
+\fancyhead[R]{\small\sffamily\color{graytext}RESEARCH NOTE \quad 28 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{graytext}signozian \quad\textbar\quad Critical radii}
+\fancyfoot[R]{\small\sffamily\color{graytext}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\Large}{\thesection}{.65em}{}
+\titleformat{\subsection}{\color{accent}\sffamily\bfseries\large}{\thesubsection}{.7em}{}
+\titlespacing{\section}{0pt}{11pt}{6pt}
+\titlespacing{\subsection}{0pt}{9pt}{5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{8pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 1pt}
+\setlist{nosep,leftmargin=1.6em}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\A}{\mathcal A}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\clubpenalty=10000
+\widowpenalty=10000
+\newtcolorbox{claimbox}{colback=pale,colframe=accent,boxrule=0pt,leftrule=2pt,arc=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,before skip=6pt,after skip=6pt}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\para}[1]{\par\textbf{#1}\quad}
+\renewcommand{\arraystretch}{1.22}
+\linespread{1.36}\raggedbottom
+\emergencystretch=1.4em
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\pg}[1]{\clearpage\section{#1}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\Proof}{\textbf{Proof.}\enspace}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\End}{\hfill$\square$}
+\begin{document}
+\newcommand{\nrm}[1]{\left\|#1\right\|}
+\newcommand{\Op}{H^{\circ}}
+\newcommand{\Cl}{H^{\bullet}}
+\newcommand{\Oc}{U^{\circ}}
+\newcommand{\Cc}{U^{\bullet}}
+\newcommand{\Lp}{\mathcal L}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\AZ}{\mathcal A}
+\newcommand{\BZ}{\mathcal B}
+\newcommand{\bits}{\log_2}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\fr}{\operatorname{frac}}
+\newcommand{\blue}[1]{{\color{accent}#1}}
+{\color{ink}\sffamily\bfseries\fontsize{24}{29}\selectfont
+Critical radii for the\\binary prime series\par}
+\smallskip
+{\sffamily\color{graytext}signozian \enspace / \enspace Research on Erd\H os Problem 251\par}
+
+How much can the two endpoints of an arc change the frequency of visits? For the ordinary prime series, including the endpoints at a certain radius multiplies the best frequency by $486\,960.081235\ldots$. In the doubled normalization the corresponding factor is $243\,480.040617\ldots$. Both take the supremum over \emph{all} positive lengths. Lean checks 3,800 places after the decimal point.
+
+\begin{claimbox}
+At any critical radius $\delta$, the closed count differs from $\floor{2M\delta}$ by zero or one at every length $M$ exactly when the step is irrational. For a rational step the first excess of two gives its exact denominator after subtraction of a known integer.
+\end{claimbox}
+
+\includegraphics[width=\linewidth]{first-event.pdf}
+
+We prove the criterion for general rotations and instantiate it at the unedited prime sum. We also give a finite test at successive prime labels. Its integer output eventually equals the denominator in the rational case and tends to infinity otherwise.
+
+\textbf{Status.} The unbounded alternative for the prime sum remains open. The plot illustrates a rational control.
+
+\pg{One fixed radius}
+Write $\nrm{y}$ for distance to the integers. For a real step $x$, an integer $M\ge0$ and a radius $r\ge0$ define
+\[
+ \begin{aligned}
+ \Op_x(M,r)&=\#\{1\le n\le M:\nrm{nx}<r\},\\
+ \Cl_x(M,r)&=\#\{1\le n\le M:\nrm{nx}\le r\}.
+ \end{aligned}
+\]
+The counts vanish at $M=0$. The open and closed frequencies $\Oc_x(r),\Cc_x(r)$ are the respective suprema of these counts divided by $M$ over all $M\ge1$. We call $\delta$ a critical radius here if a reduced fraction $p/q$, $q>0$, gives
+\begin{equation}
+                 \delta=|qx-p|,\qquad 0<2q\delta<1 .
+                 \label{critical}
+\end{equation}
+
+\begin{theorem}\label{criterion}
+Fix any such radius. Put $J(M)=\floor{2M\delta}$. The following are equivalent.
+\begin{enumerate}
+\item $x$ is irrational.
+\item $\Cl_x(M,\delta)-J(M)\in\{0,1\}$ for every $M\ge1$.
+\item $\Oc_x(\delta)=2\delta$.
+\item The open frequency supremum is not attained at any finite length.
+\end{enumerate}
+If $x$ is rational of reduced denominator $d$, the first exception in part 2 occurs at precisely $M=d+q$. At that length the excess is two.
+\end{theorem}
+
+In both cases $\Op_x(M,\delta)<2M\delta$ at every finite length. On the rational branch we determine the exact open maximum and all maximizing lengths. The maximizing indices depend only on the step and the direction of approximation, with one exception for the smallest possible positive error.
+
+\pg{What is proved about the prime series}
+Use the increasing enumeration $p_0=2,p_1=3,\ldots$ of all primes. As in [1,2], put
+\[
+                S=\sum_{i\ge0}p_i2^{-i-1},\qquad X=2S.
+\]
+The pinned formal assertion asks whether $X$ is irrational. We prove three quantitative results for these particular real numbers.
+
+\para{One radius and every length.}
+A reduced approximation to $X$ with a 40,990-bit denominator $\hat q$ supplies an explicit $\delta$ in \eqref{critical}. For this step the count rule in Theorem~\ref{criterion} holds for every
+\[
+                              M\le2^{40993}+\hat q .
+\]
+The open upper bound holds for all positive $M$. The question is whether an arbitrarily close approach to the upper frequency $2\delta$ occurs.
+
+\para{The effect of the endpoints.}
+A different fraction, with a 28,306-bit denominator $b$, gives a radius $r$ for $S$ and $2r$ for $X$. The two ratios
+\[
+                  \frac{\Cc_S(r)}{\Oc_S(r)},\qquad
+                  \frac{\Cc_X(2r)}{\Oc_X(2r)}
+\]
+are the numbers quoted on the first page. Their first 3,800 decimal places are theorems about the exact suprema. They use only the closed arithmetic part of [2], with no external computation hypothesis.
+
+\para{All radii.}
+The constants 35 and 18 from [2] are also sharp integer constants for the bounds $\Cl_x(M,r)<C M r\ell(M)$ up to the same lengths. Here $\ell$ is binary bit length. A version for every length includes a small constant term in the frequency bound.
+
+\pg{The integer coordinates of a hit}
+Reflect $x,p$ together, if needed, to arrange $qx-p=\delta>0$. Reflection leaves both counts unchanged. Take the half-open convention
+\begin{equation}
+                      -\delta\le mx-z<\delta,\qquad z\in\ZZ.
+                      \label{half}
+\end{equation}
+The integer $z$ is unique whenever it exists. Use two integers $a,c$ with $qc-pa=1$. Define
+\[
+               h=qz-pm,\qquad t=mc-za.
+\]
+The inverse formulas are $m=ha+tq$, $z=hc+tp$. If $e=mx-z$, then
+\begin{equation}
+               e=h(ax-c)+t\delta,\qquad m\delta=h+qe.
+               \label{change}
+\end{equation}
+At fixed $h$, exactly one integer $t$ puts $e$ in $[-\delta,0)$ and exactly one puts it in $[0,\delta)$. In view of $2q\delta<1$ these give, respectively,
+\[
+                     \floor{2m\delta}=2h-1,\qquad
+                     \floor{2m\delta}=2h .
+\]
+
+\begin{lemma}\label{one}
+Exactly one hit in \eqref{half} occurs at each integer level $\floor{2m\delta}$, with $m$ ranging over all integers. At level zero the hit is $m=0$.
+\end{lemma}
+
+\Proof The level determines $h$ and the half under consideration by parity. The first identity in \eqref{change} determines $t$ uniquely. Taking $h=t=0$ gives the origin. \End
+
+Since the level is nondecreasing in time, the positive half-open hits strictly before the last level occupy precisely levels $1$ through $J(M)-1$ when $J(M)>0$. Only the last positive level can be missing.
+
+\pg{The two points in each group}
+The same coordinates give the individual hit times without any sorting. Choose $c_0$ with $p c_0\equiv1\bmod q$, using $c_0=0$ if $q=1$. Put
+\[
+          \theta=\frac{\delta^{-1}+c_0}{q},\qquad
+          u_h=q\floor{h\theta}-h c_0 .
+\]
+At a positive integer $h$, all closed hits in this group lie in
+\[
+                    [h/\delta-q,h/\delta+q]
+\]
+and satisfy $m\equiv-h c_0\bmod q$. Conversely these two conditions give a hit. The intervals are disjoint because $2q\delta<1$.
+
+If $h\theta$ is not integral, both counts use exactly $u_h,u_h+q$. When $h\theta$ is integral, the closed group is $u_h-q,u_h,u_h+q$ and the open group contains just $u_h$. The center point then has $u_hx\in\ZZ$. For $h=0$ the closed count includes one positive hit, at $q$, and the open count has none.
+
+\includegraphics[width=\linewidth]{pairs.pdf}
+
+For $x=5/43$, $q=9$, $p=1$ and $\delta=2/43$, the second group has a central hit. The positive right endpoint at 52 is the first time the closed count exceeds $J(M)$ by two.
+\pg{The endpoint correction}\label{countformula}
+Let $Z_M$ count the half-open hits in \eqref{half} from 1 to $M$, and let $E(M)$ count $1\le j\le M$ with $jx\in\ZZ$. By Lemma~\ref{one},
+\[
+                Z_M=J(M)-\ep_M,\qquad \ep_M\in\{0,1\}.
+\]
+There is no positive half-open hit through $q$ because the level at $q$ is zero. In particular there is no positive exact return through $q$.
+
+An excluded right endpoint has $mx-z=\delta$. It occurs at $m=q$ or $q$ steps after a positive exact return. An included left endpoint with $mx-z=-\delta$ occurs $q$ steps before a positive exact return. These two endpoint classes do not intersect. For all $M\ge1$,
+\begin{align}
+ \Cl_x(M,\delta)&=Z_M+
+   \begin{cases}
+         0,& M<q,\\
+         1+E(M-q),& M\ge q,
+   \end{cases}\label{closedcount}\\
+ \Op_x(M,\delta)&=Z_M-E(M+q).\label{opencount}
+\end{align}
+At an integer time $n>0$ with $nx\in\ZZ$, $2n\delta$ is integral. The levels at $n$ and $n+q$ are therefore equal, and the hit at $n$ fills the last level at the latter cut. Hence
+\[
+                  \ep_{n+q}=0.
+\]
+
+If $x$ is irrational then $E=0$ identically. If $x=a/d$ in lowest terms then $E(M)=\floor{M/d}$. Formula~\eqref{closedcount} proves the first-exception assertion of Theorem~\ref{criterion} and both directions of part 2. It also shows that the entire closed count stays between the two stated possibilities as long as exact returns are excluded through $M-q$.
+
+\pg{Why the open bound is strict}
+Equation~\eqref{opencount} gives
+\begin{equation}
+ \Op_x(M,\delta)+E(M+q)\le 2M\delta
+                    < \Op_x(M,\delta)+E(M+q)+2 .
+ \label{opentwo}
+\end{equation}
+In fact $\Op_x(M,\delta)<2M\delta$ for every positive $M$. If $M$ is not a strict hit, apply the weak bound at $M-1$. Otherwise equality would imply $2M\delta\in\ZZ$. For the error $e=Mx-z$ at the last point,
+\[
+                 2qe=2M\delta-2(qz-Mp)\in\ZZ .
+\]
+But $|2qe|<2q\delta<1$, so $Mx$ is integral and $E(M+q)\ge1$, a contradiction.
+
+For irrational $x$ the right side of \eqref{opentwo} shows that the open initial frequencies converge to $2\delta$. They approach this value strictly from below. In particular their supremum equals $2\delta$ and is never attained.
+
+For rational $x=a/d$, any initial interval is a union of full periods and a final incomplete period. Its rate is a weighted average of the rates on these pieces, each realized within the first period. Thus the maximum is attained and strictly less than $2\delta$. This proves the remaining parts of Theorem~\ref{criterion}.
+
+There is even a uniform strict loss exceeding $1/d^2$ in frequency. For $M<d$, multiplying the positive count deficit by $d$ gives an integer at least one. For $M\ge d$, use
+\[
+      M<(\floor{(M+q)/d}+1)d
+              \le d^2 E(M+q)
+\]
+and \eqref{opentwo}. We used $d\ge2$.
+
+\pg{The exact maximum for a rational step}
+For $x=a/d$ reduced with $qx-p=\delta>0$ as above, set
+\[
+                 k=qa-pd=d\delta.
+\]
+Let $s$ be the unique integer $0<s<d$ with $as\equiv1\bmod d$. The lower Farey neighbor of $x$ at order $d-1$ is $t/s$ with $t=(as-1)/d$. Indeed $as-dt=1$, so any strictly intermediate fraction has denominator at least $d+s$.
+
+\begin{theorem}\label{farey}
+If $k\ge2$ then
+\[
+   \Oc_x(\delta)
+       =2\delta-\frac{2q}{ds}
+       =2\left(q\frac{t}{s}-p\right).
+\]
+The positive lengths attaining this maximum are exactly
+\[
+                s,2s,\ldots,\floor{(d-1)/s}\,s.
+\]
+If $k=1$ the maximum is $1/d$ and every positive multiple of $d$ attains it, with no other ties.
+\end{theorem}
+
+Thus every critical approximation from below with $k\ge2$ gives the same list of maximizing lengths. For an approximation from above reflect $x$ and $p$. The inverse residue becomes $d-s$.
+
+\para{Example.}
+At $x=5/43$ take $p/q=1/9$. Then $k=2$ and $s=26$. The first two open hits are 17 and 26, and the maximum rate is $2/26$. The last positive length in the maximizing list is also 26. In comparison, $x=11/43$ with $p/q=0/1$ gives ten maximizing lengths $4,8,\ldots,40$.
+
+\pg{The maximizing time is away from the edges}
+If $k=1$, every open hit must be exact since nonzero distances are at least $1/d$. This handles the final case of Theorem~\ref{farey}. Henceforth $k\ge2$.
+
+The two times $s$ and $d-s$ have signed errors $1/d$ and $-1/d$ respectively. Both are strict hits, so $q<s$ and $q<d-s$. At the first of them, \eqref{change} gives
+\[
+            s\delta = h+\frac qd
+\]
+for an integer $h$. Since $s\delta>q/d$, one has $h\ge1$. In particular
+\begin{equation}
+                  s\delta>1,\qquad s>2q,\qquad s+q<d.
+                  \label{shape}
+\end{equation}
+The proposed rate $U=2\delta-2q/(ds)$ is positive and $qU<1$.
+
+For any integer time $n$ and any integer $z$, write $b=an-dz$. Since $as\equiv1\bmod d$, there is a signed integer $l$ with
+\begin{equation}
+                n=sb+dl,\qquad nx-z=b/d.
+                \label{coordinates}
+\end{equation}
+Now suppose $n\ge1$ is a strict hit with nonnegative signed error, so $0\le b<k$. The time $n$ itself fills the last level. This level is $2(qz-pn)$, by the nonnegative sign in \eqref{change}. From \eqref{opencount} we get
+\[
+            2n\delta=\Op_x(n,\delta)+\floor{(n+q)/d}
+                           +2q b/d.
+\]
+This identity also covers $b=0$, a full period.
+
+\pg{The signed correction at the last hit}
+Substitution of \eqref{coordinates} into the last identity gives
+\begin{equation}
+       s\big(nU-\Op_x(n,\delta)\big)=s\floor{(n+q)/d}-2q l.
+       \label{residual}
+\end{equation}
+The floor is nonnegative and at least $l$. Since $s>2q$, the right side is nonnegative, with equality only if both the floor and $l$ vanish. This implies $n<d$ and $s\mid n$.
+
+If $n$ has negative signed error in $(-\delta,0)$, then $n+q$ is a strict hit with positive signed error. Thus
+\[
+            \Op_x(n,\delta)\le\Op_x(n+q,\delta)-1
+                    \le(n+q)U-1<nU .
+\]
+A time which is not a hit cannot maximize a positive rate. This proves the upper bound for every length and restricts its equality cases.
+
+Conversely, if $n=js<d$ with $j>0$, then $j<k$ by \eqref{shape}. At $n$ the error relative to the integer $jt$ is $j/d$. It is positive and less than $\delta$. At $d-n$ the opposite error shows that $d-n>q$, once again because there are no positive strict hits through $q$. Hence both terms on the right of \eqref{residual} vanish. This proves all the claimed equalities. \End
+
+\begin{claimbox}
+For $k\ge2$ the first length attaining the open maximum is $s$, and the count there is $2(qt-ps)$. Knowing only this optimum for a single approximation from below gives the value of the lower Farey neighbor. The optimum on the reflected side recovers the other neighbor.
+\end{claimbox}
+
+
+
+\pg{The size of a jump}
+For any $x$ and $r>0$ the open frequency is the left limit of the closed frequency.
+\begin{equation}
+                  \Oc_x(r)=\sup_{0\le u<r}\Cc_x(u).
+                  \label{left}
+\end{equation}
+One inequality follows by inclusion. Conversely, for a fixed finite segment, all strict hits remain in a single closed arc of smaller radius, obtained by taking the greatest of their distances. If the strict count is zero take radius zero. Passing to suprema proves \eqref{left}.
+
+Now suppose $3q\delta<1$. No $1\le m<q$ satisfies $\nrm{mx}\le2\delta$. Indeed such a point would give an integer $z$ with
+\[
+              1\le|qz-pm|\le2q\delta+m\delta<1,
+\]
+where nonvanishing follows from coprimality. Closed hits are therefore separated by at least $q$ and the first one is at $q$. The next multiple $2q$ misses because $\delta<2\delta<1-\delta$. Consequently $\Cc_x(\delta)=1/q$, attained only at $q$.
+
+Write $J_x(\delta)$ for the ratio $\Cc_x(\delta)/\Oc_x(\delta)$. We have proved
+\begin{equation}
+                 J_x(\delta)\ge\frac1{2q\delta}
+\end{equation}
+with equality precisely for irrational $x$. The open supremum is positive in either case. At a rational step the ratio is rational by attainment. At an irrational step the ratio is irrational since $q\delta$ is. This gives another equivalence to irrationality, involving the size of a single jump in the initial frequency.
+\pg{The three-hit inequality at zero}
+Take a real step $x$ and let $f$ be the first positive hit at a closed radius $r>0$. Then
+\begin{equation}
+         \frac{\Cl_x(M,r)}{M}\le\max\left(\frac1f,4r\right)
+         \qquad(M\ge1).
+         \label{triple}
+\end{equation}
+The same bound holds for simultaneous returns of any family of steps. A hit then means that every coordinate has distance at most $r$ from an integer. If there are no positive hits, use zero as the reciprocal term.
+
+\Proof Take three hits $i<j<k$ with spacings $a=j-i$ and $b=k-j$. In one coordinate choose signed errors $u,v,w$ with absolute values at most $r$. The quantity
+\[
+                       b(v-u)-a(w-v)
+\]
+is an integer of magnitude at most $2r(a+b)$. If this integer is nonzero in any coordinate, the span $a+b$ is at least $1/(2r)$.
+
+Otherwise in each coordinate
+\[
+                  v-u=\frac{a}{a+b}(w-u),\quad
+                  w-v=\frac{b}{a+b}(w-u).
+\]
+The shorter spacing, which is the same across all coordinates, has every error bounded by $r$. It is itself a return, so $a+b\ge2f$.
+
+Include zero as the initial point. Pair successive spacings from the end, leaving the first spacing unpaired if necessary. Each pair costs at least $\min(2f,1/(2r))$ in total length. The first spacing alone costs at least $f$. Summing proves \eqref{triple}. \End
+
+This argument only uses the separation of distinct lattice points. In particular, it applies in a real normed space with a subgroup in which every nonzero element has norm at least one.
+
+\pg{The sharp constant four}
+For an integer $f\ge2$ take $x=2/(2f+1)$ and $r=1/(2f+1)$. The first two hits occur at $f$ and $f+1$. Thus
+\[
+          \frac{\Cl_x(f+1,r)}{(f+1)r}=4-\frac2{f+1},
+       \qquad \frac1{fr}=2+\frac1f.
+\]
+The coefficient four in \eqref{triple} cannot be decreased, even for a single rational rotation.
+
+\includegraphics[width=\linewidth]{witness.pdf}
+
+For an interval translated away from the origin, let $N$ count the hits in an arc of length $d\le1$ among $M$ consecutive multiples. Any two hits have a positive spacing returning within $d$ of zero. Write $f(d)$ for the first such return, with reciprocal zero if there is none. Then
+\[
+                         N\le1+\frac{M-1}{f(d)} .
+\]
+This bound accommodates a single point in an arbitrarily small translated arc.
+
+At the origin we know in addition that time zero is a hit. The triple argument uses that extra point to control the whole positive count. For tiny radii this gives information that an additive discrepancy estimate by itself cannot provide.
+
+\pg{The exact weighted envelope}
+Let $w$ be positive and nondecreasing on the positive integers, with $w(2)\ge2w(1)$. For each positive integer $B$,
+\begin{equation}
+ \sup_{\substack{1\le M\le B\\0<r\le1/2}}
+       \frac{\Cl_x(M,r)}{Mrw(M)}
+               =\max_{1\le b\le B}\frac{1}{b\nrm{bx}w(b)} .
+               \label{exactenvelope}
+\end{equation}
+The two sides are infinite if a positive exact return occurs by $B$.
+
+\Proof Test $M=b$ and $r=\nrm{bx}$ to obtain the lower bound, shrinking $r$ to zero for an exact return. For the upper bound suppose there is a hit, and take its first time $f$. The first term of \eqref{triple} contributes at most the displayed candidate at $b=f$. If $f=1$ the reciprocal term alone is sufficient. If $f\ge2$, the second term contributes at most
+\[
+                         4/w(f)\le2/w(1),
+\]
+which is covered by the candidate at $b=1$. \End
+
+One may even replace $w(M)$ on the left by $w(f)$, omit empty counts and allow arbitrary $M$ as long as $f\le B$. The proof is unchanged.
+
+There is an associated all-length inequality. For $C>4$ suppose
+\[
+              1<C\ell(b)b\nrm{bx}\qquad(1\le b\le B).
+\]
+For every $M\ge1$ and every $r\ge0$,
+\begin{equation}
+ \frac{\Cl_x(M,r)}M
+ \le\max\big\{1/(B+1),\,C\ell(\min(M,B))r\big\}.
+ \label{envelopefloor}
+\end{equation}
+Indeed the first return either exceeds $B$ or obeys the assumed bound, and $4r$ is covered by the second term.
+
+\pg{All radii for the two prime series}
+The stronger strict inequality with no constant term holds when $1\le M\le B$ and $r>0$.
+\[
+                   \Cl_x(M,r)< C M r\ell(M).
+\]
+Conversely this last statement for all such lengths and radii implies the strict product bound, by choosing $r=\nrm{Mx}$ or sending $r$ to zero. This equivalence and \eqref{envelopefloor} are checked in Lean for the integer coefficients used below.
+
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Step & $B$ & Optimal integer $C$ & Input\\
+\midrule
+$S$ & $2^{40990}$ & 35 & Closed Lean proof\\
+$X$ & $2^{40989}$ & 18 & Closed Lean proof\\
+$S$ & $2^{2^{31}}$ & 35 & \texttt{StandardCheck}\\
+$X$ & $2^{2^{31}}$ & 18 & \texttt{PinnedCheck}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The underlying arithmetic is the same as in [2]. In particular, the optimality witnesses lie inside the smaller ranges. For the larger ranges the calculation in [2] and identity~\eqref{exactenvelope} give the optimal real thresholds beginning with
+\[
+              34.40684527911295\ldots,\qquad
+              17.20342263955647\ldots .
+\]
+The strict inequality requires a coefficient above the real threshold.
+
+\begin{claimbox}
+For the two larger upper bounds alone, the finite arithmetic predicates remain external inputs. The new fixed-radius results, including the 3,800-place computation below, make no use of them.
+\end{claimbox}
+
+\pg{The common 28,306-bit time}
+Let $b$ be the denominator immediately before digit 16,442 of the continued fraction for $S$. It is also the denominator immediately before digit 16,396 for $X$. Let $a$ and $2a$ denote the two corresponding numerators. The kernel checks these integer identities and
+\[
+          2^{28305}\le b<2^{28306},\qquad
+          r=a-bS>0,\quad 2r=2a-bX .
+\]
+With the same finite input it checks
+\begin{equation}
+               973919\,br<1,\qquad 486959\,b(2r)<1.
+               \label{powerjump}
+\end{equation}
+Reflect the steps to apply the critical-radius result with positive error. At both radii the unique maximizing length for the closed count is $b$. At the two open arcs the following frequency bounds hold for every $M>0$.
+\begin{align*}
+        973919\,b\,\Op_S(M,r)&<2M,\\
+        486959\,b\,\Op_X(M,2r)&<2M.
+\end{align*}
+
+The effect of the boundary can therefore be very large. The same denominator gives both a strict lower bound for this effect and the precise integer thresholds on the previous page. To compute the ratios themselves, we need a lower bound on the open suprema without taking irrationality for granted.
+
+Let $m=2^{40988}$. The previous separation bound [2] supplies $E(m+b)=0$ in both normalizations. By \eqref{opentwo}, for $(x,\rho)=(S,r)$ and $(X,2r)$,
+\begin{equation}
+        2\rho-2/m<\frac{\Op_x(m,\rho)}m
+                   \le\Oc_x(\rho)\le2\rho .
+        \label{onesample}
+\end{equation}
+\pg{A floor check over infinitely many lengths}
+Put $L=82\,025$, $Q=2^L$, $W=\sum_{j<L}2^{L-1-j}p_j$ and $H=2^{38}$. The preceding computation [2] uses periodic masks for composite numbers and an ordered evaluation of the remaining primes. Together with the elementary estimate on prime tails it gives
+\[
+                       W\le QS\le W+H .
+\]
+In the calculation for $X$, double $W,H,a$. Keep $Q,b$ unchanged. In the following formulas $a,W,H$ refer to the normalization used. Put
+\[
+                 U=Qa-bW,\qquad L_0=Qa-b(W+H)-Q/m .
+\]
+Both are positive integers. Equation~\eqref{onesample} implies
+\[
+                  2L_0<Q\Oc_x(\rho)\le2U.
+\]
+For $R=10^{3800}$ we verify the following entirely integer conditions on a proposed answer $n$,
+\begin{equation}
+                    2nbU\le QR\le2(n+1)b L_0.
+                    \label{digits}
+\end{equation}
+Since the closed maximum is $1/b$, this proves
+\[
+                 n=\floor{R\,\Cc_x(\rho)/\Oc_x(\rho)} .
+\]
+In particular no limiting digit is obtained by assuming that an infinite supremum agrees with a single finite sample.
+
+The full numbers are in \texttt{tests/standard.txt} and \texttt{tests/pinned.txt}. The first 30 fractional digits are
+\[
+\begin{aligned}
+ J_S(r)&=486960.081235285618791555334137422082\ldots,\\
+ J_X(2r)&=243480.040617642809395777667068711041\ldots.
+\end{aligned}
+\]
+The decimal prefixes agree after the indicated scaling. This finite computation alone gives no exact equality between the two ratios.
+
+\pg{How much the interval alone can exclude}\label{mediantsec}
+There is a sharp limit to what one can obtain from a rational interval without using the later prime labels. Suppose $W\le Qx\le W+H$. Find nonnegative numerators $a,c$ and positive denominators $b,d$ with
+\begin{equation}
+ \begin{gathered}
+       bc-ad=1,\qquad Qa<Wb,\qquad (W+H)d<Qc,\\
+       W(b+d)\le Q(a+c)\le(W+H)(b+d).
+ \end{gathered}
+ \label{mediant}
+\end{equation}
+Then the smallest possible denominator of a rational number in the interval is exactly $b+d$. Indeed any fraction $v/w$ strictly between the two neighbors has
+\[
+                w=d(bv-aw)+b(cw-dv)\ge d+b.
+\]
+The mediant $(a+c)/(b+d)$ attains this bound. Its numerator and denominator are coprime by the same determinant.
+
+For both prime intervals on the preceding page the bound is the \emph{same integer} $D_0$, with
+\[
+     2^{40993}<D_0<2^{40994},\qquad
+     D_0/2^{40993}=1.0235545849983126\ldots .
+\]
+The displayed decimal is rounded. The mediant numerator for $X$ is twice that for $S$.
+
+The lower endpoints $a/b$ in \eqref{mediant} are the final convergents in the two smaller runs of [2]. To obtain the respective upper neighbors, add 4 or 10 copies of that last column to its predecessor. The identities in \eqref{mediant} are checked in the kernel. A separate search in \texttt{box\_neighbors.py} finds the same threshold by taking successive mediants in batches.
+
+\pg{A precise finite implication for the fixed test}
+Let $p/\hat q$ be the final lower convergent to $X$ from the 23,738-step signed run of [2], with $\hat q$ of bit length 40,990. Use $\delta=\hat q X-p$. The kernel checks $0<2\hat q\delta<1$ by testing the extremal errors at the two endpoints of the prime interval.
+
+By \eqref{mediant}, any rational value of $X$ has denominator at least $D_0$. Hence Theorem~\ref{criterion} gives the two possibilities
+\[
+         \Cl_X(M,\delta)\in
+           \{\floor{2M\delta},\floor{2M\delta}+1\}
+                \qquad(1\le M<D_0+\hat q).
+\]
+This is consistent with an irrational value as well. There is no dependence on a conjectural distribution of the future gaps.
+
+\begin{claimbox}
+For the original question it would suffice to prove that for arbitrarily large $M$ the closed excess at this single radius is at most one. In the rational case \eqref{closedcount} would eventually force the excess above every fixed integer.
+\end{claimbox}
+
+One can also keep only the open count. The unconditional upper $\Op_X(M,\delta)<2M\delta$ has no restriction on $M$. The bound with a matching lower of $2M\delta-2$ is proved through any length for which exact returns are excluded through $M+\hat q$. A fixed positive loss in the limiting frequency is the remaining possibility.
+
+All these statements involve the true values of the infinite series. The rest of the paper gives tests using only integers computed from finite initial prime lists.
+\pg{A finite test using a prime label}\label{finite}
+To each sufficiently large prime $P$ we assign a rational number $E_P$ and a positive integer $D_P$. We first use $x=S$ or $X$, $H=P^2$ and $L=5\ell(P)$. Let $Y$ be the first $L$ terms of $x$ and use the elementary tail bound
+\[
+         0<x-Y<\eta,\qquad
+         \eta=\frac{j\big(34(L+2)^2+34(L+2)+51\big)}{2^L}.
+\]
+Here $x=jS$ with $j=1,2$. Summing $p_i\le17(i+2)^2$ from [2] with the geometric weights bounds $2^L(x-Y)/j$ by $17(L+2)^2+34(L+2)+51$. This proves the strict inequality. The terms of $Y$ precede the prime $P$ once $P$ is large.
+
+Set $y=Y/P$ and
+\[
+            \theta=1/y=P/Y,\qquad J=\ceil{H\theta}.
+\]
+At radius $y$ maximize $\Op_y(n,y)/n$ over $1\le n\le J$. Write $m$ for the first maximizing length. Its count is even, say $2k$. Define
+\begin{equation}
+        E_P=m Y-Pk,\qquad
+        D_P=\min\left(H,\ceil{\frac1{E_P+m\eta}}\right).
+        \label{test}
+\end{equation}
+
+\begin{theorem}\label{twoprime}
+For neighboring primes $P<P'$ the maximum of $D_P,D_{P'}$ tends to infinity if $x$ is irrational. If $x=a/d$ is reduced, then $D_P=d$ for every sufficiently large prime $P$. Moreover
+\[
+    \lim_{P\to\infty}\min(E_P,E_{P'})=
+    \begin{cases}
+          0,& x\text{ irrational},\\
+          1/d,& x=a/d\text{ reduced}.
+    \end{cases}
+\]
+\end{theorem}
+
+This and the later exponent results are paper arguments. These tests do not require evaluating a radius involving an unknown infinite sum.
+
+\pg{A pair of neighboring fractions}
+The finite numerator $W_L=\sum_{i<L}2^{L-i-1}p_i$ is odd once $L\ge2$. The reduced denominator of $\theta=P/Y$ is at least $W_L/P$, which exceeds $H$ for large $P$. Thus none of the numbers $i\theta$ with $1\le i\le H$ is integral.
+
+The positive open hits through $J$ are exactly the pairs
+\[
+                       \floor{i\theta},\ \ceil{i\theta}
+                            \qquad(1\le i\le H).
+\]
+Indeed the condition for index $n$ is $|n-i\theta|<1$ for some integer $i$. Since $\theta>2$, the pairs are disjoint and in increasing order. Their second points give strictly higher frequencies than the first points, since $\floor{i\theta}>2i-1$. This proves the parity assertion in the definition of $D_P$.
+
+The required fraction $m/k$ is therefore the least fraction above $\theta$ with denominator at most $H$. Taking the first maximizing length ensures it is reduced. Let $u/v$ be the corresponding greatest fraction below $\theta$. These are Farey neighbors, allowing arbitrary integral parts. They satisfy
+\[
+              m v-ku=1,\qquad k+v>H.
+\]
+For completeness start from consecutive integers bracketing $\theta$. Replace the appropriate endpoint by the mediant whenever the denominator sum is at most $H$. The determinant remains one, and the sum of denominators increases. When it first exceeds $H$, the elementary bound in Section~\ref{mediantsec} excludes every further fraction in the interval at the given order.
+
+The determinant gives the useful residual
+\begin{equation}
+               0<E_P=Y\big(1/v-k(\theta-u/v)\big)<Y/v.
+               \label{smallres}
+\end{equation}
+
+\pg{Why the integer output recovers a denominator}
+For any rational $x=a/d$ in the uncertainty interval $Y<x<Y+\eta$, we have
+\[
+             0<E_P<mx-Pk<E_P+m\eta .
+\]
+The middle expression has denominator dividing $d$. Hence $1/d<E_P+m\eta$, so \eqref{test} gives a valid lower bound $D_P\le d$.
+
+For the actual rational branch, take $P$ so large that $P$ does not divide $a$. The point $P/x=dP/a$ is strictly below $\theta$, and is a reduced fraction of denominator $a$. Now
+\[
+ \theta-P/x=O(P^{-4}(\log P)^2)=o(1/H).
+\]
+By spacing of rational numbers, $dP/a$ is exactly the lower neighbor once the difference is smaller than $1/(aH)$ and $H\ge a$. Consequently
+\[
+                    am-dPk=1,\qquad
+                    E_P=\frac1d-m(x-Y).
+\]
+Because $m=O(P^3)$, the term $m\eta$ tends to zero. In particular $E_P\to1/d$. The reciprocal in \eqref{test} approaches $d$ from below, so its ceiling eventually equals $d$. The cap also eventually exceeds $d$.
+
+The same calculation with a general positive integer $P$ in place of a prime gives $am-dPk=\gcd(a,P)$. Thus the restriction to genuine large primes removes a factor that could otherwise prevent recovery of the reduced denominator.
+
+\begin{claimbox}
+This construction has an explicit finite stopping point for each observation. It does not give a stopping point for deciding whether the output eventually stabilizes.
+\end{claimbox}
+
+\pg{At most one large residual per dyad}
+Suppose $x$ is irrational and fix $\epsilon>0$. If $E_P\ge\epsilon$ with $T\le P\le2T$, then $v=O_\epsilon(1)$ by \eqref{smallres}. Since $k+v>P^2$, it follows that
+\begin{equation}
+        \left|\frac1x-\frac{u}{Pv}\right|
+          \le |1/x-1/Y|+\frac1{Pkv}=O_\epsilon(T^{-3}).
+          \label{twolower}
+\end{equation}
+Any two such fractions in the same dyad are equal for sufficiently large $T$. Their denominator product is $O_\epsilon(T^2)$, so the numerator obtained by clearing the difference is an integer of magnitude below one.
+
+For distinct primes $P,P'$ the common reduced denominator divides both $Pv$ and $P'v'$. It divides $vv'$ by coprimality of the labels. Thus it is bounded in terms of $\epsilon$. Such fractions cannot approach an irrational $1/x$ along unbounded dyads.
+
+This proves that all sufficiently large dyads have at most one prime with $E_P\ge\epsilon$. Consecutive primes $P<P'$ obey $P'<2P$, for example by the prime number theorem [3]. Their smaller residual tends to zero. Since $m\eta\to0$ uniformly, the larger denominator bound tends to infinity. This completes the proof of Theorem~\ref{twoprime}. \End
+
+\para{A shorter version.}
+The same two-prime argument works with any $H/P\to\infty$ and $PH\eta\to0$ provided the reduced denominator of $\theta$ exceeds $H$. For example take $B=\ell(P)$, $H=PB$ and
+\[
+                   L=2B+4\ceil{\log_2 B}.
+\]
+These choices use the quadratic tail estimate. We retain the simpler parameters of Section~\ref{finite} for the first numerical study.
+\pg{What the two orientations measure}\label{exponents}
+Let $x=S$ or $X$, and put $c=4$ or $8$, respectively. Now take any fixed integer $h\ge1$ and use
+\[
+          H=P^h,\quad L=(2h+1)\ell(P),\quad Q=2^L,\quad
+          H_0=100(L+2)^2.
+\]
+For $y=x$ and $c-x$ use separate lower endpoints for $y$ in place of $Y$ in Section~\ref{finite}. With $j=1$ for $S$ and $j=2$ for $X$, these are
+\begin{equation}
+  Y_P(x)=\frac{j W_L}{Q},\qquad
+  Y_P(c-x)=\frac{j(4Q-W_L-H_0)}{Q}.
+  \label{orient}
+\end{equation}
+Both use $\eta=j H_0/Q$. The prime interval is strictly inside $(3,4)$ before doubling, as follows already from [2]. For large $P$ both lower endpoints are positive. Before the optional doubling the two numerators are odd and comparable to $Q$. Thus the reduced denominator of $P/Y_P(y)$ exceeds $H$, and \eqref{test} and \eqref{smallres} apply. Write $D_P(y)$ for the resulting integer.
+
+For dyadic $T=2^t$ define
+\[
+ \begin{aligned}
+    R_y(T)&=\max_{T\le P<2T,\ P\ \mathrm{prime}} D_P(y),\\
+    \AZ_h(T)&=\min\{R_x(T),R_{c-x}(T)\},\\
+    \BZ_h(T)&=\max\{R_x(T),R_{c-x}(T)\}.
+ \end{aligned}
+\]
+Each maximum uses only known prime labels and $O_h(\log T)$ initial terms. The orientation changes which side of $x$ gives an unusually close rational approximation. For the maximum over both orientations a stronger coincidence is necessary.
+
+\pg{Two exponents from the same observations}
+For irrational $x$ let $\mu=\mu(x)$ denote the supremum of $\nu$ for which $|x-a/b|<b^{-\nu}$ for infinitely many reduced fractions of positive denominator. Thus $2\le\mu\le\infty$.
+
+\begin{theorem}\label{expo}
+If $x$ is rational both records eventually equal its reduced denominator. Otherwise they tend to infinity and both upper exponents are $h$,
+\[
+  \limsup\frac{\log\AZ_h(T)}{\log T}=
+  \limsup\frac{\log\BZ_h(T)}{\log T}=h.
+\]
+The lower exponents satisfy
+\begin{align}
+ \liminf\frac{\log\AZ_h(T)}{\log T}
+      &=\min\left\{h,\frac{h+1}{\mu-1}\right\},\label{expa}\\
+ \liminf\frac{\log\BZ_h(T)}{\log T}
+      &=\min\left\{h,\frac{2h+1}{\mu}\right\}.\label{expb}
+\end{align}
+The limits range over the dyadic $T$. At $\mu=\infty$ both right-hand sides are zero.
+\end{theorem}
+
+For instance with $h=1$ both upper exponents are one in the irrational case and zero in the rational case. The lower exponents then differ for finite $\mu>3$. The first family alone also gives the full irrationality exponent, since dividing \eqref{expa} by $h$ and taking $h\to\infty$ gives $1/(\mu-1)$.
+
+We use the prime number theorem [3] only to guarantee enough distinct prime labels at comparable sizes. The estimates below use the actual lower and upper endpoints of the given prime interval. No independence of consecutive primes is assumed.
+
+\pg{A counting estimate on one dyad}
+Use $1\le R=o(T^h/(\log T)^2)$ and fix an orientation $y$. Work throughout one dyad $T\le P<2T$. With constants allowed to depend on $h$,
+\[
+      m\ll P^{h+1},\qquad m\eta\ll T^{-h}(\log T)^2=o(1/R).
+\]
+If $D_P(y)<R$, then the cap does not intervene and $E_P>1/(2R)$ eventually. Thus $v\ll R$ by \eqref{smallres}, and $k\ge T^h/2$. The one-sided Farey neighbor obeys
+\begin{equation}
+ \left|1/y-\frac{u}{Pv}\right|
+     \ll \frac{(\log T)^2}{T^{2h+1}}+\frac1{Pkv}
+     \ll \frac1{T^{h+1}v}.
+ \label{approx}
+\end{equation}
+
+On any dyadic piece $V\le v<2V$ the number of distinct reduced fractions on the right is
+\[
+                         O_h(1+V T^{1-h}).
+\]
+Indeed their denominators are at most $4TV$, so their spacing is at least $(4TV)^{-2}$. They lie in one interval of length $O_h(1/(T^{h+1}V))$.
+
+If a fraction occurs at $h+1$ different prime labels, its reduced denominator $b$ must be at most $2V$. Otherwise $b\mid Pv$ and $v<b$ would imply $P\mid b$ for each label. Their product is at least $T^{h+1}$, exceeding $4TV$ for large $T$.
+
+The exceptional labels that supply fractions of multiplicity at most $h$ therefore number
+\begin{equation}
+                         O_h(1+\log R+R T^{1-h}).
+                         \label{count}
+\end{equation}
+Here the dyadic sum of the $V$ is $O_h(R)$.
+
+\pg{What a small record implies}
+If $R_y(T)<R$, the prime number theorem supplies more labels than \eqref{count}. Thus \eqref{approx} gives a reduced fraction $a/b$ with
+\[
+                b\ll R,\qquad
+                |1/y-a/b|\ll T^{-h-1}/b.
+\]
+Take the reciprocal and, for $y=c-x$, subtract it from $c$. This supplies a reduced rational $z$ with positive denominator $e$ satisfying
+\begin{equation}
+                e\ll R,\qquad |x-z|\ll T^{-h-1}/e.
+                \label{smallrecord}
+\end{equation}
+Indeed $a$ is positive and comparable to $b$ at large $T$, and reflection preserves reduction. The same reasoning applies if even a subset of labels larger than the exceptional count gives values below $R$.
+
+For rational $x$ the argument of Theorem~\ref{twoprime} works separately for $x$ and $c-x$, which have the same denominator. The perturbation in $P/Y_P(y)$ is $O_h(T^{-2h}(\log T)^2)=o(1/H)$. This proves eventual equality to the denominator.
+
+Now suppose $x$ is irrational. For fixed $R$, \eqref{smallrecord} is impossible at sufficiently large $T$, so both records tend to infinity. If $\AZ_h(T)<T^\gamma$ infinitely often with $0<\gamma<h$, then \eqref{smallrecord} with $R=T^\gamma$ gives infinitely many distinct approximations of quality
+\[
+                         |x-z|\ll e^{-1-(h+1)/\gamma}.
+\]
+In this display $e$ is the denominator. We conclude that $\mu\ge1+(h+1)/\gamma$. This proves the lower estimate in \eqref{expa}.
+\pg{A close rational on either side}
+To prove the matching upper estimate for \eqref{expa}, suppose $\mu>2+1/h$. Choose
+\[
+                  2+1/h<\nu<\mu,\qquad
+                  1+1/h<\lambda<\nu-1.
+\]
+Among the infinitely many approximations with exponent $\nu$ at least one orientation, after taking reciprocals, supplies infinitely many reduced $u/v$ with
+\[
+                          0<1/y-u/v\ll v^{-\nu}.
+\]
+Choose dyadic $T$ comparable to $v^{\lambda/(h+1)}$. Throughout the whole dyad we have $v=o(H)$ and
+\begin{equation}
+   0<Hv(\theta-Pu/v)
+    \ll_h T^{h+1} v^{1-\nu}+v(\log T)^2 T^{-h}=o(1).
+    \label{upperneighbor}
+\end{equation}
+Here $\theta=P/Y_P(y)$. The first term tends to zero since $\lambda<\nu-1$, and the second since $\lambda>1+1/h$.
+
+After reduction, $Pu/v$ has denominator $v'\le v$. An intermediate fraction of denominator at most $H$ would be at least $1/(Hv')$ away. Thus $Pu/v$ is precisely the lower Farey neighbor. Formula~\eqref{smallres} and \eqref{upperneighbor} imply
+\[
+              E_P=Y_P(y)\big(1/v'-k(\theta-Pu/v)\big)
+                       \ge Y_P(y)/(2v)
+\]
+for large $T$. All these labels give $D_P(y)\ll_h v$, so the lower exponent for $\AZ_h$ is at most $(h+1)/\lambda$.
+
+Let $\lambda$ approach $\mu-1$ from below. When $\mu=\infty$, use arbitrarily large finite choices. If $\mu\le2+1/h$ the bound $h$ already follows from the cap $D_P\le P^h$.
+
+\pg{When both orientations are small}
+Suppose $\BZ_h(T)<T^\gamma$ infinitely often, with $0<\gamma<h$. Then \eqref{smallrecord} holds from both orientations. The two fractions must be identical for large $T$. Multiplying their difference by the product of their denominators gives an integer of magnitude $O_h(T^{\gamma-h-1})$, which tends to zero.
+
+Let their common value be $z$. Since the lower Farey neighbor is strictly below $P/Y_P(y)$, before reflection the corresponding approximation to $y$ is strictly above $Y_P(y)$. After reflection the second inequality is reversed. Consequently
+\[
+             Y_P(x)< z < c-Y_{P'}(c-x)
+\]
+for the two chosen labels, which may be different. These bounds imply
+\[
+                    |x-z|\ll_h(\log T)^2 T^{-2h-1}.
+\]
+The denominators of $z$ are $O_h(T^\gamma)$ and tend to infinity. Allowing an arbitrarily small loss to absorb the logarithm gives $\mu\ge(2h+1)/\gamma$.
+
+For the reverse inequality in \eqref{expb}, choose
+\[
+                    2+1/h<\lambda<\nu<\mu
+\]
+if that is possible. Take a reduced $z=a/b$ from an infinite family with $|x-z|<b^{-\nu}$ and $T$ dyadic comparable to $b^{\lambda/(2h+1)}$. Then
+\[
+       |x-z|=o(T^{-2h-1}),\qquad
+       b(\log T)^2 T^{-h}=o(1).
+\]
+Both inequalities will be needed, because each side now has to force a small record throughout the same dyad.
+
+\pg{Using the slack in the tail interval}
+The actual prime tail satisfies
+\[
+ T_L=QS-W_L=\sum_{j\ge0}p_{L+j}2^{-j-1}\ge2.
+\]
+The explicit estimate [2]
+\[
+         T_L\le34(L+2)^2+34(L+2)+51
+\]
+also gives $H_0-T_L\ge1$. Since $Q\asymp_h T^{2h+1}$, each orientation in \eqref{orient} has a lower endpoint separated from the true value by at least a positive constant times $T^{-2h-1}$. Hence the fraction $z$ on the preceding page lies strictly between the two bounding values $Y_P(x)$ and $c-Y_P(c-x)$ for every label of the chosen dyad.
+
+The fractions $P/z$ and $P/(c-z)$ both lie below their respective $\theta$, have denominator $O_h(b)=o(H)$, and are within
+\[
+                    O_h\big((\log T)^2 T^{-2h}\big)
+\]
+of $\theta$. Multiplying this last quantity by $Hb$ gives $o(1)$. They are therefore the two lower Farey neighbors. Another application of \eqref{smallres} gives $E_P\gg_h1/b$ in both orientations. Consequently $\BZ_h(T)\ll_h b$.
+
+This proves an upper estimate of $(2h+1)/\lambda$ on the lower exponent of $\BZ_h$. Allowing $\lambda$ to approach $\mu$ proves \eqref{expb}, using the cap if the stated choice of $\lambda$ is impossible.
+
+\begin{claimbox}
+The second exponent uses the lower distance to \emph{both} endpoints of the prime interval. A one-sided upper bound for the tail, with no control of its slack, would leave this step unproved.
+\end{claimbox}
+
+\pg{Long ranges with large outputs}
+For irrational $x$, take reduced $a/b$ with $|x-a/b|<1/b^2$ along an unbounded sequence of denominators. Use dyadic $T\asymp b^{1/h}$ and $R=T^h/(\log T)^C$ with $C>2$. Any fraction $z$ from \eqref{smallrecord} would have denominator $e=O_h(R)=o(b)$, hence would be different from $a/b$. Clearing the difference now gives
+\[
+                 1\le be|z-a/b|
+                    \le e/b+O_h(bT^{-h-1})=o(1),
+\]
+a contradiction. Thus the only possible failures are the exceptional labels in \eqref{count}, for either choice of orientation.
+
+We have proved that on arbitrarily late dyads the two inequalities
+\[
+             D_P(x),D_P(c-x)\ge T^h/(\log T)^C
+\]
+hold together except at $O_h(\log T+T/(\log T)^C)$ prime labels. In particular the upper exponents are both $h$, proving Theorem~\ref{expo}. \End
+
+The same argument works throughout any range of dyads with
+\[
+       b/T^{h+1}\longrightarrow0,\qquad
+       T^h/(b(\log T)^C)\longrightarrow0 .
+\]
+The lower bound is therefore stable on long intervals of scales associated with a single good approximation.
+
+For $h=1$, the input length is just $3\ell(P)$. Showing an upper exponent strictly above zero for either record at this order would prove the original assertion. The argument does not supply this lower growth for the actual series without assuming irrationality.
+\pg{Numerical prime tests}
+The two-prime test of Section~\ref{finite} was evaluated at every prime from 17 up to $2^{20}$, a total of 82,019 labels. The largest bound in either row occurs at $P=987353$.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Step & Largest $D_P$ & Least pair bound at 20 bits\\
+\midrule
+$S$ & 544,324,845,777 & 11,501,179\\
+$X$ & 272,162,422,889 & 11,444,189\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last column takes the minimum of $\max(D_P,D_{P'})$ over all pairs of consecutive 20-bit primes. This is a test of the short-input procedure. In absolute terms the longer input from [2] gives much larger lower bounds.
+
+The two-orientation calculation for $S$ uses the wider bound $H_0$ in Section~\ref{exponents} and all primes in each dyad $[2^t,2^{t+1})$ for $5\le t\le19$. The figure shows $\log_2\AZ_h(2^t)$.
+
+\includegraphics[width=\linewidth]{growth.pdf}
+
+The calculations illustrate finite variation in the records. No trend in this plot is used as an asymptotic input.
+
+\pg{How the finite calculations are checked}
+The two-prime table records the pair giving the least bound, the best prime label and the corresponding denominator bound, grouped by bit length. For each observation the algorithm verifies the strict bracket, determinant one, and $k+v>H$. It does not enumerate $P^3$ positions. At primes below 51 the implementation checks its answers by counting the hits directly. A separate set of 4,572 small rational controls recovers the prescribed reduced denominator.
+
+The other tests use exact rational arithmetic. They cover the following cases.
+\begin{itemize}[itemsep=5pt]
+\item The one-hit-per-level argument and both endpoint corrections were tested on 14,484 critical arcs at 3,915,422 initial lengths.
+\item The open maxima were computed by literal enumeration for 19,824 nonterminal and 8,344 terminal rational profiles. The entire list of ties was compared on the first period.
+\item The three-hit estimate was tested on 6,587 rational grids in dimensions one through three. The checks include 765,611 triples.
+\item At $x=6/23$, $q=3$, $\delta=5/23$ the hypothesis $2q\delta<1$ fails. Seven of the first sixteen points lie in the open arc, so the rate exceeds $10/23=2\delta$. The strict bound cannot be asserted from the record property alone.
+\end{itemize}
+
+An independent rational calculation uses the best approximation with denominator at most $2^{28306}-1$ to recover the 28,306-bit time. It verifies the scaled floors of both jump ratios and obtains the same mediant thresholds by a separate calculation.
+
+\pg{Guide to the Lean results}
+The namespace is \texttt{Return251}. No numerical hypothesis is imposed on the fixed critical-radius theorems or the 3,800-place calculation.
+
+\begin{description}[leftmargin=0pt,labelsep=0pt,labelwidth=0pt,style=nextline,itemsep=5pt]
+\item[\texttt{Critical.onto}, \texttt{Critical.injective}, \texttt{Critical.card}]
+The integer level map on the half-open hits is a bijection. The count covers every positive level below the last.
+\item[\texttt{Critical.first\_excess}, \texttt{Critical.strict}, \texttt{Critical.unattained}]
+These give the exact first exception for a rational step, the strict open bound, and the criterion by nonattainment.
+\item[\texttt{FareyTime.maximum}, \texttt{FareyTime.maximizers}, \texttt{terminal\_best}]
+These supply the exact rational value, the full nonterminal equality cases and the terminal maximum.
+\item[\texttt{pinned\_two\_iff}, \texttt{pinned\_open\_iff}, \texttt{pinned\_jump\_iff}]
+Three equivalences to the exact declaration in [1]. The two-value test uses the 40,990-bit denominator. The last one uses the separate 28,306-bit denominator.
+\item[\texttt{joint\_envelope}, \texttt{price\_iff}, \texttt{LowPrice.uniform}]
+The dimension-independent estimate is formalized for simultaneous real rotations in a common sup-norm box. The weight and the all-length extension are checked for the bit-length price.
+\item[\texttt{prime\_digits}, \texttt{pinned\_digits}, \texttt{boundary\_size}]
+The two exact floors and the size of the sharp interval denominator.
+\end{description}
+
+Theorems~\ref{twoprime} and \ref{expo} are separate paper results. Neither claim is used as a hypothesis in a formal proof.
+
+\pg{Reproduction and sources}
+The short tests are in \texttt{tests/check-all.sh}. Use Python 3.10 or newer with assertions enabled. They need only the standard library. The TeX source and the vector plots can be rebuilt with ReportLab and pdfLaTeX using \texttt{paper/build.sh}.
+
+Use Lean 4.33.1 with the revision in [1]. Run \texttt{lean/check-lean.sh} with the checkout path and retain the earlier studies as siblings. The standalone driver checks 115 prerequisites, 47 new modules and 177 selected axiom reports. The parent driver rebuilds the original statement and all 693 research modules.
+
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.2em,itemsep=8pt]
+\item \href{https://www.erdosproblems.com/251}{Erd\H os Problem 251} and the \href{https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/251.lean}{formal statement at the pinned revision}.
+\item \href{https://github.com/signozian/open-math-agents/tree/c19eb196d68b9da165bea0a21bc2345099f3e188/research/erdos251/principal-quotients}{Exact returns at zero for the binary prime series}. Prime numerator, signed convergents, tail enclosures and the earlier separation bounds. The levels that use external arithmetic are specified there.
+\item \href{https://dlmf.nist.gov/27.12}{NIST Digital Library of Mathematical Functions, Section 27.12}. We use $\pi(x)\sim x/\log x$, and in particular $\pi(2T)-\pi(T)\sim T/\log T$.
+\end{enumerate}
+
+\begin{claimbox}
+The remaining question can be asked with one fixed open radius or with finite observations at neighboring prime labels. The current bounds do not rule out a finite period of the true prime sum.
+\end{claimbox}
+
+The paper has not undergone external peer review.
+\end{document}
