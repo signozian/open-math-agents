@@ -1,0 +1,920 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=28mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}\usepackage{needspace}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath,microtype,booktabs,array,xcolor,enumitem,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{14273B}
+\definecolor{accent}{HTML}{006862}
+\definecolor{graytext}{HTML}{516478}
+\definecolor{pale}{HTML}{EFF7F5}
+\hypersetup{linkcolor=accent,urlcolor=accent,citecolor=accent,pdftitle={Exact returns at zero for the binary prime series},pdfauthor={signozian}}
+\newcommand{\EE}{\mathbb E}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{graytext}ERD\H OS 251 \quad / \quad NUMBER THEORY}
+\fancyhead[R]{\small\sffamily\color{graytext}RESEARCH NOTE \quad 28 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{graytext}signozian \quad\textbar\quad Exact returns at zero}
+\fancyfoot[R]{\small\sffamily\color{graytext}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\Large}{\thesection}{.65em}{}
+\titleformat{\subsection}{\color{accent}\sffamily\bfseries\large}{\thesubsection}{.7em}{}
+\titlespacing{\section}{0pt}{11pt}{6pt}
+\titlespacing{\subsection}{0pt}{9pt}{5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{8pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 1pt}
+\setlist{nosep,leftmargin=1.6em}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\A}{\mathcal A}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\clubpenalty=10000
+\widowpenalty=10000
+\newtcolorbox{claimbox}{colback=pale,colframe=accent,boxrule=0pt,leftrule=2pt,arc=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,before skip=6pt,after skip=6pt}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\para}[1]{\par\textbf{#1}\quad}
+\renewcommand{\arraystretch}{1.22}
+\linespread{1.36}\raggedbottom
+\emergencystretch=1.4em
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\pg}[1]{\clearpage\section{#1}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\Proof}{\textbf{Proof.}\enspace}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\End}{\hfill$\square$}
+\begin{document}
+\newcommand{\nrm}[1]{\left\|#1\right\|}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\ellb}{\ell}
+\newcommand{\ang}[1]{\left\{#1\right\}}
+\newcommand{\fr}{\operatorname{frac}}
+\newcommand{\bx}{\mathcal B}
+\newcommand{\cf}{\mathcal C}
+\newcommand{\err}{\mathcal E}
+\newcommand{\arc}{\mathcal D}
+\newcommand{\bfq}{\mathbf q}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\sym}{\mathbb S}
+\newcommand{\cost}{\mathcal P}
+\newcommand{\blue}[1]{{\color{accent}#1}}
+{\color{ink}\sffamily\bfseries\fontsize{24}{29}\selectfont
+Exact returns at zero\\for the binary prime series\par}
+\smallskip
+{\sffamily\color{graytext}signozian \enspace / \enspace Research on Erd\H os Problem 251\par}
+
+Let $p_0=2,p_1=3,\ldots$ enumerate the primes in order. We study the two normalizations
+\[
+ S=\sum_{i\ge0}p_i2^{-i-1},\quad X=2S,
+ \qquad K=2^{31},\quad B=2^K.
+\]
+Count positive integers $m\le M$ for which the distance of $mx$ from an integer is at most $1/B$. Divide this count by $M$.
+
+\begin{claimbox}
+The same odd integer $q$ is the first return in both normalizations. The maximum over all $M\ge1$ is $1/q$. The complete list of maximizing lengths is $q,2q,\ldots,37q$ for $S$ and $q,2q,\ldots,18q$ for $X$. At $M=B$ both counts are exactly 14.
+\end{claimbox}
+
+\includegraphics[width=\linewidth]{returns.pdf}
+
+The integer $q$ has $2\,147\,483\,645$ bits. This result uses an external integer check and a Lean proof of its implications. A separate result at radius $2^{-40992}$ includes all arithmetic in the kernel. We also determine sharp integer constants for logarithmic lower bounds on rational approximation and upper bounds on the error in counting visits to any arc.
+
+\textbf{Status.} Irrationality remains open. The length $M$ in the frequency bound is unrestricted. The radius is fixed.
+
+\pg{Two sharp constants for each normalization}
+Write $\nrm{y}=\min_{z\in\ZZ}|y-z|$ and let
+$\ellb(b)=1+\floor{\log_2 b}$ for positive integers $b$. Use \emph{absolute count error}, without division by the length. Put
+\[
+ \begin{aligned}
+ N_x(M,t,r)&=\#\{1\le i\le M:\nrm{ix+t}\le r\},\\
+ H_x(M,r)&=N_x(M,0,r).
+ \end{aligned}
+\]
+Every interval of $M$ consecutive integer multipliers is covered, whatever its starting integer $a$. To center the arc at $y$, take $t=(a-1)x-y$.
+
+\begin{theorem}\label{bounds}
+For each row in the table, for every $1\le b,M\le L$, every real $t$ and $0\le r\le1/2$,
+\begin{align}
+            b\nrm{bx}&>\frac{1}{C\ellb(b)},\label{spacing}\\
+     |N_x(M,t,r)-2rM|&<D\ellb(M).\label{discrepancy}
+\end{align}
+Both $C$ and $D$ are the smallest possible positive integers in their respective inequalities.
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Arithmetic & $(x,L)$ & $C$ & $D$\\
+\midrule
+Lean kernel & $(S,2^{40990})$ & 35 & 11\\
+Lean kernel & $(X,2^{40989})$ & 18 & 7\\
+\midrule
+External checks & $(S,B)$ & 35 & 11\\
+External checks & $(X,B)$ & 18 & 7\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All four rows concern the \emph{infinite} series. In particular, if the formal target's sum $X$ were rational, its reduced denominator would exceed $2^{40989}$ by a closed Lean proof, and would exceed $B$ using the larger calculation. The counterexamples to reducing the constants come entirely from the smaller checks.
+
+\pg{The maximum over all initial lengths}
+The first-return statements below go beyond the lengths in Theorem~\ref{bounds}. Both hold for every positive integer $M$.
+
+\begin{theorem}\label{short}
+For $r=2^{-40992}$ there is an integer $Q$ with $2^{40989}<Q<2^{40990}$ such that for $(x,f)=(S,2Q)$ and $(X,Q)$ one has
+\[
+       f H_x(M,r)\le M,\qquad
+       f H_x(M,r)=M\ \Longleftrightarrow\ M\in\{f,2f\}.
+\]
+The integer $Q$ is the denominator after 23,738 positive-index continued fraction digits of $X$. This theorem is fully checked in Lean.
+\end{theorem}
+
+\begin{theorem}\label{large}
+For $r=1/B$, the same odd integer $q$ with
+\[
+                       14q<B<15q
+\]
+works for $(x,A)=(S,37)$ and $(X,18)$. The following statements use the arithmetic certificate in Section~\ref{direct}.
+\begin{align}
+ q H_x(M,r)&\le M,\label{all}\\
+ H_x(M,r)&=\floor{M/q}
+                  &&\text{if }\floor{M/q}\le A,\label{initial}\\
+ q H_x(M,r)&=M
+                  &&\Longleftrightarrow\quad M\in\{q,2q,\ldots,Aq\}.
+\end{align}
+\end{theorem}
+
+Thus the first 14 hits in each normalization occur \emph{at exactly the same multipliers}. The uniform circular prediction for the count at $B$ is $2$. The actual count $14$ illustrates why one needs a quantitative estimate of small denominators even at very long lengths.
+
+Theorems~\ref{short} and \ref{large} treat a single point on the circle and its neighborhood. The test uses no deletions from the prime sequence.
+\pg{Which uniform estimate would suffice?}
+For a real $x$, consider a nonnegative integer $k$. The following assertion uses just one dyadic radius $2^{-n}$ at a time.
+\[
+    \mathcal Z(x,k,n):\qquad
+       (k+1) H_x(M,2^{-n})\le M\quad \text{for every }M\ge1.
+\]
+
+\begin{proposition}\label{criterion}
+The exact pinned statement of Problem 251 is equivalent to
+\[
+                \forall k\ge0\quad\exists n\ge0\quad\mathcal Z(X,k,n).
+\]
+\end{proposition}
+
+\Proof For irrational $x$, the finitely many distances $\nrm{bx}$ for $1\le b\le k$ are positive. Take $n$ large enough that all are greater than $2^{1-n}$. The first positive hit is at least $k+1$. Any two distinct hits are spaced by at least $k+1$, by subtraction. This gives $\mathcal Z(x,k,n)$, including the vacuous case $k=0$.
+
+If $x$ is rational with denominator $d$, use $M=k=d$. There is always a hit at $d$, so no radius works. Apply this to $X$, the sum in the formal statement [1]. \End
+
+Theorem~\ref{short} gives the entire range $k<Q$ at $n=40992$ for $X$. Theorem~\ref{large} gives $k<q$ at $n=K$. Both endpoints are exact at the stated radii.
+
+\begin{claimbox}
+The length quantifier has been dealt with at each of these radii. The remaining problem is to obtain unbounded savings $k$ by allowing the radius to decrease further.
+\end{claimbox}
+
+\pg{Counting by the first return}
+Suppose $q,A\ge1$ are integers and that $r\ge0$. Assume
+\begin{align}
+ \nrm{bx}&>2r &&(1\le b<q),\label{separated}\\
+ \nrm{kqx}&\le r &&(1\le k\le A),\label{copies}\\
+ \nrm{(A+1)qx}&>r.\label{miss}
+\end{align}
+
+\begin{lemma}\label{packing}
+Under \eqref{separated}--\eqref{miss} one has \eqref{all} and \eqref{initial}, with equality in \eqref{all} exactly when $M=kq$ with $1\le k\le A$.
+\end{lemma}
+
+\Proof List the hits in $[1,M]$ as $b_1<\cdots<b_h$ and put $b_0=0$. Any two hits have difference $b$ with $\nrm{bx}\le2r$. Thus
+\[
+                          M\ge b_h\ge hq .
+\]
+If equality holds and $M>0$, every increment is exactly $q$. In particular the hit at $(A+1)q$ would be required if $h>A$. Condition~\eqref{miss} excludes it. Conversely, if $\floor{M/q}\le A$ then all the initial multiples $q,\ldots,\floor{M/q}q$ are hits by \eqref{copies}. The upper bound is attained whenever $q$ divides such an $M$. \End
+
+No assumption on the distribution of the other hits is needed. The initial packing completely specifies the set of lengths with maximum relative count. This elementary observation allows the proof to handle lengths even beyond those accessible by the continued fraction computation.
+
+\pg{A single fraction for both series}\label{direct}
+Let $Q_0=2^L$ and $W=\sum_{i<L} 2^{L-1-i}p_i$. The tail satisfies
+\begin{equation}
+                         W\le Q_0 S\le W+H.
+                         \label{tailbox}
+\end{equation}
+For the large computation we take $L=2K+256$ and $H=2^{88}$. The elementary height estimate is proved in Section~\ref{tail}.
+
+The direct certificate consists of positive integers $p,q$ with $q$ odd, $(p,q)=1$, $14q<B<15q$, and
+\begin{equation}
+ 37(pQ_0-qW)<Q_0/B,\qquad
+ 38\big(pQ_0-q(W+H)\big)>Q_0/B.
+ \label{directguard}
+\end{equation}
+In particular, for $\delta=p-qS$,
+\[
+                     37\delta<1/B<38\delta .
+\]
+This places the first 37 multiples inside the radius $1/B$. The next is outside, since $38\delta<2/B<1/2$. For $X$ the numerator $2p$ is still coprime to $q$, the error is $2\delta$, and 18 copies fit.
+
+For either $x=S,X$, use $P=p,2p$ respectively. If $1\le b<q$ and $|bx-z|\le2/B$ with $z$ integral, then
+\[
+      1\le|qz-Pb|\le 2q/B+b|qx-P| <3q/B<1 .
+\]
+The first inequality uses coprimality. Thus Lemma~\ref{packing} proves Theorem~\ref{large}, including the count at $B$. Lean uses a weak inequality in the first part of \eqref{directguard}, which suffices.
+
+This test can be done with only $q$ and the low $L$ bits of $W$. Section~\ref{stream} gives the numerical details.
+
+\pg{The infinite tail and its height}\label{tail}
+For $m\ge0$ let $P_m=\sum_{i<m}2^{m-i-1}p_i$ and define
+\[
+ T_m=\sum_{i\ge0}p_{m+i}2^{-i-1}=2^m S-P_m,\qquad
+ G_m=T_m-p_m .
+\]
+The earlier Lean estimate [2] gives $p_i\le17(i+2)^2$. Absolute convergence follows. It also gives
+\[
+ 0\le G_m\le17(m+2)^2+34(m+2)+51
+\]
+by summing the quadratic bound with geometric weights and using monotonicity of the primes. Consequently
+\begin{equation}
+ 0<T_m\le34(m+2)^2+34(m+2)+51\le100(m+2)^2.
+ \label{height}
+\end{equation}
+The second inequality has spare room. It is enough for all but the smallest margins in our certificates.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Purpose & $m$ & Valid upper bound\\
+\midrule
+First return in Theorem~\ref{short}&$82\,025$&$2^{38}$\\
+Smaller logarithmic bounds &$82\,025$&$2^{40}$\\
+Larger computations &$4\,294\,967\,552$&$2^{88}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first line follows from the middle expression of \eqref{height}, and the others from the last one. Multiplying $S$ by two multiplies both $P_m$ and the height bound by two. All these statements are closed consequences of elementary prime growth, including the numerical height at the larger index.
+
+It is important to retain the uncertainty interval. A long continued fraction expansion for $P_m/2^m$ can include digits that have not stabilized for $S$.
+\pg{Positive digits and two opposite errors}\label{pair}
+Fix $x=S$ or $X$. Start with the columns
+\[
+           U_{-1}=(1,0),\qquad U_0=(a_0,1),
+            \qquad a_0=3\text{ or }7,
+\]
+and take a finite list of positive integers $a_1,\ldots,a_t$. Write
+\[
+              U_i=(p'_i,q_i)=U_{i-2}+a_iU_{i-1},\qquad
+              e_i=q_i x-p'_i.
+\]
+Here $p'_i$ is a convergent numerator. In particular it need not be prime. Consecutive columns have determinant of absolute value one. The denominators are nondecreasing and grow strictly after the possible equality $q_1=q_0=1$.
+
+Call a pair $U_{i-1},U_i$ admissible for $x$ if
+\[
+                 e_{i-1}e_i<0,\qquad |e_i|<|e_{i-1}|.
+\]
+It suffices to check the last pair. Indeed
+\[
+             e_{i-2}=e_i-a_i e_{i-1},\qquad
+             |e_{i-2}|=a_i|e_{i-1}|+|e_i|.
+\]
+Thus admissibility propagates backwards, all the way to $0<x-a_0<1$.
+
+For such a list put $\alpha_i=|e_i|/|e_{i-1}|$ for $0\le i\le t$. Then
+\begin{equation}
+  \alpha_0=x-a_0,\quad 0<\alpha_i<1,\qquad
+  \frac1{\alpha_{i-1}}=a_i+\alpha_i\quad (i\ge1).
+  \label{angles}
+\end{equation}
+This proves that these are genuine initial continued fraction digits. It does not presume that $x$ has an infinite expansion.
+
+\pg{A check for all real values in the interval}
+Write $W\le Q_0 x\le W+H$, now allowing $W,H$ to be doubled for $x=X$. At an even cut $t$ denote the final two columns by $(u,h)$ and $(v,q)$, in that order. The integer comparisons
+\begin{equation}
+       Q_0v<Wq,\qquad
+       (h+q)(W+H)<Q_0(u+v)
+       \label{endpoint}
+\end{equation}
+give $0<qx-v<u-hx$. They certify all the digits up to and including $a_t$. Even the last one is certified on the entire real interval of possible tails.
+
+For Theorem~\ref{short} use $Q_0=2^{82025}$, $R=2^{40992}$, and the first height in Section~\ref{tail}. In the notation just introduced the additional tests are
+\[
+ \begin{aligned}
+    2Q_0+Rh(W+H)&<RQ_0 u,\\
+    Q_0+3RQ_0 v&<3RqW,\\
+    2Rq(W+H)&\le Q_0+2RQ_0 v.
+ \end{aligned}
+\]
+They imply
+\begin{equation}
+              u-hx>2/R,\qquad
+              1/(3R)<qx-v\le1/(2R).
+              \label{smallpeak}
+\end{equation}
+Hence $q,2q$ hit and $3q$ misses at radius $1/R$.
+
+The next lemma excludes all positive multipliers below $q$ at twice that radius. This completes the deduction of Theorem~\ref{short} by Lemma~\ref{packing}. Section~\ref{bitmap} explains how the kernel checks the prime word and both final pairs. The equality between the two candidate denominators is tested as an integer identity.
+
+\pg{All intermediate denominators}
+\begin{lemma}\label{best}
+For an admissible run as in Section~\ref{pair}, suppose $1\le b<q_j$. Every integer $z$ satisfies
+\[
+                         |bx-z|\ge |e_{j-1}|.
+\]
+Further,
+\begin{equation}
+      q_j |e_{j-1}|+q_{j-1}|e_j|=1.
+      \label{det}
+\end{equation}
+\end{lemma}
+
+\Proof The determinant gives \eqref{det} by the opposite signs. Write the integer vector $(z,b)$ as an integral combination
+\[
+                       mU_{j-1}+nU_j .
+\]
+Then $m\ne0$, since otherwise $q_j$ divides $b$. If $m,n$ had the same strict sign, $|b|$ would be at least $q_j$. Thus $mn\le0$ and $me_{j-1},ne_j$ have the same weak sign. Their sum has magnitude at least $|e_{j-1}|$. \End
+
+For $1\le b<q_t$ take the first $j$ for which $b<q_j$. Then
+\[
+ \begin{aligned}
+  b\nrm{bx} &\ge q_{j-1}|e_{j-1}|\\
+    &>\frac{q_{j-1}}{q_j+q_{j-1}}
+       \ \ge\ \frac{1}{a_j+2}.
+ \end{aligned}
+\]
+The strict inequality follows from \eqref{det} and $|e_j|<|e_{j-1}|$. Thus the integer conditions
+\begin{equation}
+                    a_j+2\le C\ellb(q_{j-1})
+                    \label{costone}
+\end{equation}
+prove \eqref{spacing} simultaneously for all $b<q_t$. Repeated denominators at the first step cause no problem because the corresponding interval of $b$ is empty.
+
+\pg{A centered sawtooth}
+For any real $y$ let $\fr(y)=y-\floor y$ and use the odd function
+\[
+                   s(y)=\tfrac12\big(\fr(y)-\fr(-y)\big).
+\]
+It has period one and equals $\fr(y)-1/2$ off the integers, with $s(0)=0$. For a step $0<\alpha<1$ and phase $t$, put
+\[
+ \begin{aligned}
+ \mathcal A_\alpha(N,t)&=8\sum_{k=1}^N s(k\alpha+t),\\
+ m_k&=\floor{(k+1/2)\alpha+t},&
+ u_k&=k\alpha+t-m_k,\\
+ F_\alpha(u)&=(2u+\alpha-1)^2/\alpha .
+ \end{aligned}
+\]
+The midpoint shift places each $u_k$ in $[-\alpha/2,1-\alpha/2)$. On this interval $F_\alpha$ ranges from $0$ to $1/\alpha$.
+
+\includegraphics[width=\linewidth]{saw.pdf}
+
+In particular the difference between \emph{any two} evaluations of the quadratic costs at most $1/\alpha$. The centering and the zero value at integers allow an exact recursion even when an orbit point lies on an arc boundary. The next calculation is self-contained. For background on continued fractions and rotation discrepancy see [3].
+
+\pg{Reciprocity with a free initial phase}
+\begin{lemma}\label{recur}
+For $1/\alpha=a+\beta$, where $a$ is integral, one has
+\[
+ \begin{aligned}
+ \mathcal A_\alpha(N,t)={}&F_\alpha(u_N)-F_\alpha(u_0)\\
+       &-\mathcal A_\beta\big(m_N-m_0,(m_0-t)/\alpha\big).
+ \end{aligned}
+\]
+\end{lemma}
+\Proof Each step either leaves $m_k$ unchanged or increases it by one. In the former case $u_k\in[\alpha/2,1-\alpha/2)$, and
+\[
+               8s(u_k)=F_\alpha(u_k)-F_\alpha(u_k-\alpha).
+\]
+In the latter case $u_k\in[-\alpha/2,\alpha/2)$ and
+\[
+ 8s(u_k)=F_\alpha(u_k)-F_\alpha(u_k+1-\alpha)+8s(u_k/\alpha).
+\]
+Indeed $s(u)-s(u/\alpha)=u-u/\alpha$ on that interval, also at $u=0$. The two quadratic identities follow by expansion.
+
+In either case the second quadratic is $F_\alpha(u_{k-1})$. At a jump write $j=m_k-m_0$. By periodicity and oddness,
+\[
+    s(u_k/\alpha)=s((t-m_k)/\alpha)
+         =-s\big((m_0-t)/\alpha+j\beta\big).
+\]
+The jump labels run once through $1,\ldots,m_N-m_0$. Summing proves the stated recursion. \End
+
+The new length satisfies $m_N-m_0<N\alpha+1$. No hypothesis on the initial phase, the location of the endpoints or the rationality of the step was used.
+\pg{A length estimate with no accumulated rounding cost}
+Fix $1\le M<q_t$ and choose the first $j$ with $M<q_j$. Start with length $N_0=M$. At step $i$, apply Lemma~\ref{recur} with step $\alpha_i$ and whatever phase has resulted. Denote the new length by $N_{i+1}$. We claim
+\begin{equation}
+            N_i\le M|e_{i-1}|+4-\alpha_i
+            \qquad(0\le i\le j).
+            \label{slack}
+\end{equation}
+It holds at the start since $|e_{-1}|=1$. For $\alpha=\alpha_i$ and $\beta=\alpha_{i+1}$,
+\[
+     \alpha\beta\le 1-\alpha,\qquad
+     \beta\le2(1-\alpha).
+\]
+The last inequality uses $\beta<1$ for $\alpha\le1/2$ and division by $\alpha$ otherwise. Consequently
+\[
+         4-\beta-1-(4-\alpha)\alpha\ge(1-\alpha)^2.
+\]
+Now use $N_{i+1}<N_i\alpha_i+1$ and $\alpha_i|e_{i-1}|=|e_i|$. This proves \eqref{slack}.
+
+At the end, $q_j|e_{j-1}|\le1$ by \eqref{det}. Thus $N_j<5$ and the absolute final sawtooth sum is at most 16 in our normalization. Write $W_j=\sum_{i=1}^j a_i$. Summing the oscillations in the recursion gives
+\begin{equation}
+              |\mathcal A_{\alpha_0}(M,t)|
+                    <16+W_j+j .
+              \label{pulse}
+\end{equation}
+We used $1/\alpha_{i-1}=a_i+\alpha_i<a_i+1$. The bound is uniform in $t$. Adding the integer $a_0$ to the step has no effect.
+
+\pg{Closed arcs, including singleton arcs}
+For $0\le r\le1/2$ define
+\[
+                      c(y,r)=2r+s(y-r)-s(y+r).
+\]
+Then
+\begin{equation}
+          \one_{\nrm{y}<r}\ \le\ c(y,r)\ \le\ \one_{\nrm{y}\le r}.
+          \label{arcbracket}
+\end{equation}
+If $0<r<1/2$, this follows by counting integer crossings from $y-r$ to $y+r$, giving each endpoint half weight. For $r=0$ the middle term vanishes and for $r=1/2$ it equals one.
+
+For $C_x(M,t,r)=\sum_{i=1}^M c(ix+t,r)$ we have
+\[
+     8(C_x(M,t,r)-2rM)
+      =\mathcal A_x(M,t-r)-\mathcal A_x(M,t+r).
+\]
+Suppose every step of the input list satisfies
+\begin{equation}
+                   W_j+j+17\le4D\ellb(q_{j-1}).
+                   \label{sumprice}
+\end{equation}
+Then \eqref{pulse} gives $|C_x(M,t,r)-2rM|\le D\ellb(M)-1/4$. This proves the lower count estimate by the right side of \eqref{arcbracket}.
+
+For the upper count estimate take $R=r+1/(16M)$. If $R\le1/2$, every closed hit at $r$ contributes one to $C_x(M,t,R)$. The increase of the expected count is $1/8$, covered by the margin. If $R>1/2$ the trivial count $M$ already suffices. This proves \eqref{discrepancy} at every length smaller than the last denominator.
+
+The two conditions \eqref{costone} and \eqref{sumprice} are the complete cost conditions in the Lean definition \texttt{Run}.
+
+\pg{Constructing a large discrepancy backwards}
+For a matching lower estimate, fix a prefix of $j$ digits. We prove that some $M\le q_j$ has an arc with
+\begin{equation}
+                    N_x(M,t,r)-2rM\ge (W_j-2j)/4 .
+                    \label{reverse}
+\end{equation}
+The construction uses two arguments for a phase-zero sawtooth sum. Put
+\[
+  m_\alpha(n)=\floor{(n+1/2)\alpha},\qquad
+  u_\alpha(n)=n\alpha-m_\alpha(n).
+\]
+Begin with the pair $h=l=0$ at $\alpha_j$. At each stage the two arguments for the current step $\beta$ satisfy
+\[
+   -\beta/2\le u_\beta(h)\le0,\qquad 0\le u_\beta(l)\le1/2 .
+\]
+Return to the preceding step $\alpha$, where $1/\alpha=a+\beta$, using
+\[
+    H=al+m_\beta(l),\qquad
+    L=ah+m_\beta(h)+\floor{a/2}.
+\]
+A direct substitution gives
+\[
+ H\alpha-l=-\alpha u_\beta(l),\qquad
+ L\alpha-h=\alpha\big(\floor{a/2}-u_\beta(h)\big).
+\]
+The first lies in $[-\alpha/2,0]$. The second lies in $[0,1/2]$ and is at least $(1-2\alpha)/2$, since $a-1\le2\floor{a/2}\le a$ and $0<\beta<1$.
+
+Thus the prescribed inequalities persist, with $m_\alpha(H)=l$ and $m_\alpha(L)=h$. These conclusions include the case where the first remainder is exactly $-\alpha/2$.
+
+\pg{The gain per digit and the final length}
+At the two restored arguments,
+\[
+      F_\alpha(u_\alpha(H))\ge (1-\alpha)^2/\alpha,\qquad
+      F_\alpha(u_\alpha(L))\le\alpha .
+\]
+Subtracting the two recursions of Lemma~\ref{recur} now gives
+\[
+ \begin{aligned}
+   \mathcal A_\alpha(H,0)-\mathcal A_\alpha(L,0)
+     &\ge\mathcal A_\beta(h,0)-\mathcal A_\beta(l,0)+1/\alpha-2\\
+     &\ge\mathcal A_\beta(h,0)-\mathcal A_\beta(l,0)+a-2.
+ \end{aligned}
+\]
+Here the reversal of the two arguments cancels the minus sign in the recursion. Consequently the final difference at $\alpha_0$ is at least $W_j-2j$.
+
+The reverse construction can be tracked without forming either large argument. At level $i$ define
+\[
+ \begin{aligned}
+ E_i(h,l)={}&2q_i(h+l)+q_{i-1}+q_i\\
+     &+2q_{i-1}\big(m_{\alpha_i}(h)+m_{\alpha_i}(l)\big).
+ \end{aligned}
+\]
+If $(H,L)$ is the restored pair at level $i-1$, the recurrence for $q_i$ gives
+\[
+           E_i(h,l)-E_{i-1}(H,L)
+                =q_{i-1}\big(a_i-2\floor{a_i/2}\big)\ge0 .
+\]
+At the terminal pair $E_j(0,0)=q_{j-1}+q_j\le2q_j$. At the first level, with final arguments $h,l$, this becomes $2(h+l)+1\le2q_j$. Hence $M=h+l+1\le q_j$.
+
+\pg{Turning two arguments into one arc}
+Take the final pair $h,l$ and $M=h+l+1$. For phases
+\[
+                     u=-(l+1)x,\qquad v=-(h+1)x
+\]
+oddness gives
+\[
+ \begin{aligned}
+    \mathcal A_x(M,u)&=\mathcal A_x(h,0)-\mathcal A_x(l,0),\\
+    \mathcal A_x(M,v)&=-\mathcal A_x(M,u).
+ \end{aligned}
+\]
+Indeed the first sum uses precisely the indices $-l,\ldots,h$, and the term at zero vanishes. Let $r=\fr(v-u)/2$ and $t=u+r$. Then $t-r=u$ and $t+r$ is congruent to $v$ modulo one. By \eqref{arcbracket} the closed arc has count excess at least
+\[
+                \frac{\mathcal A_x(M,u)-\mathcal A_x(M,v)}8
+                    \ \ge\ \frac{W_j-2j}4 .
+\]
+This proves \eqref{reverse} and includes the endpoints of the selected arc.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+$x$ & $j$ & $W_j$ & $\ellb(q_j)$ & $(W_j-2j)/4$\\
+\midrule
+$S$ & 16,442 & 1,225,736 & 28,326 & 298,213\\
+$X$ & 16,396 & 720,374 & 28,325 & $171,895.5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The right-hand entries exceed $10\cdot28\,326=283\,260$ and $6\cdot28\,325=169\,950$. Hence the integer coefficients 11 and 7 cannot be lowered. Lean checks the two rows by splitting the complete digit proofs directly after the stated indices. All larger ranges contain the same counterexamples.
+\pg{How the kernel reads 82,025 primes}\label{bitmap}
+Set $N=2^{20}$. For each $2\le m\le1024$ form the integer
+\[
+ D_m=2^{2m}\frac{2^{m\ceil{N/m}}-1}{2^m-1}.
+\]
+The quotient is an exact geometric sum. In the lowest $N$ bits of $D_m$, position $j$ is set precisely when $j\ge2m$ and $m\mid j$. Take the bitwise union of these masks with 3, discard all higher bits, then complement the lowest $N$ bits. The result has a one at precisely the prime positions in $[0,N)$. Every composite has a proper divisor in the stated range.
+
+We need both the count and the value of the prefix in increasing order. A block with set positions $d_1<\cdots<d_k$ relative to its left endpoint has summary
+\[
+                          \left(k,\sum_{i=1}^k2^{k-i}d_i\right).
+\]
+When two blocks of length $w$ with summaries $(k,a)$ and $(l,b)$ are joined, the summary is
+\[
+                  (k+l,\ 2^l a+b+w(2^l-1)).
+\]
+The last term restores the absolute locations of the right-hand positions.
+
+The files \texttt{PeriodicBits} and \texttt{PrimeBitmap} justify the sieve. The merge formula, the proof that the next set position is the next ordinary prime, and the recursion for $P_m$ are linked in \texttt{BitmapFold}, \texttt{OrderedPrimeFold} and \texttt{ReadPrime}. The resulting summary is $(82025,P_{82025})$.
+
+Python supplies suggested values. The proof uses kernel reductions to check the bitmap and the summaries. Altering the input primes would fail these tests.
+
+\pg{How to check the continued fraction list}
+Associate to digit $a\ge1$ the matrix
+\[
+                 L(a)=\begin{pmatrix}0&1\\1&a\end{pmatrix}.
+\]
+Right multiplication of $(U_{i-2},U_{i-1})$ by $L(a_i)$ performs one update. Pack the positive digits in 20-bit cells, earliest in the least significant position, and use zero cells for identity operations. A balanced tree computes their product in order. Another pass computes the maximum, the sum of $a+1$ and the number of nonempty cells.
+
+At the start of a block let $q$ be the current denominator. Let $z$ be the accumulated sum of $a+1$ from all preceding blocks. The new block has maximum $m$, charge $c$, and an integer $k$ with $2^k\le q$. Check
+\[
+          m+2\le C(k+1),\qquad z+c+17\le4D(k+1).
+\]
+Since the denominators never decrease and the cost increases, these two tests cover every digit within the block.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Step & Digits & Blocks & Final charge & Final bits\\
+\midrule
+$S$ & 23,938 & 13 & 1,371,894 & 40,991\\
+$X$ & 23,738 & 12 & 910,164 & 40,990\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last denominators strictly exceed the requested powers of two. The actual endpoint comparisons \eqref{endpoint} use the second line of the height table. This finishes the two smaller upper bounds in Theorem~\ref{bounds}. The lower bounds for the discrepancy coefficients were proved by the two-argument construction.
+
+\pg{Why the approximation constants are necessary}
+Let $b_0$ be the denominator immediately preceding digit 16,442 of $S$. It is the same integer that precedes digit 16,396 of $X$. The digits at those positions are $973\,919$ and $486\,959$. Both witnesses have
+\[
+                   2^{28305}\le b_0<2^{28306}.
+\]
+The improvement from 35 to 34 is impossible because
+\[
+        b_0\nrm{b_0 S}<\frac1{973919}
+                      <\frac1{34\cdot28306}.
+\]
+Here the first inequality follows from \eqref{det}. For $X$ use $486\,959>17\cdot28\,306$ in exactly the same calculation.
+
+The kernel check is even shorter. Given a fraction $p/b_0$ above the whole interval $[W/Q_0,(W+H)/Q_0]$, it suffices to check
+\[
+ \begin{aligned}
+      b_0(W+H)&<pQ_0,\\
+ (C-1)\ellb(b_0)b_0(pQ_0-b_0W)&<Q_0.
+ \end{aligned}
+\]
+It then follows that the quantity $(C-1)\ellb(b_0)b_0|b_0x-p|$ is strictly below one. The integers for these comparisons are part of the generated declarations.
+
+\begin{claimbox}
+The exact factors in the two rows are different. Replacing $S$ by $2S$ preserves irrationality but changes how many small-denominator fractions lie near the sum. Here the unusually accurate fraction has odd denominator, so doubling its numerator leaves it reduced.
+\end{claimbox}
+
+The separate file \texttt{tests/witness.hex} contains $b_0$. The short Python check reconstructs it with only 65,536 primes.
+\pg{The large prime word in two directions}
+For the longer arithmetic checks, let $L=2K+256$. We need $W=P_L$, $Q_0=2^L$, and its low part $Y=W\bmod Q_0$. The last prime in the list, at index $L-1$, is
+\[
+                        104\,484\,808\,427 .
+\]
+
+\para{Increasing order.}
+An odd-only segmented sieve supplies one copy of 2 and every odd prime thereafter. Accumulate each group of sixteen primes from zero using $w\gets 2w+p$. A group contributes one position in base $2^{16}$, including a carry that may run into earlier positions. Contributions beyond the first position are discarded. This implements the prefix recursion modulo $2^L$. The word for a group before carry propagation is smaller than $2^{54}$.
+
+\para{Decreasing order.}
+A separate sieve takes the last prime as a proposed endpoint. It checks that endpoint and enumerates all ordinary primes down to 2, including the last one. It emits the low 64 bits after each group of 64 primes, retaining the higher part for the next group. Its final count must be $4\,294\,967\,552$. The retained high value is 3. Hence
+\[
+                W=3Q_0+Y,\qquad Q_0/2<Y<Q_0 .
+\]
+The displayed strict lower bound for $Y$ is checked separately in the doubled calculation. Its fractional numerator is $2Y-Q_0$, and its integral part is 7.
+
+The two enumerations use different block sizes, traversal directions and carry rules. The digit sequences generated from the first pass are checked against the actual word from the second.
+
+\pg{Recovering the true continued fraction prefix}
+For the increasing pass the Euclidean quotient generator uses blocks selected from leading bits, followed by a check of the full integer transformation. The two input pairs are
+\[
+           (Q_0,Y),\qquad (Q_0/2,Y-Q_0/2).
+\]
+The independent reader performs no trial divisions for individual digits. It multiplies their positive matrices in groups of 384 and then by balanced products of groups. A short last group is included. Every digit is strictly positive. The determinant of the product has absolute value one.
+
+If the two final signed errors against the \emph{finite} prefix have opposite signs and strictly decreasing absolute values, the backward argument in Section~\ref{pair} proves every Euclidean step. For each normalization the complete product gives this result.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & $S$ & $X$\\
+\midrule
+Positive digits read & 1,254,453,330 & 1,254,478,356\\
+Last denominator bits & 2,147,483,776 & 2,147,483,773\\
+Digits removed from end & 40 & 32\\
+Certified for the infinite sum & 1,254,453,290 & 1,254,478,324\\
+Denominator bits at this cut & 2,147,483,700 & 2,147,483,700\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+To obtain the last two lines the reader reverses a few steps, replacing the signed error pair $(e,r)$ by $(r-ae,e)$ at digit $a$. It checks \eqref{endpoint} with $H=2^{88}$ or $2^{89}$ at the new cut. The bit lengths there are $K+52$, so the denominators strictly exceed $B$. The hypotheses \texttt{StandardCheck} and \texttt{PinnedCheck} use only the certified portions.
+
+\pg{Prices for over a billion digits}
+For each prefix the program needs a lower bound for $\ellb(q_{j-1})$. Store two consecutive denominator underestimates as $A2^v,B'2^v$. To append digit $a$, update $(A,B')$ to $(B',A+aB')$. When necessary increase $v$ and round both components down after shifting. Nonnegativity proves the lower bounds inductively. The additional reader uses groups of twelve discarded bits and maintains a second pair rounded up. Where the resulting bit lengths agree we know the exact bit length.
+
+\includegraphics[width=\linewidth]{prices.pdf}
+
+The plot uses $W_j+j$ divided by four times the guaranteed bit length of $q_j$, sampled at powers of two. Certification instead checks every digit using the \emph{preceding} denominator. The checked ceilings of
+\[
+    \frac{a_j+3}{\ellb(q_{j-1})},\qquad
+    \frac{W_j+j+17}{4\ellb(q_{j-1})}
+\]
+over the two full streams are $35,11$ for $S$ and $18,7$ for $X$. These suffice for \eqref{costone} and \eqref{sumprice}. All numbers are compared by integer operations. No logarithm is evaluated in floating point for a certificate.
+
+\pg{A second cumulative check}
+Here is an additional check of the arc bounds from the retained summary rows and a short initial part of each digit stream. The script \texttt{prefixprice.py} performs every step up to digit 32,768 with exact denominators.
+
+For $S$, use each successive pair $l<h$ of reported endpoints, beginning at $l=32768$ and including the last partial block. If $b_l$ is the reported lower bound for the number of bits of $q_l$, the table satisfies
+\[
+                        W_h+h+17\le44 b_l .
+\]
+The numerator increases and the denominator bit length never decreases. Thus this checks all $l<j\le h$.
+
+For $X$ such coarse interpolation gives too much loss. Instead the envelope computation verifies $W_j\le26\ellb(q_{j-1})$ at every digit. Four continued fraction steps multiply the denominator by at least five. If $j=16m+r$, $1\le r\le16$, then
+\[
+              q_{j-1}\ge625^m,\qquad
+              \ellb(q_{j-1})\ge9m+1.
+\]
+For $m\ge16$ this gives $j+17\le 2\ellb(q_{j-1})$, as required. The earlier digits were already checked directly.
+
+The two methods use a common digit stream. The proof that this stream agrees with the prime prefix comes from the separate integer product and endpoint comparisons. Keeping these checks distinct matters because clipping a denominator from above could otherwise make the comparison look better than it is.
+
+\begin{claimbox}
+This completes the large-range part of Theorem~\ref{bounds}, subject to the stated external arithmetic checks. The Lean kernel proves the implications of the checks without relying on the programs to generate proof terms.
+\end{claimbox}
+
+\pg{Checking the common return directly}\label{stream}
+Back up a little farther in the two products until the last denominator below $B$ is reached. The resulting indices are $1\,254\,453\,261$ for $S$ and $1\,254\,478\,291$ for $X$. The two extracted denominators agree byte for byte. For ease of recognition, the start of the decimal expansion of their ratio to $B$ is
+\[
+                   q/B=0.06854568176821195818\ldots
+\]
+
+A separate verification does not require any of the continued fraction digits. Read the low part $Y$ of the prime word and the proposed odd $q$. Form
+\[
+        v=\floor{qY/Q_0}+1,\quad p=v+3q,\quad d=vQ_0-qY.
+\]
+Check $(v,q)=1$ directly, along with $14q<B<15q$ and
+\[
+                      37d<Q_0/B<38(d-q2^{88}).
+\]
+These are precisely \eqref{directguard}. The low word and $q$ thus suffice to verify the first-return assertions even independently of the discrepancy bounds.
+
+The error scale is tight enough to distinguish 37 from 38. With $\delta=p-qS$ the direct reader bounds $B\delta$ on both sides using integer shifts. The two endpoints give the same value upon truncation at 50 decimal places. The expansion starts with
+\[
+                    B\delta=0.02691498251214899328\ldots .
+\]
+All inequalities used for Theorem~\ref{large} are strict in the recorded computation. The file \texttt{direct.txt} gives both 50-place integer checks and the bit length of $q$.
+\pg{The smallest products}\label{products}
+The following refinements of Theorem~\ref{bounds} are paper calculations with the checked digit streams. Put
+\[
+    m(x)=\min_{1\le b\le B} b\nrm{bx},\qquad
+    c(x)=\max_{1\le b\le B}\frac{1}{\ellb(b)b\nrm{bx}}.
+\]
+Thus $c(x)$ is the infimum of admissible real constants for the strict inequality \eqref{spacing}. At the infimum itself there is equality for one denominator.
+
+For $q_{j-1}\le b<q_j$, Lemma~\ref{best} gives
+\[
+           b\nrm{bx}\ge b|e_{j-1}|\ge q_{j-1}|e_{j-1}|.
+\]
+Equality throughout occurs only at $b=q_{j-1}$, since $|e_{j-1}|>0$. The vector itself realizes the bound there. The same statement holds with the weight $\ellb(b)$. Moreover,
+\begin{equation}
+   \frac{1}{q_{j-1}|e_{j-1}|}
+          =a_j+\alpha_j+\frac{q_{j-2}}{q_{j-1}} .
+   \label{perron}
+\end{equation}
+This follows by dividing \eqref{det} by $q_{j-1}|e_{j-1}|$.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & $S$ & $X$\\
+\midrule
+Largest digit & 1,799,121,440 & 3,598,242,881\\
+Its index & 591,907,496 & 591,910,354\\
+Second largest & 1,035,549,674 & 2,071,099,349\\
+Bits of minimizing $b$ & 1,013,252,502 & 1,013,252,501\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Both largest digits exceed their runners-up by more than two, and both occur well before the cut. Thus the unique minimizer for $m(x)$ is the denominator just before the respective largest digit.
+
+\pg{Real thresholds for the logarithmic estimate}
+For the bit-weighted problem bound every candidate from above by
+\[
+                          (a_j+2)/\ellb(q_{j-1}).
+\]
+The reader keeps the two highest such upper estimates, possibly rounding the denominator bit length down. At the leading position the bit length is known exactly. For $S$ the leader has $a_j=973919$ and for $X$ it has $a_j=486959$. In both cases $\ellb(q_{j-1})=28306$. The bounds for every other position are respectively $1767/96$ and $884/96$. Each of these is smaller than the leader even with both extra terms dropped from \eqref{perron}.
+
+To recover the numerical thresholds more accurately, observe that the last term of \eqref{perron} is
+\[
+                     [0;a_{j-1},a_{j-2},\ldots,a_1].
+\]
+The other fractional term $\alpha_j$ starts with $[0;a_{j+1},a_{j+2},\ldots]$. On each side use just 180 digits, starting from the interval $[0,1]$ at its far end. For each digit $a$ map $[l,h]$ to $[1/(a+h),1/(a+l)]$. The two enclosing endpoints then give the same floor after scaling by $10^{48}$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Quantity & Truncation to 48 decimal places\\
+\midrule
+$m(S)$ & 0.000000000555826848151380978656741057820449857179\\
+$m(X)$ & 0.000000000277913424075690489328370528910224928589\\
+$c(S)$ & 34.406845279112952645485433062772704208508872644893\\
+$c(X)$ & 17.203422639556476322742716531386352104254436322446\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The check uses rational arithmetic. The local digit strings for $m$ and the initial strings for $c$ are supplied separately, and the large reproduction compares them to the actual streams.
+
+\pg{Two different reasons for a factor of two}
+Both numerical pairs satisfy exact identities
+\[
+                         m(X)=m(S)/2,\qquad c(X)=c(S)/2 .
+\]
+Here is why they hold for the recorded input.
+
+\para{The unweighted product.}
+The minimizing denominator $d$ for $S$ is even. This is tracked by the continuant recurrence modulo two. Using $d/2$ for $X$ gives $m(X)\le m(S)/2$. Conversely, the minimizing denominator $d'$ for $X$ has only $1\,013\,252\,501$ bits, so $2d'\le B$. Using $2d'$ for $S$ gives $m(S)\le2m(X)$. The unique minimizers are therefore related by $d=2d'$.
+
+\para{The bit-weighted product.}
+The maximizing denominator for $c$ in both rows is the same odd integer $b_0$ of 28,306 bits. Its equality is checked in \texttt{prefixprice.py} by computing the two initial continuants and comparing both to \texttt{witness.hex}. At this denominator $\nrm{b_0 S}<1/4$. Consequently
+\[
+                          \nrm{b_0 X}=2\nrm{b_0 S}.
+\]
+The number of bits is unchanged. Taking reciprocals of the two weighted products gives the second identity.
+
+The common first return $q$ of Theorem~\ref{large} is different from all three denominators $d,d'$ and $b_0$. In particular one cannot infer its location from the single largest partial quotient, which occurs at a much earlier digit.
+
+\pg{An independent way to see large arc errors}
+For an additional calculation, take the first 65,536 primes and let $y$ be the resulting finite sum in either normalization. Write $y\equiv w/Q_0\bmod1$ with $Q_0=2^{65536}$. The argument pairs in \texttt{oscillation.hex} and its doubled counterpart lead to the following results.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Step & Bits of $M$ & Excess greater than & Competing bound\\
+\midrule
+$S$ & 28,325 & 304,981 & 283,250\\
+$X$ & 28,324 & 178,652 & 169,944\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Write $A(n)=\sum_{i=1}^n s(iy)$ and choose the two arguments $h,l$ from the indicated file. Since $M=h+l+1$ is below the reduced denominator, there are no integer terms among those sums. The exact evaluation uses
+\[
+       2Q_0 A(n)=n(n+1)w-Q_0\left(n+
+                2\sum_{i=1}^n\floor{iw/Q_0}\right).
+\]
+The floor sum is evaluated by ordinary Euclidean reciprocity. Applying the two-phase arc construction, interchanging $h,l$ if necessary, gives excess at least $2|A(h)-A(l)|$.
+
+Changing the step to the true infinite sum moves the points by at most $M|x-y|$. Enlarge the chosen arc by this amount at each end, preserving all counted points. The loss of excess is at most $2M^2|x-y|$, bounded using \eqref{height}. If the enlarged arc reached the full circle, the previous excess could not have been greater than that loss. The strict positive margins in the table exclude this case.
+
+These explicit examples are supplementary. The proof of integer sharpness in Lean uses the backward construction without relying on the two supplied argument pairs.
+\pg{A consequence for simultaneous omissions}
+There is also an implication for the finite record of [4]. We recall the definitions so that the size and quantifiers of the improvement are explicit.
+
+For an integer $t\ge64$ put $n=251t$. Take the first $2n$ primes and remove any subset of the first $n$, keeping the order of the rest. Give the surviving list weights $1/2,1/4,\ldots$ in order. A multiplier hits if its product with \emph{at least one} such finite sum is within $2^{-n-3}$ of an integer. The unedited choice participates.
+
+Set
+\[
+ V_{2n}=\sum_{i=0}^{2n-1}2^{-i-1}p_{2n+i},\qquad
+ I_t=\left[\ceil{\frac{2^n}{12V_{2n}}},
+                \ceil{\frac{2^n}{12V_{2n}}}+2^{250t}\right).
+\]
+Write $g_t$ for the longest string of consecutive integer multipliers in $I_t$ with no hits whatsoever. The record, combining just two adjacent scales, is
+\[
+              R_t=\min\big(2^{55t-1},\max(g_t,g_{t+1})\big).
+\]
+
+\begin{theorem}\label{record}
+For all $t\ge64$, the closed lower bound is
+\[
+                     R_t\ge\min(2^{55t-1},2^{40990}).
+\]
+Under the single large integer hypothesis \texttt{StandardCheck}, the second entry can be replaced by $B=2^{2^{31}}$.
+\end{theorem}
+
+In particular the record attains its cap at every $64\le t\le745$ by kernel computation. With the larger certificate the range extends to $39\,045\,157$. This conclusion only requires one of the two neighboring scales to supply the gap.
+
+\pg{From separation to the record}
+The earlier witness lemma [4] has the following implication. Whenever $R_t<2^{55t-1}$ there is a fraction $y$ with positive denominator $b$ such that
+\begin{equation}
+           b\le R_t+1,\quad b\le2^{55t-1},\qquad
+           2^{501t}|S-y|\le1 .
+           \label{near}
+\end{equation}
+
+\textbf{Proof of Theorem~\ref{record}.} Let $L$ be the applicable upper bound for $b$ in \eqref{spacing} for $S$. Suppose $R_t$ is smaller than both $2^{55t-1}$ and $L$. Then \eqref{near} supplies $b\le L$. Since $by$ is an integer, \eqref{spacing} gives
+\[
+                         1<35\ellb(b)b^2|S-y|.
+\]
+For $b\le2^k$ and $k\ge0$ the elementary estimate
+\[
+             35\ellb(b)b^2\le2^{3k+7}
+\]
+follows from $\ellb(b)\le b+1\le2^{k+1}$ and $35<2^6$. Take $k=55t$. Then $3k+7\le501t$, contradicting \eqref{near}. \End
+
+The record in [4] is nondecreasing, and its unboundedness is equivalent to the irrationality assertion. The present lower bound continues to hold at \emph{all} later scales. Its guaranteed value stops growing once the cap passes the denominator limit.
+
+The previous survey [4] gave a lower bound $2^{1\,195\,376\,640}$ after saturation, with additional information on dyadic shifts. Theorem~\ref{record} improves the lower bound for the two-scale record. The separate results on shifted products in [4] still require their own hypotheses.
+
+\pg{Scope of the Lean statements}
+The new declarations use \texttt{Principal251}. They import the definitions of $S$ and $X$ from [2], where their names are \texttt{classicalTotal} and \texttt{total} in the namespace \texttt{Remote251}.
+
+\begin{description}[leftmargin=0pt,labelsep=0pt,labelwidth=0pt,style=nextline,itemsep=5pt]
+\item[\texttt{closed\_price}, \texttt{closed\_double}, \texttt{coefficient\_fails}, \texttt{double\_fails}]
+The smaller denominator bounds in \eqref{spacing} and both witnesses to sharpness. \texttt{TruePrefix} uses the kernel computation of the actual primes. \texttt{PanelData} and \texttt{DoubleData} provide the positive matrix runs.
+\item[\texttt{count\_standard}, \texttt{count\_pinned}, \texttt{lower\_standard}, \texttt{lower\_pinned}]
+The smaller upper and lower results for \eqref{discrepancy}. In \texttt{pinned\_rotation} the arbitrary integer start and real center are separate arguments.
+\item[\texttt{standard\_maximum}, \texttt{pinned\_maximum}, \texttt{exact\_counts}]
+Theorem~\ref{short} and the exact relation between $Q$ and $2Q$. No external integer assumptions.
+\item[\texttt{standard\_bounds}, \texttt{pinned\_bounds}, \texttt{peak\_counts}]
+The first two require \texttt{StandardCheck} and \texttt{PinnedCheck} respectively. The third requires only \texttt{PeakCheck}. The proofs use integer predicates, with the full multi-gigabit checks performed separately.
+\item[\texttt{gap\_closed}, \texttt{gap\_large}, \texttt{pinned\_return\_iff}]
+Theorem~\ref{record} and Proposition~\ref{criterion}. Only \texttt{gap\_large} uses a survey hypothesis.
+\end{description}
+
+The real optimizers in Section~\ref{products} and its two following sections are derived on paper. No numerical survey or unproved claim is added as a Lean axiom.
+
+\pg{Reproduction and data sizes}
+Run \texttt{tests/check-all.sh} with Python 3.10 or newer, with assertions enabled. This checks regeneration of the arithmetic declarations, exact small examples, cumulative estimates, critical continued fraction windows, and the two supplementary arc witnesses. It also tests the centered recurrence, including integer arguments, on 747,252 rational cases.
+
+Use \texttt{tests/check-survey.sh} to generate all large input data in a temporary directory. It requires a C++17 compiler and GMP with 64-bit unsigned long and the C++ interface. Allow several gigabytes of temporary storage and at least 16 GB of available memory. The most expensive operations are balanced products of multi-gigabit integers and the independent greatest common divisor. The two altered first digits and a composite endpoint must be rejected.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Temporary file & Bytes\\
+\midrule
+Prime word, low part & 536,870,944\\
+Positive digits for $S$ & 1,268,653,221\\
+Positive digits for $X$ & 1,268,676,189\\
+Candidate return, each copy & 268,435,456\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All binary words are little-endian except that digit streams use successive base-128 groups with a continuation bit. Each positive quotient ends with a nonzero group whose high bit is clear. The script \texttt{arithmetic.py} verifies sizes, SHA-256 digests and summary rows. The complete temporary files are regenerated from the primes.
+
+For the formal results, use Lean 4.33.1 and the revision in [1]. Run \texttt{lean/check-lean.sh} with the path to that checkout and the other research directories present as siblings. The check rebuilds 268 prerequisites and 54 new modules with 188 selected axiom reports. The joint driver checks the pinned statement with all 646 research modules.
+
+\pg{References and remaining question}
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.2em,itemsep=9pt]
+\item \href{https://www.erdosproblems.com/251}{Erd\H os Problems, question 251}, and the \href{https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/251.lean}{pinned declaration in formal-conjectures}. The source starts with the weight $1/2$. The declaration starts with the weight 1.
+\item \href{https://github.com/signozian/open-math-agents/blob/5c2ba63fa2f7bc750f38643163e1d080739b599b/research/erdos251/window-sieve/lean/Remote.lean}{Elementary prime bounds and the one-based tail}. These are the ingredients used for the interval containing the true sum.
+\item \href{https://matwbn.icm.edu.pl/ksiazki/aa/aa44/aa4435.pdf}{On the discrepancy of $(n\alpha)$}, \emph{Acta Arithmetica} 44 (1984). Background on the classical continued fraction treatment of rotation discrepancy. The convention here uses all closed arcs and absolute counts. No priority claim for general discrepancy estimates is intended.
+\item \href{https://github.com/signozian/open-math-agents/tree/3a110a7580abda8890a9725215a9b49372c1f925/research/erdos251/empty-intervals}{Empty multiplier intervals for the binary prime series}. In particular \texttt{witness\_exists} and \texttt{Witness.tiny} provide \eqref{near}.
+\end{enumerate}
+
+\begin{claimbox}
+The explicit maxima determine exactly how large a saving is available at the two stated radii. The unresolved step is to produce first returns of unbounded size as the radius shrinks along the actual prime series.
+\end{claimbox}
+
+The prime series is fixed throughout. No random model for its digits, distribution conjecture on prime tuples or prior assumption of irrationality enters the arguments. The paper has not undergone external peer review.
+\end{document}
