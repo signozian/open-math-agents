@@ -1,0 +1,1224 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=28mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}\usepackage{needspace}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath,microtype,booktabs,array,xcolor,enumitem,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{14273B}
+\definecolor{accent}{HTML}{006862}
+\definecolor{graytext}{HTML}{516478}
+\definecolor{pale}{HTML}{EFF7F5}
+\hypersetup{linkcolor=accent,urlcolor=accent,citecolor=accent,pdftitle={Empty multiplier intervals for the binary prime series},pdfauthor={signozian}}
+\newcommand{\EE}{\mathbb E}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{graytext}ERD\H OS 251 \quad / \quad NUMBER THEORY}
+\fancyhead[R]{\small\sffamily\color{graytext}RESEARCH NOTE \quad 28 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{graytext}signozian \quad\textbar\quad Empty multiplier intervals}
+\fancyfoot[R]{\small\sffamily\color{graytext}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\Large}{\thesection}{.65em}{}
+\titleformat{\subsection}{\color{accent}\sffamily\bfseries\large}{\thesubsection}{.7em}{}
+\titlespacing{\section}{0pt}{11pt}{6pt}
+\titlespacing{\subsection}{0pt}{9pt}{5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 1pt}
+\setlist{nosep,leftmargin=1.6em}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\A}{\mathcal A}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\clubpenalty=10000
+\widowpenalty=10000
+\newtcolorbox{claimbox}{colback=pale,colframe=accent,boxrule=0pt,leftrule=2pt,arc=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,before skip=6pt,after skip=6pt}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\para}[1]{\par\textbf{#1}\quad}
+\renewcommand{\arraystretch}{1.22}
+\linespread{1.23}\raggedbottom
+\emergencystretch=1.4em
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\pg}[1]{\clearpage\section{#1}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\Proof}{\textbf{Proof.}\enspace}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\End}{\hfill$\square$}
+\begin{document}
+\newcommand{\gi}{\mathcal G}
+\newcommand{\ip}{\mathcal I}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\rnk}{\mathcal R}
+\newcommand{\D}{D_n}
+\newcommand{\V}{V_n}
+\newcommand{\T}{T_n}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\NNN}{\mathcal N}
+\newcommand{\cir}[1]{\left\|#1\right\|}
+\newcommand{\di}{\operatorname{dist}}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rl}{r_*}
+\newcommand{\cl}{c_*}
+\newcommand{\link}[2]{\href{#1}{#2}}
+\newcommand{\divider}{\par{\color{accent}\rule{\linewidth}{.5pt}}\par}
+
+{\color{ink}\sffamily\bfseries\fontsize{24}{29}\selectfont
+Empty multiplier intervals\\for the binary prime series\par}
+\smallskip
+{\sffamily\color{graytext}signozian \enspace / \enspace Research on Erd\H os Problem 251\par}
+
+Let $S=\sum_{i\ge0}p_i2^{-i-1}$, with $p_0=2$. Our finite test allows every subset of the first $n$ primes to be omitted. It searches for consecutive multipliers that keep every resulting sum away from an integer. We include the original list.
+
+\begin{claimbox}
+The longest empty interval, measured in two adjacent ranges and capped at an explicit length, is nondecreasing. It either stabilizes at $d-1$, where $d$ is the reduced denominator of $S$, or attains its exponential cap on arbitrarily late intervals $[J,8J]$. The second behavior is equivalent to irrationality.
+\end{claimbox}
+
+The test uses finite prime lists at each scale. Its monotonicity and dichotomy are proved in Lean. The proof separates a possible short arithmetic progression from an exponentially smaller set of multipliers. The binary entropy threshold $77.29078\ldots\%$ reappears as a sharp growth exponent for the size of the union.
+
+\includegraphics[width=\linewidth]{levels.pdf}
+
+An integer computation checks the hypotheses of Theorem~\ref{numbers}. Its largest block tests all denominators up to $2^{1\,195\,376\,640}$ at once. The exact scope and the independent checks are in Sections~\ref{survey}--\ref{checks}. Sections~\ref{mu} and~\ref{logprefix} relate gaps to rational approximation and reduce a positive search to fewer than $2n^2$ masks.
+
+\textbf{Status.} Unbounded growth for the actual sequence of all primes has yet to be proved. Erd\H os Problem 251 remains open.
+
+\pg{The finite experiment}
+Write $\cir{x}=\di(x,\ZZ)$. We use zero-based ranks throughout. Define
+\[
+ P_n=\sum_{i<n}2^{n-1-i}p_i,\qquad
+ T_n=\sum_{j\ge0}\frac{p_{n+j}}{2^{j+1}},\qquad 2^n S=P_n+T_n.
+\]
+Thus $T_0=S$ and $T_{i+1}=2T_i-p_i$. The finite terminal word is
+\begin{equation}
+  V_n=\sum_{j<n}\frac{p_{n+j}}{2^{j+1}}
+      =T_n-2^{-n}T_{2n},\qquad L_n=2^{-n}T_{2n}.
+  \label{terminal}
+\end{equation}
+Whenever $n\ge1$, the integer $2^n V_n$ is odd.
+
+A mask $A\subseteq\{0,\ldots,n-1\}$ deletes $e=|A|$ labels. If the retained ranks are $i_1<\cdots<i_k$, where $k=n-e$, set
+\[
+ W_A=\sum_{j=1}^k2^{k-j}p_{i_j},\qquad X_A=2^{-k}(W_A+V_n).
+\]
+Thus the remaining labels move to the left and the entire terminal word stays intact. The choices $A=\varnothing$ and $k=0$ give the unedited truncation and the terminal word alone, respectively.
+
+For a positive integer $m$ the hit condition is
+\begin{equation}
+                  \cir{mX_A}\le\eta_n,\qquad \eta_n=2^{-n-3}.
+                  \label{hit}
+\end{equation}
+For an interval $I$ of positive integers let $\UU_n(I)$ be the set of $m\in I$ for which some mask hits. A superscript $+$ excludes the empty mask. A subscript $\ge e$ restricts to at least $e$ omissions.
+
+\para{Counting convention.}
+The only count is the cardinality of a set of multipliers. Ten thousand successful masks at the same multiplier contribute one. In particular $\UU_n(I)$ can be smaller than a sum of the counts for individual omission orders.
+
+\pg{An observable from two scales}
+\label{observable}
+For each integer $t\ge64$ use $n=251t$ and put
+\[
+ a_t=\ceil{\frac{2^n}{12V_{2n}}},\qquad
+ I_t=[a_t,a_t+2^{250t})\cap\ZZ,\qquad C_t=2^{55t-1}.
+\]
+The terminal used for the starting point is computed from ranks $2n$ through $4n-1$. The hits themselves still use only the first $2n$ labels. Let $G_t$ be the maximum length of a string of consecutive integers in $I_t\setminus\UU_n(I_t)$, with length zero allowed. Define
+\begin{equation}
+                  R_t=\min(C_t,\max(G_t,G_{t+1})).
+                  \label{record}
+\end{equation}
+The second gap uses the parameters at $t+1$, including its own interval and truncation length. No preceding $G_j$ enters this definition.
+
+\begin{theorem}\label{main}
+The sequence $R_t$ is nondecreasing from $t=64$ onwards. If $t\ge256$ and
+\[
+                    R_t<C_t,\qquad R_t<R_{t+1},
+\]
+then $R_u=C_u$ for every integer $t+3\le u\le8(t+3)$.
+Exactly one of the following alternatives holds.
+\begin{enumerate}
+\item $S$ is rational of reduced denominator $d$. Then $R_t<d$ always and $R_t=d-1$ whenever $d\le C_t$.
+\item $S$ is irrational. Then $R_t\longrightarrow\infty$ and for arbitrarily large integers $J$ one has $R_u=C_u$ throughout $J\le u\le8J$.
+\end{enumerate}
+\end{theorem}
+
+At $t=256$ the ceiling is already $2^{14079}$. In using the strict rise assertion, the first inequality matters. A rise due solely to a change in the ceiling gives no such implication.
+
+The Lean statement in the pinned file is irrationality of $2S$. Multiplication by the nonzero rational two preserves both alternatives. The denominator $d$ in the theorem always refers to $S$.
+\pg{The critical band}
+\label{critical}
+The larger interval used to prove Theorem~\ref{main} is
+\[
+ \ip_n=\{m\in\NN: 9mV_{2n}\le 2^n\le12mV_{2n}\}.
+\]
+Its position matters. If $mS$ is an integer, the deviation at the unedited truncation equals $m2^{-2n}T_{2n}$ in our band. It is within the hit tolerance if $8mT_{2n}\le2^n$. For a mask of order $e$ the same terminal correction is $2^e$ times as large. This will separate every positive order from order zero.
+
+\includegraphics[width=\linewidth]{map.pdf}
+
+Put
+\[
+         B_t=\bigl(3+5(57t+1)(251t+1)\bigr)2^{194t}.
+\]
+\begin{theorem}\label{support}
+There is a set $\mathcal E$ of integers $t\ge64$ with $5u>7t$ for any $t<u$ in the set. At every $t\ge64$ outside this set, $n=251t$, we have
+\[
+ \#\UU_n^+(\ip_n)\le B_t,\qquad
+ \#\UU_n([2^{n-1},2^n))\le B_t.
+\]
+Also $I_t\subseteq\ip_n$ and $I_t$ contains a block of $2^{55t}$ consecutive multipliers on which any hit must use the empty mask.
+\end{theorem}
+
+The last assertion allows many different multipliers and masks to be ruled out at the same time. The stronger statement that the same block also misses the empty mask would give $G_t\ge 2^{55t}$. Theorem~\ref{main} requires control of just this last contribution.
+
+\pg{A hit determines a fraction}
+For now take any $n\ge1$, $0<m<2^n$. Let $b_A$ be the least positive integer $b$ with $\cir{bX_A}\le2\eta_n$ and let $x_A$ be the nearest integer to $b_AX_A$ divided by $b_A$. It exists since $X_A$ is dyadic. The fraction is reduced, because a common factor could be cancelled while decreasing the error.
+
+If $|mX_A-z|\le\eta_n$ for an integer $z$, then $b_A\le m$ and
+\[
+ |m(b_Ax_A)-b_A z|\le(2m+b_A)\eta_n<1.
+\]
+Both products are integers. Consequently
+\begin{equation}
+      b_A\mid m,\qquad mx_A=z,\qquad m|X_A-x_A|\le\eta_n.
+      \label{center}
+\end{equation}
+The same $x_A$ works for every hit of this mask in the whole range. Define its image at the terminal cut by
+\[
+                   Y_A=2^{n-e}x_A-W_A.
+\]
+Every hit then gives
+\begin{equation}
+            2^e m|Y_A-V_n|\le1/8,\qquad
+            \cir{mV_n}\le 2^{-e-3}.
+            \label{marker}
+\end{equation}
+The second inequality follows because $mY_A$ is integral. The denominator of $Y_A$ in lowest terms is $b_A/\gcd(b_A,2^{n-e})$. In particular $b_A$ and this denominator have the same odd part.
+
+\para{A useful consequence.}
+Two masks with the same $Y_A$ can have different centers and different values of $b_A$. Nevertheless, their $b_A$'s are comparable by divisibility. In a fixed shell $2^{h-1}<b_A\le2^h$ they must agree. This observation lets us count distinct denominators before paying for their multiples.
+
+\pg{Counting the union}
+\label{count}
+Suppose
+\[
+ 0<L\le U<2^n,\qquad U\le2L,\qquad
+ 3j\le n,\qquad \binom nj\le 2^{n-j}
+\]
+for integer parameters $L,U,j\ge0$. Consider only masks with $b_A>2^j$. We claim their joint support in $[L,U]$ has cardinality at most
+\begin{equation}
+               (3+5(j+1)(n+1))2^{n-j}.
+               \label{allow}
+\end{equation}
+
+\para{Large orders.}
+All $e\ge j$ together satisfy $\cir{mV_n}\le2^{-j-3}$. The numerator of $V_n$ at denominator $2^n$ is odd. As $m$ runs below $2^n$ its multiples are distinct on that mesh. Even the larger interval of radius $2^{-j}$ supplies at most $3\cdot2^{n-j}$ possibilities.
+
+\para{Small orders.}
+At fixed $e\le j$ and $h\ge j$ consider the shell of the preceding section. Write $D$ for the number of distinct denominators there among masks hitting $[L,U]$. We have
+\begin{equation}
+ D\le\binom ne,\qquad D\le1+\frac{2^{2h}}{4L2^e}.
+ \label{two}
+\end{equation}
+For the second inequality choose one mask for each denominator. The $Y_A$ values are distinct and spaced by at least $2^{-2h}$ inside an interval of length $1/(4L2^e)$ by \eqref{marker}. Each denominator accounts for at most $2U/2^h$ multiples. This bound holds even for a shell crossing the end of the multiplier interval.
+
+Using the second estimate of \eqref{two} when $h\le n-j+e$ gives
+\[
+       \frac{2U}{2^h}D
+          \le\frac{2U}{2^h}+\frac{U}{2L}2^{h-e}
+          \le 3\cdot2^{n-j}.
+\]
+The formal bound uses five in place of three.
+\pg{Where the exponent comes from}
+When $h\ge n-j+e$, use the other estimate. For $0\le e\le j$,
+\[
+              \binom ne2^{j-e}\le\binom nj\le2^{n-j}.
+\]
+Indeed the ratio of successive binomial coefficients is at least two through this range since $3j\le n$. The contribution in one shell is therefore at most
+\[
+  2U2^{-h}\binom ne
+       \le 2\cdot 2^{j-e}\binom ne
+       \le 2\cdot 2^{n-j}.
+\]
+There are at most $j+1$ orders and $n+1$ shells. This proves \eqref{allow}, including harmless overlap at $e=j$.
+
+Define the binary entropy $h_2(x)=-x\log_2x-(1-x)\log_2(1-x)$ and let $\rl$ be the root of $h_2(r)=r$ in $(1/2,1)$. Put $\cl=1-\rl$. Then
+\[
+       \rl=0.77290780478\ldots,\qquad h_2(\cl)=1-\cl.
+\]
+For $j=\floor{\cl n}$, the elementary inequality $\binom nj\le 2^{nh_2(j/n)}$ gives the required budget. The upper exponent from \eqref{allow} is $\rl$.
+
+\begin{claimbox}
+The integer choice $n=251t$, $j=57t$ needs only the comparison
+\[
+              251^{251}<57^{57}194^{194}2^{194}.
+\]
+Raise it to the power $t$ and keep the term of order $57t$ in the expansion of $(57+194)^{251t}$. After division this gives $\binom{251t}{57t}\le 2^{194t}$.
+\end{claimbox}
+
+This is the origin of $B_t$. The ratio $194/251=0.77290836653\ldots$ is slightly above $\rl$. No rounding of an entropy value enters the kernel computation.
+
+\pg{A single possible progression}
+The small denominators excluded in \eqref{allow} also have structure. Suppose $2^{2j}\le L$. Any two $Y_A$ belonging to successful masks of denominator at most $2^j$ differ by at most $1/(4L)$. Both denominators are at most $2^j$. Spacing forces the two rationals to coincide. By \eqref{center}, all the corresponding multipliers are multiples of the smallest observed denominator.
+
+For a closer description restore the \emph{ordinary} prefix and form
+\[
+     y_A=\frac{P_n+Y_A}{2^n},\qquad
+     E_n(y)=2^{2n}(S-y).
+\]
+We obtain the following relations from \eqref{terminal} and \eqref{marker}.
+\begin{align}
+        2^n b_A y_A&\in\ZZ, \label{grid}\\
+        E_n(y_A)&=T_{2n}-2^n(Y_A-V_n), \label{signed}\\
+        |E_n(y_A)-T_{2n}|&\le\frac{2^n}{8m2^e}. \label{scale}
+\end{align}
+For the empty mask $y_A$ coincides with the hit fraction $x_A$. Other masks give rational approximations to $S$ by a change of prefix.
+
+\para{Uniform precision.}
+From now through Section~\ref{checks} set $t\ge64$ and $n=251t$ unless stated otherwise. We use
+\begin{equation}
+  2\le T_i\le100(i+2)^2,\qquad 128\cdot100(2n+2)^2\le2^t .
+  \label{height}
+\end{equation}
+The upper estimate follows by summing $p_i\le17(i+2)^2$ against the geometric weights. The second inequality holds at 64 and persists by induction. Hence if $m\ge2^{250t}$, every hit satisfies
+\begin{equation}
+                    2^{501t}|S-y_A|\le1 .
+                    \label{precise}
+\end{equation}
+Indeed $2^{250t}|T_n-Y_A|\le1/128+1/8$.
+
+\pg{Agreement across scales}
+A convenient auxiliary condition on a positive integer $b$ and a real $y$ is
+\begin{equation}
+     b\le2^{57t},\quad 2^{251t}by\in\ZZ,\quad
+     2^{441t}b|S-y|\le1 .
+     \label{near}
+\end{equation}
+Every hit from the small-denominator family at $2^{250t}\le m<2^{251t}$ supplies such a pair by \eqref{grid} and \eqref{precise}.
+
+\begin{lemma}\label{agreement}
+If $(b,y)$ satisfies \eqref{near} at $t$ and $(b',y')$ does so at $u$ with $t\le u\le 7t/5$, then $y=y'$.
+\end{lemma}
+\Proof The integer $2^{251u}bb'(y-y')$ has absolute value bounded by
+\[
+                   2^{308u-441t}+2^{57t-190u}<1 .
+\]
+Only the larger of the two powers of two is needed in clearing denominators. \End
+
+\para{A first consequence for an irrational $S$.}
+There are arbitrarily late intervals $[J,4J/3]$ on which no $t$ admits \eqref{near}. Otherwise select an index from each such interval at every sufficiently large integer $J$. Adjacent selections have ratio at most $(4/3)(1+1/J)\le7/5$ in either order. The lemma would force a single rational value converging to $S$.
+
+On these intervals of scales \eqref{allow} holds for the full family whenever $2^{250t}\le L\le U<2^{251t}$ and $U\le2L$. This already yields an equivalent irrationality criterion in \texttt{BlankCriterion}. The argument below removes the need to select special scales for the positive orders.
+
+\para{A signed condition.}
+Call $t$ exceptional if \eqref{near} admits a pair with
+\begin{equation}
+           T_{2n}/4\le E_n(y)\le2T_{2n}.
+           \label{except}
+\end{equation}
+This defines the set $\mathcal E$ of Theorem~\ref{support}.
+\pg{Why the exceptions are isolated}
+First, \eqref{height} applied at the doubled input gives
+\begin{equation}
+ 0\le T_{2n}-V_{2n}=2^{-2n}T_{4n}\le1/16,\qquad
+ 1\le V_{2n},\qquad 16T_{2n}\le17V_{2n}.
+ \label{slack}
+\end{equation}
+For example $128\cdot100(4n+2)^2\le2^{2t}$. Two exceptional scales $t<u\le7t/5$ have the same $y$ by Lemma~\ref{agreement}. Hence \eqref{except} implies
+\begin{equation}
+ T_{502u}\ge \frac{2^{502(u-t)}}{8}T_{502t}.
+ \label{double}
+\end{equation}
+
+Here elementary estimates suffice to give the opposite bound. For every $j\ge0$ the following comparison uses natural logarithms.
+\[
+ \frac{(j+2)\log(j+2)}{16}\le p_j\le14(j+2)\log(j+2).
+\]
+For the lower bound use the Chebyshev estimate
+$\pi(x)\le x\log4/\log\sqrt{x}+\sqrt{x}$ at $x=p_j$. With $\log\sqrt{x}\le\sqrt{x}-1$ it implies $(j+1)\log x\le8x$. Use $j+2\le p_j$ and $j+2\le 2(j+1)$. The upper bound is the earlier \texttt{Thin251.prime\_log}, from the reverse Chebyshev inequality.
+
+It follows that $p_i\le2688p_j$ whenever $i\le4j$. Indeed $i+2\le 4(j+2)$ and $\log(i+2)\le3\log(j+2)$. Since $V_m\le p_{2m}$ and $T_m\ge p_m$, we have
+\[
+        T_{502u}\le (9/8)p_{1004u}
+             \le3024T_{502t}
+\]
+in the range of \eqref{double}. This contradicts \eqref{double}. Thus $5u>7t$ for distinct exceptional scales in increasing order. In particular one of every two consecutive scales is ordinary.
+
+\pg{From a count to an interval}
+In $\ip_n$ every $m$ is at least $2^{250t}$ by \eqref{height} and below $2^n$ by \eqref{slack}. The endpoints have ratio at most $4/3$. For a hit of order $e\ge1$ the right side of \eqref{scale} is at most $3V_{2n}/4$. Hence any such hit from a mask with $b_A\le2^{57t}$ would force \eqref{except}. The same conclusion holds for every order if $2^{n-1}\le m<2^n$, since then the right side is at most $1/4$.
+
+At ordinary scales \eqref{allow} therefore gives both counts in Theorem~\ref{support}. To place $I_t$, write $M=2^{250t}$. Then
+\[
+    9(a_t+M)V_{2n}\le (3/4)2^n+9(1+M)V_{2n}\le2^n .
+\]
+In the last step $128 V_{2n}\le2^t$ and $1+M\le2M$. The opposite inequality at the start follows directly from the ceiling. This proves the containment, even including the right endpoint $a_t+M$.
+
+\para{The packing step.}
+For $t\ge64$,
+\[
+ 3+5(57t+1)(251t+1)<2^t,\qquad B_t<2^{195t}.
+\]
+Check the first inequality at 64 and compare successive values. Partition $I_t$ into $2^{195t}$ blocks of $2^{55t}$ consecutive integers. At most $B_t$ of the blocks contain a hit from a nonempty mask. Every remaining block is free of all edited hits, as asserted. This proves Theorem~\ref{support}. \End
+
+\para{An alternative count.}
+Even without the comparison of prime indices, \eqref{double} shows that $t^3 T_{502t}$ at least doubles along exceptional scales. For ratios greater than $7/5$ use monotonicity of the tails. Thus the number through $N$ is at most
+$\floor{\log_2((N+1)^3\,100(502N+2)^2)}$.
+This second proof isolates the use of Chebyshev's estimates.
+
+\pg{The empty mask}
+Write $X_0=X_\varnothing$ and $b_0=b_\varnothing$. On the critical band,
+\begin{equation}
+     m|S-X_0|=m2^{-2n}T_{2n}\le\eta_n .
+     \label{cost}
+\end{equation}
+If $mS$ is integral it follows that $m$ hits this mask. If $dS$ is integral for some $1\le d\le2^n$, a hit conversely yields $\cir{mS}\le2\eta_n<1/d$ and so $mS$ is integral.
+
+\para{Rational input.}
+Let $d$ now be the reduced denominator of $S$. For $d\le2^{189t}$ any pair as in \eqref{near} must have $y=S$, because
+\[
+             2^{251t}bd|S-y|\le 2^{-t}<1
+\]
+and the left side is an integer. This rules out \eqref{except}. In particular the scale is ordinary whenever $d\le C_t$.
+
+\para{Exact gap.}
+Every string of $d$ integers contains a multiple of $d$, so $R_t<d$ with no size assumption on $d$. Conversely at $d\le C_t$ choose an ordinary clean block of length $2C_t$. In this block the hits are precisely the multiples of $d$. For any $w<d$ with $2w\le 2C_t$, the block contains $w$ consecutive nonmultiples. Indeed either the first $w$ positions work or one can begin right after a multiple in those positions. Taking $w=d-1$ proves the stated equality.
+
+\para{Irrational input.}
+For fixed $w$, eventually $b_0>w$. Otherwise the fractions $x_\varnothing$ of bounded denominator would approximate $S$ arbitrarily closely by \eqref{cost} and the definition of $b_0$. Only finitely many such fractions lie in a fixed bounded interval. On each sufficiently late ordinary scale the same argument with nonmultiples of $b_0$ supplies a gap of length $w$. Every adjacent pair includes an ordinary scale. Hence $R_t\to\infty$.
+\pg{How an earlier gap persists}
+\label{transfer}
+For $n=251t$ and $y$ real, call the following bounds the outer and inner bounds, respectively.
+\begin{equation}
+        |E_n(y)|\le3T_{2n},\qquad
+        32|E_n(y)|\le T_{2n}.
+        \label{nested}
+\end{equation}
+The difference between the constants lets us move from one scale to another.
+
+\begin{lemma}\label{witness}
+Let $1\le w\le C_t$.
+\begin{enumerate}
+\item If $G_t\ge w$, no rational $y$ having a positive denominator $b\le w$ satisfies the inner bound.
+\item If $t$ is ordinary and $G_t<w$, there is a rational $y$ with a positive denominator $b\le w$ satisfying the outer bound.
+\item An outer bound at $u>t$ implies an inner bound at $t$ for the same $y$.
+\end{enumerate}
+\end{lemma}
+
+\Proof For the first assertion an inner bound and \eqref{slack} give
+\[
+ 2^{2n}|y-X_0|\le(33/32)T_{2n}\le(9/8)V_{2n}.
+\]
+Then every multiple $m$ of $b$ in $I_t$ hits the empty mask since $9mV_{2n}\le2^n$. One such multiple is in the gap, a contradiction.
+
+For the second assertion take the clean block of Theorem~\ref{support}. If $b_0>w$, the block would contain a gap of length $w$. It must therefore have $b_0\le w$ and an empty-mask hit at some $m$. Take $y=x_\varnothing$. By \eqref{center} and \eqref{cost} we have $m|S-y|\le2\eta_n$. Hence $|E_n(y)|\le 2^n/(4m)\le3V_{2n}$.
+
+For the last assertion, an adjacent step from $t+1$ back to $t$ multiplies the error by $2^{-502}$ while $T_{502(t+1)}\le3024T_{502t}$. This gives the inner bound in one step. Iterate for larger differences. \End
+
+\pg{The monotonicity and jump proofs}
+Suppose $R_t\ge w>0$. If $G_{t+1}\ge w$ then $R_{t+1}\ge w$. Otherwise $G_t\ge w$. Choose an ordinary $u$ in $\{t+1,t+2\}$. If $G_u<w$, parts 2 and 3 of Lemma~\ref{witness} would give a fraction prohibited by part 1. This proves monotonicity.
+
+Whenever $R_t<C_t$, choose an ordinary member of the pair and use $w=R_t+1$ in the lemma. We obtain $y$ with
+\begin{equation}
+      by\in\ZZ,\qquad 1\le b\le R_t+1\le C_t,\qquad
+      |S-y|\le2^{-501t}.
+      \label{tiny}
+\end{equation}
+Indeed the outer bound holds at some index $i\in\{t,t+1\}$ and $3T_{502i}\le2^i$.
+
+\includegraphics[width=\linewidth]{jump.pdf}
+
+Now suppose $t\ge256$, $R_t<C_t$ and $R_{t+1}>R_t$. If $R_u<C_u$ for some $t+3\le u\le8(t+3)$, obtain another fraction $y'$ from \eqref{tiny} there. Then
+\[
+        bb'|y-y'|\le 2^{55(t+u)-2}(2^{-501t}+2^{-501u})<1
+\]
+because $55(t+u)\le495t+1320$. Therefore $y=y'$. The outer bound for $y'$ implies the inner bound for $y$ at both $t+1$ and $t+2$. Yet one of these two intervals has a gap of length $R_{t+1}\ge b$. This contradicts part 1 of the lemma and proves the jump assertion.
+
+\pg{From a rise to the dichotomy}
+Suppose $R_t\to\infty$. If all sufficiently late values are at their caps then we have the claimed intervals immediately. Otherwise take an arbitrarily late $s$ with $R_s<C_s$ and let $t+1$ be the first subsequent scale with $R_{t+1}>R_s$. Monotonicity gives $R_t=R_s<C_s\le C_t$. The jump assertion produces a full interval beginning at $J=t+3$.
+
+Conversely, full intervals beginning at arbitrarily large $J$ imply unbounded values since $C_J\to\infty$. Monotonicity then yields divergence. Together with the two cases established for the empty mask this completes Theorem~\ref{main}. \End
+
+\begin{corollary}
+The original assertion is equivalent to the existence of arbitrarily large $k$ for which all three values at $2^k,2^{k+1},2^{k+2}$ reach their respective caps. Even one cap attainment at unbounded powers of two suffices.
+\end{corollary}
+\Proof The least power of two at least $J$ lies in $[J,2J)$, so its first two doublings stay inside $[J,8J]$. The converse again uses the rational upper bound. \End
+
+\para{Closed examples.}
+The protected run in the earlier study [2] yields $b_0>2^{1120}$ at $251t\ge42\cdot10^{15}$. A clean block on one of $t,t+1$ then gives $R_t\ge2^{1120}$. This is a closed Lean proof, with the underlying prime data themselves checked in the kernel.
+
+Using instead the external block survey of [1] yields $R_t\ge2^{7296}$ for $251t\ge2^{32}$. The new computation in the next sections has much larger blocks and uses no omission weights. It reaches the cap starting at the very first scale $t=64$ and continues across more than twenty million consecutive scales.
+\pg{A test using one integer multiplier}
+\label{survey}
+Choose a rank $i$, a length $m$ and a nonnegative exponent $k$. Define
+\[
+     W=W(i,m)=\sum_{j<m}2^{m-1-j}p_{i+j},
+     \qquad V=2^m,\quad H=2^{88},\quad K=2^k .
+\]
+We use the following finite condition, called \texttt{guardWord} in [1]. There must exist integers $c>0$ and $z\ge0$ such that
+\begin{equation}
+       cH<r,\qquad K(r+cH)<V,\qquad r=|cW-Vz|.
+       \label{guard}
+\end{equation}
+The left and right inequalities are both strict. If $|Vx-W|\le H$, then
+\[
+           0<|cx-z|\le(r+cH)/V<1/K.
+\]
+Thus $bx$ cannot be integral for any $1\le b\le K$.
+
+\begin{lemma}\label{avoid}
+Assume \eqref{guard} and $i+m\le2^{34}$. For all $1\le b\le K$, $0\le v\le i$ and $2^vby\in\ZZ$,
+\begin{equation}
+                    2^{i+m}|S-y|>1 .
+                    \label{exclusion}
+\end{equation}
+\end{lemma}
+\Proof Otherwise put $x=2^iy-P_i$. Then $bx$ is integral and
+\[
+        |2^m x-W|\le2^{i+m}|S-y|+T_{i+m}
+                   \le1+100(2^{34}+2)^2<2^{88}.
+\]
+This contradicts the test. \End
+
+Taking $y$ to be the grid point nearest to $S$ at spacing $1/(2^vb)$ gives $\cir{2^vbS}>2^{-i-m}$. One multiplier $c$ in the test simultaneously treats all the allowed $v$ and $b$. Its size in bits is comparable to $k$, even though there are $2^k$ possible values of $b$.
+
+\pg{Covering every scale in a long interval}
+Use the following 57 rows, in increasing order of $u$.
+\begin{equation}
+ \begin{aligned}
+  u&=a2^j,\qquad a\in\{3,4,5\},\qquad 4\le j\le22,\\
+  i&=251u,\qquad m=114u+256,\qquad k=57u.
+ \end{aligned}
+ \label{rows}
+\end{equation}
+The predicate \texttt{Survey} is exactly the conjunction of \eqref{guard} for these rows. Put $U_*=5\cdot2^{22}=20\,971\,520$.
+
+\includegraphics[width=\linewidth]{rows.pdf}
+
+The adjacent ratios of the $u$'s are $4/3$, $5/4$, $6/5$, repeating. For every $64\le t\le U_*$ choose a row with $t\le u\le4t/3$. The start of this row can absorb the factor $2^{251t}$ in \eqref{grid}. Also
+\[
+        251u+114u+256\le501t
+\]
+by the chosen constants. Suppose $2^{250t}\le m'<2^{251t}$ gives a hit with $b_A\le2^{57t}$. Taking $y=y_A$, $v=251t$, $b=b_A$ in Lemma~\ref{avoid} contradicts \eqref{precise}.
+
+Thus every successful fraction in that range has denominator larger than $2^{57t}$. In \eqref{allow} there is no need to exclude any mask. In particular the support bound $B_t$ applies to the full family on $I_t$. Dividing it into the same $2^{195t}$ blocks as before leaves a simultaneous empty interval of length $2^{55t}$. This argument applies at every tested scale, including any possible member of $\mathcal E$.
+
+\pg{Numerical consequences at the origin}
+\label{consequences}
+\begin{theorem}\label{numbers}
+Assume the 57 integer conditions \eqref{guard} for \eqref{rows}. Then
+\begin{align*}
+       G_t&\ge2^{55t},\qquad R_t=C_t &&(64\le t\le U_*),\\
+       R_t&\ge\min(C_t,2^{1\,195\,376\,640}) &&(t\ge64).
+\end{align*}
+Also, for $0\le v\le5\,263\,851\,520$ and $1\le b\le 2^{1\,195\,376\,640}$,
+\begin{equation}
+                \cir{2^v b S}>2^{-7\,654\,605\,056}.
+                \label{clearance}
+\end{equation}
+\end{theorem}
+
+\Proof The first line was proved in the preceding section. For the final row the exact integer parameters are
+\[
+\begin{array}{rl}
+ i=&5\,263\,851\,520,\\
+ m=&2\,390\,753\,536,\\
+ i+m=&7\,654\,605\,056,\\
+ k=&1\,195\,376\,640.
+\end{array}
+\]
+Equation \eqref{clearance} follows from Lemma~\ref{avoid}. At $t\ge U_*$ suppose $R_t$ falls strictly below the minimum in the second line. Apply \eqref{tiny} to obtain $y$ with denominator at most $R_t+1\le 2^k$. Since $501t\ge i+m$, \eqref{exclusion} at $v=0$ rules it out. \End
+
+\begin{claimbox}
+If $S$ or $2S$ is rational, \eqref{clearance} excludes a reduced denominator of at most $2^{1\,195\,376\,640}$ for either value. It also excludes every denominator for $S$ of the form $2^v b$ in the full indicated range. This is a finite exclusion.
+\end{claimbox}
+
+The checks of the 57 hypotheses are external. The implications in this theorem are formal statements in \texttt{SurveyBounds} and \texttt{SurveyFloor}. The powers remain symbolic in the Lean proof.
+\pg{Computing and verifying each row}
+\label{checks}
+The producer enumerates the primes from two by an odd-only segmented sieve. It stores overlapping windows in base $2^{16}$. For a group of sixteen labels it applies the update $x\mapsto2x+p$ sixteen times, starting at zero. Its result is smaller than $2^{54}$ since the sieve checks that all primes stay below $2^{38}$. Appending a group shifts the preceding integer by sixteen bits and adds this result. Carries propagate towards more significant positions.
+
+\para{Finding a multiplier.}
+Only $W\bmod 2^m$ is required. The producer starts from $2^m$ and this residue and tries a continued fraction calculation with a target remainder length of $m-k-16$ bits. The search recurses on high parts to accelerate the quotient computation. It applies the resulting integer matrices to the full pair at each return. A candidate is always retested against \eqref{guard}. No assertion about the completeness or accuracy of this search is needed to accept a row.
+
+\para{Checking a multiplier.}
+A second C++ program enumerates all integer positions by a fresh sieve. It stores overlapping sums, combines them from the low end of the word and retains the full high carry. It reads $c$ and computes the distance of $cW$ to $2^m\ZZ$. With this distance $r$ the tests are $c>0$, $r>2^{88}c$ and
+\[
+           \operatorname{bitlength}(r+2^{88}c)\le m-k .
+\]
+Both programs use GMP for large integer arithmetic. Only the producer uses continued fractions. Their row tables include the first and last prime, both bit lengths and all the block parameters.
+
+A Python check with its own sieve and integer arithmetic reconstructs the first fifteen rows. It also changes each multiplier to zero and to one, then separately alters the middle bit contribution of each word. The changed inputs fail. A changed first coefficient also fails the C++ reader.
+
+\pg{An explicit small comparison}
+For comparison, take every mask and the full multiplier interval $1\le m<2^n$ at small $n$. The table shows the number of distinct successful multipliers and the largest empty length in that interval. It also records the number of hits in the upper half and the number of odd multipliers admitting at least $\ceil{n/3}$ omissions.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$n$&All hits&Longest gap&Upper half&Odd, high order\\
+\midrule
+ 10&19&194&4&4\\
+ 14&84&733&44&30\\
+ 16&246&2\,286&119&62\\
+ 18&627&1\,987&321&220\\
+ 20&1\,557&3\,584&769&442\\
+ 21&2\,924&3\,513&1\,445&919\\
+ 22&4\,680&6\,391&2\,324&973\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $n=22$ the critical interval consists of $1\,723$ through $2\,296$ inclusive. Every one of its 574 multipliers misses every one of the $4\,194\,304$ masks. At $n=10$ the empty mask adds one distinct successful multiplier to the full interval count.
+
+The first program enumerates masks. For each it finds a candidate reduced fraction by continued fractions. A hit at $m$ gives $|x_A-X_A|\le\eta_n/m<1/(2b_A^2)$, so the reduced fraction must be a convergent. The first convergent to achieve the residual bound gives all its successful multiples by \eqref{center}. The second program computes attainable residues by adding one prime at a time and solves one congruence per order at each multiplier. The results agree for all $6\le n\le22$.
+
+The gap column here uses all multipliers. Its decreases are compatible with Theorem~\ref{main}, which uses the two specified intervals, the cap and a different range of scales.
+\pg{A positive test at zero}
+We now give an elementary positive condition for growth. It involves only the finite word $V_n$, with no search over masks. We give its quantitative form because it shows how a \emph{single} affirmative observation can force many simultaneous empty intervals.
+
+For any odd integer $m$ put
+\[
+          Z_n(m)=\di(mV_n,2\ZZ).
+\]
+In this section $Z_n$ refers only to distance from an even integer. Equivalently, multiply the odd integer $2^n V_n$ by $m$ and compare its residue modulo $2^{n+1}$ with zero. The condition on parity is essential.
+
+\begin{theorem}\label{positive}
+For $n=251t$ consider the finite search
+\begin{equation}
+       1\le m\le 2^{120t},\qquad m\ \text{odd},\qquad
+                    Z_n(m)\le2^{-80t}.
+       \label{even}
+\end{equation}
+The series is irrational if and only if this search succeeds at arbitrarily large $t$. A single success at $t\ge64$ gives $R_u=C_u$ for every integer $u\ge64$ with
+\[
+                      5t/6\le u\le 7t/5.
+\]
+\end{theorem}
+
+If $S$ is rational, write its reduced denominator as $2^a q$ with $q$ odd. For $n>a$ and $n\ge2$ the number $qT_n$ is an odd integer. Indeed $q2^n S$ is even and $P_n$ odd. Consequently
+\[
+ Z_n(m)\ge1/q-m L_n\qquad (m\ \text{odd}).
+\]
+On the search range $mL_n$ tends to zero uniformly by \eqref{height}. This excludes all sufficiently late successes on the rational alternative. The converse needs an elementary distribution argument, given below.
+
+\pg{One successful multiplier}
+To prove the quantitative assertion of Theorem~\ref{positive}, suppose instead that $R_u<C_u$ at one specified $u$. From \eqref{tiny} we obtain $by\in\ZZ$ with $1\le b\le 2^{55u-1}$ and $|S-y|\le2^{-501u}$. Write $b=2^v q$, $q$ odd. Since $v<n$, the number
+\[
+                        q(2^n y-P_n)
+\]
+is an odd integer. Thus for any odd $m$ in \eqref{even},
+\[
+ \frac1b\le \frac1q\le Z_n(m)+mL_n+ m2^n|S-y|.
+\]
+At a successful multiplier this would give
+\begin{equation}
+              1\le 2^{55u-1}
+             \left(2^{-80t}+2^{-130t}+2^{371t-501u}\right),
+             \label{onehit}
+\end{equation}
+using $T_{2n}\le 2^t$. But $55u\le77t$, and
+\[
+                 371t-446u\le -2t/3.
+\]
+These inequalities make the right side of \eqref{onehit} strictly less than one.
+
+\begin{claimbox}
+The three error terms have different origins. The first comes from the measured residue. The second pays for the missing infinite tail. The last comes from a hypothetical short gap at the scale being tested.
+\end{claimbox}
+
+The same argument permits choices of the exponents other than 80 and 120. For $Z_n(m)\le 2^{-\beta n}$ with $m\le2^{\lambda n}$ and $0<\beta<\lambda<1-\beta$, the full-cap conclusion holds eventually on each closed subinterval of
+\[
+                 \frac{251(1+\lambda)}{446}
+                          <\frac ut<\frac{251\beta}{55}.
+\]
+Here the sharper polynomial bound on $T_{2n}$ suffices.
+
+\pg{The rotation argument}
+Take $Q=2^{120t-1}$ and choose a reduced fraction $a/q$ by the pigeonhole principle with
+\[
+                1\le q\le Q,\qquad |qV_n-a|\le 1/Q.
+\]
+The $q$ values of $(2j+1)V_n/2$ for $0\le j<q$ are within $1/Q$ of a translate of the full grid of step $1/q$. Keep the exact initial phase $V_n/2$ and replace only the increment by $a/q$. If $q\ge 2^{80t+2}$, one of the points has distance at most $1/(2q)+1/Q\le 2^{-80t-1}$ from zero on the circle. This proves \eqref{even} at the given scale.
+
+Suppose the search fails for all large $t$. We then have fractions with $q=q_t<2^{80t+2}$ at all such $t$. Set $y_t=2^{-n}(P_n+a/q_t)$. Thus $2^n q_ty_t$ is integral and
+\[
+                 |S-y_t|\le2^{-2n}T_{2n}+\frac{2^{-n}}{q_t Q}.
+\]
+Compare consecutive fractions by multiplying by $2^{n+251}q_t q_{t+1}$. The two terminal errors contribute at most
+$O(t^2 2^{-91t})$, with the fixed powers of two absorbed into the constant. The rotation errors together cost
+\[
+      2^{251}q_{t+1}/Q_t + q_t/Q_{t+1}
+                       =O(2^{-40t}).
+\]
+The resulting integer difference is eventually zero, so $y_t$ is constant and $S$ is rational. This proves Theorem~\ref{positive}. \End
+
+The criterion tests the neighborhood of the even integers. A distinct test at the odd integers below will describe the union of actual mask hits. The proofs use the same rotations but the parity requirements play different roles.
+\pg{Seven affirmative observations}
+The file \texttt{witness.csv} supplies seven explicit odd multipliers for \eqref{even}. For each row put $F=2^n V_n$ and let $r$ be the distance of $mF$ from the nearest multiple of $2^{n+1}$. The table lists the binary lengths of $m$ and $r$ before any rounding.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$t$&$n$&Bits of $m$&Bits of $r$&Scales forced\\
+\midrule
+76&19\,076&9\,119&9\,956&64--106\\
+120&30\,120&14\,392&15\,730&100--168\\
+192&48\,192&23\,036&25\,153&160--268\\
+300&75\,300&35\,997&39\,304&250--420\\
+480&120\,480&57\,595&62\,879&400--672\\
+768&192\,768&92\,159&100\,608&640--1\,075\\
+1\,200&301\,200&143\,996&157\,206&1\,000--1\,680\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In particular, this second calculation reaches every scale from 64 through 1\,680 without using the large survey. After the primes are generated, verification in each row requires only the integer word $F$, the supplied $m$, one product and a comparison of its low bits with the threshold $2^{n-80t}$. The verification does not use a floating-point approximation to $S$.
+
+\para{Locating a witness.}
+Use the Euclidean algorithm on $2^n,F$ until a remainder of absolute value at most $2^{n-120t+1}$ is reached. If the corresponding denominator is $q$ and $a$ is nearest to $qV_n$, choose $j$ so that $ja$ equals the negative of the nearest integer to $qV_n/2$ modulo $q$. Test $m=2j+1$ directly, taking the least nonnegative $j$ in that class. The saved hexadecimal numbers make the discovery step optional.
+
+\pg{Many positive tests on the surveyed range}
+The 57 rows also imply a positive count at every tested scale, using a different box for $(m,Z_n(m))$. This argument is separate from the seven examples.
+
+\begin{proposition}\label{many}
+Assume \texttt{Survey} and $64\le t\le U_*$. Every interval of $2^{241t}$ consecutive integers contains at least $2^{185t-2}$ odd $m$ with
+\[
+                         Z_n(m)\le 2^{-56t}.
+\]
+The existence of just one such $m$ among $1\le m\le2^{241t}$ at arbitrarily large $t$ is equivalent to irrationality.
+\end{proposition}
+\Proof Put $Q=2^{240t}$. For any reduced Dirichlet approximant $a/q$ of $V_n$ with $q\le Q$ and $|qV_n-a|\le1/Q$, take $y=2^{-n}(P_n+a/q)$. We have
+\[
+            |S-y|\le 2^{-501t}+2^{-491t}\le2^{1-491t}.
+\]
+Choose the row at $t\le u\le4t/3$. Since $365u+256\le491t-1$ and $2^n q y$ is integral, Lemma~\ref{avoid} gives $q>2^{57u}\ge2^{57t}$.
+
+On $q$ successive odd multipliers use the translated grid from Theorem~\ref{positive}. At least $q2^{-56t}-4$ points are in the required arc, since its length after dividing the phase by two is $2^{-56t}$ and perturbing the endpoints costs at most $2q/Q+2$ points. Complete blocks account for at least $2^{241t-1}-Q$ of the odd multipliers. Multiplying by $2^{-56t}-4/q$ proves the count.
+
+For the last assertion the rational obstruction still applies since $2^{241t}L_n\to0$. If no such $m$ exists at all late scales, the same grid count forces $q\le2^{57t}$. Consecutive approximants agree by the integer comparison in Theorem~\ref{positive}, now with $57$ in place of $80$ and $240$ in place of $120$. \End
+\pg{Returning to the entropy threshold}
+\label{asymptotic}
+In the rest of the mathematical argument the integer $n$ may tend to infinity without any divisibility condition. We use the prime number theorem, which gives $T_n\sim p_n$ and $T_{2n}\sim p_{2n}$. For example, split the sum for $T_n$ at $\ceil{4\log_2 n}$, use uniform prime asymptotics on the early ranks and \eqref{height} for the rest.
+
+We use one separate input from the preceding study [3, Theorem 1]. If $k/n\to r$ with $0<r<\rl$, then for all sufficiently large $n$ every odd residue modulo $2^k$ occurs as $W_A$ for some mask retaining $k$ labels. This is an analytic result on the genuine prime list. The lower bounds on unions in this part depend on it. The previous results, including Theorems~\ref{main}--\ref{positive}, do not require it.
+
+\para{A canonical order.}
+For $n\ge2$ let $k_n$ be the largest $k\le n$ giving complete odd coverage. It exists since the prime 3 is available. Define
+\[
+                         e_n=\max_{2\le i\le n}(i-k_i).
+\]
+Ignoring the last prime shows $k_{n+1}\ge k_n$, so $e_{n+1}-e_n$ is zero or one. Coverage at any length descends to shorter positive lengths by dropping the initial letters, which leaves the low bits unchanged. Hence $n-e_n$ has full odd coverage.
+
+By [3], $\liminf k_n/n\ge\rl$. The elementary count $\binom n{k_n}\ge2^{k_n-1}$ gives the reverse upper limit. Thus $e_n/n\to\cl$. In fact Stirling's formula and the concavity tangent at $\cl$ give
+\[
+       e_n\ge\cl n+\frac{\log_2 n}{2(1+h_2'(\cl))}-O(1).
+\]
+The choice of $e_n$ avoids assuming full coverage at the limiting ratio itself.
+
+\pg{An exact terminal test for high orders}
+\label{high}
+Let $e$ be an order with complete odd coverage at $k=n-e\ge4$. For $0<m<2^n$ write $m=2^a h$ with $h$ odd. Put
+\[
+               \lambda=2^{-e-3},\qquad F=2^n V_n.
+\]
+Then
+\begin{equation}
+ m\in\UU_{n,\ge e}((0,2^n))
+   \quad\Longleftrightarrow\quad
+ \di(hV_n,1+2\ZZ)\le\lambda\,2^{-a}.
+ \label{parity}
+\end{equation}
+In fact order $e$ alone attains the entire union on the left.
+
+\Proof If a mask with $k'\le k$ retained labels hits, then
+\[
+        |m(2^nW_A+F)-2^{n+k'}z|\le2^{k'-3}
+\]
+for some $z\in\ZZ$. The expression inside the absolute value has exact binary valuation $a$ since $a<n$ and $F$ is odd. Hence $a\le k'-3$ and the last retained label is odd. Divide by $2^{n+a}$. The integer $2^{k'-a}z-hW_A$ is odd, giving the right side of \eqref{parity}.
+
+Conversely, let $s$ be a qualifying odd integer. The nonzero integer $hF-2^n s$ has magnitude at most $2^{k-a-3}$, so again $a\le k-3$. Choose a lift modulo $2^k$ of the odd class
+\[
+                       W_A\equiv -s h^{-1}\pmod{2^{k-a}} .
+\]
+The assumed coverage realizes it with exactly $k$ labels. Multiplication by $2^a$ and division by $2^k$ give \eqref{hit}. \End
+
+The parity in \eqref{parity} explains why the small odd multipliers of \eqref{even} detect a different feature. At odd multipliers the terminal integer for the high-order union is odd.
+
+\pg{A count with no distribution estimate}
+For odd $m$ in the complete range $0<m<2^n$, the number of solutions of the right side of \eqref{parity} is exactly
+\begin{equation}
+                              2^{n-e-4}.
+                              \label{oddcount}
+\end{equation}
+This assertion about residues needs no coverage assumption. Indeed multiplication by $F$ permutes the odd residue classes modulo $2^{n+1}$. The interval
+\[
+           [2^n-2^{k-3},\,2^n+2^{k-3}]
+\]
+contains $2^{k-3}$ odd residues. It is invariant under negation in the residue group. The inverse image splits into opposite pairs with exactly one representative below $2^n$. This proves \eqref{oddcount}.
+
+At $e=e_n$, the result counts actual successful multipliers for all large $n$. Together with the terminal upper bound in Section~\ref{count} it gives
+\[
+       \#\UU_{n,\ge e_n}((0,2^n))=2^{\rl n+o(n)}
+\]
+at \emph{every} sufficiently large rank. The exponent comes from a single order. At small $n$ the full coverage needed for \eqref{parity} can fail. For example the $n=22$ comparison at $e=8$ gives $1\,024$ odd terminal candidates and $973$ successful odd multipliers of order at least eight.
+
+\para{A localization question.}
+An exact global count need not distribute evenly in shorter intervals. To identify the size of the entire union on fixed portions of the multiplier axis, one must also control order zero and the orders below $e_n$. We do this next, keeping track of the scales where a single low denominator may change the answer.
+\pg{Sparse scales for a general input length}
+Define $D_n=1/(8L_n)$. We keep this scale real and round intervals inward. Its use avoids any convention about floor errors at a rational limiting location.
+
+Fix $0<\beta<1/2$ and constants $C\ge c>0$. The following event occurs for only $O_{\beta,c,C}(\log N)$ integers $n\le N$.
+\begin{equation}
+        cL_n\le|T_n-a/q|\le C L_n,\qquad 1\le q\le2^{\beta n}
+        \label{special}
+\end{equation}
+Here the event is the existence of some integer $a$ and positive integer $q$ satisfying the inequalities.
+
+\Proof Set $y_n=2^{-n}(P_n+a/q)$ for each occurrence. Compare any two at $n\le n'\le\alpha n$ where
+\[
+                       1<\alpha<\frac{2-\beta}{1+\beta}.
+\]
+Multiplying the difference by $2^{n'}qq'$ gives an integer of magnitude $O(n^2 2^{(1+\beta)n'-(2-\beta)n})=o(1)$. Thus the two $y$'s coincide for large $n$. With $\delta_n=T_n-a/q$ we have $\delta_{n'}=2^{n'-n}\delta_n$. But $L_{n'}/L_n\ll 2^{-(n'-n)}$ in this range by the prime number theorem. Consequently the difference $n'-n$ is bounded in terms of the fixed constants. Partitioning the indices into intervals growing by a fixed factor below $\alpha$ gives the claim. \End
+
+If $S$ is rational then \eqref{special} never occurs at sufficiently late ranks. Comparison to the fixed fraction $S$ forces $y_n=S$, contradicting the lower bound.
+
+If $S$ is irrational, there are arbitrarily late bands $[N,\alpha_0 N]$ throughout which even the upper bound in \eqref{special} has no solution, for every $1<\alpha_0<\alpha$. Otherwise choose an index for each starting $N$. As in Lemma~\ref{agreement}, successive selected fractions coincide eventually.
+
+\pg{Sharp counts in large multiplier intervals}
+\begin{theorem}\label{sharp}
+Outside a set of $O(\log N)$ indices $n\le N$,
+\[
+ \log_2\#\UU_n([2^{n-1},2^n))=\rl n+o(n),
+ \qquad
+ \log_2\#\UU_n([16D_n,96D_n])=\rl n+o(n).
+\]
+The same estimates hold when counting only odd multipliers with a positive-order hit. On the rational alternative the conclusions hold at every sufficiently late rank.
+\end{theorem}
+\Proof Use $j=\floor{\cl n}$ in \eqref{allow}. For the second interval split into a bounded number of intervals of ratio at most two. For either interval a hit with $b_A\le2^j$ gives
+\[
+               |T_n-Y_A-L_n|\le 1/(8m)\le L_n/2
+\]
+for large $n$. Take $\beta=0.30$, $c=1/2$, $C=2$ in \eqref{special}. Off this exceptional set no such hit occurs. This proves both upper bounds.
+
+For the lower bound, take $Q=\floor{16D_n}$ and a coprime Dirichlet approximant $a/q$ of $V_n$ with $q\le Q$ and $|qV_n-a|\le 1/Q$. To avoid rounding trouble decrease $c$ to $1/3$. Since $QL_n\to 2$, a denominator $q\le 2^{\beta n}$ would give \eqref{special}. Therefore $q>2^{\beta n}$ outside this slightly larger exceptional set.
+
+Use $e=e_n$ from Section~\ref{asymptotic}. The odd multipliers give a rotation of step $V_n$ after division by two. Each block of $q$ consecutive odd multipliers hits the arc about $1/2$ of length $\lambda=2^{-e-3}$ in $q\lambda+O(1)$ places, by the translated grid estimate. Here $q\lambda\to\infty$ and both intervals contain at least two complete blocks of odd multipliers. Keeping the complete blocks gives $\gg D_n 2^{-e}$ hits by \eqref{parity}, enough for the claimed exponent. \End
+
+\pg{The critical range and the two alternatives}
+More generally fix $0<u<v$ and consider
+\[
+                       J_n=[uD_n,vD_n]\cap\ZZ .
+\]
+If $s$ is a fixed nonnegative integer with $2^{-s}<u$, the upper argument gives
+\begin{equation}
+             \#\UU_{n,\ge s}(J_n)\le 2^{\rl n+O(\log n)}
+             \label{outside}
+\end{equation}
+outside $O_{u,v,s}(\log N)$ ranks through $N$. Indeed \eqref{scale} gives a positive lower bound $1-2^{-s}/u$ on $E_n(y_A)/T_{2n}$. This covers all positive orders throughout $[2D_n/3,3D_n/4]$.
+
+On the rational alternative \eqref{outside} holds for every sufficiently late rank. On the last interval the empty mask gives exactly the multiples of the full denominator $d$, so the proportion of multipliers admitting at least one mask tends to $1/d$.
+
+On the irrational alternative the whole union on $J_n$ has size
+\[
+                          2^{\rl n+o(n)}
+\]
+throughout arbitrarily late bands $[N,\alpha_0 N]$ for every fixed
+$1<\alpha_0<(2-\cl)/(1+\cl)$. To see this choose $\beta>\cl$ close enough, still below $1/2$, so the argument following \eqref{special} permits this factor. Use a fixed $C$ large in terms of $u,v$. Any small successful denominator would contradict the absence of the upper bound in \eqref{special}. Apply the same observation to the Dirichlet approximation with cutoff $\floor{(v-u)D_n/8}$. Its denominator must exceed $2^{\beta n}$. The proof of Theorem~\ref{sharp} now gives the lower bound too.
+
+In particular, on the interval $[2D_n/3,3D_n/4]$ the distinction between the two limiting cases does not depend on any choice of mask weights. Leaving the empty mask in the family is essential for detecting the nonzero density $1/d$.
+\pg{A uniform law above the critical length}
+\label{uniform}
+Let $e=e_n$ denote the canonical order, or any order with complete odd coverage and $e/n\to\rho\in[\cl,1/2)$. In the canonical case take $\rho=\cl$. Write $Y_n=\UU_{n,\ge e}((0,2^n))$.
+
+\begin{theorem}\label{law}
+Outside $O(\log N)$ indices $n\le N$, uniformly on intervals $I\subset(0,2^n)$ of $H$ consecutive integers with $H/D_n\to\infty$, one has
+\[
+ \frac{2^e}{H}\#(Y_n\cap I)=\frac1{12}+o(1),\qquad
+ \frac{2^e}{H}\#\{m\in Y_n\cap I:m\text{ odd}\}=\frac1{16}+o(1).
+\]
+If $S$ is irrational, the same conclusions hold on arbitrarily late proportional bands for all $H\ge 2^{(\rho+\ep)n}$, with any fixed $0<\ep<1-\rho$. The band factor may depend on $\rho,\ep$.
+\end{theorem}
+
+\Proof In the first case use $Q=\floor{16D_n}$ as before, choosing $\rho<\beta<1/2$. The grid denominator $q>2^{\beta n}$ exists outside the stated exceptional set. In the second case choose
+\[
+      \rho<\beta<\gamma<\min(1-\beta,\rho+\ep),
+      \qquad Q=\floor{2^{\gamma n}}.
+\]
+We claim that arbitrarily late proportional bands have no $q\le2^{\beta n}$ with $\cir{qV_n}\le 1/Q$. Such a $q$ would give an approximation to $S$ of error at most $2^{-n}(L_n+1/(qQ))$ with denominator dividing $2^nq$. For two close ranks $n\le n'$ clear by $2^{n'}qq'$ as before. The terminal errors cost $o(1)$ for a sufficiently small proportional separation. The other errors cost
+\[
+                   O(2^{(1+\beta)n'-(1+\gamma)n}
+                      +2^{\beta n-\gamma n'})=o(1).
+\]
+The same stabilization argument proves the claim.
+
+\pg{Summing the binary valuations}
+In both cases $q=o(H)$ and $q\lambda\to\infty$, where $\lambda=2^{-e-3}$. Fix a nonnegative integer $a$. The $m\in I$ with exact binary valuation $a$ give $H/2^{a+1}+O(1)$ consecutive odd $h=m/2^a$.
+
+For the step $V_n$ and the target arc of length $\lambda 2^{-a}$, each full $q$-block gives $q\lambda2^{-a}+O(1)$ hits. A partial last block contributes at most another full block. By \eqref{parity}, the number of hits with valuation $a$ is
+\begin{equation}
+          (1+o(1))H\lambda\,2^{-2a-1}.
+          \label{localval}
+\end{equation}
+In particular the $a=0$ term gives the second limit of Theorem~\ref{law}.
+
+For the tail take a fixed integer $A>0$ and write $m=2^A j$ when $2^A\mid m$. If such a multiplier has a hit in $Y_n$, the integer approximating $mV_n$ in \eqref{parity} is a multiple of $2^A$. Thus
+\[
+                         \cir{jV_n}\le2^{-A}\lambda .
+\]
+On the consecutive $j$'s the same grid bound gives at most
+\[
+ \left(\frac{H}{2^A q}+2\right)
+       \left(2^{1-A}q\lambda+4\right)
+\]
+candidates. After division by $H\lambda$, the upper limit is at most $2^{1-2A}$. Sum \eqref{localval} and then send $A$ to infinity. The constant for all valuations is
+\[
+                  2^{-3}\sum_{a\ge0}2^{-2a-1}=\frac1{12}.
+\]
+This completes the proof. \End
+
+The multipliers need not share any retained labels. A common terminal word and the separate existence of each required prefix suffice.
+
+\pg{A rational grid in the critical range}
+Suppose $S$ is rational with odd denominator part $q$. At every sufficiently late index, $B_n=qT_n$ is an odd integer coprime to $q$. For $m=2^a h$ and odd $z$ put $j=m B_n-2^a q z$. The terminal condition in \eqref{parity} becomes
+\begin{equation}
+        |m q L_n-j|\le q\lambda,\qquad 2^{a+1}\mid j.
+        \label{packet}
+\end{equation}
+For $u<m/D_n<v$ with $u>0$, $e\to\infty$, the integer $j$ is positive and bounded. Write $j=2l$. Thus high-order hits approach the fixed grid of normalized locations $16l/q$.
+
+At each such $l\ge1$ and $0\le a\le v_2(l)$, the condition
+\[
+                  h B_n\equiv q+2l/2^a\pmod{2q}
+\]
+specifies exactly one odd class of $h$. In other words the admissible $m$ form one class modulo $2^{a+1}q$ inside
+\[
+                  |m-2l/(q L_n)|\le\lambda/L_n.
+\]
+Every member of this class in the interval is successful by \eqref{parity}. The interval is common to every permitted valuation.
+
+Consequently, on the positive real axis we have the following limit against every continuous function of compact support.
+\begin{equation}
+     \frac{2^e}{D_n}\sum_{m\in Y_n}\delta_{m/D_n}
+       \ \longrightarrow\
+      \frac1q\sum_{l\ge1}\left(\sum_{a=0}^{v_2(l)}2^{-a}\right)
+                          \delta_{16l/q}.
+      \label{atomic}
+\end{equation}
+Indeed the scaled half-width is $2^{-e}$ and the length in integers tends to infinity. Counting one arithmetic progression gives mass $1/(2^a q)$ at its limiting location, with the endpoint errors tending to zero. Only finitely many $l$ meet any fixed compact support.
+\pg{Reading the odd part of the denominator}
+Define the single unweighted measurement
+\[
+        U_n=\frac{2^e}{D_n}\#\{m\in Y_n:4D_n\le m\le12D_n,\ m\text{ odd}\}.
+\]
+If $S$ is rational then the odd multipliers correspond to just the $a=0$ terms of \eqref{atomic}. No atom is at either endpoint since $q$ is odd. Write $\chi_4(q)=1$ for $q\equiv1\bmod4$ and $-1$ for $q\equiv3\bmod4$. The limit is
+\begin{equation}
+          \frac{\floor{3q/4}-\floor{q/4}}q
+                        =\frac12-\frac{\chi_4(q)}{2q}.
+          \label{read}
+\end{equation}
+Thus $|2U_n-1|^{-1}\to q$. On the irrational alternative Theorem~\ref{law} gives $U_n\to1/2$ on arbitrarily late proportional bands.
+
+\includegraphics[width=\linewidth]{atoms.pdf}
+
+The shaded portion marks the tested interval. The stems show point masses of size $1/q$ in the rational alternative. The bottom line denotes a density of $1/16$ on the indicated irrational subsequence.
+
+The restriction to high orders removes any direct dependence on a hit of the empty mask. This statistic detects the odd part of a rational denominator. In contrast, $R_t+1$ in Theorem~\ref{main} would give the entire denominator, including its power of two.
+
+\pg{A short interval containing a hit}
+For an order $e=e_n$ tending to infinity, assume $e_{n+1}-e_n$ is zero or one and $2^{2e}T_{2n}/2^n\to0$. Put $K=8\cdot2^e$ and $H=4K$. This includes the canonical order and $e=\floor{n/3}$.
+
+\begin{theorem}\label{local}
+If $S$ is irrational, then at arbitrarily late $n$ every interval of $2H=64\cdot2^e$ consecutive integers contains an odd $m$ with
+\[
+                \di(mV_n,1+2\ZZ)\le 1/K .
+\]
+If $S$ is rational, then for all sufficiently large $n$ no such $m$ exists in the interval of this length beginning at $\floor{D_n}$.
+\end{theorem}
+For the rational assertion, the necessity in \eqref{packet} applies directly with $a=0$. All normalized locations in the specified interval tend to 1, whereas the points $16l/q$ stay a fixed distance from 1.
+
+For the irrational assertion let $\alpha=\{V_n\}$ be the fractional part. Its reduced denominator is $2^n>H$ eventually. Choose consecutive Farey fractions of order $H$ bracketing it,
+\[
+               a/q<\alpha<b/q',\qquad bq-aq'=1,\qquad q+q'>H.
+\]
+For $\delta=q\alpha-a$ and $\delta'=b-q'\alpha$ we have $q'\delta+q\delta'=1$. The largest circular gap among $j\alpha$, $0\le j<H$, is at most $\delta+\delta'$. Indeed from any index $j$ move forward on the circle by changing $j$ by $q$ or $-q'$ if allowed. If neither is allowed then $H-q\le j<q'$ and the change $q-q'$ gives an allowed index and a forward step of $\delta+\delta'$.
+
+If the largest gap is at most $1/K$, translating this set to the $H$ odd multipliers in the interval, with phases divided by two, places a point within $1/(2K)$ of $1/2$. This is precisely the desired condition.
+
+\pg{Successive Farey approximations}
+Suppose instead that a gap exceeds $1/K$. Name the smaller denominator $q$, exchanging the corresponding errors if necessary. Since $q'\delta+q\delta'=1$, necessarily $q<K$. Put $s=q/K$. Then
+\[
+     |qV_n-A_n|=\delta<
+         \frac{1-q/K}{q'-q}
+              \le\frac{1-s}{(4-2s)K}=\frac{f(s)}{K}
+\]
+for some integer $A_n$. Here $q'-q>H-2q$ and we have restored the integer part of $V_n$.
+
+If such a gap occurs at every sufficiently large rank, form $y_n=2^{-n}(P_n+A_n/q_n)$ at each one. For two consecutive ranks use $s=q_n/K_n$, $s'=q_{n+1}/K_{n+1}$ and $\ell=K_{n+1}/K_n\in\{1,2\}$. The phase errors in the integer
+\[
+                        2^{n+1}q_n q_{n+1}(y_n-y_{n+1})
+\]
+have total magnitude at most
+\[
+              2\ell s'f(s)+\ell^{-1}s f(s')
+                 \le4f(s)+s/4\le1-s/4.
+\]
+The last inequality follows from $4(1-s)\le(1-s/2)(4-2s)$. The two tail errors contribute
+$O(sK_n^2 T_{2n}2^{-n})=o(s)$, using $T_{2n+2}/T_{2n}=O(1)$. This error estimate retains the factor $s$, which may tend to zero. Hence the integer vanishes eventually and $S$ would be rational. This proves Theorem~\ref{local}. \End
+
+At the canonical order, \eqref{parity} makes the odd terminal condition equivalent to an actual hit of that exact order for $0<m<2^n$. Thus a single hit on unbounded scales in the specified interval would suffice. For the purely terminal test no coverage input is required.
+\pg{Two very different gap sizes}
+Consider only masks with at least one deletion on
+\[
+                   J_n=[2D_n/3,\,3D_n/4]\cap\ZZ.
+\]
+Write $M_n$ for the longest interval in $J_n$ missed by this whole family.
+
+\begin{corollary}\label{sizes}
+If $S$ is irrational, then $\log_2 M_n=\cl n+o(n)$ along an unbounded sequence of $n$. If $S$ is rational, then $\log_2 M_n=n-O(\log n)$ at every sufficiently late $n$.
+\end{corollary}
+
+\Proof For the first case use the canonical order from Section~\ref{asymptotic}. The Farey proof gives arbitrarily late $n$ with maximum circular gap at most $1/K$. At any such rank, \eqref{parity} supplies the upper bound $M_n\le 64\cdot 2^{e_n}$.
+
+We check that the small-denominator exception in \eqref{outside} cannot interfere at those ranks. A successful multiplier with $b_A\le2^{\floor{\cl n}}$ gives a rational $Y_A$ of denominator at most $b_A$ with $|Y_A-V_n|\ll1/D_n$. The $H=4K$ rotation points would lie within $O(H/D_n)$ of a grid of at most $b_A$ points. Their maximum gap would be at least $1/b_A-O(H/D_n)>1/K$ for large $n$, since $K\ge8\cdot 2^{\floor{\cl n}}$ and $e_n/n\to\cl<1/2$. Thus \eqref{allow} bounds the number of hits by $2^{\rl n+O(\log n)}$. The pigeonhole principle gives $M_n\ge 2^{\cl n-O(\log n)}$.
+
+For the rational case choose a closed subinterval of positive length inside $[2/3,3/4]$ disjoint from the finitely many grid points $16l/q$ there. Since \eqref{packet} is necessary, every hit in this subinterval after rescaling has bounded order. The next page counts the remaining possibilities.
+
+\pg{Bounded orders on the rational branch}
+For a successful mask in the chosen subinterval with $k=n-e$, compare the hit fraction with the infinitely continued masked value
+\[
+                   S_A=2^{-k}(W_A+T_n).
+\]
+This has denominator dividing $2^k q$ for all large $n$. By \eqref{scale} and $m/D_n\ge2/3$ we have
+\[
+      0<\frac14 L_n
+          \ \le\ T_n-Y_A
+          \ \le\ 2L_n
+\]
+for positive orders. The two fractions $S_A$ and $x_A$ therefore differ. Their distance is at least $1/(2^k qb_A)$ and at most $2^{1-k} L_n$. Thus $b_A\ge1/(2q L_n)$. Each such mask accounts for $O_q(1)$ successful multipliers in $J_n$.
+
+Since the number of masks of bounded order is polynomial in $n$, an interval of length $2^{n-O(\log n)}$ in the chosen region is missed by every nonempty mask. This proves Corollary~\ref{sizes}. \End
+
+\begin{claimbox}
+Two distinct tests are now available. With the empty mask included, an unbounded sequence of empty lengths suffices. With the empty mask excluded in the normalized interval above, it suffices to show that the maximum gap is sometimes exponentially smaller than the interval.
+\end{claimbox}
+
+The second test needs the density of hits of positive order on many subintervals. The global count \eqref{oddcount} by itself gives no such conclusion. The rational grid in \eqref{atomic} describes precisely why this distinction is necessary.
+\pg{The irrationality exponent}
+\label{mu}
+For irrational $S$ define its irrationality exponent $\mu$ to be the supremum of $\nu$ for which $|S-a/b|<b^{-\nu}$ holds for infinitely many reduced fractions of positive denominator. Dirichlet approximation gives $\mu\ge2$. We allow $\mu=\infty$ and set $1/\infty=0$.
+
+\begin{theorem}\label{rate}
+For irrational $S$ the set of subsequential limits of
+\[
+                         \frac{\log_2(R_t+1)}{t}
+\]
+is the entire interval $\bigl[\min(55,502/\mu),55\bigr]$.
+\end{theorem}
+
+\Proof The upper limit follows from Theorem~\ref{main}. If $R_t<C_t$, the outer bound of Lemma~\ref{witness} at $t$ or $t+1$ supplies a fraction with
+\[
+        b\le R_t+1,\qquad
+        |S-y|\ll t^2 2^{-502t}.
+\]
+We can take the fraction reduced. Its denominator must tend to infinity on any unbounded sequence of such observations. If $\mu<\infty$, then for every fixed $\nu>\mu$ all sufficiently late observations satisfy $b^{-\nu}\le |S-y|$. This proves the lower limit is at least $\min(55,502/\mu)$. For infinite $\mu$ the lower bound is automatic.
+
+Conversely take any positive $\nu<\mu$ and a sequence of reduced approximants with $|S-a/b|<b^{-\nu}$ and $b\to\infty$. Put
+\[
+                       t=\floor{\nu\log_2 b/502}-2 .
+\]
+The same fraction satisfies the inner bound of Lemma~\ref{witness} at $t$ and $t+1$, since $2^{502(t+1)}b^{-\nu}\le2^{-502}$. Thus $R_t<b$. This gives a lower limit at most $502/\nu$, as required after taking the supremum over $\nu$.
+
+\pg{Intervals of rates and shorter editable prefixes}
+To finish Theorem~\ref{rate}, the nondecreasing numerator and the cap give
+\[
+ \frac{\log_2(R_{t+1}+1)}{t+1}
+   \ge\frac{\log_2(R_t+1)}t-\frac{55}{t+1}.
+\]
+Every value strictly between the lower and upper limits is crossed downwards arbitrarily late. The overshoot tends to zero. This proves the full interval assertion. \End
+
+One can recover the entire exponent, even when $502/\mu\ge55$, by allowing masks only near the beginning of the list. For $J_n=[2D_n/3,3D_n/4]\cap\ZZ$, fix any integers $0\le s_n\le n$ with $s_n=o(n)$. Let $F_n$ be the largest length of consecutive multipliers in $J_n$ missed by all masks $A\subseteq[0,s_n)$, including $A=\varnothing$.
+
+\begin{theorem}\label{prefixrate}
+If $S$ is irrational, then
+\[
+       \liminf_{n\to\infty}\frac{\log_2(F_n+1)}n=\frac2\mu,\qquad
+       \limsup_{n\to\infty}\frac{\log_2(F_n+1)}n=1.
+\]
+If $S$ is rational with reduced denominator $d$, then $F_n=d-1$ for all sufficiently large $n$.
+\end{theorem}
+
+This allows an unbounded, sublinear number of editable positions, including, for example, the first $\floor{\sqrt n}$ positions. The number of masks then grows faster than every fixed polynomial. Neither conclusion uses the odd-residue coverage theorem.
+
+\para{The useful denominator.}
+Write $s=s_n$. For a successful mask from this family let $W'_A$ be its numerator on just the first $s$ positions after the omissions. Then
+\[
+       X_A=2^e X_0+(W'_A-P_s)/2^{s-e}.
+\]
+Here $X_0$ is again the truncation at $2n$ with no omissions.
+
+\pg{Proof for the shorter prefix}
+\Proof Restore the prefix of length $s$ in the center $x_A$, obtaining
+\[
+          y=2^{-e}x_A+(P_s-W'_A)/2^s.
+\]
+It has denominator dividing $2^s b_A$ and satisfies $|S-y|\ll T_{2n}2^{-2n}$ by \eqref{center}. For $e\ge1$ the difference is strictly positive since $m\ge2D_n/3$. If $S$ is rational, then $|S-y|$ for $e\ge1$ is at least $1/(d\,2^s b_A)$. But $b_A\le m\ll 2^n/T_{2n}$. These bounds are incompatible even under the weaker condition $n-s\to\infty$. This rules out every nonempty mask. The empty mask then gives exactly the multiples of $d$, proving the rational assertion.
+
+For the lower limit in the irrational case we may restrict attention to a subsequence with $F_n+1\le2^{(1-\epsilon)n}$ for some fixed $\epsilon>0$. Otherwise the lower bound is automatic. Divide $J_n$ into consecutive blocks of length $F_n+1$. Every complete block contains a hit. By the pigeonhole principle one mask accounts for
+$\gg |J_n|/(2^s(F_n+1))$ distinct hits. They are multiples of $b_A$, and the right endpoint of $J_n$ is $O(|J_n|)$. Thus the fraction above has a reduced denominator
+\[
+                        b\ll 2^{2s}(F_n+1).
+\]
+Comparison with $b^{-\nu}$ for $\nu>\mu$ gives the lower bound as in Theorem~\ref{rate}. Conversely take an approximant of exponent $\nu<\mu$ and $n=\floor{\nu\log_2 b/2}-2$. Every multiple of $b$ in $J_n$ then hits the empty mask, since $8mT_{2n}\le(3/4)2^n$ leaves room for $m|S-a/b|$. Hence $F_n<b$, proving the reverse inequality.
+
+If the upper limit were below one, the same construction would give approximants with $b\le2^{(1-\epsilon/2)n}$ at every sufficiently late rank. Clearing consecutive fractions by the product of their denominators forces a constant rational limit. This proves the theorem. \End
+\pg{Only logarithmically many editable positions}
+\label{logprefix}
+A positive trigger also exists with far fewer masks. Define
+\[
+ s=\ceil{2\log_2 n},\qquad k=\floor{19s/25},\qquad e=s-k.
+\]
+Use the finite interval
+\[
+        J'_n=\left[\frac{2^n}{12V_{2n}},
+                         \frac{3\cdot2^n}{32V_{2n}}\right]\cap\ZZ.
+\]
+It has length comparable to $2^n/(n\log n)$ and is slightly to the right of $J_n$.
+
+\begin{theorem}\label{logtest}
+The series is irrational if and only if at arbitrarily large $n$ there is an odd $m\in J'_n$ and some mask $A\subseteq[0,s)$ of exactly $e$ omissions giving \eqref{hit}. There are fewer than $2n^2$ masks even before fixing the order.
+\end{theorem}
+
+The proof uses the elementary arithmetic equivalence below and then the complete odd coverage in [3] at the fixed retention $19/25$. No order-zero event enters this criterion.
+
+\para{The terminal comparison.}
+Let
+\[
+      U=2^s X_0-P_s=T_s-2^{s-2n}T_{2n}.
+\]
+For odd $m$ the target is
+\begin{equation}
+              \di(mU,1+2\ZZ)\le 2^{k-n-3}.
+              \label{logword}
+\end{equation}
+Every hit of the proposed order gives this comparison. Conversely it lets us prescribe the odd residue of the first $k$ retained labels modulo $2^k$, just as in \eqref{parity}. Since $19/25<\rl$, the coverage result applies as $s\to\infty$.
+
+The comparison \eqref{logword} on its own gives an equivalent test without [3]. Its range of multipliers is exponential but its count can be evaluated by the Euclidean algorithm.
+
+\pg{Proof of the logarithmic test}
+\Proof If $S$ is rational of denominator $d$, then $dT_s$ is integral. For every $m\in J'_n$ the shift from $mT_s$ to $mU$ is between
+\[
+               2^{s-n}/12 \quad\text{and}\quad 2^{s-n}/8
+\]
+eventually, by \eqref{slack} or the prime number theorem. It tends to zero but is strictly larger than the tolerance in \eqref{logword}. Both integral and nonintegral values of $mT_s$ therefore fail.
+
+Conversely put $Q_n=\floor{|J'_n|/8}$ and take a reduced Dirichlet approximation $a_n/q_n$ to $U$ with $q_n\le Q_n$ and $|q_n U-a_n|\le1/Q_n$. If $q_n>2^{n-k+6}$ then the translated grid on $q_n$ successive odd multipliers comes within $1/(2q_n)+1/Q_n<2^{k-n-4}$ of $1/2$ after dividing the phase by two. This proves \eqref{logword}.
+
+If all sufficiently late searches fail, we have $q_n\le2^{n-k+6}$. Put
+\[
+           y_n=2^{-s}(P_s+a_n/q_n),\qquad
+           |S-y_n|\le T_{2n}2^{-2n}+\frac{2^{-s}}{q_nQ_n}.
+\]
+At $n+1$ both $s$ and $k$ increase by at most one for large $n$. Write $s'$ for the new $s$. Clearing $y_n-y_{n+1}$ by $2^{s'}q_nq_{n+1}$ gives an integer of absolute value
+\[
+             O\left(n\log n\left(2^{s-2k}+2^{-k}\right)\right)=o(1).
+\]
+Here $2k-s\ge1.04\log_2 n-O(1)$. The fractions must stabilize at $S$. \End
+
+The same proof works with $s=\ceil{B\log_2 n}$ and $k=\floor{rs}$ whenever $1/2<r<\rl$ and $B(2r-1)>1$. Thus any $B>1/(2\rl-1)$ suffices for a suitable fixed $r$.
+\pg{Explicit logarithmic-prefix witnesses}
+For Theorem~\ref{logtest}, \texttt{prefix.csv} supplies 28 actual pairs of a mask and an odd multiplier. Some of the masks are shown here. Ranks are zero-based.
+\begin{center}
+\begin{tabular}{rrrl}
+\toprule
+$n$&$s$&$k$&Omitted ranks\\
+\midrule
+1\,682&22&16&6, 10, 12, 13, 18, 21\\
+2\,400&23&17&4, 5, 15, 17, 19, 21\\
+3\,454&24&18&4, 5, 10, 14, 15, 22\\
+8\,511&27&20&2, 6, 14, 19, 22, 23, 24\\
+27\,878&30&22&4, 7, 11, 14, 21, 23, 24, 26\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The reader can verify any pair by evaluating just two words. Write $Q$ for the Horner word on the primes from ranks $2n$ to $4n-1$, and $W$ for the word after deleting the stated ranks from the first $2n$ primes. The integer comparisons are
+\[
+      12mQ\ge 2^{3n},\qquad 32mQ\le3\cdot2^{3n},\qquad
+      \di(mW,2^{2n-e}\ZZ)\le2^{n-e-3}.
+\]
+The checker also verifies that the unedited word misses at this same multiplier.
+
+\para{Search method.}
+Take a continued fraction approximant $z/b$ to $U$ from \eqref{logword}. Seek an odd multiple $m=\ell b$ in $J'_n$ satisfying $\ell |bU-z|\le2^{k-n-3}$ and $z,b$ odd. The prefix target is $-zb^{-1}\bmod 2^k$. Choose the last retained prime with rank $j<s$, subtract it from the target, divide by two and continue at the preceding length using ranks below $j$. Requiring oddness at every remaining length at least two prunes many choices. The table is a list of witnesses, with no claim that the search found every solution.
+
+\pg{How far one witness reaches}
+One successful positive-order mask from the logarithmic prefix forces more than one record to reach the cap. The following statement applies even if the number of omissions is chosen differently from Theorem~\ref{logtest}.
+
+\begin{proposition}
+Take any $s=o(n)$ and any hit in $J'_n$ from a nonempty mask confined to the first $s$ ranks. For each fixed $\epsilon>0$, at sufficiently large $n$ every integer $u$ with
+\[
+              \left(\frac{2}{501}+\epsilon\right)n\le u
+                      \le\left(\frac{1}{55}-\epsilon\right)n
+\]
+satisfies $R_u=C_u$.
+\end{proposition}
+
+\Proof Restore the first $s$ ranks as in Theorem~\ref{prefixrate}. The resulting $y$ has a denominator at most $m2^s\ll 2^{n+s}/T_{2n}$. Since $e\ge1$ and $m\ge2^n/(12V_{2n})$, we have
+\[
+       T_{2n}/4\le 2^{2n}(S-y)\le 2T_{2n}.
+\]
+If $R_u<C_u$, take $z$ from \eqref{tiny} with denominator $b\le2^{55u}$ and $|S-z|\le2^{-501u}$. The lower bound on $u$ makes $|S-z|<S-y$ for large $n$, so $y\ne z$. Clearing the difference gives an integer with
+\[
+     1\le b m2^s |y-z| \ll 2^{55u+s-n}=o(1),
+\]
+a contradiction. \End
+
+This is one reason to distinguish witnesses with actual prescribed omissions from purely terminal comparisons. The rational point $y$ has a controlled denominator and a strictly signed error. A rational input would instead force \emph{all} such positive-order hits to disappear eventually, even if the prefix were extended to $n-o(n)$ editable ranks with the number of protected ranks tending to infinity.
+\pg{Guide to the formal statements}
+All new declarations are in the namespace \texttt{Interval251}. The source for the pinned target is [4]. The proofs may use \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. No numerical survey is imported as an axiom.
+
+\begin{description}[leftmargin=0pt,labelsep=0pt,labelwidth=0pt,style=nextline,itemsep=6pt]
+\item[\texttt{away\_count}, \texttt{ratio\_support}, \texttt{one\_progression}]
+These are the unweighted upper bound, the $194/251$ instance and the divisibility structure of the remaining denominators. There is no hypothesis about the value of the series.
+\item[\texttt{separated}, \texttt{sparse\_band}, \texttt{sparse\_upper}, \texttt{clean\_block}]
+These give Theorem~\ref{support}. The auxiliary \texttt{exception\_count} uses a doubling argument without the index comparison.
+\item[\texttt{record\_mono}, \texttt{record\_exact}, \texttt{jump\_law}, \texttt{dichotomy}]
+These include the exact denominator conclusion and the eightfold interval of saturation after a rise from below the cap.
+\item[\texttt{pinned\_record\_iff}, \texttt{pinned\_full\_iff}]
+Both sides of the equivalences are checked against the actual type of the original declaration. The pinned declaration itself is never used as a proof.
+\item[\texttt{paired\_closed}, \texttt{paired\_measured}]
+These give the two earlier fixed bounds on a pair of scales. The second has the arithmetic hypothesis of [1].
+\item[\texttt{Survey.full\_gap}, \texttt{Survey.floor}, \texttt{Survey.clearance}]
+These establish Theorem~\ref{numbers} given the 57 integer conditions. All conclusions involving these checked inputs should be read with that qualification.
+\end{description}
+
+The positive searches, the entropy asymptotics, the local laws and the irrationality exponent statements are paper arguments. The computations provide examples independently of the asymptotic results.
+
+\pg{Reproducing the evidence}
+The release contains the 41 new Lean sources with 175 selected axiom reports. The isolated check rebuilds 232 prerequisite modules. A separate joint check imports the pinned target and all 547 research modules into one environment. Use Lean 4.33.1 and the revision in [4].
+
+\para{Small arithmetic checks.}
+Run \texttt{tests/check-all.sh} with Python 3.10 or newer. The scripts use standard integer arithmetic, require assertions to be enabled and check both the simultaneous support tables and the two lists of affirmative witnesses. They require no files from the larger survey.
+
+\para{Large arithmetic checks.}
+Run \texttt{tests/check-range.sh} with a C++17 compiler and a 64-bit GMP installation with its C++ interface. The two programs are deterministic. The full calculation processes $7\,654\,605\,056$ consecutive primes. The final block starts at $129\,173\,860\,163$ and ends at $190\,835\,881\,903$.
+
+The programs generate and check a temporary file of $717\,225\,528$ bytes. Each multiplier uses $(k+128)/8$ bytes in little-endian order. The SHA-256 digest of the stream in the reported run is
+\begin{center}
+\texttt{2fa405e11994908647d8fa5dd003fd2c}\\
+\texttt{3c279cfb27eb8afb079bf6428d8d50f9}
+\end{center}
+The archive includes \texttt{range.csv}, the producer and the independent verifier. It does not include the large temporary stream. Success depends on both programs reproducing the table and on the strict integer inequalities. The digest is for comparing runs.
+
+\para{What remains.}
+The entire survey covers a finite interval of ranks. Theorem~\ref{main} requires unbounded growth. A supply of the positive observations of Theorem~\ref{positive} or Theorem~\ref{logtest} at arbitrarily large ranks would suffice. No such supply is proved here.
+
+\pg{References}
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.2em,itemsep=10pt]
+\item \href{https://github.com/signozian/open-math-agents/tree/74e958034324c6afa02b2ac036fe4d95e0d7b030/research/erdos251/average-zero}{Uniform bounds at zero for the binary prime series}. Earlier study on the weighted mean. It includes the least-denominator argument, the \texttt{guardWord} test and the numerical input \texttt{Measured}.
+\item \href{https://github.com/signozian/open-math-agents/tree/e827fe74f297cefbffd0bb02848ffb209f8514b0/research/erdos251/positive-collisions}{Positive collisions} and
+\href{https://github.com/signozian/open-math-agents/tree/6856b8f7c0cbcb8c12e5e86847241a3a022ff109/research/erdos251/carry-deficit}{Carry deficit}. The protected long prime block and its formal arithmetic proof, reused in the closed example.
+\item \href{https://github.com/signozian/open-math-agents/tree/be41e81f302b5fa003092e71801c4a98975baa9b/research/erdos251/exact-residues}{Exact residues of binary prime sums}. Theorem 1 and its proof in Sections 14--19 give the complete odd coverage at strict subcritical retention used here. The threshold itself first arose in the study of \href{https://github.com/signozian/open-math-agents/tree/74e958034324c6afa02b2ac036fe4d95e0d7b030/research/erdos251/prime-erasures}{prime erasures}.
+\item \href{https://www.erdosproblems.com/251}{Erd\H os Problems, question 251} and the \href{https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/251.lean}{formal statement at the pinned revision}. The one-based series here is exactly half of the expression in the Lean declaration.
+\end{enumerate}
+
+\begin{claimbox}
+The research results and the numerical certificates are separate from a solution to the original problem. The paper arguments have not undergone external peer review.
+\end{claimbox}
+\end{document}
